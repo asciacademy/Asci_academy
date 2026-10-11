@@ -5,7 +5,7 @@ import { ThreeDIconBaseProps, THREE_D_SIZES } from "./3d-base"
 import { cn } from "@/lib/utils"
 
 /**
- * Security3DIcon — Studio-lit emerald cryptographic vault shield with keyhole.
+ * Security3DIcon — Studio-lit cryptographic vault shield with keyhole.
  * High-fidelity 3D claymorphic visual object.
  */
 export function Security3DIcon({

@@ -25,7 +25,7 @@ interface EditorStatusBarProps {
 const RUNTIME_BADGES: Record<string, { label: string; runtime: string; color: string }> = {
   javascript: { label: "JS", runtime: "Node v20.12", color: "text-amber-400 bg-amber-500/10 border-amber-500/20" },
   typescript: { label: "TS", runtime: "TSC v5.7", color: "text-blue-400 bg-blue-500/10 border-blue-500/20" },
-  python: { label: "PY", runtime: "Pyodide v0.26", color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
+  python: { label: "PY", runtime: "Pyodide v0.26", color: "text-primary bg-primary/10 border-primary/20" },
   java: { label: "JAVA", runtime: "OpenJDK 21", color: "text-orange-400 bg-orange-500/10 border-orange-500/20" },
   cpp: { label: "C++", runtime: "GCC 14.1", color: "text-purple-400 bg-purple-500/10 border-purple-500/20" },
 }
@@ -78,7 +78,7 @@ export function EditorStatusBar({
       {/* Right: Runtime info & Keyboard shortcuts tooltip */}
       <div className="flex items-center gap-2 sm:gap-2.5">
         {/* Runtime Badge */}
-        <div className={cn("px-2 py-0.5 rounded text-[10px] font-semibold border flex items-center gap-1.5", currentBadge.color)}>
+        <div className={cn("px-2.5 py-0.5 rounded-full text-[10px] font-semibold border flex items-center gap-1.5", currentBadge.color)}>
           <Cpu className="h-2.5 w-2.5" />
           <span>{currentBadge.label}</span>
           <span className="opacity-75 font-normal hidden lg:inline">({currentBadge.runtime})</span>
@@ -88,7 +88,7 @@ export function EditorStatusBar({
         <div className="relative">
           <button
             onClick={() => setShowShortcuts(prev => !prev)}
-            className="flex items-center gap-1 px-1.5 py-0.5 rounded hover:bg-[#252525] hover:text-foreground transition-colors text-muted-foreground"
+            className="flex items-center gap-1 px-2 py-0.5 rounded-full hover:bg-[#252525] hover:text-foreground transition-colors text-muted-foreground cursor-pointer"
             title="Keyboard Shortcuts"
           >
             <Keyboard className="h-3 w-3" />
@@ -103,7 +103,7 @@ export function EditorStatusBar({
                 className="fixed inset-0 z-40"
                 onClick={() => setShowShortcuts(false)}
               />
-              <div className="absolute bottom-7 right-0 z-50 w-64 max-w-[calc(100vw-24px)] rounded-lg border border-[#333] bg-[#1a1a1a] p-3 shadow-2xl shadow-black/80 text-foreground animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute bottom-7 right-0 z-50 w-64 max-w-[calc(100vw-24px)] rounded-2xl border border-[#333] bg-[#1a1a1a] p-4 shadow-2xl shadow-black/80 text-foreground animate-in fade-in zoom-in-95 duration-150">
                 <div className="flex items-center justify-between pb-2 border-b border-[#2d2d2d] mb-2.5">
                   <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                     <Command className="h-3 w-3 text-primary" />

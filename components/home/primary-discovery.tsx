@@ -64,8 +64,8 @@ const PILLARS: CategoryPillar[] = [
     href: "/career",
     category: "career",
     icon: Briefcase,
-    iconColor: "text-emerald-500 dark:text-emerald-400",
-    bgClass: "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/20",
+    iconColor: "text-primary",
+    bgClass: "bg-primary/10 text-primary border-primary/20",
   },
 ]
 
@@ -76,7 +76,7 @@ export function PrimaryDiscovery() {
         <div>
           <h2
             id="primary-discovery-heading"
-            className="font-serif text-2xl sm:text-[28px] font-normal tracking-tight text-foreground"
+            className="text-2xl sm:text-[28px] font-bold tracking-tight text-foreground"
           >
             Everything you need to grow.
           </h2>
@@ -102,7 +102,7 @@ export function PrimaryDiscovery() {
                   <div className="w-12 h-12 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <CategoryIllustration category={pillar.category} size={48} />
                   </div>
-                  <div className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 shadow-2xs ${pillar.bgClass || "bg-primary/10 text-primary border-primary/20"}`}>
+                  <div className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 shadow-2xs ${pillar.bgClass || "bg-primary/10 text-primary border-primary/20"}`}>
                     <Icon className={`w-3.5 h-3.5 ${pillar.iconColor || "text-primary"}`} />
                   </div>
                 </div>

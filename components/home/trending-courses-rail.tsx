@@ -1,15 +1,19 @@
 "use client"
 
+import { useMemo } from "react"
 import { DiscoveryRail } from "@/components/discovery/discovery-rail"
 import { CourseCard } from "@/components/cards/course-card"
 import type { CurriculumCourse } from "@/lib/curriculum-data"
+import { useCareerIntelligence } from "@/lib/career-intelligence"
 
 interface TrendingCoursesRailProps {
   courses?: CurriculumCourse[]
 }
 
 export function TrendingCoursesRail({ courses = [] }: TrendingCoursesRailProps) {
-  const displayCourses = courses.length > 0 ? courses.slice(0, 6) : [
+  const { preferences, isOnboarded } = useCareerIntelligence()
+
+  const rawCourses = courses.length > 0 ? courses : [
     {
       id: "course-python",
       slug: "python",
@@ -64,10 +68,47 @@ export function TrendingCoursesRail({ courses = [] }: TrendingCoursesRailProps) 
     },
   ]
 
+  const displayCourses = useMemo(() => {
+    if (!isOnboarded || !preferences.targetRoles?.length) {
+      return rawCourses.slice(0, 6)
+    }
+
+    const rolesLower = preferences.targetRoles.map((r) => r.toLowerCase())
+    const interestsLower = (preferences.interests || []).map((i) => i.toLowerCase())
+
+    const sorted = [...rawCourses].sort((a, b) => {
+      const aMatches =
+        rolesLower.some(
+          (r) =>
+            a.title.toLowerCase().includes(r.split(" ")[0]) ||
+            (a.category && a.category.toLowerCase().includes(r.split(" ")[0]))
+        ) ||
+        interestsLower.some((i) => a.title.toLowerCase().includes(i.split(" ")[0]))
+
+      const bMatches =
+        rolesLower.some(
+          (r) =>
+            b.title.toLowerCase().includes(r.split(" ")[0]) ||
+            (b.category && b.category.toLowerCase().includes(r.split(" ")[0]))
+        ) ||
+        interestsLower.some((i) => b.title.toLowerCase().includes(i.split(" ")[0]))
+
+      if (aMatches && !bMatches) return -1
+      if (!aMatches && bMatches) return 1
+      return 0
+    })
+
+    return sorted.slice(0, 6)
+  }, [rawCourses, isOnboarded, preferences.targetRoles, preferences.interests])
+
   return (
     <DiscoveryRail
       title="Trending Courses"
-      subtitle="Popular with ASCI learners"
+      subtitle={
+        isOnboarded && preferences.targetRoles?.length
+          ? `Tailored for ${preferences.targetRoles[0]}`
+          : "Popular with ASCI learners"
+      }
       actionHref="/courses"
       actionLabel="View All"
       count={courses.length || 47}

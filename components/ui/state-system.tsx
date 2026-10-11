@@ -61,7 +61,7 @@ export function EmptyState({
       </div>
 
       {/* Short Explanation */}
-      <h3 className="text-base font-serif font-semibold text-foreground tracking-tight">
+      <h3 className="text-base font-sans font-semibold text-foreground tracking-tight">
         {title}
       </h3>
       <p className="mt-1.5 text-xs text-muted-foreground max-w-xs leading-relaxed font-sans">
@@ -95,54 +95,73 @@ export function EmptyState({
 
 /* ==========================================================================
    2. ERROR STATE
-   Requirement: "Something went wrong.", "Try Again."
+   Phase 10 Requirement:
+   "Couldn't refresh opportunities."
+   Last updated:
+   12 minutes ago
+   [Retry]
    ========================================================================== */
 
 export interface ErrorStateProps {
   title?: string
   message?: string
+  lastUpdated?: string
   onRetry?: () => void
+  isRetrying?: boolean
   className?: string
 }
 
 export function ErrorState({
   title = "Something went wrong.",
-  message = "We couldn't load this content right now. Please check your connection and retry.",
+  message,
+  lastUpdated,
   onRetry,
+  isRetrying = false,
   className,
 }: ErrorStateProps) {
   return (
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center text-center p-8 sm:p-10 rounded-2xl border border-rose-500/20 bg-rose-500/5 select-none max-w-md mx-auto my-6",
+        "flex flex-col items-center justify-center text-center p-6 sm:p-8 rounded-2xl border border-rose-500/20 bg-rose-500/5 select-none max-w-md mx-auto my-6 space-y-3",
         className
       )}
     >
-      <div className="h-10 w-10 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mb-3">
+      <div className="h-10 w-10 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center">
         <AlertCircle className="h-5 w-5" />
       </div>
 
-      <h3 className="text-sm font-serif font-semibold text-foreground tracking-tight">
-        {title}
-      </h3>
-      <p className="mt-1 text-xs text-muted-foreground max-w-xs leading-relaxed font-sans">
-        {message}
-      </p>
+      <div className="space-y-1">
+        <h3 className="text-sm font-semibold text-foreground tracking-tight font-sans font-bold">
+          {title}
+        </h3>
+        {message && (
+          <p className="text-xs text-muted-foreground max-w-xs leading-relaxed font-sans">
+            {message}
+          </p>
+        )}
+        {lastUpdated && (
+          <div className="text-[11px] font-mono text-muted-foreground/80 pt-0.5">
+            Last updated: <span className="font-semibold text-foreground">{lastUpdated}</span>
+          </div>
+        )}
+      </div>
 
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-rose-600 text-white px-3.5 py-1.5 text-xs font-medium hover:bg-rose-700 transition-colors shadow-xs cursor-pointer"
+          disabled={isRetrying}
+          className="mt-1 inline-flex items-center gap-1.5 rounded-xl bg-foreground text-background px-4 py-2 text-xs font-semibold hover:bg-foreground/90 active:scale-[0.98] transition-all duration-150 shadow-xs cursor-pointer disabled:opacity-60"
         >
-          <RotateCcw className="h-3.5 w-3.5" />
-          Try Again
+          <RotateCcw className={cn("h-3.5 w-3.5", isRetrying && "animate-spin")} />
+          <span>{isRetrying ? "Retrying..." : "Retry"}</span>
         </button>
       )}
     </div>
   )
 }
+
 
 /* ==========================================================================
    3. SUCCESS FEEDBACK
@@ -168,21 +187,21 @@ export function SuccessFeedback({
     <div
       role="status"
       className={cn(
-        "flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-950 dark:text-emerald-200 transition-all",
+        "flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-primary/25 bg-primary/10 text-foreground transition-all",
         !inline && "my-3 max-w-lg mx-auto shadow-xs",
         className
       )}
     >
       <div className="flex items-center gap-2.5 min-w-0">
-        <div className="h-6 w-6 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center shrink-0">
+        <div className="h-6 w-6 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0">
           <CheckCircle2 className="h-4 w-4" />
         </div>
         <div className="min-w-0">
-          <p className="text-xs font-medium text-emerald-900 dark:text-emerald-100 truncate">
+          <p className="text-xs font-medium text-foreground truncate">
             {message}
           </p>
           {description && (
-            <p className="text-[11px] text-emerald-700 dark:text-emerald-300/80 truncate">
+            <p className="text-[11px] text-muted-foreground truncate">
               {description}
             </p>
           )}
@@ -193,7 +212,7 @@ export function SuccessFeedback({
         <button
           type="button"
           onClick={onDismiss}
-          className="p-1 rounded-lg text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition-colors cursor-pointer shrink-0"
+          className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-primary/20 transition-colors cursor-pointer shrink-0"
           aria-label="Dismiss feedback"
         >
           <X className="h-3.5 w-3.5" />

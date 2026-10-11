@@ -124,3 +124,13 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Analysis and Graph Artifacts
+graphify-out/
+
+# Temporary Root Screenshots
+clean_*.png
+domain_tightened.png
+hero_*.png

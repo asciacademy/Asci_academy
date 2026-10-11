@@ -9,7 +9,7 @@ interface CertificateCardProps {
   isPrintMode?: boolean
 }
 
-function DiamondStar({ className = "w-2.5 h-2.5 text-[#D4B872]" }: { className?: string }) {
+function DiamondStar({ className = "w-2.5 h-2.5 text-[#F2B705]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path d="M12 0 Q12 12 0 12 Q12 12 12 24 Q12 12 24 12 Q12 12 12 0 Z" />
@@ -93,10 +93,10 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
           OUTER DOUBLE GOLD FRAME & CORNER STARS
       ────────────────────────────────────────────────────────── */}
       {/* Outer fine border line */}
-      <div className="absolute inset-2 sm:inset-3 md:inset-4 border border-[#D4B872]/80 pointer-events-none" />
+      <div className="absolute inset-2 sm:inset-3 md:inset-4 border border-[#F2B705]/80 pointer-events-none" />
 
       {/* Inner hairline border */}
-      <div className="absolute inset-3 sm:inset-4 md:inset-5 border border-[#D4B872]/50 pointer-events-none" />
+      <div className="absolute inset-3 sm:inset-4 md:inset-5 border border-[#F2B705]/50 pointer-events-none" />
 
       {/* Four-point stars on frame intersections */}
       <div className="absolute top-2 sm:top-3 md:top-4 left-2 sm:left-3 md:left-4 -translate-x-1/2 -translate-y-1/2 z-20">
@@ -132,14 +132,14 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
         {/* Left arc sweeping from dark ribbon */}
         <path
           d="M 120 180 C 180 260 210 370 200 450"
-          stroke="#D4B872"
+          stroke="#F2B705"
           strokeWidth="0.75"
           strokeDasharray="4 4"
         />
         {/* Large sweeping orbital circle on the right */}
         <path
           d="M 970 45 A 520 520 0 0 0 850 675"
-          stroke="#D4B872"
+          stroke="#F2B705"
           strokeWidth="0.75"
         />
         {/* Small orbital accent circle */}
@@ -203,21 +203,21 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
         className="absolute left-2 sm:left-3 md:left-4 top-2 sm:top-3 md:top-4 z-20 w-[10.5%] sm:w-[11.5%] md:w-[11%] h-[82%] sm:h-[84%] bg-[#121110] text-[#FAF7F2] flex flex-col justify-between py-3 sm:py-4 px-1 sm:px-2 shadow-lg"
         style={{
           clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 32px), 0 100%)",
-          borderRight: "1px solid #D4B872",
-          borderTop: "1px solid #D4B872",
-          borderLeft: "1px solid #D4B872",
+          borderRight: "1px solid #F2B705",
+          borderTop: "1px solid #F2B705",
+          borderLeft: "1px solid #F2B705",
         }}
       >
         {/* Top Gold Typography */}
         <div className="flex flex-col items-center text-center space-y-2 pt-1 sm:pt-2">
-          <div className="flex flex-col text-[6.5px] sm:text-[8px] md:text-[8.5px] font-mono tracking-[0.28em] text-[#D4B872] uppercase leading-[1.35] font-medium">
+          <div className="flex flex-col text-[6.5px] sm:text-[8px] md:text-[8.5px] font-mono tracking-[0.28em] text-[#F2B705] uppercase leading-[1.35] font-medium">
             <span>LEARN</span>
             <span>BUILD</span>
             <span>GROW</span>
             <span>BELONG</span>
           </div>
 
-          <div className="w-5 sm:w-7 h-[1px] bg-[#D4B872]/50 my-1" />
+          <div className="w-5 sm:w-7 h-[1px] bg-[#F2B705]/50 my-1" />
 
           <div className="flex flex-col text-[5px] sm:text-[6px] md:text-[6.5px] font-mono tracking-[0.22em] text-[#FAF7F2]/75 uppercase leading-[1.3]">
             <span>HIGHER</span>
@@ -229,7 +229,7 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
         </div>
 
         {/* Photographic mountain window */}
-        <div className="relative my-2 w-full aspect-[2/3] rounded-sm overflow-hidden border border-[#D4B872]/60 shadow-inner">
+        <div className="relative my-2 w-full aspect-[2/3] rounded-sm overflow-hidden border border-[#F2B705]/60 shadow-inner">
           <img
             src="/images/certificate-mountain.jpg"
             alt="Alpine Peaks"
@@ -239,11 +239,11 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
 
         {/* Bottom ASCI × GRAVIT Badge */}
         <div className="flex flex-col items-center text-center pb-5 sm:pb-6">
-          <span className="text-[6.5px] sm:text-[8px] font-mono tracking-[0.25em] text-[#D4B872] uppercase font-semibold">
+          <span className="text-[6.5px] sm:text-[8px] font-mono tracking-[0.25em] text-[#F2B705] uppercase font-semibold">
             ASCI
           </span>
-          <span className="text-[6px] sm:text-[7px] text-[#D4B872]/80 my-0.5">✕</span>
-          <span className="text-[6.5px] sm:text-[8px] font-mono tracking-[0.25em] text-[#D4B872] uppercase font-semibold">
+          <span className="text-[6px] sm:text-[7px] text-[#F2B705]/80 my-0.5">✕</span>
+          <span className="text-[6.5px] sm:text-[8px] font-mono tracking-[0.25em] text-[#F2B705] uppercase font-semibold">
             GRAVIT
           </span>
         </div>
@@ -259,7 +259,7 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
           y1="100%"
           x2="100%"
           y2="calc(100% - 32px)"
-          stroke="#D4B872"
+          stroke="#F2B705"
           strokeWidth="1.5"
         />
       </svg>
@@ -367,7 +367,7 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
 
             {/* Delicate Gold Underline with Center Diamond */}
             <div className="relative w-48 sm:w-64 md:w-80 mx-auto flex items-center justify-center pt-0.5">
-              <div className="w-full h-[0.75px] bg-[#D4B872]/80" />
+              <div className="w-full h-[0.75px] bg-[#F2B705]/80" />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#FAF7F2] px-1">
                 <DiamondStar className="w-2 h-2 text-[#C9A86A]" />
               </div>
@@ -408,7 +408,7 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
           </div>
 
           {/* Course Rigor Paragraph */}
-          <p className="font-serif text-[8.5px] sm:text-[11px] md:text-[12px] text-[#4A453E] max-w-[580px] mx-auto leading-relaxed font-normal px-2">
+          <p className="font-sans font-bold text-[8.5px] sm:text-[11px] md:text-[12px] text-[#4A453E] max-w-[580px] mx-auto leading-relaxed font-normal px-2">
             {courseDescription}
           </p>
         </div>
@@ -420,14 +420,14 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
           {/* Left Column: Vertical Tag + Scannable QR + Metadata */}
           <div className="flex items-center gap-2 sm:gap-3 md:gap-4 text-left">
             {/* Knowledge Into Real Impact vertical text */}
-            <div className="hidden sm:flex flex-col text-[6px] sm:text-[7px] md:text-[8px] font-mono tracking-[0.24em] text-[#8C867C] uppercase leading-tight border-r border-[#D4B872]/50 pr-2">
+            <div className="hidden sm:flex flex-col text-[6px] sm:text-[7px] md:text-[8px] font-mono tracking-[0.24em] text-[#8C867C] uppercase leading-tight border-r border-[#F2B705]/50 pr-2">
               <span>KNOWLEDGE</span>
               <span>INTO</span>
               <span>REAL IMPACT</span>
             </div>
 
             {/* Functional Scannable QR Code */}
-            <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white border border-[#D4B872]/80 p-0.5 sm:p-1 rounded-sm shadow-xs shrink-0 flex items-center justify-center">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] bg-white border border-[#F2B705]/80 p-0.5 sm:p-1 rounded-sm shadow-xs shrink-0 flex items-center justify-center">
               {qrCodeDataUrl ? (
                 <img
                   src={qrCodeDataUrl}

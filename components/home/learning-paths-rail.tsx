@@ -55,7 +55,7 @@ export function LearningPathsRail() {
         <div>
           <h2
             id="learning-paths-heading"
-            className="font-serif text-2xl sm:text-[28px] font-normal tracking-tight text-foreground"
+            className="font-sans text-2xl sm:text-[28px] font-bold tracking-tight text-foreground"
           >
             Choose your path.
           </h2>

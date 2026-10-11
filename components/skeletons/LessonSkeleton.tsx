@@ -8,7 +8,7 @@ export function LessonSkeleton() {
     <div
       aria-busy="true"
       aria-label="Loading lesson"
-      className="min-h-screen bg-background text-foreground max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 select-none"
+      className="min-h-screen bg-background text-foreground max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 select-none"
     >
       {/* Top Breadcrumb & Next/Prev Controls */}
       <div className="flex items-center justify-between gap-4 border-b border-border/60 pb-4">
@@ -59,7 +59,7 @@ export function LessonSkeleton() {
               <div className="flex items-center gap-1.5">
                 <div className="h-3 w-3 rounded-full bg-red-400/40" />
                 <div className="h-3 w-3 rounded-full bg-amber-400/40" />
-                <div className="h-3 w-3 rounded-full bg-emerald-400/40" />
+                <div className="h-3 w-3 rounded-full bg-primary/40" />
               </div>
               <Skeleton className="h-4 w-32 rounded" />
               <Skeleton className="h-5 w-16 rounded" />

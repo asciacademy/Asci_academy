@@ -120,7 +120,7 @@ export function JvmPipelineFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Visual Systems Architecture
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             The JVM Compilation &amp; Execution Pipeline
           </h3>
         </div>
@@ -194,7 +194,7 @@ export function JvmPipelineFlowchart() {
               <span className={cn("px-2.5 py-0.5 rounded-full border text-xs font-mono font-semibold", current.color)}>
                 {current.badge}
               </span>
-              <h4 className="font-serif text-lg font-medium text-foreground">
+              <h4 className="font-sans font-bold text-lg font-medium text-foreground">
                 {current.title}
               </h4>
             </div>
@@ -264,7 +264,7 @@ export function MemoryModelFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-blue-500 font-semibold block">
             Visual Memory Layout
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Thread Call Stack vs. Garbage-Collected Heap
           </h3>
         </div>
@@ -471,7 +471,7 @@ export function HashMapTreeifyFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Data Structure Mechanics
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             HashMap Internal Bucketing &amp; Red-Black Treeification
           </h3>
         </div>
@@ -662,7 +662,7 @@ export function ThreadStateFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Concurrency State Machine
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Java Thread Lifecycle &amp; State Transitions
           </h3>
         </div>
@@ -727,7 +727,7 @@ export function RecursionStackFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Call Stack Mechanics
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Recursion Call Stack Push &amp; Pop Traversal
           </h3>
         </div>
@@ -864,7 +864,7 @@ export function OsProcessLifecycleFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Interactive Kernel Simulation
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Operating System 5-State Process Machine
           </h3>
         </div>
@@ -908,7 +908,7 @@ export function OsProcessLifecycleFlowchart() {
                     {s.badge}
                   </span>
                 </div>
-                <div className="font-serif font-bold text-foreground text-sm">{s.name}</div>
+                <div className="font-sans font-bold text-foreground text-sm">{s.name}</div>
                 <p className="text-[11px] text-muted-foreground line-clamp-2 mt-1 leading-snug">
                   {s.description}
                 </p>
@@ -1039,7 +1039,7 @@ export function VirtualMemoryPagingFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Memory Management Unit (MMU)
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Virtual Memory to Physical RAM Address Translation
           </h3>
         </div>
@@ -1077,7 +1077,7 @@ export function VirtualMemoryPagingFlowchart() {
                 {s.badge}
               </span>
             </div>
-            <span className="font-serif font-bold text-foreground text-sm block line-clamp-1">
+            <span className="font-sans font-bold text-foreground text-sm block line-clamp-1">
               {s.title.split(".")[1]?.trim() || s.title}
             </span>
           </button>
@@ -1179,7 +1179,7 @@ export function SyscallBoundaryFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Hardware Protection Rings
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             User Space to Ring 0 Kernel Dual-Mode Boundary
           </h3>
         </div>
@@ -1241,7 +1241,7 @@ export function SyscallBoundaryFlowchart() {
             )}
           >
             <span className="text-[10px] font-mono text-muted-foreground block">Step 0{idx + 1}</span>
-            <span className="font-serif font-bold text-foreground text-xs block truncate mt-0.5">
+            <span className="font-sans font-bold text-foreground text-xs block truncate mt-0.5">
               {stage.title.split(".")[1]?.trim()}
             </span>
           </button>
@@ -1269,7 +1269,7 @@ export function ConcurrencyMutexFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Multi-Thread Synchronization
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Race Condition vs Mutex Mutual Exclusion
           </h3>
         </div>
@@ -1412,7 +1412,7 @@ export function SpringBootPipelineFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Enterprise Architecture Flowchart
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Spring Boot 3-Tier Web Request Pipeline
           </h3>
         </div>
@@ -1456,7 +1456,7 @@ export function SpringBootPipelineFlowchart() {
           <span className={cn("px-2 py-0.5 rounded text-xs font-mono border", current.color)}>
             {current.tag}
           </span>
-          <h4 className="font-serif font-bold text-foreground">{current.name}</h4>
+          <h4 className="font-sans font-bold text-foreground">{current.name}</h4>
         </div>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
           {current.desc}
@@ -1588,7 +1588,7 @@ export function SmartVisualDiagramRenderer({
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Visual Architecture &amp; Runtime Schematic
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             {title}
           </h3>
         </div>
@@ -1645,7 +1645,7 @@ export function SmartVisualDiagramRenderer({
                           )}
                         />
                       </div>
-                      <span className="font-serif font-bold text-foreground text-xs block leading-snug line-clamp-2">
+                      <span className="font-sans font-bold text-foreground text-xs block leading-snug line-clamp-2">
                         {node.title}
                       </span>
                     </button>
@@ -1670,7 +1670,7 @@ export function SmartVisualDiagramRenderer({
                   <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-mono font-bold">
                     {activeNode.badge}
                   </span>
-                  <h4 className="font-serif text-base font-medium text-foreground">
+                  <h4 className="font-sans font-bold text-base font-medium text-foreground">
                     {activeNode.title}
                   </h4>
                 </div>

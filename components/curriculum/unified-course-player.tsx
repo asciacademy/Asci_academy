@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
+import { useState, useEffect, useMemo, useRef } from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import {
@@ -25,6 +25,7 @@ import {
   ArrowRight,
   Globe,
   Eye,
+  Sparkles,
 } from "lucide-react"
 import { CoursePart, CourseLesson } from "@/lib/curriculum/c-course-data"
 import { SmartVisualDiagramRenderer } from "@/components/curriculum/visual-flowchart"
@@ -33,6 +34,7 @@ import { recordLessonCompletion } from "@/app/actions/gamification"
 import { recordDailyTaskProgress } from "@/lib/daily-tasks"
 import { recordCourseHistory } from "@/lib/user-learning-store"
 import { WishlistButton } from "@/components/courses/wishlist-button"
+import { ProgressionLoopEngine } from "@/lib/student-intelligence/progression-loop"
 
 interface UnifiedCoursePlayerProps {
   courseTitle: string
@@ -40,6 +42,7 @@ interface UnifiedCoursePlayerProps {
   trackBadge: string
   parts: CoursePart[]
   backUrl?: string
+  initialCompletedLessonIds?: string[]
 }
 
 export function UnifiedCoursePlayer({
@@ -48,6 +51,7 @@ export function UnifiedCoursePlayer({
   trackBadge,
   parts,
   backUrl = "/programs",
+  initialCompletedLessonIds = [],
 }: UnifiedCoursePlayerProps) {
   // Collect all lessons in a flat array for easy next/prev navigation
   const allLessons = useMemo(() => {
@@ -76,7 +80,15 @@ export function UnifiedCoursePlayer({
 
   // Completed lessons stored in localStorage
   const storageKey = `asci_completed_${courseSlug}`
-  const [completedIds, setCompletedIds] = useState<Set<string>>(new Set())
+  const [completedIds, setCompletedIds] = useState<Set<string>>(
+    () => new Set(initialCompletedLessonIds)
+  )
+  const toggleLockRef = useRef<boolean>(false)
+
+  // Phase 4: Continuous Progression Bridge (Learn → Practice → Build → Prove)
+  const progressionBridge = useMemo(() => {
+    return ProgressionLoopEngine.getProgressionLoopForLesson(activeLesson?.id || "", courseSlug)
+  }, [activeLesson?.id, courseSlug])
 
   useEffect(() => {
     try {
@@ -93,6 +105,12 @@ export function UnifiedCoursePlayer({
   }, [storageKey])
 
   const toggleComplete = (lessonId: string) => {
+    if (toggleLockRef.current) return
+    toggleLockRef.current = true
+    setTimeout(() => {
+      toggleLockRef.current = false
+    }, 400)
+
     const updated = new Set(completedIds)
     const isNowCompleted = !updated.has(lessonId)
     if (updated.has(lessonId)) {
@@ -236,7 +254,7 @@ export function UnifiedCoursePlayer({
         <div className="flex items-center gap-3">
           <Link
             href={backUrl}
-            className="flex items-center gap-1.5 text-xs font-mono font-medium text-muted-foreground hover:text-primary transition-colors py-1.5 px-2.5 rounded-lg hover:bg-card border border-border/60"
+            className="flex items-center gap-1.5 text-xs font-mono font-medium text-muted-foreground hover:text-primary transition-colors py-1.5 px-3 rounded-full hover:bg-card border border-border/60"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Back to Courses</span>
@@ -245,10 +263,10 @@ export function UnifiedCoursePlayer({
           <div className="h-4 w-px bg-border/80 hidden sm:block" />
 
           <div className="flex items-center gap-2">
-            <span className="font-serif text-sm sm:text-base font-medium text-foreground tracking-tight line-clamp-1">
+            <span className="font-sans text-sm sm:text-base font-bold text-foreground tracking-tight line-clamp-1">
               {courseTitle}
             </span>
-            <span className="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+            <span className="hidden md:inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 font-semibold">
               {trackBadge}
             </span>
           </div>
@@ -287,7 +305,7 @@ export function UnifiedCoursePlayer({
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg border border-border text-foreground hover:bg-secondary cursor-pointer"
+            className="lg:hidden p-2 rounded-full border border-border text-foreground hover:bg-secondary cursor-pointer"
             aria-label="Toggle navigation drawer"
           >
             {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -315,17 +333,17 @@ export function UnifiedCoursePlayer({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search topics..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-background border border-border/80 rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary font-sans"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-background border border-border/80 rounded-full text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary font-sans"
               />
             </div>
 
             {/* Level Tabs */}
-            <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-secondary/80 border border-border/60 text-[10px] font-mono">
+            <div className="grid grid-cols-4 gap-1 p-1 rounded-full bg-secondary/80 border border-border/60 text-[10px] font-mono">
               {(["All", "Beginner", "Intermediate", "Advanced"] as const).map((lvl) => (
                 <button
                   key={lvl}
                   onClick={() => setLevelFilter(lvl)}
-                  className={`py-1 rounded-lg text-center transition-all cursor-pointer truncate px-1 ${
+                  className={`py-1 rounded-full text-center transition-all cursor-pointer truncate px-1.5 ${
                     levelFilter === lvl
                       ? "bg-primary text-primary-foreground font-semibold shadow-2xs"
                       : "text-muted-foreground hover:text-foreground hover:bg-card/40"
@@ -406,13 +424,13 @@ export function UnifiedCoursePlayer({
         <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-4xl mx-auto space-y-8 lg:ml-80">
           {/* Track Progress & Course Completion Banner */}
           {completedIds.size >= allLessons.length && allLessons.length > 0 ? (
-            <div className="p-5 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 text-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+            <div className="p-5 rounded-2xl border border-primary/40 bg-primary/10 text-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
               <div className="flex items-center gap-3.5">
-                <div className="p-3 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
+                <div className="p-3 rounded-2xl bg-primary/20 text-primary border border-primary/30 shrink-0">
                   <Award className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="font-serif text-lg text-white font-medium">
+                  <div className="font-sans text-lg text-foreground font-bold">
                     Curriculum Mastered: Track Complete!
                   </div>
                   <div className="text-xs text-muted-foreground mt-0.5">
@@ -420,7 +438,7 @@ export function UnifiedCoursePlayer({
                   </div>
                 </div>
               </div>
-              <span className="badge-gold text-xs px-3 py-1 font-mono shrink-0 self-start sm:self-auto">
+              <span className="badge-gold text-xs px-3 py-1 font-mono shrink-0 self-start sm:self-auto rounded-full">
                 100% COMPLETE
               </span>
             </div>
@@ -464,7 +482,7 @@ export function UnifiedCoursePlayer({
               <span className="text-foreground">{activeLesson.title}</span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl font-normal text-foreground tracking-tight leading-tight">
+            <h1 className="font-sans text-3xl sm:text-4xl font-bold text-foreground tracking-tight leading-tight">
               {activeLesson.title}
             </h1>
 
@@ -482,7 +500,7 @@ export function UnifiedCoursePlayer({
 
           {/* Simple Explanation (W3Schools style) */}
           <div className="space-y-4 text-sm sm:text-base text-foreground leading-relaxed font-normal">
-            <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground pt-2">
+            <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground pt-2">
               What Is It &amp; Why Use It?
             </h2>
             <p className="text-muted-foreground">{activeLesson.description}</p>
@@ -492,10 +510,10 @@ export function UnifiedCoursePlayer({
           {activeLesson.visualDiagram && (
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+                <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                   {activeLesson.visualDiagramTitle || "Visual Flowchart & Architecture"}
                 </h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold">
                   Interactive Diagram
                 </span>
               </div>
@@ -512,14 +530,14 @@ export function UnifiedCoursePlayer({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+                <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                   Example Code
                 </h2>
                 {activeLesson.livePreviewHtml && (
-                  <div className="inline-flex rounded-lg border border-border p-0.5 bg-secondary/80 text-xs font-mono">
+                  <div className="inline-flex rounded-full border border-border p-0.5 bg-secondary/80 text-xs font-mono">
                     <button
                       onClick={() => setActiveTab("code")}
-                      className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
                         activeTab === "code"
                           ? "bg-card text-foreground font-semibold shadow-2xs"
                           : "text-muted-foreground hover:text-foreground"
@@ -530,7 +548,7 @@ export function UnifiedCoursePlayer({
                     </button>
                     <button
                       onClick={() => setActiveTab("preview")}
-                      className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                      className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
                         activeTab === "preview"
                           ? "bg-card text-foreground font-semibold shadow-2xs"
                           : "text-muted-foreground hover:text-foreground"
@@ -545,7 +563,7 @@ export function UnifiedCoursePlayer({
 
               <button
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer"
               >
                 {copiedCode ? (
                   <>
@@ -587,7 +605,7 @@ export function UnifiedCoursePlayer({
                 <button
                   onClick={handleRunCode}
                   disabled={isRunning}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground text-xs font-mono font-semibold transition-all shadow-2xs cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-mono font-semibold transition-all shadow-2xs cursor-pointer disabled:opacity-60"
                 >
                   <Play className="h-3 w-3 fill-current" />
                   <span>{isRunning ? "Running..." : "Try It Yourself"}</span>
@@ -607,7 +625,7 @@ export function UnifiedCoursePlayer({
                       <div className="flex items-center gap-1.5 mr-1">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
                         <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-primary" />
                       </div>
                       <Terminal className="h-3.5 w-3.5 text-primary" />
                       <span className="text-[11px] font-semibold text-zinc-200 uppercase tracking-wider">
@@ -616,8 +634,8 @@ export function UnifiedCoursePlayer({
                     </div>
 
                     <div className="flex items-center gap-2 text-[10px]">
-                      <span className="inline-flex items-center gap-1 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md font-mono">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="inline-flex items-center gap-1 text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-md font-mono">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                         exit code: 0
                       </span>
                       <span className="text-zinc-400 uppercase hidden sm:inline-block">
@@ -636,10 +654,10 @@ export function UnifiedCoursePlayer({
                   {/* Terminal Body */}
                   <div className="p-4 sm:p-5 space-y-2 bg-[#09090b]">
                     <div className="flex items-center gap-2 text-zinc-400 text-xs select-none">
-                      <span className="text-emerald-400 font-bold">$</span>
+                      <span className="text-primary font-bold">$</span>
                       <span className="text-zinc-300 font-mono">./run_{activeLesson.language || "code"}</span>
                     </div>
-                    <pre className="whitespace-pre-wrap leading-relaxed font-mono text-xs sm:text-sm text-emerald-300 dark:text-emerald-400 font-medium selection:bg-primary/30 pl-3 border-l-2 border-emerald-500/40">
+                    <pre className="whitespace-pre-wrap leading-relaxed font-mono text-xs sm:text-sm text-zinc-200 font-medium selection:bg-primary/30 pl-3 border-l-2 border-primary/40">
                       {simulatedOutput}
                     </pre>
                   </div>
@@ -651,7 +669,7 @@ export function UnifiedCoursePlayer({
           {/* Line-by-Line Breakdown Table */}
           {activeLesson.lineExplanations && activeLesson.lineExplanations.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 Code Line-by-Line Breakdown
               </h2>
               <div className="overflow-hidden rounded-2xl border border-border/80 bg-card/60 divide-y divide-border/60 text-xs">
@@ -660,7 +678,7 @@ export function UnifiedCoursePlayer({
                     key={idx}
                     className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6"
                   >
-                    <code className="font-mono text-primary font-semibold shrink-0 bg-primary/10 px-2 py-1 rounded">
+                    <code className="font-mono text-primary font-semibold shrink-0 bg-primary/10 px-2.5 py-1 rounded-full">
                       {item.line}
                     </code>
                     <p className="text-muted-foreground sm:text-right font-normal">
@@ -675,7 +693,7 @@ export function UnifiedCoursePlayer({
           {/* Key Points Checklist */}
           {activeLesson.keyPoints && activeLesson.keyPoints.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 Remember These Rules
               </h2>
               <div className="space-y-2">
@@ -693,91 +711,182 @@ export function UnifiedCoursePlayer({
           )}
 
           {/* Quick Check Quiz */}
-          <div className="p-5 sm:p-6 rounded-2xl border border-border/80 bg-card/70 dark:bg-[#050505] space-y-4 shadow-xs">
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 font-semibold">
-                Quick Test
-              </span>
-              <h3 className="text-sm sm:text-base font-semibold text-foreground">
-                {activeLesson.quiz.question}
-              </h3>
-            </div>
+          {activeLesson.quiz && activeLesson.quiz.options && activeLesson.quiz.options.length > 0 && (
+            <div className="p-5 sm:p-6 rounded-2xl border border-border/80 bg-card/70 dark:bg-[#050505] space-y-4 shadow-xs">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 font-semibold">
+                  Quick Test
+                </span>
+                <h3 className="text-sm sm:text-base font-semibold text-foreground">
+                  {activeLesson.quiz.question}
+                </h3>
+              </div>
 
-            <div className="space-y-2">
-              {activeLesson.quiz.options.map((opt, optIdx) => {
-                const isSelected = selectedQuizOption === optIdx
-                return (
+              <div className="space-y-2">
+                {activeLesson.quiz.options.map((opt, optIdx) => {
+                  const isSelected = selectedQuizOption === optIdx
+                  return (
+                    <button
+                      key={optIdx}
+                      onClick={() => {
+                        if (!isQuizSubmitted) setSelectedQuizOption(optIdx)
+                      }}
+                      className={`w-full text-left p-3 rounded-2xl border text-xs sm:text-sm font-sans transition-all cursor-pointer ${
+                        isSelected
+                          ? "border-primary bg-primary/10 text-foreground font-medium"
+                          : "border-border/80 bg-background hover:bg-secondary text-muted-foreground"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-primary">
+                          {String.fromCharCode(65 + optIdx)}.
+                        </span>
+                        <span>{opt}</span>
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="pt-2 flex items-center justify-between gap-3">
+                {!isQuizSubmitted ? (
                   <button
-                    key={optIdx}
                     onClick={() => {
-                      if (!isQuizSubmitted) setSelectedQuizOption(optIdx)
+                      setIsQuizSubmitted(true)
+                      if (selectedQuizOption === activeLesson.quiz?.correctIndex) {
+                        recordDailyTaskProgress("challenge")
+                        window.dispatchEvent(
+                          new CustomEvent("asci-award-xp", {
+                            detail: {
+                              amount: 50,
+                              reason: `Concept Check Solved: ${activeLesson.title} (+50 XP)`,
+                            },
+                          })
+                        )
+                      }
                     }}
-                    className={`w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-sans transition-all cursor-pointer ${
-                      isSelected
-                        ? "border-primary bg-primary/10 text-foreground font-medium"
-                        : "border-border/80 bg-background hover:bg-secondary text-muted-foreground"
-                    }`}
+                    disabled={selectedQuizOption === null}
+                    className="px-5 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-mono font-semibold transition-all disabled:opacity-50 cursor-pointer shadow-2xs"
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-primary">
-                        {String.fromCharCode(65 + optIdx)}.
-                      </span>
-                      <span>{opt}</span>
-                    </div>
+                    Check Answer (+50 XP)
                   </button>
-                )
-              })}
+                ) : (
+                  <button
+                    onClick={() => {
+                      setIsQuizSubmitted(false)
+                      setSelectedQuizOption(null)
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground hover:text-foreground cursor-pointer"
+                  >
+                    <RotateCcw className="h-3 w-3" /> Retry
+                  </button>
+                )}
+
+                {isQuizSubmitted && (
+                  <div className="text-xs font-mono text-right">
+                    {selectedQuizOption === activeLesson.quiz.correctIndex ? (
+                      <span className="text-primary font-semibold">
+                        ✓ Correct! {activeLesson.quiz.explanation}
+                      </span>
+                    ) : (
+                      <span className="text-destructive font-semibold">
+                        ✕ Not quite. {activeLesson.quiz.explanation}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
+          )}
 
-            <div className="pt-2 flex items-center justify-between gap-3">
-              {!isQuizSubmitted ? (
-                <button
-                  onClick={() => {
-                    setIsQuizSubmitted(true)
-                    if (selectedQuizOption === activeLesson.quiz.correctIndex) {
-                      recordDailyTaskProgress("challenge")
-                      window.dispatchEvent(
-                        new CustomEvent("asci-award-xp", {
-                          detail: {
-                            amount: 50,
-                            reason: `Concept Check Solved: ${activeLesson.title} (+50 XP)`,
-                          },
-                        })
-                      )
-                    }
-                  }}
-                  disabled={selectedQuizOption === null}
-                  className="px-5 py-2 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground text-xs font-mono font-semibold transition-all disabled:opacity-50 cursor-pointer shadow-2xs"
-                >
-                  Check Answer (+50 XP)
-                </button>
-              ) : (
-                <button
-                  onClick={() => {
-                    setIsQuizSubmitted(false)
-                    setSelectedQuizOption(null)
-                  }}
-                  className="inline-flex items-center gap-1 text-xs font-mono text-muted-foreground hover:text-foreground cursor-pointer"
-                >
-                  <RotateCcw className="h-3 w-3" /> Retry
-                </button>
-              )}
-
-              {isQuizSubmitted && (
-                <div className="text-xs font-mono text-right">
-                  {selectedQuizOption === activeLesson.quiz.correctIndex ? (
-                    <span className="text-primary font-semibold">
-                      ✓ Correct! {activeLesson.quiz.explanation}
-                    </span>
-                  ) : (
-                    <span className="text-destructive font-semibold">
-                      ✕ Not quite. {activeLesson.quiz.explanation}
-                    </span>
-                  )}
+          {/* Phase 4: Core Loop Bridge (Learn → Practice → Build → Prove) */}
+          {completedIds.has(activeLesson.id) && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-5 sm:p-6 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/[0.08] via-card to-card space-y-4 shadow-sm"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-primary" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-primary font-bold">
+                    Core Progression Loop
+                  </span>
                 </div>
-              )}
-            </div>
-          </div>
+                <span className="text-[11px] font-mono text-muted-foreground">
+                  Lesson Completed · Next Evidence Milestones
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {/* 1. Practice this */}
+                <div className="p-4 rounded-2xl border border-border bg-card/90 space-y-2 flex flex-col justify-between">
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-mono text-primary font-bold uppercase tracking-wider">
+                      01 · Practice This
+                    </span>
+                    <h4 className="text-sm font-semibold text-foreground line-clamp-1">
+                      {progressionBridge.practiceAction.title}
+                    </h4>
+                    <p className="text-[11px] text-muted-foreground line-clamp-2">
+                      {progressionBridge.pathway.practice.prompt}
+                    </p>
+                  </div>
+                  <Link
+                    href={progressionBridge.practiceAction.href}
+                    className="inline-flex items-center justify-between text-xs font-semibold text-primary hover:underline pt-2 border-t border-border/50"
+                  >
+                    <span>Solve Challenge (~{progressionBridge.practiceAction.minutes}m)</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+
+                {/* 2. Build this */}
+                <div className="p-4 rounded-2xl border border-border bg-card/90 space-y-2 flex flex-col justify-between">
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-mono text-amber-500 font-bold uppercase tracking-wider">
+                      02 · Build This
+                    </span>
+                    <h4 className="text-sm font-semibold text-foreground line-clamp-1">
+                      {progressionBridge.buildAction.title}
+                    </h4>
+                    <p className="text-[11px] text-muted-foreground line-clamp-2">
+                      {progressionBridge.pathway.build.goal}
+                    </p>
+                  </div>
+                  <Link
+                    href={progressionBridge.buildAction.href}
+                    className="inline-flex items-center justify-between text-xs font-semibold text-primary hover:underline pt-2 border-t border-border/50"
+                  >
+                    <span>Start Capstone ({progressionBridge.buildAction.hours})</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+
+                {/* 3. Prove this */}
+                <div className="p-4 rounded-2xl border border-border bg-card/90 space-y-2 flex flex-col justify-between">
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-mono text-primary font-bold uppercase tracking-wider">
+                      03 · Prove This
+                    </span>
+                    <h4 className="text-sm font-semibold text-foreground line-clamp-1">
+                      {progressionBridge.proveAction.title}
+                    </h4>
+                    <p className="text-[11px] text-muted-foreground line-clamp-2">
+                      Pass benchmark rubrics with &gt;={progressionBridge.pathway.assess.benchmarkThreshold}% score to generate cryptographic proof.
+                    </p>
+                  </div>
+                  <Link
+                    href={progressionBridge.proveAction.href}
+                    className="inline-flex items-center justify-between text-xs font-semibold text-primary hover:underline pt-2 border-t border-border/50"
+                  >
+                    <span>Verify Readiness</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
 
           {/* 2C. BOTTOM NAVIGATION CONTROLS */}
           <div className="pt-6 border-t border-border/80 flex flex-wrap items-center justify-between gap-4">
@@ -785,7 +894,7 @@ export function UnifiedCoursePlayer({
               {prevLesson ? (
                 <button
                   onClick={() => setActiveLesson(prevLesson)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Previous</span>
@@ -798,7 +907,7 @@ export function UnifiedCoursePlayer({
             <div className="flex items-center gap-3">
               <button
                 onClick={() => toggleComplete(activeLesson.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-medium border transition-all cursor-pointer ${
                   completedIds.has(activeLesson.id)
                     ? "bg-primary/10 border-primary/40 text-primary"
                     : "border-border bg-card hover:bg-secondary text-muted-foreground"
@@ -813,7 +922,7 @@ export function UnifiedCoursePlayer({
               {nextLesson && (
                 <button
                   onClick={() => setActiveLesson(nextLesson)}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground text-xs font-mono font-semibold transition-all shadow-2xs cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-mono font-semibold transition-all shadow-2xs cursor-pointer"
                 >
                   <span>Next Lesson</span>
                   <ArrowRight className="h-3.5 w-3.5" />

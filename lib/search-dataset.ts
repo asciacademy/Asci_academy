@@ -6,22 +6,32 @@ export type SearchCategory =
   | "courses"
   | "lessons"
   | "skills"
+  | "practice"
   | "projects"
   | "challenges"
   | "competitions"
+  | "hackathons"
   | "jobs"
   | "internships"
+  | "organizations"
+  | "mentors"
+  | "certificates"
   | "users"
 
 export type EntityType =
   | "Course"
   | "Lesson"
   | "Skill"
+  | "Practice"
   | "Project"
   | "Challenge"
   | "Competition"
+  | "Hackathon"
   | "Job"
   | "Internship"
+  | "Organization"
+  | "Mentor"
+  | "Certificate"
   | "User"
 
 export interface SearchResultItem {
@@ -44,16 +54,212 @@ export const SEARCH_COURSES: SearchResultItem[] = [
   {
     id: "course-python",
     title: "Python Programming",
-    subtitle: "Beginner to Advanced · 24 Lessons · 18h Duration",
+    subtitle: "CPython Internals · Asyncio · FastAPI Microservices · 50h",
     type: "Course",
     category: "courses",
     href: "/courses/python",
     iconType: "brand",
     iconValue: "python",
     metaBadge: "Python",
-    keywords: ["python", "python programming", "django", "fastapi", "numpy", "pandas", "oop"],
+    keywords: ["python", "cpython", "python programming", "django", "fastapi", "asyncio", "gil", "oop"],
     popularity: 98,
     dateAdded: "2026-01-10",
+  },
+  {
+    id: "course-python-ai",
+    title: "Python for Data Science, AI & Development",
+    subtitle: "Modern Python 3.12 · Pattern Matching · OOP & REST APIs · 50h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/python-ai",
+    iconType: "brand",
+    iconValue: "python",
+    metaBadge: "Python",
+    keywords: ["python", "python-ai", "data science", "ai", "machine learning", "fastapi", "numpy", "pandas"],
+    popularity: 94,
+    dateAdded: "2026-01-12",
+  },
+  {
+    id: "course-c",
+    title: "C Programming Masterclass",
+    subtitle: "Pointers & Memory Allocation · GCC & GDB · Structs · 60h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/c",
+    iconType: "brand",
+    iconValue: "c",
+    metaBadge: "C",
+    keywords: ["c", "c programming", "pointers", "memory", "malloc", "gcc", "gdb", "valgrind", "systems"],
+    popularity: 92,
+    dateAdded: "2026-01-15",
+  },
+  {
+    id: "course-cpp",
+    title: "C++ Systems Programming Masterclass",
+    subtitle: "RAII · Smart Pointers · STL Containers · Concurrency · 65h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/cpp",
+    iconType: "brand",
+    iconValue: "cpp",
+    metaBadge: "C++",
+    keywords: ["cpp", "c++", "c plus plus", "stl", "templates", "raii", "smart pointers", "concurrency"],
+    popularity: 93,
+    dateAdded: "2026-01-18",
+  },
+  {
+    id: "course-java",
+    title: "Java for Beginners & Enterprise Concurrency",
+    subtitle: "JVM Architecture · Spring Boot 3 · Microservices & JPA · 40h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/java",
+    iconType: "brand",
+    iconValue: "java",
+    metaBadge: "Java",
+    keywords: ["java", "jvm", "spring boot", "backend", "concurrency", "enterprise", "maven"],
+    popularity: 95,
+    dateAdded: "2026-01-20",
+  },
+  {
+    id: "course-javascript",
+    title: "Modern JavaScript (ES2024+) Deep Dive",
+    subtitle: "Closures · Event Loop · Prototypes & Async/Await · 30h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/javascript",
+    iconType: "brand",
+    iconValue: "javascript",
+    metaBadge: "JavaScript",
+    keywords: ["javascript", "js", "es6", "event loop", "promises", "async await", "dom", "frontend"],
+    popularity: 96,
+    dateAdded: "2026-01-22",
+  },
+  {
+    id: "course-typescript",
+    title: "Production TypeScript Architecture",
+    subtitle: "Advanced Generics · Conditional Types · Type Narrowing · 35h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/typescript",
+    iconType: "brand",
+    iconValue: "typescript",
+    metaBadge: "TypeScript",
+    keywords: ["typescript", "ts", "generics", "types", "interfaces", "narrowing", "fullstack"],
+    popularity: 95,
+    dateAdded: "2026-01-25",
+  },
+  {
+    id: "course-html",
+    title: "Semantic HTML5 & Web Architecture",
+    subtitle: "Accessibility (WCAG AAA) · SEO Meta Architecture · Forms · 20h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/html",
+    iconType: "brand",
+    iconValue: "html",
+    metaBadge: "HTML",
+    keywords: ["html", "html5", "semantic html", "accessibility", "a11y", "seo", "forms", "web"],
+    popularity: 89,
+    dateAdded: "2026-01-28",
+  },
+  {
+    id: "course-css",
+    title: "Modern CSS3, Flexbox & Grid Systems",
+    subtitle: "CSS Grid · Flexbox · Custom Properties · Responsive Design · 25h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/css",
+    iconType: "brand",
+    iconValue: "css",
+    metaBadge: "CSS",
+    keywords: ["css", "css3", "flexbox", "grid", "tailwind", "responsive design", "styling", "animations"],
+    popularity: 91,
+    dateAdded: "2026-02-01",
+  },
+  {
+    id: "course-react",
+    title: "Modern React 19 & Next.js",
+    subtitle: "Frontend Systems · Server Components & Tailwind v4 · 45h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/react",
+    iconType: "brand",
+    iconValue: "react",
+    metaBadge: "React",
+    keywords: ["react", "react 19", "nextjs", "frontend", "hooks", "server components", "javascript", "typescript"],
+    popularity: 97,
+    dateAdded: "2026-02-03",
+  },
+  {
+    id: "course-sql",
+    title: "Advanced SQL & Database Systems",
+    subtitle: "Query Optimization · Indexing (B-Tree/GIN) · ACID & Transactions · 30h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/sql",
+    iconType: "brand",
+    iconValue: "sql",
+    metaBadge: "SQL",
+    keywords: ["sql", "postgresql", "mysql", "database", "indexing", "acid", "transactions", "queries"],
+    popularity: 93,
+    dateAdded: "2026-02-05",
+  },
+  {
+    id: "course-golang",
+    title: "Go Microservices & Distributed Architecture",
+    subtitle: "Goroutines · Channels · gRPC & Raft Consensus · 45h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/golang-microservices",
+    iconType: "brand",
+    iconValue: "go",
+    metaBadge: "Go",
+    keywords: ["go", "golang", "systems", "microservices", "concurrency", "distributed", "grpc", "goroutines"],
+    popularity: 92,
+    dateAdded: "2026-02-08",
+  },
+  {
+    id: "course-rust",
+    title: "Rust for Systems Programming & High-Performance Cloud",
+    subtitle: "Ownership & Borrow Checker · Lifetimes · Tokio Async · 55h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/rust-systems-programming",
+    iconType: "brand",
+    iconValue: "rust",
+    metaBadge: "Rust",
+    keywords: ["rust", "cargo", "ownership", "borrow checker", "tokio", "systems", "concurrency", "low-latency"],
+    popularity: 94,
+    dateAdded: "2026-02-10",
+  },
+  {
+    id: "course-c-sharp",
+    title: "C# & .NET 9 Enterprise Systems Masterclass",
+    subtitle: "C# 13 · .NET 9 Runtime · ASP.NET Core · EF Core & LINQ · 60h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/c-sharp",
+    iconType: "brand",
+    iconValue: "csharp",
+    metaBadge: "C#",
+    keywords: ["c#", "csharp", "c-sharp", "dotnet", ".net", ".net 9", "asp.net core", "entity framework", "linq", "enterprise"],
+    popularity: 91,
+    dateAdded: "2026-02-12",
+  },
+  {
+    id: "course-php",
+    title: "Modern PHP 8.4 & Web Architecture Masterclass",
+    subtitle: "PHP 8.4 · Laravel MVC · Composer · PDO Security & APIs · 45h",
+    type: "Course",
+    category: "courses",
+    href: "/courses/php",
+    iconType: "brand",
+    iconValue: "php",
+    metaBadge: "PHP",
+    keywords: ["php", "php 8.4", "laravel", "composer", "pdo", "mysql", "backend", "web development"],
+    popularity: 90,
+    dateAdded: "2026-02-14",
   },
   {
     id: "course-dsa",
@@ -70,46 +276,18 @@ export const SEARCH_COURSES: SearchResultItem[] = [
     dateAdded: "2026-01-05",
   },
   {
-    id: "course-react",
-    title: "Modern React 19 & Next.js",
-    subtitle: "Frontend Systems · Server Components & Tailwind v4",
+    id: "course-agentic-ai",
+    title: "Agentic AI Full Course 2026",
+    subtitle: "Autonomous Agents · LangGraph · Pydantic AI & MCP Systems · 60h",
     type: "Course",
     category: "courses",
-    href: "/courses/react",
+    href: "/courses/agentic-ai",
     iconType: "brand",
-    iconValue: "react",
-    metaBadge: "Web Dev",
-    keywords: ["react", "react 19", "nextjs", "frontend", "javascript", "typescript"],
-    popularity: 95,
-    dateAdded: "2026-01-15",
-  },
-  {
-    id: "course-java",
-    title: "Enterprise Java & Concurrency",
-    subtitle: "JVM Internals · Spring Boot 3 · Microservices & JPA",
-    type: "Course",
-    category: "courses",
-    href: "/courses/java",
-    iconType: "brand",
-    iconValue: "java",
-    metaBadge: "Java",
-    keywords: ["java", "spring boot", "jvm", "backend", "concurrency", "enterprise"],
-    popularity: 91,
-    dateAdded: "2026-01-20",
-  },
-  {
-    id: "course-golang",
-    title: "Go Systems & Distributed Services",
-    subtitle: "Goroutines · Channels · gRPC & Raft Consensus",
-    type: "Course",
-    category: "courses",
-    href: "/courses/golang",
-    iconType: "brand",
-    iconValue: "go",
-    metaBadge: "Systems",
-    keywords: ["go", "golang", "systems", "microservices", "concurrency", "distributed"],
-    popularity: 88,
-    dateAdded: "2026-02-01",
+    iconValue: "ai",
+    metaBadge: "AI & ML",
+    keywords: ["ai", "agentic ai", "langgraph", "pydantic ai", "mcp", "crewai", "agents", "llm"],
+    popularity: 98,
+    dateAdded: "2026-02-15",
   },
 ]
 
@@ -367,7 +545,7 @@ export const SEARCH_CHALLENGES: SearchResultItem[] = [
   },
 ]
 
-// 6. Curated Competitions
+// 6. Curated Competitions & Hackathons
 export const SEARCH_COMPETITIONS: SearchResultItem[] = [
   {
     id: "comp-algo-grand-prix",
@@ -379,23 +557,9 @@ export const SEARCH_COMPETITIONS: SearchResultItem[] = [
     iconType: "company",
     iconValue: "zerodha",
     metaBadge: "₹5,00,000",
-    keywords: ["competition", "hackathon", "grand prix", "zerodha", "algorithms", "dsa", "contest"],
+    keywords: ["competition", "grand prix", "zerodha", "algorithms", "dsa", "contest"],
     popularity: 96,
     dateAdded: "2026-02-01",
-  },
-  {
-    id: "comp-nextgen-ai",
-    title: "NextGen Agentic AI & Systems Hackathon",
-    subtitle: "Google Cloud & ASCI · Cash Prize ₹3,50,000 · Autonomous Code Agents",
-    type: "Competition",
-    category: "competitions",
-    href: "/competitions/nextgen-ai-hackathon",
-    iconType: "company",
-    iconValue: "google",
-    metaBadge: "₹3,50,000",
-    keywords: ["competition", "hackathon", "ai", "agents", "google", "cloud", "gemini"],
-    popularity: 98,
-    dateAdded: "2026-02-05",
   },
   {
     id: "comp-fintech-cup",
@@ -407,9 +571,37 @@ export const SEARCH_COMPETITIONS: SearchResultItem[] = [
     iconType: "company",
     iconValue: "razorpay",
     metaBadge: "₹2,50,000",
-    keywords: ["competition", "hackathon", "fintech", "razorpay", "systems", "microservices"],
+    keywords: ["competition", "fintech", "razorpay", "systems", "microservices"],
     popularity: 91,
     dateAdded: "2026-02-10",
+  },
+  {
+    id: "hack-nextgen-ai",
+    title: "NextGen Agentic AI & Systems Hackathon",
+    subtitle: "Google Cloud & ASCI · Cash Prize ₹3,50,000 · Autonomous Code Agents",
+    type: "Hackathon",
+    category: "hackathons",
+    href: "/discover/hackathons/nextgen-ai-hackathon",
+    iconType: "company",
+    iconValue: "google",
+    metaBadge: "₹3,50,000",
+    keywords: ["hackathon", "ai", "agents", "google", "cloud", "gemini", "nextgen"],
+    popularity: 98,
+    dateAdded: "2026-02-05",
+  },
+  {
+    id: "hack-global-sprint",
+    title: "ASCI Global 48h Open-Source Sprint",
+    subtitle: "ASCI & Anthropic · Cash Prize ₹2,00,000 · High-Throughput Rust & TypeScript",
+    type: "Hackathon",
+    category: "hackathons",
+    href: "/discover/hackathons/asci-global-sprint",
+    iconType: "company",
+    iconValue: "anthropic",
+    metaBadge: "₹2,00,000",
+    keywords: ["hackathon", "open source", "sprint", "rust", "typescript", "anthropic"],
+    popularity: 95,
+    dateAdded: "2026-02-12",
   },
 ]
 
@@ -551,6 +743,144 @@ export const SEARCH_USERS: SearchResultItem[] = [
   },
 ]
 
+// 10. Curated Mentors
+export const SEARCH_MENTORS: SearchResultItem[] = [
+  {
+    id: "mentor-alex-rivera",
+    title: "Alex Rivera (Staff Engineer @ Datadog)",
+    subtitle: "Distributed Systems, High-Throughput Pipelines & Interview Prep",
+    type: "Mentor",
+    category: "mentors",
+    href: "/career?tab=mentorship",
+    iconType: "avatar",
+    iconValue: "AR",
+    metaBadge: "Staff Mentor",
+    keywords: ["mentor", "mentorship", "alex rivera", "datadog", "distributed systems", "interview"],
+    popularity: 96,
+    dateAdded: "2026-02-01",
+  },
+  {
+    id: "mentor-priya-sharma",
+    title: "Priya Sharma (Principal Architect @ Stripe)",
+    subtitle: "Payment Gateways, Idempotency & Career Transition Mentoring",
+    type: "Mentor",
+    category: "mentors",
+    href: "/career?tab=mentorship",
+    iconType: "avatar",
+    iconValue: "PS",
+    metaBadge: "Principal Mentor",
+    keywords: ["mentor", "mentorship", "priya sharma", "stripe", "payments", "architect"],
+    popularity: 94,
+    dateAdded: "2026-02-05",
+  },
+]
+
+// 11. Curated Certificates
+export const SEARCH_CERTIFICATES: SearchResultItem[] = [
+  {
+    id: "cert-fullstack-systems",
+    title: "Full-Stack Web & Systems Engineering Certificate",
+    subtitle: "Verified ASCI Credential · 474 DSA + Distributed Systems Capstone",
+    type: "Certificate",
+    category: "certificates",
+    href: "/achievements?tab=certificates",
+    iconType: "lucide",
+    iconValue: "Award",
+    metaBadge: "Verified Credential",
+    keywords: ["certificate", "credential", "systems", "full stack", "verification", "degree"],
+    popularity: 97,
+    dateAdded: "2026-01-01",
+  },
+  {
+    id: "cert-dsa-mastery",
+    title: "Data Structures & Algorithms Mastery Certificate",
+    subtitle: "Striver A2Z Verified Completion · Multi-Language Execution",
+    type: "Certificate",
+    category: "certificates",
+    href: "/achievements?tab=certificates",
+    iconType: "lucide",
+    iconValue: "Award",
+    metaBadge: "Verified Credential",
+    keywords: ["certificate", "dsa", "algorithms", "data structures", "leetcode", "credential"],
+    popularity: 95,
+    dateAdded: "2026-01-02",
+  },
+]
+
+// 12. Curated Organizations
+export const SEARCH_ORGANIZATIONS: SearchResultItem[] = [
+  {
+    id: "org-anthropic",
+    title: "Anthropic",
+    subtitle: "AI Safety & Frontier Research · 12 Openings · Claude Models",
+    type: "Organization",
+    category: "organizations",
+    href: "/discover?org=anthropic",
+    iconType: "company",
+    iconValue: "anthropic",
+    metaBadge: "Partner",
+    keywords: ["anthropic", "claude", "ai", "safety", "research", "llm", "organization", "company"],
+    popularity: 99,
+    dateAdded: "2026-01-01",
+  },
+  {
+    id: "org-google",
+    title: "Google DeepMind",
+    subtitle: "Frontier Foundation Models & Systems · 24 Roles & Fellowships",
+    type: "Organization",
+    category: "organizations",
+    href: "/discover?org=google",
+    iconType: "company",
+    iconValue: "google",
+    metaBadge: "Verified",
+    keywords: ["google", "deepmind", "ai", "gemini", "systems", "cloud", "organization", "company"],
+    popularity: 99,
+    dateAdded: "2026-01-01",
+  },
+  {
+    id: "org-razorpay",
+    title: "Razorpay",
+    subtitle: "Fintech Core Architecture & Payments Infrastructure · 8 Roles",
+    type: "Organization",
+    category: "organizations",
+    href: "/discover?org=razorpay",
+    iconType: "company",
+    iconValue: "razorpay",
+    metaBadge: "Verified",
+    keywords: ["razorpay", "fintech", "payments", "golang", "systems", "organization", "company"],
+    popularity: 95,
+    dateAdded: "2026-01-05",
+  },
+  {
+    id: "org-uber",
+    title: "Uber Engineering",
+    subtitle: "High-Throughput Distributed Microservices · 15 Openings",
+    type: "Organization",
+    category: "organizations",
+    href: "/discover?org=uber",
+    iconType: "company",
+    iconValue: "uber",
+    metaBadge: "Partner",
+    keywords: ["uber", "distributed systems", "mobility", "go", "kafka", "organization", "company"],
+    popularity: 94,
+    dateAdded: "2026-01-10",
+  },
+  {
+    id: "org-microsoft",
+    title: "Microsoft Azure",
+    subtitle: "Cloud Infrastructure, Hyper-scale Compute & Developer Tools",
+    type: "Organization",
+    category: "organizations",
+    href: "/discover?org=microsoft",
+    iconType: "company",
+    iconValue: "microsoft",
+    metaBadge: "Verified",
+    keywords: ["microsoft", "azure", "cloud", "c#", "infrastructure", "organization", "company"],
+    popularity: 96,
+    dateAdded: "2026-01-02",
+  },
+]
+
 export const ALL_SEARCH_ITEMS: SearchResultItem[] = [
   ...SEARCH_COURSES,
   ...SEARCH_LESSONS,
@@ -560,6 +890,9 @@ export const ALL_SEARCH_ITEMS: SearchResultItem[] = [
   ...SEARCH_COMPETITIONS,
   ...SEARCH_JOBS,
   ...SEARCH_INTERNSHIPS,
+  ...SEARCH_ORGANIZATIONS,
+  ...SEARCH_MENTORS,
+  ...SEARCH_CERTIFICATES,
   ...SEARCH_USERS,
 ]
 
@@ -572,6 +905,8 @@ export const TRENDING_SEARCHES = [
   "Google SWE Intern",
   "A2Z DSA Sheet",
   "Distributed Systems",
+  "Staff Mentorship",
+  "Systems Certificate",
 ]
 
 export const SEARCH_CATEGORY_CONFIGS = [
@@ -585,6 +920,14 @@ export const SEARCH_CATEGORY_CONFIGS = [
   { id: "jobs", label: "Jobs" },
   { id: "internships", label: "Internships" },
   { id: "users", label: "Users" },
+] as const
+
+export const EXTENDED_SEARCH_CATEGORIES = [
+  ...SEARCH_CATEGORY_CONFIGS,
+  { id: "practice", label: "Practice" },
+  { id: "hackathons", label: "Hackathons" },
+  { id: "mentors", label: "Mentors" },
+  { id: "certificates", label: "Certificates" },
 ] as const
 
 export type SearchSortOption = "relevance" | "newest" | "title" | "popularity"
@@ -635,9 +978,27 @@ export function executeUniversalSearch(
 ): SearchResultItem[] {
   let filtered = ALL_SEARCH_ITEMS
 
-  // Filter by category
+  // Filter by category with semantic aliasing
   if (category !== "all") {
-    filtered = filtered.filter((item) => item.category === category)
+    if (category === "hackathons") {
+      filtered = filtered.filter(
+        (item) => item.category === "competitions" || item.category === "hackathons" || item.type === "Hackathon"
+      )
+    } else if (category === "practice") {
+      filtered = filtered.filter(
+        (item) => item.category === "challenges" || item.category === "practice" || item.type === "Challenge" || item.type === "Practice"
+      )
+    } else if (category === "mentors") {
+      filtered = filtered.filter(
+        (item) => item.category === "mentors" || item.type === "Mentor" || (item.category === "users" && item.keywords.includes("mentor"))
+      )
+    } else if (category === "certificates") {
+      filtered = filtered.filter(
+        (item) => item.category === "certificates" || item.type === "Certificate"
+      )
+    } else {
+      filtered = filtered.filter((item) => item.category === category)
+    }
   }
 
   // Filter by query
@@ -671,7 +1032,7 @@ export function executeUniversalSearch(
 const RECENT_SEARCHES_STORAGE_KEY = "asci_recent_searches_v2"
 
 export function getStoredRecentSearches(): string[] {
-  if (typeof window === "undefined") return []
+  if (typeof window === "undefined") return ["Python Programming", "Sliding Window", "Google SWE Intern"]
   try {
     const raw = localStorage.getItem(RECENT_SEARCHES_STORAGE_KEY)
     if (raw) {

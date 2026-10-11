@@ -226,7 +226,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setError(null)
     try {
       const supabase = createClient()
-      const redirectUrl = options?.redirectTo || `${window.location.origin}/auth/callback`
+      let targetPath = options?.redirectTo
+      if (!targetPath && typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search)
+        const paramTarget = params.get("next") || params.get("redirect")
+        if (paramTarget && paramTarget.startsWith("/") && !paramTarget.startsWith("//")) {
+          targetPath = paramTarget
+        } else if (
+          window.location.pathname !== "/login" &&
+          window.location.pathname !== "/signup" &&
+          window.location.pathname !== "/"
+        ) {
+          targetPath = `${window.location.pathname}${window.location.search}`
+        }
+      }
+      const safeNext = (targetPath && targetPath.startsWith("/") && !targetPath.startsWith("//")) ? targetPath : "/dashboard"
+      const redirectUrl = `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext)}`
       
       const { error: signInErr } = await supabase.auth.signInWithOAuth({
         provider: "google",

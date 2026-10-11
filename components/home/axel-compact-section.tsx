@@ -35,7 +35,7 @@ export function AxelCompactSection() {
             {/* Small polished Axel visual (NO giant 3D robot) */}
             <div className="relative w-12 h-12 rounded-2xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary shrink-0 shadow-xs">
               <Bot className="w-6 h-6" />
-              <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-card" />
+              <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-primary border-2 border-card" />
             </div>
 
             <div className="space-y-0.5">
@@ -44,7 +44,7 @@ export function AxelCompactSection() {
               </div>
               <h2
                 id="axel-heading"
-                className="font-serif text-xl sm:text-2xl font-normal text-foreground tracking-tight"
+                className="font-sans text-xl sm:text-2xl font-bold text-foreground tracking-tight"
               >
                 Meet Axel.
               </h2>
@@ -61,7 +61,7 @@ export function AxelCompactSection() {
               return (
                 <div
                   key={cap.title}
-                  className="p-3 rounded-xl border border-border bg-secondary/30 hover:border-primary/40 transition-colors"
+                  className="p-3 rounded-2xl border border-border bg-secondary/30 hover:border-primary/40 transition-colors"
                 >
                   <div className="flex items-center gap-2">
                     <div className="w-6 h-6 rounded-md bg-card border border-border flex items-center justify-center text-primary shrink-0">
@@ -82,7 +82,7 @@ export function AxelCompactSection() {
           <div className="shrink-0 self-start lg:self-center">
             <Link
               href="/axel"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs sm:text-sm font-semibold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs sm:text-sm font-semibold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
             >
               <span>Meet Axel</span>
               <ArrowRight className="w-3.5 h-3.5" />

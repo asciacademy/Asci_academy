@@ -16,7 +16,7 @@ export function LandingMarquee() {
             {items.map((t, idx) => (
               <span key={t + idx} className="flex items-center gap-8">
                 <span
-                  className={`text-xl sm:text-2xl lg:text-3xl font-serif tracking-tight transition-colors duration-300 hover:text-primary cursor-default ${
+                  className={`text-xl sm:text-2xl lg:text-3xl font-sans font-bold tracking-tight transition-colors duration-300 hover:text-primary cursor-default ${
                     idx % 3 === 0
                       ? "text-foreground"
                       : idx % 3 === 1

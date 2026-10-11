@@ -169,19 +169,19 @@ export function A2ZSheetViewer() {
 
           {/* Difficulty Counters */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-center">
+            <div className="rounded-2xl border border-primary/20 bg-primary/5 px-4 py-2 text-center">
               <span className="text-[10px] font-mono uppercase tracking-wider text-primary block">Easy</span>
               <span className="text-base font-semibold text-foreground">
                 {A2Z_SHEET_STATS.easyCount}
               </span>
             </div>
-            <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/5 px-4 py-2 text-center">
+            <div className="rounded-2xl border border-indigo-500/20 bg-indigo-500/5 px-4 py-2 text-center">
               <span className="text-[10px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">Medium</span>
               <span className="text-base font-semibold text-indigo-700 dark:text-indigo-300">
                 {A2Z_SHEET_STATS.mediumCount}
               </span>
             </div>
-            <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 px-4 py-2 text-center">
+            <div className="rounded-2xl border border-rose-500/20 bg-rose-500/5 px-4 py-2 text-center">
               <span className="text-[10px] font-mono uppercase tracking-wider text-rose-600 dark:text-rose-400 block">Hard</span>
               <span className="text-base font-semibold text-rose-700 dark:text-rose-300">
                 {A2Z_SHEET_STATS.hardCount}
@@ -217,12 +217,12 @@ export function A2ZSheetViewer() {
               placeholder="Search problems by name, topic, or keyword (e.g. 2Sum, Binary Search, DP)..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-hairline bg-background pl-10 pr-4 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              className="w-full rounded-full border border-hairline bg-background pl-10 pr-4 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground"
               >
                 Clear
               </button>
@@ -236,7 +236,7 @@ export function A2ZSheetViewer() {
                 key={diff}
                 onClick={() => setSelectedDifficulty(diff)}
                 className={cn(
-                  "rounded-lg px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap cursor-pointer",
+                  "rounded-full px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap cursor-pointer",
                   selectedDifficulty === diff
                     ? "bg-primary text-primary-foreground font-semibold shadow-xs"
                     : "border border-hairline bg-card hover:bg-secondary text-muted-foreground hover:text-foreground"
@@ -255,7 +255,7 @@ export function A2ZSheetViewer() {
             <button
               onClick={() => setStatusFilter("all")}
               className={cn(
-                "px-2.5 py-1 rounded-md transition-colors",
+                "px-3 py-1 rounded-full transition-colors",
                 statusFilter === "all" ? "bg-secondary text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -264,7 +264,7 @@ export function A2ZSheetViewer() {
             <button
               onClick={() => setStatusFilter("completed")}
               className={cn(
-                "px-2.5 py-1 rounded-md transition-colors",
+                "px-3 py-1 rounded-full transition-colors",
                 statusFilter === "completed" ? "bg-secondary text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -273,7 +273,7 @@ export function A2ZSheetViewer() {
             <button
               onClick={() => setStatusFilter("pending")}
               className={cn(
-                "px-2.5 py-1 rounded-md transition-colors",
+                "px-3 py-1 rounded-full transition-colors",
                 statusFilter === "pending" ? "bg-secondary text-foreground font-medium" : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -284,20 +284,20 @@ export function A2ZSheetViewer() {
           <div className="flex items-center gap-2">
             <button
               onClick={expandAll}
-              className="text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md border border-hairline bg-card hover:bg-secondary"
+              className="text-muted-foreground hover:text-foreground transition-colors px-3 py-1 rounded-full border border-hairline bg-card hover:bg-secondary"
             >
               Expand All
             </button>
             <button
               onClick={collapseAll}
-              className="text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md border border-hairline bg-card hover:bg-secondary"
+              className="text-muted-foreground hover:text-foreground transition-colors px-3 py-1 rounded-full border border-hairline bg-card hover:bg-secondary"
             >
               Collapse All
             </button>
             {totalSolved > 0 && (
               <button
                 onClick={resetProgress}
-                className="text-rose-600 hover:text-rose-700 dark:text-rose-400 transition-colors px-2 py-1 rounded-md flex items-center gap-1"
+                className="text-rose-600 hover:text-rose-700 dark:text-rose-400 transition-colors px-3 py-1 rounded-full flex items-center gap-1 border border-rose-500/20 bg-rose-500/10"
                 title="Reset progress"
               >
                 <RotateCcw className="h-3 w-3" />
@@ -319,7 +319,7 @@ export function A2ZSheetViewer() {
             </p>
             <button
               onClick={() => { setSearchQuery(""); setSelectedDifficulty("All"); setStatusFilter("all"); }}
-              className="mt-4 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground"
+              className="mt-4 rounded-full bg-primary hover:bg-primary-hover px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors"
             >
               Reset Filters
             </button>
@@ -349,7 +349,7 @@ export function A2ZSheetViewer() {
                   className="w-full flex items-center justify-between p-4 sm:p-5 text-left transition-colors hover:bg-secondary/40"
                 >
                   <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0 pr-4">
-                    <span className="flex h-7 sm:h-8 px-2 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 text-primary font-mono text-[11px] sm:text-xs font-bold whitespace-nowrap">
+                    <span className="flex h-7 sm:h-8 px-2.5 items-center justify-center rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-[11px] sm:text-xs font-bold whitespace-nowrap">
                       Step {String(step.stepNumber).padStart(2, '0')}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -439,7 +439,7 @@ export function A2ZSheetViewer() {
                                   {/* Solve in Workspace Button */}
                                   <Link
                                     href={`/dsa/problems/${prob.id}`}
-                                    className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground border border-primary/20 transition-all shadow-2xs"
+                                    className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground border border-primary/20 transition-all shadow-2xs"
                                     title="Open interactive LeetCode-style solving workspace"
                                   >
                                     <Terminal className="h-3 w-3" />
@@ -449,7 +449,7 @@ export function A2ZSheetViewer() {
                                   {/* Difficulty Pill */}
                                   <span
                                     className={cn(
-                                      "rounded-md px-2 py-0.5 text-[10px] sm:text-[11px] font-medium uppercase font-mono",
+                                      "rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium uppercase font-mono",
                                       prob.difficulty === "Easy" && "bg-primary/10 text-primary border border-primary/20",
                                       prob.difficulty === "Medium" && "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20",
                                       prob.difficulty === "Hard" && "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
@@ -464,7 +464,7 @@ export function A2ZSheetViewer() {
                                       href={prob.youtubeUrl}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-hairline bg-background hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-colors text-muted-foreground"
+                                      className="flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-background hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 transition-colors text-muted-foreground"
                                       title="Watch video solution"
                                     >
                                       <Youtube className="h-3.5 w-3.5" />
@@ -477,7 +477,7 @@ export function A2ZSheetViewer() {
                                       href={prob.guideUrl}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-hairline bg-background hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors text-muted-foreground"
+                                      className="flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-background hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors text-muted-foreground"
                                       title="Read conceptual guide"
                                     >
                                       <BookOpen className="h-3.5 w-3.5" />
@@ -490,7 +490,7 @@ export function A2ZSheetViewer() {
                                       href={prob.leetcodeUrl}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-hairline bg-background hover:bg-blue-500/10 hover:border-blue-500/30 hover:text-blue-600 transition-colors text-muted-foreground"
+                                      className="flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-background hover:bg-blue-500/10 hover:border-blue-500/30 hover:text-blue-600 transition-colors text-muted-foreground"
                                       title="Practice on LeetCode / Coding Sandbox"
                                     >
                                       <Code2 className="h-3.5 w-3.5" />

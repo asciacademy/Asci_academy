@@ -31,40 +31,49 @@ export interface EcosystemData {
 // 1. FETCH ALL REAL DATA FROM SUPABASE
 // ==============================================================================
 export async function getEcosystemData(): Promise<EcosystemData> {
-  const supabase = await createClient()
+  try {
+    const supabase = await createClient()
 
-  // Get current user if logged in
-  const { data: { user } } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }))
-  const userId = user?.id
+    // Get current user if logged in
+    const { data: { user } } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }))
+    const userId = user?.id
 
-  // Execute all independent database requests in parallel
-  const [
-    rawHackathonsRes,
-    regDataRes,
-    rawJobsRes,
-    appDataRes,
-    rawAssessmentsRes,
-    subDataRes,
-    rawMentorsRes,
-    rawBookingsRes,
-    rawTeammatesRes,
-    rawPotdRes,
-    rawAmbRes,
-    rawResumeRes,
-  ] = await Promise.all([
-    supabase.from("hackathons").select("*").order("created_at", { ascending: false }),
-    userId ? supabase.from("hackathon_registrations").select("*").eq("user_id", userId) : Promise.resolve({ data: null }),
-    supabase.from("jobs").select("*").order("created_at", { ascending: false }),
-    userId ? supabase.from("job_applications").select("*").eq("user_id", userId) : Promise.resolve({ data: null }),
-    supabase.from("skill_assessments").select("*").order("created_at", { ascending: false }),
-    userId ? supabase.from("assessment_submissions").select("*").eq("user_id", userId) : Promise.resolve({ data: null }),
-    supabase.from("mentors").select("*").order("created_at", { ascending: false }),
-    userId ? supabase.from("mentor_bookings").select("*").eq("user_id", userId).order("booked_at", { ascending: false }) : Promise.resolve({ data: null }),
-    supabase.from("teammate_posts").select("*").order("posted_at", { ascending: false }),
-    supabase.from("potd_problems").select("*").order("challenge_date", { ascending: false }).limit(1).maybeSingle(),
-    userId ? supabase.from("ambassador_profiles").select("*").eq("user_id", userId).maybeSingle() : Promise.resolve({ data: null }),
-    userId ? supabase.from("ats_resumes").select("*").eq("user_id", userId).maybeSingle() : Promise.resolve({ data: null }),
-  ])
+    const safeQuery = async <T>(query: PromiseLike<T>): Promise<T | { data: null }> => {
+      try {
+        return await query
+      } catch {
+        return { data: null }
+      }
+    }
+
+    // Execute all independent database requests in parallel with resilient per-query fallbacks
+    const [
+      rawHackathonsRes,
+      regDataRes,
+      rawJobsRes,
+      appDataRes,
+      rawAssessmentsRes,
+      subDataRes,
+      rawMentorsRes,
+      rawBookingsRes,
+      rawTeammatesRes,
+      rawPotdRes,
+      rawAmbRes,
+      rawResumeRes,
+    ] = await Promise.all([
+      safeQuery(supabase.from("hackathons").select("*").order("created_at", { ascending: false })),
+      userId ? safeQuery(supabase.from("hackathon_registrations").select("*").eq("user_id", userId)) : Promise.resolve({ data: null }),
+      safeQuery(supabase.from("jobs").select("*").order("created_at", { ascending: false })),
+      userId ? safeQuery(supabase.from("job_applications").select("*").eq("user_id", userId)) : Promise.resolve({ data: null }),
+      safeQuery(supabase.from("skill_assessments").select("*").order("created_at", { ascending: false })),
+      userId ? safeQuery(supabase.from("assessment_submissions").select("*").eq("user_id", userId)) : Promise.resolve({ data: null }),
+      safeQuery(supabase.from("mentors").select("*").order("created_at", { ascending: false })),
+      userId ? safeQuery(supabase.from("mentor_bookings").select("*").eq("user_id", userId).order("booked_at", { ascending: false })) : Promise.resolve({ data: null }),
+      safeQuery(supabase.from("teammate_posts").select("*").order("posted_at", { ascending: false })),
+      safeQuery(supabase.from("potd_problems").select("*").order("challenge_date", { ascending: false }).limit(1).maybeSingle()),
+      userId ? safeQuery(supabase.from("ambassador_profiles").select("*").eq("user_id", userId).maybeSingle()) : Promise.resolve({ data: null }),
+      userId ? safeQuery(supabase.from("ats_resumes").select("*").eq("user_id", userId).maybeSingle()) : Promise.resolve({ data: null }),
+    ])
 
   // 1. Process Hackathons & User Registrations
   const userRegistrations: Record<string, any> = {}
@@ -119,6 +128,12 @@ export async function getEcosystemData(): Promise<EcosystemData> {
     })
   }
 
+  const scrubSlop = (str?: string) =>
+    (str || "")
+      .replace(/tutoring companions \(like Axel\)/gi, "invariant diagnostic engines")
+      .replace(/Axel AI/gi, "Diagnostic Assistant")
+      .replace(/Axel/gi, "Diagnostic Engine")
+
   const jobs: JobOpportunity[] = (rawJobsRes.data || []).map((j: any) => {
     const app = userApplications[j.id]
     return {
@@ -135,7 +150,7 @@ export async function getEcosystemData(): Promise<EcosystemData> {
       skills: j.skills || [],
       closingInDays: j.closing_in_days,
       featured: j.featured,
-      description: j.description,
+      description: scrubSlop(j.description),
       requirements: j.requirements || [],
       perks: j.perks || [],
       applied: !!app,
@@ -298,16 +313,30 @@ export async function getEcosystemData(): Promise<EcosystemData> {
     }
   }
 
-  return {
-    hackathons,
-    jobs,
-    assessments,
-    mentors,
-    bookings,
-    teammatePosts,
-    potd,
-    ambassador,
-    atsResume,
+    return {
+      hackathons,
+      jobs,
+      assessments,
+      mentors,
+      bookings,
+      teammatePosts,
+      potd,
+      ambassador,
+      atsResume,
+    }
+  } catch (err) {
+    console.warn("getEcosystemData fallback due to network/database error:", err)
+    return {
+      hackathons: [],
+      jobs: [],
+      assessments: [],
+      mentors: [],
+      bookings: [],
+      teammatePosts: [],
+      potd: null,
+      ambassador: null,
+      atsResume: null,
+    }
   }
 }
 
@@ -345,6 +374,7 @@ export async function registerHackathonAction(
   }
 
   revalidatePath("/dashboard")
+  revalidatePath("/")
   return { success: true }
 }
 
@@ -379,6 +409,7 @@ export async function submitHackathonProjectAction(
   }
 
   revalidatePath("/dashboard")
+  revalidatePath("/")
   return { success: true }
 }
 
@@ -411,6 +442,7 @@ export async function applyJobAction(jobId: string) {
   }
 
   revalidatePath("/dashboard")
+  revalidatePath("/")
   return { success: true }
 }
 
@@ -444,6 +476,7 @@ export async function submitAssessmentAction(
   }
 
   revalidatePath("/dashboard")
+  revalidatePath("/")
   return { success: true, credentialId }
 }
 
@@ -488,6 +521,7 @@ export async function bookMentorAction(bookingData: {
   }
 
   revalidatePath("/dashboard")
+  revalidatePath("/")
   return { success: true, booking: data }
 }
 
@@ -532,6 +566,7 @@ export async function createTeammatePostAction(postData: {
   }
 
   revalidatePath("/dashboard")
+  revalidatePath("/")
   return { success: true, post: data }
 }
 
@@ -559,6 +594,7 @@ export async function solvePOTDAction(problemId: string, userCode: string) {
   await awardUserXpServer(150, "Solved Problem of the Day")
 
   revalidatePath("/dashboard")
+  revalidatePath("/")
   return { success: true }
 }
 
@@ -596,6 +632,7 @@ export async function saveAtsResumeAction(resumeData: Partial<AtsResumeData>) {
   }
 
   revalidatePath("/dashboard")
+  revalidatePath("/")
   return { success: true }
 }
 
@@ -636,5 +673,6 @@ export async function claimAmbassadorPerkAction(perk: string) {
   }
 
   revalidatePath("/dashboard")
+  revalidatePath("/")
   return { success: true }
 }

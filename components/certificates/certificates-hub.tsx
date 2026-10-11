@@ -210,7 +210,7 @@ export function CertificatesHub() {
                       <div className="text-[8px] uppercase font-mono tracking-wider text-muted-foreground">
                         Certificate of Completion
                       </div>
-                      <h4 className="font-serif font-bold text-sm text-foreground line-clamp-1">
+                      <h4 className="font-sans font-bold text-sm text-foreground line-clamp-1">
                         {cert.title}
                       </h4>
                       <p className="text-[10px] text-muted-foreground">
@@ -220,7 +220,7 @@ export function CertificatesHub() {
 
                     <div className="flex items-center justify-between pt-2 border-t border-border/40 text-[9px] font-mono text-muted-foreground">
                       <span>{cert.issueDate}</span>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-0.5">
+                      <span className="text-primary font-bold flex items-center gap-0.5">
                         <CheckCircle2 className="w-2.5 h-2.5" /> Verified
                       </span>
                     </div>

@@ -11,7 +11,7 @@ export function JsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,
     description:
-      "Product-led engineering learning platform for mastering Data Structures, Algorithms, Low-Level Systems, and Full-Stack Engineering with interactive visualizers and compiler environments.",
+      "Engineering learning platform with original programming tutorials, explained examples, structured courses, JavaScript practice, language self-checks and projects.",
     sameAs: [
       "https://github.com/asciacademy",
       "https://twitter.com/asciacademy",
@@ -36,7 +36,7 @@ export function JsonLd() {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${siteUrl}/dsa?q={search_term_string}`,
+        urlTemplate: `${siteUrl}/courses?q={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },

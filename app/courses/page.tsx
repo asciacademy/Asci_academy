@@ -1,23 +1,20 @@
 import type { Metadata } from "next"
-import { Navbar } from "@/components/navbar"
-import { CourseMarketplace } from "@/components/courses/course-marketplace"
-import { Footer } from "@/components/footer"
-import { CURRICULUM_COURSES } from "@/lib/curriculum-data"
+import { AcademyPageShell } from "@/components/academy/academy-shell"
+import { AcademyCourseCatalog } from "@/components/academy/course-catalog"
 
 export const metadata: Metadata = {
-  title: "Engineering Courses & Marketplace | ASCI Academy",
+  title: "Engineering Courses & Curriculum | ASCI Academy",
   description:
-    "Explore 29 accredited engineering tracks in Systems, C++, Java, React, Python, Cloud, and DSA. Step-through visualizers, sandboxes, and verified certificates.",
+    "Explore programming and engineering courses by language, experience and access. Browse the curriculum and find your next lesson.",
+  alternates: { canonical: "/courses" },
 }
 
-export default function CoursesPage() {
+export default async function CoursesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const params = await searchParams
+  const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value)?.slice(0, 120) ?? ""
   return (
-    <main className="min-h-screen bg-background text-foreground flex flex-col justify-between">
-      <Navbar />
-      <div className="pt-16 sm:pt-20">
-        <CourseMarketplace initialCourses={CURRICULUM_COURSES} />
-      </div>
-      <Footer />
-    </main>
+    <AcademyPageShell>
+      <AcademyCourseCatalog filters={{ q: first(params.q), language: first(params.language), category: first(params.category), level: first(params.level), access: first(params.access) }} />
+    </AcademyPageShell>
   )
 }

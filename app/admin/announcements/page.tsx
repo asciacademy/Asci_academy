@@ -293,7 +293,7 @@ export default function AdminAnnouncementsPage() {
     const darkerPreview = useMemo(() => adjustBrightness(previewColor, -40), [previewColor])
 
     return (
-        <div className="max-w-7xl mx-auto space-y-8 pt-2 font-sans text-foreground">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-2 font-sans text-foreground">
             {/* Toast Notification */}
             {toast && (
                 <div className={`fixed top-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl border text-xs font-mono uppercase tracking-wider shadow-2xl backdrop-blur-md ${
@@ -918,7 +918,7 @@ export default function AdminAnnouncementsPage() {
                                                     title={`Theme color: ${itemColor}`}
                                                 />
                                                 <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full uppercase font-bold ${
-                                                    a.is_active ? "bg-emerald-500/10 text-emerald-500 border border-emerald-500/30" : "bg-secondary text-muted-foreground"
+                                                    a.is_active ? "bg-primary/10 text-primary border border-primary/30" : "bg-secondary text-muted-foreground"
                                                 }`}>
                                                     {a.is_active ? "Live" : "Paused"}
                                                 </span>
@@ -957,7 +957,7 @@ export default function AdminAnnouncementsPage() {
                                             disabled={isPending}
                                             className={`px-3 py-1.5 rounded-xl border text-[11px] font-mono font-medium transition-all cursor-pointer ${
                                                 a.is_active
-                                                    ? "border-emerald-500/30 text-emerald-500 bg-emerald-500/10 hover:bg-emerald-500/20"
+                                                    ? "border-primary/30 text-primary bg-primary/10 hover:bg-primary/20"
                                                     : "border-border/80 text-muted-foreground bg-card hover:bg-secondary"
                                             }`}
                                         >

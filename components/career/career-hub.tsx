@@ -23,8 +23,13 @@ import {
   HelpCircle,
   Code2,
   Terminal,
+  Target,
+  Compass,
+  Lock,
+  FileCheck,
 } from "lucide-react"
 import { useUnstopEcosystem, type JobOpportunity } from "@/lib/unstop-store"
+import { useCareerIntelligence } from "@/lib/career-intelligence"
 import { JobCard } from "@/components/cards/job-card"
 import { InternshipCard } from "@/components/cards/internship-card"
 import { DashboardResumeAts } from "@/components/dashboard/dashboard-resume-ats"
@@ -140,12 +145,12 @@ const INTERVIEW_PREP_TRACKS = [
   },
   {
     id: "prep-live-mock",
-    title: "Peer & AI Mock Technical Interview",
-    description: "Simulate 45-minute live whiteboarding interviews with Axel AI or staff engineering mentors.",
+    title: "Technical Mock Interview Simulator",
+    description: "Simulate 45-minute live technical problem-solving interviews with automated invariant profiling and staff engineering mentors.",
     topicsCount: 10,
     difficulty: "Realistic",
     badge: "Interactive",
-    href: "/axel",
+    href: "/dsa",
   },
 ]
 
@@ -163,6 +168,8 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
 
   const [activeTab, setActiveTab] = useState<CareerTabType>(resolveInitialTab)
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false)
+  const { preferences, isOnboarded } = useCareerIntelligence()
+  const [matchedOnly, setMatchedOnly] = useState(false)
 
   // 7-Dimension Filters State
   const [searchQuery, setSearchQuery] = useState("")
@@ -233,6 +240,35 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
         }
       }
 
+      // Career Intelligence Match Filter
+      if (matchedOnly) {
+        const rolesLower = (preferences.targetRoles || []).map((r) => r.toLowerCase())
+        const skillsLower = (preferences.skills || []).map((s) => s.toLowerCase())
+        const locationsLower = (preferences.preferredLocations || []).map((l) => l.toLowerCase())
+
+        const matchesRole = rolesLower.length === 0 || rolesLower.some((role) => {
+          const firstWord = role.split(" ")[0]
+          return (
+            j.title.toLowerCase().includes(firstWord) ||
+            j.title.toLowerCase().includes(role) ||
+            role.includes(j.title.toLowerCase())
+          )
+        })
+
+        const matchesSkill = skillsLower.length === 0 || j.skills.some((s) =>
+          skillsLower.some((userSkill) => s.toLowerCase().includes(userSkill.toLowerCase()))
+        )
+
+        const matchesLocation = locationsLower.length === 0 || locationsLower.some((loc) => {
+          if (loc === "remote") return j.workMode.toLowerCase() === "remote"
+          return j.location.toLowerCase().includes(loc.toLowerCase())
+        })
+
+        if (!matchesRole && !matchesSkill && !matchesLocation) {
+          return false
+        }
+      }
+
       return true
     })
   }, [
@@ -242,6 +278,10 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
     selectedSkill,
     selectedLocation,
     selectedWorkMode,
+    matchedOnly,
+    preferences.targetRoles,
+    preferences.skills,
+    preferences.preferredLocations,
   ])
 
   return (
@@ -259,7 +299,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
         {/* Header Banner */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
           <div className="space-y-2">
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground">
+            <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
               Career &amp; Opportunities
             </h1>
             <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
@@ -275,8 +315,94 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
               placeholder="Search companies, roles, skills..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-11 pl-10 pr-4 rounded-xl border border-border bg-card text-foreground text-xs placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-2xs transition-all"
+              className="w-full h-11 pl-10 pr-4 rounded-full border border-border bg-card text-foreground text-xs placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary shadow-2xs transition-all"
             />
+          </div>
+        </div>
+
+        {/* ── Career Intelligence Personalization Strip ── */}
+        <div className="p-4 rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/10 via-card to-secondary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-primary/15 border border-primary/30 text-primary shrink-0">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
+                  ASCI Career Intelligence
+                </span>
+                {isOnboarded && (
+                  <span className="px-2 py-0.2 rounded-full text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 font-semibold">
+                    Personalized
+                  </span>
+                )}
+              </div>
+              <p className="text-xs sm:text-sm text-foreground">
+                {isOnboarded ? (
+                  <>
+                    Targeting <strong>{(preferences.targetRoles || []).join(", ") || "Software Engineer"}</strong> in{" "}
+                    <strong>{(preferences.preferredLocations || []).join(", ") || "India & Remote"}</strong>
+                  </>
+                ) : (
+                  <>
+                    Set your target roles and locations to filter direct pipelines and personalized hiring challenges.
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/career/goal-engine"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all shadow-xs"
+            >
+              <Compass className="w-3.5 h-3.5 text-primary" />
+              <span>Goal Gap Engine</span>
+            </Link>
+            <Link
+              href="/career/auto-apply"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all shadow-xs"
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Authorized Assistant</span>
+            </Link>
+            <Link
+              href="/career/applications"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-secondary hover:bg-secondary/80 border border-border text-foreground transition-all shadow-xs"
+            >
+              <FileCheck className="w-3.5 h-3.5 text-primary" />
+              <span>Application Tracker</span>
+            </Link>
+            {isOnboarded ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setMatchedOnly(!matchedOnly)}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                    matchedOnly
+                      ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                      : "bg-card text-foreground hover:bg-secondary border-border"
+                  }`}
+                >
+                  {matchedOnly ? "✓ Showing My Matches" : "Filter My Target Roles"}
+                </button>
+                <Link
+                  href="/profile"
+                  className="px-4 py-2 rounded-full text-xs font-semibold border border-border bg-card hover:bg-secondary text-muted-foreground hover:text-foreground transition-all"
+                >
+                  Edit Targets
+                </Link>
+              </>
+            ) : (
+              <Link
+                href="/onboarding"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold shadow-xs"
+              >
+                <span>Set Target Roles</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            )}
           </div>
         </div>
 
@@ -299,7 +425,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id as CareerTabType)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   active
                     ? "bg-primary text-primary-foreground shadow-2xs"
                     : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80 border border-border/60"
@@ -587,7 +713,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-[#EA5300] cursor-pointer"
+                  className="px-5 py-2 rounded-full bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary-hover cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -628,14 +754,14 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
             ) : (
               <div className="rounded-2xl border border-dashed border-border bg-card p-12 text-center space-y-3">
                 <Sparkles className="h-10 w-10 text-muted-foreground mx-auto opacity-60" />
-                <h3 className="font-semibold text-foreground text-base">No internships found</h3>
+                <h3 className="font-semibold font-sans text-foreground text-base">No internships found</h3>
                 <p className="text-xs text-muted-foreground max-w-sm mx-auto">
                   Try adjusting your filter criteria or search query to see more cohorts.
                 </p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-[#EA5300] cursor-pointer"
+                  className="px-5 py-2 rounded-full bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary-hover cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -650,7 +776,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
         {activeTab === "challenges" && (
           <div className="space-y-6">
             <div>
-              <h2 className="font-serif text-2xl font-normal text-foreground">Hiring Challenges &amp; Hack-Sprints</h2>
+              <h2 className="font-sans text-2xl font-bold text-foreground">Hiring Challenges &amp; Hack-Sprints</h2>
               <p className="text-xs text-muted-foreground mt-0.5">
                 Fast-track your application directly to technical interviews by solving production code katas.
               </p>
@@ -673,7 +799,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
 
                   <Link
                     href={challenge.href}
-                    className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all"
+                    className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all"
                   >
                     <span>View Challenge</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -690,7 +816,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
         {activeTab === "assessments" && (
           <div className="space-y-6">
             <div>
-              <h2 className="font-serif text-2xl font-normal text-foreground">Standardized Skill Benchmarks</h2>
+              <h2 className="font-sans text-2xl font-bold text-foreground">Standardized Skill Benchmarks</h2>
               <p className="text-xs text-muted-foreground mt-0.5">
                 Proctored assessments vetted by hiring managers. Score 75%+ to unlock verified recruiter badges.
               </p>
@@ -731,8 +857,8 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
 
                   <div className="pt-3 border-t border-border/60">
                     <Link
-                      href="/practice"
-                      className="w-full inline-flex items-center justify-center py-2.5 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-semibold transition-all cursor-pointer text-center"
+                      href="/dsa"
+                      className="w-full inline-flex items-center justify-center py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold transition-all cursor-pointer text-center"
                     >
                       Begin Benchmark Test
                     </Link>
@@ -749,7 +875,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
         {activeTab === "mentorship" && (
           <div className="space-y-6">
             <div>
-              <h2 className="font-serif text-2xl font-normal text-foreground">1-on-1 Engineering Mentorship</h2>
+              <h2 className="font-sans text-2xl font-bold text-foreground">1-on-1 Engineering Mentorship</h2>
               <p className="text-xs text-muted-foreground mt-0.5">
                 Book mock technical interviews, system design drills, and resume reviews with staff engineers.
               </p>
@@ -782,7 +908,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
                       </div>
                       <div className="flex flex-wrap gap-1">
                         {m.specialties.map((spec) => (
-                          <span key={spec} className="text-[10px] font-mono px-2 py-0.5 rounded bg-secondary text-foreground">
+                          <span key={spec} className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-secondary text-foreground">
                             {spec}
                           </span>
                         ))}
@@ -797,7 +923,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
                     <button
                       type="button"
                       onClick={() => alert(`Opening booking schedule for ${m.name}`)}
-                      className="px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-semibold transition-all cursor-pointer"
+                      className="px-5 py-2 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold transition-all cursor-pointer"
                     >
                       Book 1-on-1 ({m.sessionDuration})
                     </button>
@@ -813,6 +939,162 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
         ═══════════════════════════════════════════════════════════════ */}
         {activeTab === "resume" && (
           <div className="space-y-6">
+            {/* ASCI Resume Analyzer Banner Card */}
+            <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 via-card to-card p-6 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-primary text-primary-foreground uppercase tracking-wider">
+                      <Sparkles className="w-3 h-3" />
+                      Production Pipeline
+                    </span>
+                    <span className="text-[11px] font-mono text-muted-foreground">PDF • DOCX • TXT</span>
+                  </div>
+                  <h3 className="font-sans text-2xl font-bold text-foreground">
+                    Deep Resume &amp; Career Profile Analyzer
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Upload any resume file for automated document parsing, section extraction (Education, Experience, Projects, 8-Category Skills, Certifications), measurable impact scoring, and potential ATS issue detection.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                  <Link
+                    href="/career/resume-analyzer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                  >
+                    <span>Launch Resume Analyzer</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* ASCI Skills & Career Goal Engine Banner Card */}
+            <div className="relative overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-r from-primary/15 via-card to-secondary/30 p-6 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-primary text-primary-foreground uppercase tracking-wider">
+                      <Target className="w-3.5 h-3.5" />
+                      Role Alignment
+                    </span>
+                    <span className="text-[11px] font-mono text-muted-foreground">Goal → Gap → Learning → Proof</span>
+                  </div>
+                  <h3 className="font-sans text-2xl font-bold text-foreground">
+                    ASCI Skills &amp; Career Goal Engine
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Compare your profile against verified target roles (AI Engineer, Backend, Cloud/DevOps). Identify Strong, Developing, and unproven skills with certified ASCI curriculum bridges.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                  <Link
+                    href="/career/goal-engine"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                  >
+                    <span>Open Goal Engine</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* AI-Assisted Resume Optimizer (Role Calibration & Multi-Version Management) */}
+            <div className="relative overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-r from-primary/15 via-card to-secondary/30 p-6 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-primary text-primary-foreground uppercase tracking-wider">
+                      <Sparkles className="w-3 h-3" />
+                      Strict Traceability
+                    </span>
+                    <span className="text-[11px] font-mono text-primary font-semibold">
+                      Zero Hallucinations • PDF &amp; DOCX Export
+                    </span>
+                  </div>
+                  <h3 className="font-sans text-2xl font-bold text-foreground">
+                    Targeted AI Resume Optimizer
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Optimize your resume for specific target roles (AI Engineer, Backend, Frontend, SWE). Maintain multiple tailored versions, review traceable suggestions that never invent facts, and export ATS-readable Word &amp; PDF files.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                  <Link
+                    href="/resume/optimizer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                  >
+                    <span>Launch Resume Optimizer</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Authorized Application Assistant Feature Banner */}
+            <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 via-card to-primary/5 p-6 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-primary text-primary-foreground uppercase tracking-wider">
+                      <Lock className="w-3 h-3" />
+                      Consent Gated
+                    </span>
+                    <span className="text-[11px] font-mono text-primary font-semibold">
+                      Prepare • Assisted Apply • Auto-Apply Bounds
+                    </span>
+                  </div>
+                  <h3 className="font-sans text-2xl font-bold text-foreground">
+                    Authorized Application Assistant
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Automate repetitive form filling without ever sacrificing your consent. Set daily/weekly velocity caps, configure legal and visa pause triggers, and inspect an immutable audit log of every answer submitted.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                  <Link
+                    href="/career/auto-apply"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                  >
+                    <span>Launch Assistant</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Application Tracker Feature Banner */}
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-r from-card via-secondary/30 to-amber-500/10 p-6 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-600 text-white uppercase tracking-wider">
+                      <FileCheck className="w-3 h-3" />
+                      Lifecycle Tracker
+                    </span>
+                    <span className="text-[11px] font-mono text-muted-foreground">
+                      11 Canonical Stages • Timelines • Follow-ups
+                    </span>
+                  </div>
+                  <h3 className="font-sans text-2xl font-bold text-foreground">
+                    Application Tracking System
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Track every job application through 11 stages (Saved to Offer). Never miss follow-up deadlines with action-focused alerts, chronological milestones, and supported source synchronization.
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                  <Link
+                    href="/career/applications"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                  >
+                    <span>Open Application Tracker</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
             <DashboardResumeAts />
           </div>
         )}
@@ -823,7 +1105,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
         {activeTab === "interview-prep" && (
           <div className="space-y-6">
             <div>
-              <h2 className="font-serif text-2xl font-normal text-foreground">Interview Preparation Tracks</h2>
+              <h2 className="font-sans text-2xl font-bold text-foreground">Interview Preparation Tracks</h2>
               <p className="text-xs text-muted-foreground mt-0.5">
                 Practice targeted coding katas, system design architectures, and behavioral STAR models.
               </p>
@@ -845,7 +1127,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-xl font-normal text-foreground">{track.title}</h3>
+                    <h3 className="font-sans text-xl font-bold text-foreground">{track.title}</h3>
                     <p className="text-xs text-muted-foreground leading-relaxed">{track.description}</p>
                   </div>
 
@@ -855,7 +1137,7 @@ export function CareerHub({ initialRoleType = "All", initialTab = "jobs" }: Care
                     </span>
                     <Link
                       href={track.href}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-semibold transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold transition-all cursor-pointer"
                     >
                       <span>Start Prep Track</span>
                       <ArrowRight className="w-3.5 h-3.5" />

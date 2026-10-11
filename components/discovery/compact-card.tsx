@@ -27,7 +27,7 @@ export function CompactCard({
   subtitle,
   href,
   iconType = "brand",
-  iconValue = "asci",
+  iconValue = "code",
   metaBadge,
   actionLabel = "View",
   className = "",

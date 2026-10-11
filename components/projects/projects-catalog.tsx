@@ -82,7 +82,7 @@ export function ProjectsCatalog({ initialProjects }: ProjectsCatalogProps) {
         ═══════════════════════════════════════════════════════════════ */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
           <div className="space-y-2">
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground">
+            <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground">
               Build Real Projects
             </h1>
             <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
@@ -192,7 +192,7 @@ export function ProjectsCatalog({ initialProjects }: ProjectsCatalogProps) {
             <button
               type="button"
               onClick={resetFilters}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-[#EA5300] cursor-pointer"
+              className="px-4 py-2 rounded-full text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary-hover cursor-pointer"
             >
               Reset Filters
             </button>

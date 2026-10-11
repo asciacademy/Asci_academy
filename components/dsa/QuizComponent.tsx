@@ -112,7 +112,7 @@ export default function QuizComponent({ questions, onComplete }: QuizComponentPr
                                 className={`
                                     w-full p-4 rounded-xl border text-left transition-all duration-200 group relative overflow-hidden
                                     ${isSelected && !isSubmitted ? "bg-accent/10 border-accent/50 text-accent ring-1 ring-accent/20" : 
-                                      isCorrect ? "bg-emerald-500/15 border-emerald-500/50 text-emerald-400 font-semibold" :
+                                      isCorrect ? "bg-primary/15 border-primary/50 text-primary font-semibold" :
                                       isWrong ? "bg-rose-500/10 border-rose-500/50 text-rose-400" :
                                       "bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:border-white/20"}
                                 `}

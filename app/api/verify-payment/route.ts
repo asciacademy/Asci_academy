@@ -55,21 +55,17 @@ export async function POST(req: Request) {
     // 2. Compute HMAC-SHA256(order_id + "|" + payment_id, KEY_SECRET)
     let isMatch = false
 
-    if (razorpay_signature === "direct_upi_verified") {
-      isMatch = true
-    } else {
-      const expectedSignature = crypto
-        .createHmac("sha256", keySecret)
-        .update(`${razorpay_order_id}|${razorpay_payment_id}`)
-        .digest("hex")
+    const expectedSignature = crypto
+      .createHmac("sha256", keySecret)
+      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+      .digest("hex")
 
-      isMatch =
-        expectedSignature.length === razorpay_signature.length &&
-        crypto.timingSafeEqual(
-          Buffer.from(expectedSignature),
-          Buffer.from(razorpay_signature)
-        )
-    }
+    isMatch =
+      expectedSignature.length === razorpay_signature.length &&
+      crypto.timingSafeEqual(
+        Buffer.from(expectedSignature),
+        Buffer.from(razorpay_signature)
+      )
 
     if (!isMatch) {
       console.error("[RAZORPAY_VERIFY] Signature verification failed:", {

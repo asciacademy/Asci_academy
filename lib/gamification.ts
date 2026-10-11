@@ -1,6 +1,6 @@
 // ==============================================================================
 // SSVEMHS / ASCI Gamification Engine: XP, Ranks, Badges & Achievements
-// Aesthetic: Emerald & Pearl editorial styling
+// Aesthetic: Obsidian & Pearl editorial styling
 // ==============================================================================
 
 export type BadgeCategory = "curriculum" | "mastery" | "streak" | "quests"
@@ -26,6 +26,11 @@ export interface UserGamificationStats {
   challengesSolved: number
   dailyTasksCompletedTotal: number
   consecutivePerfectDays: number
+  streakFreezesAvailable?: number
+  streakFreezesUsed?: number
+  lastActiveDate?: string
+  rating?: number
+  highestRating?: number
 }
 
 export interface UnlockedBadge {
@@ -89,6 +94,82 @@ export function checkStreakMilestone(streakCount: number): {
   }
 }
 
+/**
+ * Evaluates whether an inactive day triggers a streak freeze protection token
+ * or whether the streak continues / resets.
+ */
+export function applyStreakFreezeLogic(
+  stats: UserGamificationStats,
+  todayStr: string = new Date().toISOString().split("T")[0]
+): {
+  updatedStats: UserGamificationStats
+  freezeUsed: boolean
+  streakBroken: boolean
+} {
+  const lastActive = stats.lastActiveDate
+  const freezes = stats.streakFreezesAvailable ?? 2
+  const freezesUsed = stats.streakFreezesUsed ?? 0
+
+  if (!lastActive) {
+    return {
+      updatedStats: {
+        ...stats,
+        lastActiveDate: todayStr,
+        streakCount: Math.max(1, stats.streakCount),
+        streakFreezesAvailable: freezes,
+      },
+      freezeUsed: false,
+      streakBroken: false,
+    }
+  }
+
+  const lastDate = new Date(lastActive)
+  const today = new Date(todayStr)
+  const diffDays = Math.round((today.getTime() - lastDate.getTime()) / (1000 * 60 * 60 * 24))
+
+  if (diffDays <= 1) {
+    // Consecutive or same day activity
+    return {
+      updatedStats: {
+        ...stats,
+        lastActiveDate: todayStr,
+        streakCount: diffDays === 1 ? stats.streakCount + 1 : stats.streakCount,
+        streakFreezesAvailable: freezes,
+      },
+      freezeUsed: false,
+      streakBroken: false,
+    }
+  }
+
+  // User missed 1+ days: check if streak freeze can rescue the streak
+  if (diffDays === 2 && freezes > 0) {
+    // 1 missed day protected by 1 freeze token!
+    return {
+      updatedStats: {
+        ...stats,
+        lastActiveDate: todayStr,
+        streakFreezesAvailable: freezes - 1,
+        streakFreezesUsed: freezesUsed + 1,
+        streakCount: stats.streakCount + 1,
+      },
+      freezeUsed: true,
+      streakBroken: false,
+    }
+  }
+
+  // Missed too many days or zero freezes available: streak resets to 1
+  return {
+    updatedStats: {
+      ...stats,
+      lastActiveDate: todayStr,
+      streakCount: 1,
+      streakFreezesAvailable: freezes,
+    },
+    freezeUsed: false,
+    streakBroken: true,
+  }
+}
+
 // Rank Tier System
 export interface RankInfo {
   title: string
@@ -117,7 +198,7 @@ export const RANKS: RankInfo[] = [
     title: "Specialist",
     minXp: 2000,
     tierLevel: 3,
-    badgeColor: "bg-emerald-500/15 text-emerald-500 border-emerald-500/30",
+    badgeColor: "bg-primary/15 text-primary border-primary/30",
     description: "Experienced engineer mastering frameworks and scalable patterns.",
   },
   {
@@ -413,8 +494,8 @@ export const BADGE_TIER_STYLES = {
     label: "Gold",
   },
   emerald: {
-    badge: "border-emerald-500/50 bg-emerald-950/30 text-emerald-400",
-    glow: "rgba(16, 185, 129, 0.3)",
-    label: "Emerald",
+    badge: "border-primary/50 bg-primary/10 text-primary",
+    glow: "rgba(0, 115, 230, 0.25)",
+    label: "Sapphire",
   },
 }

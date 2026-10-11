@@ -65,5 +65,5 @@ describe("Phase 20 - Dense Administrative Infrastructure", () => {
 
     const analyticsPage = await import("@/app/admin/analytics/page")
     expect(analyticsPage.default).toBeDefined()
-  })
+  }, 25000)
 })

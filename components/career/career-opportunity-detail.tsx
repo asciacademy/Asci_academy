@@ -106,7 +106,7 @@ export function CareerOpportunityDetail({
                 </div>
 
                 {/* Role Title */}
-                <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-foreground leading-snug">
+                <h1 className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-foreground leading-snug">
                   {job.title}
                 </h1>
 
@@ -147,7 +147,7 @@ export function CareerOpportunityDetail({
               </div>
 
               {applied ? (
-                <div className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-xs">
+                <div className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground text-xs font-semibold shadow-xs">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Applied Successfully</span>
                 </div>
@@ -155,7 +155,7 @@ export function CareerOpportunityDetail({
                 <button
                   type="button"
                   onClick={() => setShowModal(true)}
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
                 >
                   <span>Apply Now</span>
                   <ArrowRight className="h-4 w-4" />
@@ -178,7 +178,7 @@ export function CareerOpportunityDetail({
           <div className="lg:col-span-8 space-y-6">
             {/* 1. About Role */}
             <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-3 shadow-2xs">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                 About the Role
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -189,7 +189,7 @@ export function CareerOpportunityDetail({
 
             {/* 2. Responsibilities */}
             <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-3 shadow-2xs">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                 Responsibilities
               </h2>
               <ul className="list-disc list-inside text-xs sm:text-sm text-muted-foreground space-y-2 leading-relaxed">
@@ -202,7 +202,7 @@ export function CareerOpportunityDetail({
 
             {/* 3. Requirements */}
             <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-3 shadow-2xs">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                 Requirements &amp; Qualifications
               </h2>
               <ul className="list-disc list-inside text-xs sm:text-sm text-muted-foreground space-y-2 leading-relaxed">
@@ -222,7 +222,7 @@ export function CareerOpportunityDetail({
 
             {/* 4. Benefits */}
             <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-3 shadow-2xs">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                 Benefits &amp; Perks
               </h2>
               <ul className="list-disc list-inside text-xs sm:text-sm text-muted-foreground space-y-2 leading-relaxed">
@@ -243,7 +243,7 @@ export function CareerOpportunityDetail({
             {/* 5. Application Section */}
             <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8 space-y-4 shadow-2xs">
               <div className="space-y-1">
-                <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+                <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                   Application Procedure
                 </h2>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -252,25 +252,32 @@ export function CareerOpportunityDetail({
               </div>
 
               {applied ? (
-                <div className="p-4 rounded-xl bg-card border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-semibold flex items-center gap-2">
+                <div className="p-4 rounded-xl bg-card border border-primary/20 text-primary text-xs font-mono font-semibold flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>You have already submitted an application for this role.</span>
                 </div>
               ) : (
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                  <Link
+                    href={`/career/workspace/${job.id}`}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold shadow-xs cursor-pointer"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    <span>Open Application Workspace</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
                   <button
                     type="button"
                     onClick={() => setShowModal(true)}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-semibold shadow-xs cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-foreground hover:bg-secondary text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    <span>Submit ASCI Verified Application</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <span>Quick Submit</span>
                   </button>
                   <Link
-                    href="/dashboard?tab=resume"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-card border border-border text-foreground hover:bg-secondary text-xs font-semibold transition-colors cursor-pointer"
+                    href="/resume/optimizer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-card border border-border text-foreground hover:bg-secondary text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    <span>Run ATS Resume Audit First</span>
+                    <span>Tune Resume</span>
                   </Link>
                 </div>
               )}
@@ -284,7 +291,7 @@ export function CareerOpportunityDetail({
                 <span className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
                   Compensation Package
                 </span>
-                <div className="text-2xl font-serif font-bold text-primary font-mono">
+                <div className="text-2xl font-sans font-bold text-primary font-mono">
                   {job.compensation}
                 </div>
               </div>
@@ -292,14 +299,14 @@ export function CareerOpportunityDetail({
               {/* Fast Apply Action */}
               <div>
                 {applied ? (
-                  <div className="w-full text-center py-3 rounded-xl bg-emerald-600/10 text-emerald-600 border border-emerald-600/20 text-xs font-bold font-mono">
+                  <div className="w-full text-center py-3 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold font-mono">
                     ✓ Application Received
                   </div>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setShowModal(true)}
-                    className="w-full py-3 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-bold transition-all shadow-xs cursor-pointer"
+                    className="w-full py-3 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-bold transition-all shadow-xs cursor-pointer"
                   >
                     Apply Now
                   </button>
@@ -343,7 +350,7 @@ export function CareerOpportunityDetail({
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
             <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4">
               <div className="flex items-center justify-between border-b border-border pb-3">
-                <h3 className="font-serif text-lg font-bold text-foreground">
+                <h3 className="font-sans font-bold text-lg font-bold text-foreground">
                   Apply for {job.title}
                 </h3>
                 <button
@@ -378,14 +385,14 @@ export function CareerOpportunityDetail({
                   <button
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 rounded-xl border border-border text-foreground hover:bg-secondary cursor-pointer"
+                    className="px-5 py-2.5 rounded-full border border-border text-foreground hover:bg-secondary cursor-pointer text-xs font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isApplying}
-                    className="px-5 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] font-semibold shadow-xs cursor-pointer"
+                    className="px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover font-semibold shadow-xs cursor-pointer text-xs"
                   >
                     {isApplying ? "Submitting..." : "Confirm & Apply"}
                   </button>
@@ -406,7 +413,7 @@ export function CareerOpportunityDetail({
             </div>
           </div>
           {applied ? (
-            <div className="inline-flex items-center gap-1.5 px-4 h-11 rounded-xl bg-emerald-600 text-white text-xs font-semibold shrink-0">
+            <div className="inline-flex items-center gap-1.5 px-5 h-11 rounded-full bg-primary text-primary-foreground text-xs font-semibold shrink-0">
               <CheckCircle2 className="h-4 w-4" />
               <span>Applied</span>
             </div>
@@ -414,7 +421,7 @@ export function CareerOpportunityDetail({
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-6 h-11 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
             >
               <span>Apply Now</span>
               <ArrowRight className="h-4 w-4" />

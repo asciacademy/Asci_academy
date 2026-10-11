@@ -22,14 +22,21 @@ export function DashboardLiveClasses() {
 
   useEffect(() => {
     let isMounted = true
-    getLiveClasses().then(res => {
-      if (isMounted) {
-        if (res.success && res.classes) {
-          setClasses(res.classes)
+    getLiveClasses()
+      .then((res) => {
+        if (isMounted) {
+          if (res.success && res.classes) {
+            setClasses(res.classes)
+          }
+          setLoading(false)
         }
-        setLoading(false)
-      }
-    })
+      })
+      .catch((err) => {
+        if (isMounted) {
+          console.warn("Could not load live classes (offline or network error):", err)
+          setLoading(false)
+        }
+      })
     return () => { isMounted = false }
   }, [])
 
@@ -71,8 +78,8 @@ export function DashboardLiveClasses() {
     <div className="space-y-8">
       {/* Toast */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-2xl bg-card border border-emerald-500/40 text-emerald-400 font-mono text-xs uppercase tracking-wider shadow-2xl backdrop-blur-xl">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-2xl bg-card border border-primary/40 text-primary font-mono text-xs uppercase tracking-wider shadow-2xl backdrop-blur-xl">
+          <CheckCircle2 className="w-4 h-4 text-primary" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -80,7 +87,7 @@ export function DashboardLiveClasses() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 mb-1.5 font-bold">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/30 mb-1.5 font-bold">
             <Radio className="w-3 h-3 animate-pulse" /> Live Sessions
           </div>
           <h2 className="text-2xl sm:text-3xl font-sans font-bold tracking-tight text-foreground">
@@ -94,34 +101,34 @@ export function DashboardLiveClasses() {
 
       {/* Live Spotlight if active */}
       {liveClass && (
-        <div className="relative rounded-3xl overflow-hidden border border-emerald-500/40 bg-gradient-to-br from-[#06180b] to-[#0d2e16] p-6 sm:p-8 text-[#FDFBF7] shadow-xl">
+        <div className="relative rounded-3xl overflow-hidden border border-border/80 bg-card p-6 sm:p-8 text-foreground shadow-xl">
           <div className="flex items-center gap-2 mb-3">
-            <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+            <span className="px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
               Streaming Live Now on Zoom
             </span>
-            <span className="text-xs font-mono text-zinc-400">{liveClass.topic}</span>
+            <span className="text-xs font-mono text-muted-foreground">{liveClass.topic}</span>
           </div>
 
-          <h3 className="font-sans text-xl sm:text-2xl font-bold text-white max-w-2xl leading-snug">
+          <h3 className="font-sans text-xl sm:text-2xl font-bold text-foreground max-w-2xl leading-snug">
             {liveClass.title}
           </h3>
 
-          <p className="text-xs sm:text-sm text-zinc-300 max-w-2xl mt-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mt-2 leading-relaxed">
             {liveClass.description}
           </p>
 
           <div className="pt-4 flex flex-wrap items-center gap-4">
             <button
               onClick={() => setSelectedClassForZoom(liveClass)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-lg shadow-emerald-950/40 cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground font-mono text-xs font-bold uppercase tracking-wider shadow-lg shadow-primary/20 cursor-pointer"
             >
               <Video className="w-4 h-4" /> Join Zoom Meeting
             </button>
-            <span className="text-xs font-mono text-emerald-400">
+            <span className="text-xs font-mono text-primary">
               Instructor: {liveClass.instructor_name} ({liveClass.instructor_role})
             </span>
           </div>
@@ -149,7 +156,7 @@ export function DashboardLiveClasses() {
               return (
                 <div
                   key={c.id}
-                  className="p-5 rounded-2xl border border-border/80 bg-card hover:border-emerald-500/40 transition-all shadow-xs flex flex-col justify-between space-y-4"
+                  className="p-5 rounded-2xl border border-border/80 bg-card hover:border-primary/40 transition-all shadow-xs flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
@@ -185,7 +192,7 @@ export function DashboardLiveClasses() {
                   <div className="flex items-center gap-2 pt-1">
                     <button
                       onClick={() => setSelectedClassForZoom(c)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                     >
                       <Video className="w-3.5 h-3.5" />
                       <span>Zoom Info</span>
@@ -195,7 +202,7 @@ export function DashboardLiveClasses() {
                       onClick={() => handleRegister(c)}
                       className={`px-3 py-2 rounded-xl border text-xs font-mono transition-all cursor-pointer ${
                         isRegistered
-                          ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-500"
+                          ? "bg-primary/10 border-primary/40 text-primary"
                           : "bg-card border-border/80 text-muted-foreground hover:text-foreground hover:bg-secondary"
                       }`}
                       title={isRegistered ? "Seat Reserved" : "Reserve Seat"}

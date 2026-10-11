@@ -110,7 +110,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h2 className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-foreground leading-none">
+                        <h2 className="font-sans font-bold text-xl sm:text-2xl font-semibold tracking-tight text-foreground leading-none">
                           My Saved Courses
                         </h2>
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-secondary text-foreground border border-border">
@@ -186,7 +186,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
                       </div>
 
                       {/* Empty State Title */}
-                      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-foreground tracking-tight mb-1.5">
+                      <h3 className="font-sans font-bold text-xl sm:text-2xl font-semibold text-foreground tracking-tight mb-1.5">
                         Your Wishlist is Empty
                       </h3>
 
@@ -205,7 +205,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
 
                       {/* Primary CTA Button */}
                       <Link
-                        href="/programs"
+                        href="/courses"
                         onClick={onClose}
                         className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground text-xs font-semibold tracking-wider uppercase transition-colors shadow-xs cursor-pointer"
                       >
@@ -303,7 +303,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
 
                         {/* Title & Description */}
                         <div>
-                          <h4 className="font-serif text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
+                          <h4 className="font-sans font-bold text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
                             {item.title}
                           </h4>
                           {item.desc && (
@@ -342,7 +342,7 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <Link
-                        href="/programs"
+                        href="/courses"
                         onClick={onClose}
                         className="text-xs text-muted-foreground hover:text-foreground font-medium transition-colors cursor-pointer"
                       >
@@ -383,11 +383,11 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
                     </div>
 
                     <Link
-                      href="/dashboard"
+                      href="/"
                       onClick={onClose}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-secondary hover:bg-secondary/80 border border-border text-xs font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
                     >
-                      <span>Dashboard</span>
+                      <span>Home</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -395,11 +395,11 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>ASCI Academic Learning System</span>
                     <Link
-                      href="/programs"
+                      href="/courses"
                       onClick={onClose}
                       className="text-primary hover:text-primary-active font-semibold inline-flex items-center gap-1 cursor-pointer"
                     >
-                      <span>All Programs</span>
+                      <span>All Tracks</span>
                       <ArrowRight className="h-3 w-3" />
                     </Link>
                   </div>

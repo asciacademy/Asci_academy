@@ -92,7 +92,7 @@ function PaymentGatewayModal({
       QRCode.toDataURL(order.upiDeepLink, {
         width: 240,
         margin: 2,
-        color: { dark: "#062112", light: "#ffffff" },
+        color: { dark: "#0B0F19", light: "#ffffff" },
         errorCorrectionLevel: "M",
       }).then((url) => {
         if (!cancelled) {
@@ -166,7 +166,7 @@ function PaymentGatewayModal({
         email: order.user?.email || "",
       },
       theme: {
-        color: "#10b981",
+        color: "#0073E6",
       },
       handler: async function (response: any) {
         setStep("verifying")
@@ -213,29 +213,26 @@ function PaymentGatewayModal({
     }
   }
 
-  // Handle direct QR verification
+  // Handle direct QR verification — submit UTR for admin review
   const handleVerifyDirectPayment = async () => {
     setVerifying(true)
     setErrorMsg(null)
     try {
-      const res = await fetch("/api/verify-payment", {
+      const res = await fetch("/api/payment/submit-utr", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          razorpay_order_id: order.razorpayOrderId,
-          razorpay_payment_id: `upi_direct_${Date.now()}`,
-          razorpay_signature: "direct_upi_verified",
-          plan: order.plan,
-          billing_cycle: order.billingCycle,
+          orderId: order.razorpayOrderId || order.orderId,
+          utrNumber: `upi_direct_${Date.now()}`,
         }),
       })
       const data = await res.json()
       if (res.ok && data.success) {
         await refreshProfile()
-        setVerifiedPaymentId(data.payment_id || "UPI_CONFIRMED")
+        setVerifiedPaymentId("UTR_SUBMITTED")
         setStep("verified")
       } else {
-        throw new Error(data.error || data.message || "Could not verify payment")
+        throw new Error(data.error || data.message || "Could not submit payment for verification")
       }
     } catch (err: any) {
       setErrorMsg(err.message || "Payment verification check failed. Please try again.")
@@ -315,7 +312,7 @@ function PaymentGatewayModal({
                   </div>
 
                   {order.discountINR > 0 && (
-                    <div className="flex justify-between items-center text-emerald-600 dark:text-emerald-400 font-mono text-xs">
+                    <div className="flex justify-between items-center text-primary font-mono text-xs">
                       <span>Annual Savings Discount</span>
                       <span>-₹{order.discountINR.toLocaleString("en-IN")}</span>
                     </div>
@@ -323,7 +320,7 @@ function PaymentGatewayModal({
 
                   <div className="flex justify-between items-center text-muted-foreground text-[11px]">
                     <span>Platform &amp; Payment Gateway Fee</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-medium">FREE (₹0)</span>
+                    <span className="text-primary font-medium">FREE (₹0)</span>
                   </div>
 
                   <div className="flex justify-between items-center text-muted-foreground text-[11px]">
@@ -339,7 +336,7 @@ function PaymentGatewayModal({
                     <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
                       Total Payable Amount
                     </p>
-                    <p className="text-2xl font-serif font-bold text-foreground">
+                    <p className="text-2xl font-sans font-bold text-foreground">
                       ₹{order.amountINR.toLocaleString("en-IN")}
                     </p>
                   </div>
@@ -493,7 +490,7 @@ function PaymentGatewayModal({
                 <Loader2 className="h-8 w-8 animate-spin" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-base font-serif font-normal text-foreground">
+                <h4 className="text-base font-sans font-bold font-normal text-foreground">
                   Verifying Payment with Gateway…
                 </h4>
                 <p className="text-xs text-muted-foreground max-w-xs mx-auto leading-relaxed">
@@ -507,20 +504,20 @@ function PaymentGatewayModal({
           {step === "verified" && (
             <div className="flex flex-col items-center text-center py-6 gap-5">
               <div className="relative">
-                <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-primary/20 border border-emerald-500/30 shadow-lg shadow-emerald-500/10">
-                  <Crown className="h-10 w-10 text-emerald-500" />
+                <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-amber-500/20 border border-primary/30 shadow-lg shadow-primary/10">
+                  <Crown className="h-10 w-10 text-primary" />
                 </div>
-                <div className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm">
+                <div className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
                   <Check className="h-3.5 w-3.5 stroke-[3]" />
                 </div>
               </div>
 
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest bg-primary/10 text-primary border border-primary/20 mb-2">
                   <Sparkles className="h-3 w-3" />
                   Payment Verified
                 </div>
-                <h4 className="text-xl font-serif font-normal text-foreground">
+                <h4 className="text-xl font-sans font-bold font-normal text-foreground">
                   Welcome to {order.planTitle}!
                 </h4>
                 <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed max-w-xs mx-auto">
@@ -549,11 +546,11 @@ function PaymentGatewayModal({
                 <button
                   onClick={() => {
                     onClose()
-                    router.push("/dashboard")
+                    router.push("/")
                   }}
                   className="w-full rounded-xl border border-border bg-secondary text-foreground font-mono text-xs uppercase tracking-widest py-3 hover:bg-secondary/80 transition-all cursor-pointer"
                 >
-                  Go to Dashboard
+                  Go to Workspace
                 </button>
               </div>
             </div>
@@ -579,9 +576,8 @@ export default function PricingPage() {
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col font-sans transition-colors duration-200">
       <Navbar />
-      <div className="h-[68px]" />
 
-      <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24 w-full flex-1">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 w-full flex-1">
         {/* 1. Hero */}
         <section id="pricing-hero" className="mb-16 scroll-mt-24">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-4 border-b border-border/50">
@@ -589,7 +585,7 @@ export default function PricingPage() {
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest bg-primary/10 text-primary border border-primary/20">
                 Pricing &amp; Plans
               </div>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground tracking-tight">
+              <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground tracking-tight">
                 Simple, Clear Pricing for Everyone
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -644,7 +640,7 @@ export default function PricingPage() {
               <span className="text-xs font-mono uppercase tracking-widest text-primary">
                 Choose Your Plan
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-foreground mt-1">
+              <h2 className="font-sans font-bold text-2xl sm:text-3xl font-normal text-foreground mt-1">
                 Pick the Plan That Fits Your Goals
               </h2>
             </div>
@@ -665,13 +661,13 @@ export default function PricingPage() {
                 <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">
                   Tier 01
                 </div>
-                <h3 className="font-serif text-2xl font-normal text-foreground mb-2">
+                <h3 className="font-sans font-bold text-2xl font-normal text-foreground mb-2">
                   Free Plan
                 </h3>
                 <p className="text-xs text-muted-foreground mb-6 leading-relaxed">
                   Perfect for beginners getting started with coding fundamentals.
                 </p>
-                <div className="text-4xl font-serif text-foreground mb-6">
+                <div className="text-4xl font-sans font-bold text-foreground mb-6">
                   ₹0
                   <span className="text-xs font-mono font-normal text-muted-foreground">
                     {" "}
@@ -723,13 +719,13 @@ export default function PricingPage() {
                 <div className="text-xs font-mono uppercase tracking-widest text-primary mb-2 font-semibold">
                   Tier 02
                 </div>
-                <h3 className="font-serif text-2xl font-normal text-foreground mb-2">
+                <h3 className="font-sans font-bold text-2xl font-normal text-foreground mb-2">
                   Pro Learner
                 </h3>
                 <p className="text-xs text-muted-foreground mb-6 leading-relaxed">
                   Everything you need to master data structures, algorithms, and build real projects.
                 </p>
-                <div className="text-4xl font-serif text-foreground mb-1">
+                <div className="text-4xl font-sans font-bold text-foreground mb-1">
                   {billingCycle === "annual" ? "₹1,499" : "₹1,999"}
                   <span className="text-xs font-mono font-normal text-muted-foreground">
                     {" "}
@@ -797,13 +793,13 @@ export default function PricingPage() {
                 <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-2">
                   Tier 03
                 </div>
-                <h3 className="font-serif text-2xl font-normal text-foreground mb-2">
+                <h3 className="font-sans font-bold text-2xl font-normal text-foreground mb-2">
                   Team &amp; Mentorship
                 </h3>
                 <p className="text-xs text-muted-foreground mb-6 leading-relaxed">
                   Personal guidance, code reviews, and interview prep for serious career switchers.
                 </p>
-                <div className="text-4xl font-serif text-foreground mb-1">
+                <div className="text-4xl font-sans font-bold text-foreground mb-1">
                   {billingCycle === "annual" ? "₹4,499" : "₹5,999"}
                   <span className="text-xs font-mono font-normal text-muted-foreground">
                     {" "}
@@ -874,7 +870,7 @@ export default function PricingPage() {
                 <HelpCircle className="h-3.5 w-3.5" />
                 Frequently Asked Questions
               </div>
-              <h2 className="font-serif text-3xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-3xl font-normal text-foreground">
                 Got questions? We&apos;ve got answers.
               </h2>
             </div>

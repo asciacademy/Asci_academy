@@ -16,7 +16,7 @@ export function TrustedBy() {
                         <Globe className="h-3.5 w-3.5" />
                         <span>Where Our Students Work</span>
                     </div>
-                    <h2 className="text-lg sm:text-xl font-normal font-serif tracking-tight text-foreground/90">
+                    <h2 className="text-lg sm:text-xl font-normal font-sans font-bold tracking-tight text-foreground/90">
                         Our graduates work at leading technology companies:
                     </h2>
                 </div>

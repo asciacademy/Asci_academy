@@ -82,7 +82,7 @@ export function SocraticHintPanel({
       title: "Algorithmic Blueprint (Scaffold)",
       subtitle: "Step-by-step logic scaffold to write your code",
       icon: BrainCircuit,
-      color: "text-emerald-400 border-emerald-500/30 bg-emerald-500/5",
+      color: "text-primary border-primary/30 bg-primary/5",
       content:
         problem.mentalModel && problem.mentalModel.length > 0
           ? problem.mentalModel.map((step, idx) => `${idx + 1}. ${step}`).join("\n")
@@ -174,7 +174,7 @@ export function SocraticHintPanel({
                         Tier {hint.tier}: {hint.title}
                       </span>
                       {isUnlocked && (
-                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-400 font-mono">
+                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-primary/10 text-primary font-mono">
                           Ready
                         </span>
                       )}

@@ -49,7 +49,7 @@ export default function AdminInternshipsPage() {
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-primary/10 text-primary border border-primary/20 mb-2 font-bold">
             Apprenticeship Operations
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          <h1 className="font-sans font-bold text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Internships &amp; Apprenticeship Registry
           </h1>
           <p className="text-xs text-muted-foreground mt-1">
@@ -60,7 +60,7 @@ export default function AdminInternshipsPage() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Post Internship</span>

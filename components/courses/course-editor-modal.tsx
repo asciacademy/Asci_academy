@@ -152,9 +152,9 @@ const FILTER_PRESETS = [
     settings: { brightness: 100, contrast: 100, saturate: 100 },
   },
   {
-    id: "emerald",
-    label: "Emerald Brand",
-    desc: "ASCI Signature green tone",
+    id: "primary",
+    label: "Primary Brand",
+    desc: "ASCI Signature brand tone",
     icon: Sparkles,
     settings: { brightness: 96, contrast: 118, saturate: 125 },
   },
@@ -601,7 +601,7 @@ export function CourseEditorModal({
                   • {form.category}
                 </span>
               </div>
-              <h2 className="font-serif text-lg text-foreground font-semibold truncate max-w-lg">
+              <h2 className="font-sans font-bold text-lg text-foreground font-semibold truncate max-w-lg">
                 {form.title || "Untitled Course Program"}
               </h2>
             </div>
@@ -642,7 +642,7 @@ export function CourseEditorModal({
                 : "border-transparent text-muted-foreground hover:text-foreground"
             }`}
           >
-            <ImageIcon className="w-3.5 h-3.5 text-[#D4B872]" />
+            <ImageIcon className="w-3.5 h-3.5 text-[#0073E6]" />
             <span>2. Cover Image</span>
             <span className="px-1.5 py-0.2 rounded-full bg-primary/20 text-primary text-[9px] font-semibold">Easy Edit</span>
           </button>
@@ -965,7 +965,7 @@ export function CourseEditorModal({
                           </p>
                         </div>
                         {uploadSuccess && (
-                          <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-xs font-mono flex items-center gap-2">
+                          <div className="p-2 rounded-xl bg-primary/10 border border-primary/20 text-primary text-xs font-mono flex items-center gap-2">
                             <CheckCircle2 className="w-4 h-4" /> Image uploaded and applied to preview!
                           </div>
                         )}
@@ -1349,7 +1349,7 @@ export function CourseEditorModal({
                     <Eye className="w-3.5 h-3.5 text-primary" />
                     <span>Live Student Card Preview</span>
                   </span>
-                  <span className="text-[10px] font-mono text-emerald-500 font-bold">
+                  <span className="text-[10px] font-mono text-primary font-bold">
                     Updates Live
                   </span>
                 </div>
@@ -1371,7 +1371,7 @@ export function CourseEditorModal({
                     <div
                       className="absolute inset-0 pointer-events-none"
                       style={{
-                        background: `linear-gradient(to top, rgba(6, 33, 18, ${adjustments.vignette / 100}) 0%, rgba(6, 33, 18, ${(adjustments.vignette / 100) * 0.4}) 50%, transparent 100%)`
+                        background: `linear-gradient(to top, rgba(0, 0, 0, ${adjustments.vignette / 100}) 0%, rgba(0, 0, 0, ${(adjustments.vignette / 100) * 0.4}) 50%, transparent 100%)`
                       }}
                     />
 
@@ -1389,7 +1389,7 @@ export function CourseEditorModal({
 
                     <div className="absolute bottom-2.5 left-3 right-3 text-white flex items-center justify-between text-[11px] font-mono">
                       <span className="truncate">{form.partner}</span>
-                      <span className="text-[#D4B872] flex items-center gap-1 shrink-0">
+                      <span className="text-[#0073E6] flex items-center gap-1 shrink-0">
                         <Star className="w-3 h-3 fill-current" /> {form.rating}
                       </span>
                     </div>
@@ -1399,7 +1399,7 @@ export function CourseEditorModal({
                     <div className="text-[11px] font-mono text-primary font-semibold">
                       {form.credentialType}
                     </div>
-                    <h3 className="font-serif text-base font-semibold text-foreground line-clamp-1">
+                    <h3 className="font-sans font-bold text-base font-semibold text-foreground line-clamp-1">
                       {form.title || "Course Program Title"}
                     </h3>
                     <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
@@ -1426,13 +1426,13 @@ export function CourseEditorModal({
                 <div className="p-3 rounded-2xl border border-hairline bg-secondary/30 text-[11px] text-muted-foreground space-y-1 font-mono">
                   <div className="flex items-center justify-between">
                     <span>Catalog Status:</span>
-                    <span className={form.is_published ? "text-emerald-500 font-bold" : "text-stone-400"}>
+                    <span className={form.is_published ? "text-primary font-bold" : "text-stone-400"}>
                       {form.is_published ? "Live in Catalog" : "Draft (Unlisted)"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span>Access Tier:</span>
-                    <span className={form.is_premium ? "text-[#D4B872] font-bold" : "text-foreground"}>
+                    <span className={form.is_premium ? "text-[#0073E6] font-bold" : "text-foreground"}>
                       {form.is_premium ? "Architect Pro Plan" : "Free Access"}
                     </span>
                   </div>

@@ -6,7 +6,7 @@ import { Braces, BookOpen, Zap, ArrowRight, Target } from "lucide-react"
 export function FeaturedDSACourse() {
   return (
     <section className="relative py-8 lg:py-12 bg-background">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <Link
           href="/programs/dsa"
           className="group relative flex flex-col sm:flex-row items-stretch overflow-hidden rounded-2xl border border-border/80 bg-card/70 backdrop-blur-xl transition-all duration-300 hover:border-primary/50 hover:shadow-sm"
@@ -35,7 +35,7 @@ export function FeaturedDSACourse() {
                   10 Comprehensive Lessons
                 </span>
               </div>
-              <h3 className="font-serif text-xl sm:text-2xl text-foreground font-normal tracking-tight group-hover:text-primary transition-colors duration-200">
+              <h3 className="font-sans font-bold text-xl sm:text-2xl text-foreground font-normal tracking-tight group-hover:text-primary transition-colors duration-200">
                 DSA for Beginners — Chapter 1: Thinking Like a Programmer
               </h3>
               <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed max-w-2xl">

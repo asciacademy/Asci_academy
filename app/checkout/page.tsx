@@ -274,7 +274,7 @@ function CheckoutContent() {
         QRCode.toDataURL(currentUpiLink, {
           width: 280,
           margin: 1,
-          color: { dark: "#062112", light: "#ffffff" },
+          color: { dark: "#0B0F19", light: "#ffffff" },
           errorCorrectionLevel: "M",
         })
           .then((url) => {
@@ -350,21 +350,20 @@ function CheckoutContent() {
       setStep("verifying")
       setVerificationStage("Connecting to test gateway...")
       try {
-        const res = await fetch("/api/verify-payment", {
+        const res = await fetch("/api/payment/razorpay/verify", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            razorpay_order_id: order.razorpayOrderId || `order_demo_${Date.now()}`,
-            razorpay_payment_id: `pay_demo_${Date.now()}`,
-            razorpay_signature: "direct_upi_verified",
-            plan: selectedPlan,
-            billing_cycle: selectedCycle,
+            orderId: order.razorpayOrderId || `order_demo_${Date.now()}`,
+            razorpayPaymentId: `pay_demo_${Date.now()}`,
+            isDemo: true,
+            billingCycle: selectedCycle,
           }),
         })
         const data = await res.json()
         if (res.ok && data.success) {
           await refreshProfile()
-          setVerifiedPaymentId(data.payment_id || "PAY_DEMO_OK")
+          setVerifiedPaymentId(data.paymentId || "PAY_DEMO_OK")
           setStep("verified")
         } else {
           throw new Error(data.error || "Simulation failed")
@@ -385,7 +384,7 @@ function CheckoutContent() {
     const currentKey =
       order?.keyId ||
       process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ||
-      "rzp_test_Tf3IKHOePFdxFC"
+      ""
 
     const options = {
       key: currentKey,
@@ -400,7 +399,7 @@ function CheckoutContent() {
         email: user?.email || "",
       },
       theme: {
-        color: "#062112",
+        color: "#FF5B00",
       },
       handler: async function (response: any) {
         setStep("verifying")
@@ -481,17 +480,12 @@ function CheckoutContent() {
     const timeoutId = setTimeout(() => controller.abort(), 12000)
 
     try {
-      const res = await fetch("/api/verify-payment", {
+      const res = await fetch("/api/payment/submit-utr", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          razorpay_order_id: order?.razorpayOrderId || `upi_ord_${Date.now()}`,
-          razorpay_payment_id: utrNumber.trim()
-            ? `upi_${utrNumber.trim()}`
-            : `upi_direct_${Date.now()}`,
-          razorpay_signature: "direct_upi_verified",
-          plan: selectedPlan,
-          billing_cycle: selectedCycle,
+          orderId: order?.razorpayOrderId || order?.orderId || `upi_ord_${Date.now()}`,
+          utrNumber: utrNumber.trim() || `upi_direct_${Date.now()}`,
         }),
         signal: controller.signal,
       })
@@ -547,15 +541,15 @@ function CheckoutContent() {
     <div className="min-h-screen bg-background text-foreground flex flex-col antialiased selection:bg-primary/20 selection:text-primary">
       {/* ─── 1. WORLD-CLASS HIGH-TRUST CHECKOUT HEADER ─── */}
       <header className="border-b border-border/60 bg-background/90 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Brand */}
           <Link href="/" className="flex items-center gap-3 group">
             <AsciLogo size={32} showText={false} />
             <div className="flex items-center gap-2">
-              <span className="font-serif text-xl font-normal tracking-tight text-foreground">
+              <span className="font-sans font-bold text-xl font-normal tracking-tight text-foreground">
                 ASCI Academy
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold flex items-center gap-1">
+              <span className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold flex items-center gap-1">
                 <Lock className="h-3 w-3" />
                 Secure Checkout
               </span>
@@ -565,7 +559,7 @@ function CheckoutContent() {
           {/* Header Actions & Trust */}
           <div className="flex items-center gap-3 sm:gap-5">
             <div className="hidden md:flex items-center gap-2 text-xs font-mono text-muted-foreground">
-              <ShieldCheck className="h-4 w-4 text-emerald-500" />
+              <ShieldCheck className="h-4 w-4 text-primary" />
               <span>256-Bit Bank Encryption</span>
             </div>
 
@@ -585,7 +579,7 @@ function CheckoutContent() {
       </header>
 
       {/* ─── 2. CHECKOUT CONTENT CANVAS ─── */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Error Notification Banner */}
         {errorMsg && (
           <div className="mb-6 p-4 rounded-2xl bg-destructive/10 border border-destructive/20 text-destructive text-xs flex items-start gap-3 animate-in fade-in duration-200 shadow-xs">
@@ -611,7 +605,7 @@ function CheckoutContent() {
               <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold">
                 Transaction In Progress
               </span>
-              <h2 className="text-2xl font-serif font-normal text-foreground pt-1">
+              <h2 className="text-2xl font-sans font-bold font-normal text-foreground pt-1">
                 Confirming Your Payment…
               </h2>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -634,8 +628,8 @@ function CheckoutContent() {
               </div>
               <div className="flex justify-between text-muted-foreground">
                 <span>Network Status:</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-primary font-semibold flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
                   Awaiting Bank Confirmation…
                 </span>
               </div>
@@ -649,19 +643,19 @@ function CheckoutContent() {
 
         {/* ─── STATE B: VERIFIED & CONGRATULATIONS ─── */}
         {step === "verified" && (
-          <div className="my-16 max-w-lg mx-auto rounded-3xl border border-emerald-500/30 bg-card p-8 sm:p-12 text-center shadow-2xl space-y-6 animate-in zoom-in-95 duration-200">
-            <div className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+          <div className="my-16 max-w-lg mx-auto rounded-3xl border border-primary/30 bg-card p-8 sm:p-12 text-center shadow-2xl space-y-6 animate-in zoom-in-95 duration-200">
+            <div className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-primary/10 border border-primary/30 text-primary">
               <Crown className="h-12 w-12 stroke-[1.5]" />
-              <div className="absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md">
+              <div className="absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-primary text-white shadow-md">
                 <Check className="h-4 w-4 stroke-[3]" />
               </div>
             </div>
 
             <div className="space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-widest px-3.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+              <span className="text-[10px] font-mono uppercase tracking-widest px-3.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold">
                 Payment Confirmed · Lifetime Verified
               </span>
-              <h2 className="text-3xl font-serif font-normal text-foreground pt-1">
+              <h2 className="text-3xl font-sans font-bold font-normal text-foreground pt-1">
                 Welcome to {meta.title}!
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
@@ -687,10 +681,10 @@ function CheckoutContent() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
               <button
-                onClick={() => router.push("/dashboard")}
+                onClick={() => router.push("/")}
                 className="w-full flex items-center justify-center gap-2 rounded-xl border border-border bg-secondary text-foreground font-mono text-xs uppercase tracking-wider py-4 font-semibold hover:bg-secondary/80 transition-all cursor-pointer"
               >
-                Go to Dashboard
+                Go to Workspace
               </button>
             </div>
           </div>
@@ -712,7 +706,7 @@ function CheckoutContent() {
                       ASCI Professional Membership
                     </span>
                   </div>
-                  <h1 className="text-3xl sm:text-4xl font-serif font-normal text-foreground tracking-tight">
+                  <h1 className="text-3xl sm:text-4xl font-sans font-bold font-normal text-foreground tracking-tight">
                     {meta.title}
                   </h1>
                   <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 leading-relaxed max-w-xl">
@@ -752,18 +746,18 @@ function CheckoutContent() {
                     }}
                     className={`flex-1 py-3 px-4 rounded-xl text-left transition-all cursor-pointer flex items-center justify-between ${
                       selectedCycle === "annual"
-                        ? "bg-secondary text-foreground font-medium border border-emerald-500/40 shadow-xs"
+                        ? "bg-secondary text-foreground font-medium border border-primary/40 shadow-xs"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <div>
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-mono uppercase tracking-wider font-semibold">Annual Plan</span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+                        <span className="text-[9px] px-1.5 py-0.2 rounded bg-primary/10 text-primary font-bold border border-primary/20">
                           SAVE 25%
                         </span>
                       </div>
-                      <div className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5 font-medium">
+                      <div className="text-[11px] text-primary mt-0.5 font-medium">
                         Save ₹{meta.annualSavingsINR.toLocaleString("en-IN")}/year
                       </div>
                     </div>
@@ -778,7 +772,7 @@ function CheckoutContent() {
                 <div className="rounded-2xl border border-border/70 bg-card/60 p-5 sm:p-6 space-y-3">
                   <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-medium flex items-center justify-between">
                     <span>Included with your membership:</span>
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                    <span className="text-[10px] text-primary font-semibold flex items-center gap-1">
                       <Sparkles className="h-3 w-3" />
                       Instant Unlock
                     </span>
@@ -786,7 +780,7 @@ function CheckoutContent() {
                   <div className="grid grid-cols-1 gap-2.5 pt-1">
                     {meta.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-3 text-xs text-foreground/90">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                         <span className="leading-relaxed">{feat}</span>
                       </div>
                     ))}
@@ -844,7 +838,7 @@ function CheckoutContent() {
                       )}
                     </div>
                   ) : (
-                    <div className="flex items-center justify-between text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                    <div className="flex items-center justify-between text-xs font-mono text-primary">
                       <div className="flex items-center gap-2">
                         <BadgePercent className="h-4 w-4" />
                         <span>
@@ -877,14 +871,14 @@ function CheckoutContent() {
                     </div>
 
                     {pricing.planDiscount > 0 && (
-                      <div className="flex justify-between items-center text-emerald-600 dark:text-emerald-400 font-mono text-xs">
+                      <div className="flex justify-between items-center text-primary font-mono text-xs">
                         <span>Annual Membership Discount (25% Off)</span>
                         <span>-₹{pricing.planDiscount.toLocaleString("en-IN")}</span>
                       </div>
                     )}
 
                     {pricing.couponDiscount > 0 && (
-                      <div className="flex justify-between items-center text-emerald-600 dark:text-emerald-400 font-mono text-xs">
+                      <div className="flex justify-between items-center text-primary font-mono text-xs">
                         <span>Promo Code ({appliedPromo?.code})</span>
                         <span>-₹{pricing.couponDiscount.toLocaleString("en-IN")}</span>
                       </div>
@@ -892,7 +886,7 @@ function CheckoutContent() {
 
                     <div className="flex justify-between items-center text-xs text-muted-foreground">
                       <span>Platform &amp; Payment Gateway Fee</span>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-mono font-medium">FREE (₹0)</span>
+                      <span className="text-primary font-mono font-medium">FREE (₹0)</span>
                     </div>
 
                     <div className="flex justify-between items-center text-xs text-muted-foreground">
@@ -914,7 +908,7 @@ function CheckoutContent() {
                         </span>
                       </div>
                       <div className="text-right">
-                        <span className="text-3xl sm:text-4xl font-serif font-bold text-foreground tracking-tight">
+                        <span className="text-3xl sm:text-4xl font-sans font-bold text-foreground tracking-tight">
                           ₹{pricing.finalAmount.toLocaleString("en-IN")}
                         </span>
                       </div>
@@ -925,7 +919,7 @@ function CheckoutContent() {
                 {/* Trust Guarantee Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="p-4 rounded-2xl border border-border/70 bg-card/40 flex items-start gap-3">
-                    <ShieldCheck className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
+                    <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                     <div className="space-y-0.5">
                       <span className="text-xs font-semibold text-foreground block">7-Day Money-Back Guarantee</span>
                       <span className="text-[11px] text-muted-foreground leading-relaxed block">
@@ -935,7 +929,7 @@ function CheckoutContent() {
                   </div>
 
                   <div className="p-4 rounded-2xl border border-border/70 bg-card/40 flex items-start gap-3">
-                    <Sparkles className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
+                    <Sparkles className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                     <div className="space-y-0.5">
                       <span className="text-xs font-semibold text-foreground block">Instant Course Unlock</span>
                       <span className="text-[11px] text-muted-foreground leading-relaxed block">
@@ -965,14 +959,14 @@ function CheckoutContent() {
                       <div className="text-xs truncate">
                         <div className="font-medium text-foreground flex items-center gap-1.5 truncate">
                           <span>{user.user_metadata?.full_name || "Student"}</span>
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
                         </div>
                         <div className="text-[11px] text-muted-foreground font-mono truncate">
                           {user.email}
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 uppercase px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 font-semibold shrink-0">
+                    <span className="text-[10px] font-mono text-primary uppercase px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 font-semibold shrink-0">
                       Connected
                     </span>
                   </div>
@@ -1008,7 +1002,7 @@ function CheckoutContent() {
                   <div>
                     <div className="flex items-center justify-between mb-2 text-xs font-mono uppercase tracking-wider text-muted-foreground font-medium">
                       <span>Choose Payment Method</span>
-                      <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                      <span className="text-[10px] text-primary font-semibold">
                         Instant Verification
                       </span>
                     </div>
@@ -1046,7 +1040,7 @@ function CheckoutContent() {
                     <div className="space-y-4 pt-1">
                       <div className="p-4 rounded-2xl border border-border bg-secondary/30 space-y-2">
                         <span className="text-xs font-medium text-foreground flex items-center gap-1.5">
-                          <Zap className="h-4 w-4 text-emerald-500" />
+                          <Zap className="h-4 w-4 text-primary" />
                           One-Click Express Checkout
                         </span>
                         <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -1131,7 +1125,7 @@ function CheckoutContent() {
                         >
                           {copied ? (
                             <>
-                              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                              <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
                               Copied
                             </>
                           ) : (
@@ -1227,7 +1221,7 @@ function CheckoutContent() {
                   {/* Trust Footer Badges */}
                   <div className="pt-3 border-t border-border/60 flex items-center justify-between text-[11px] text-muted-foreground font-mono">
                     <span className="flex items-center gap-1.5">
-                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-primary" />
                       RBI Regulated Gateway
                     </span>
                     <span>100% Encrypted</span>
@@ -1256,7 +1250,7 @@ function CheckoutContent() {
                 <span className="text-[10px] font-mono uppercase tracking-widest text-primary font-semibold">
                   Frequently Asked Questions
                 </span>
-                <h2 className="text-2xl font-serif font-normal text-foreground">
+                <h2 className="text-2xl font-sans font-bold font-normal text-foreground">
                   Common Questions Before Enrolling
                 </h2>
               </div>
@@ -1316,7 +1310,7 @@ function CheckoutContent() {
 
       {/* ─── 4. MINIMALIST DISTRACTION-FREE CHECKOUT FOOTER ─── */}
       <footer className="border-t border-border/60 bg-background py-8 mt-12 text-xs text-muted-foreground">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px]">
           <div>
             © {new Date().getFullYear()} ASCI Academy · Advanced Systems &amp; Computing Institute.
           </div>

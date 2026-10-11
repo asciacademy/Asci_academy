@@ -108,7 +108,8 @@ export function Testimonials() {
     const supabase = createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) {
-      router.push("/login")
+      const currentPath = typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` : "/"
+      router.push(`/login?next=${encodeURIComponent(currentPath)}`)
       return
     }
     setIsModalOpen(true)
@@ -140,7 +141,7 @@ export function Testimonials() {
               <Award className="h-3.5 w-3.5" />
               <span>Student Stories</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground">
               Loved by Thousands of Learners
             </h2>
             <p className="mt-3 max-w-xl text-sm sm:text-base text-body leading-relaxed">
@@ -176,14 +177,6 @@ export function Testimonials() {
             </div>
           </div>
 
-          {/* Dedicated Axel Stage: Reserved layout space so nothing overlays */}
-          <div className="hidden lg:flex relative shrink-0 w-64 h-56 items-center justify-center self-center lg:self-auto">
-            <div
-              id="testimonials-robot-anchor"
-              className="w-full h-full relative flex items-center justify-center pointer-events-none select-none"
-              aria-hidden="true"
-            />
-          </div>
         </div>
 
         {/* Cards Grid */}
@@ -248,7 +241,7 @@ export function Testimonials() {
               <X className="h-4 w-4" />
             </button>
             <div className="mb-5">
-              <h3 className="font-serif text-xl font-normal text-foreground">Submit an Alumni Review</h3>
+              <h3 className="font-sans font-bold text-xl font-normal text-foreground">Submit an Alumni Review</h3>
               <p className="text-xs text-muted-foreground mt-1">Share your experience with the engineering cohort.</p>
             </div>
             <form onSubmit={handleSubmitReview} className="space-y-4">

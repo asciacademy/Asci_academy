@@ -14,10 +14,9 @@ import { useAuth } from "@/context/auth-context"
 import { useAdmin } from "@/context/admin-context"
 import { CURRICULUM_COURSES } from "@/lib/curriculum-data"
 import { getCourseraDataForCourse, CourseraExtraData, COURSERA_PARTNERS } from "@/lib/coursera-metadata"
-import { EnrollModal } from "@/components/enroll-modal"
+import { EnrollModal, useSavedEnrollment } from "@/components/enroll-modal"
 import { WishlistButton } from "@/components/courses/wishlist-button"
 import { useWishlist, useEnrollments } from "@/lib/user-learning-store"
-import { enrollInCourse } from "@/app/actions/courses"
 import { EmptyBook3DIcon } from "@/components/icons"
 import { CareerRoleShelf } from "@/components/courses/career-role-shelf"
 import { CAREER_ROLE_TRACKS, CareerRoleTrack } from "@/lib/career-roles-data"
@@ -451,7 +450,7 @@ export function Courses({ hideHeader = false, className = "" }: CoursesProps = {
                 <GraduationCap className="h-3.5 w-3.5" />
                 <span className="tracking-widest uppercase font-mono text-[11px]">Curriculum Catalog</span>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-foreground leading-[1.12]">
+              <h2 className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-foreground leading-[1.12]">
                 Explore Courses &amp; Specializations
               </h2>
               <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -479,7 +478,7 @@ export function Courses({ hideHeader = false, className = "" }: CoursesProps = {
           <div className="flex items-center justify-between pt-2 pb-2 border-b border-border/40 mb-6">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-primary">Academic Catalog</span>
-              <h2 className="font-serif text-2xl font-normal text-foreground mt-1">Specializations &amp; Certificates</h2>
+              <h2 className="font-sans font-bold text-2xl font-normal text-foreground mt-1">Specializations &amp; Certificates</h2>
             </div>
             <div className="hidden lg:flex relative shrink-0 w-56 h-48 items-center justify-center">
               <div
@@ -503,17 +502,17 @@ export function Courses({ hideHeader = false, className = "" }: CoursesProps = {
             ADMIN CONTROLS RIBBON (Visible to Administrators)
         ══════════════════════════════════════════════════════════ */}
         {isAdmin && (
-          <div className="mb-8 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-emerald-900/20 to-teal-950/40 backdrop-blur-md p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="mb-8 rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 shadow-inner">
+              <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 shadow-inner">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                     Admin Mode Active
                   </span>
-                  <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
+                  <span className="inline-flex items-center rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-mono text-primary">
                     Full Catalog Control
                   </span>
                 </div>
@@ -661,7 +660,7 @@ export function Courses({ hideHeader = false, className = "" }: CoursesProps = {
                         : "border border-hairline bg-card/60 hover:bg-card text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    {cat === "Enrolled" && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />}
+                    {cat === "Enrolled" && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
                     {cat === "Wishlist" && <Bookmark className="h-3 w-3 text-amber-500" />}
                     <span>{cat === "All" ? "All Programs" : cat}</span>
                     <span className={`text-[10px] font-mono ${isActive ? "opacity-75" : "text-muted-foreground/70"}`}>
@@ -757,8 +756,8 @@ export function Courses({ hideHeader = false, className = "" }: CoursesProps = {
           <div className="flex items-center justify-between pt-1 text-xs text-muted-foreground font-mono text-[11px]">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
               <span>
                 {viewMode === "pathways" ? (
@@ -1018,7 +1017,7 @@ export function Courses({ hideHeader = false, className = "" }: CoursesProps = {
                 <Sparkles className="h-3 w-3 text-amber-500" />
                 <span>All-Access Membership</span>
               </div>
-              <h3 className="font-serif text-xl sm:text-2xl font-medium text-foreground tracking-tight">
+              <h3 className="font-sans font-bold text-xl sm:text-2xl font-medium text-foreground tracking-tight">
                 Unlock All 100+ Courses &amp; Sandboxes
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -1074,7 +1073,7 @@ export function Courses({ hideHeader = false, className = "" }: CoursesProps = {
               <Trash2 className="w-6 h-6" />
             </div>
             <div className="space-y-1">
-              <h3 className="font-serif text-lg font-semibold text-foreground">
+              <h3 className="font-sans font-bold text-lg font-semibold text-foreground">
                 Delete Academic Program?
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -1147,6 +1146,7 @@ function CourseGridCard({
   onDeleteCourse?: (course: CourseType) => void
 }) {
   const { isEnrolled, getEnrollment, enroll } = useEnrollments()
+  const { enrolling, enrollmentError, saveEnrollment } = useSavedEnrollment()
   const isPremiumLocked = course.is_premium && userTier !== "architect"
   const courseSlug = course.slug || course.id
   const href = getCourseHref(courseSlug, isPremiumLocked)
@@ -1155,24 +1155,25 @@ function CourseGridCard({
   const enrolledData = getEnrollment(courseSlug)
   const lessonHref = `/courses/${courseSlug}/learn`
 
-  const handleEnrollClick = (e: React.MouseEvent) => {
+  const handleEnrollClick = async (e: React.MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
-    enroll({
-      id: course.id,
-      slug: courseSlug,
-      title: course.title,
-      category: course.category,
-      difficulty: course.level,
-      modules: course.modules || 4,
-      duration: course.weeks || "6 Weeks",
-      thumbnail: data.thumbnail,
-      progressPercent: 0,
-      lessonsCompleted: 0,
-      totalLessons: (course.modules || 4) * 3,
+    await saveEnrollment(courseSlug, () => {
+      enroll({
+        id: course.id,
+        slug: courseSlug,
+        title: course.title,
+        category: course.category,
+        difficulty: course.level,
+        modules: course.modules || 4,
+        duration: course.weeks || "6 Weeks",
+        thumbnail: data.thumbnail,
+        progressPercent: 0,
+        lessonsCompleted: 0,
+        totalLessons: (course.modules || 4) * 3,
+      })
+      onQuickEnroll()
     })
-    enrollInCourse(courseSlug).catch(() => {})
-    onQuickEnroll()
   }
 
   return (
@@ -1257,7 +1258,7 @@ function CourseGridCard({
             onClick={() => onSelect?.()}
             className="block group-hover:text-primary transition-colors"
           >
-            <h3 className="font-serif text-base sm:text-[17px] font-medium tracking-tight text-foreground line-clamp-2 leading-snug">
+            <h3 className="font-sans font-bold text-base sm:text-[17px] font-medium tracking-tight text-foreground line-clamp-2 leading-snug">
               {course.title}
             </h3>
           </Link>
@@ -1321,6 +1322,7 @@ function CourseGridCard({
       </div>
 
       {/* Card Action Footer */}
+      {enrollmentError && <p role="alert" className="px-4 py-2 text-xs text-destructive">{enrollmentError}</p>}
       <div className="px-4 py-2 sm:px-5 flex items-center justify-between border-t border-hairline mt-auto bg-card">
         {isSelected ? (
           <div className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-xs">
@@ -1378,10 +1380,12 @@ function CourseGridCard({
           <div className="w-full flex items-center gap-2">
             <button
               onClick={handleEnrollClick}
+              disabled={enrolling}
+              aria-busy={enrolling}
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground transition-all text-xs font-semibold cursor-pointer shadow-xs active:scale-[0.98]"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Enroll</span>
+              <span>{enrolling ? "Saving..." : enrollmentError ? "Retry enrollment" : "Enroll"}</span>
             </button>
             <Link
               href={href}
@@ -1449,6 +1453,7 @@ function CourseListCard({
   onDeleteCourse?: (course: CourseType) => void
 }) {
   const { isEnrolled, getEnrollment, enroll } = useEnrollments()
+  const { enrolling, enrollmentError, saveEnrollment } = useSavedEnrollment()
   const isPremiumLocked = course.is_premium && userTier !== "architect"
   const courseSlug = course.slug || course.id
   const href = getCourseHref(courseSlug, isPremiumLocked)
@@ -1457,24 +1462,25 @@ function CourseListCard({
   const enrolledData = getEnrollment(courseSlug)
   const lessonHref = `/courses/${courseSlug}/learn`
 
-  const handleEnrollClick = (e: React.MouseEvent) => {
+  const handleEnrollClick = async (e: React.MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
-    enroll({
-      id: course.id,
-      slug: courseSlug,
-      title: course.title,
-      category: course.category,
-      difficulty: course.level,
-      modules: course.modules || 4,
-      duration: course.weeks || "6 Weeks",
-      thumbnail: data.thumbnail,
-      progressPercent: 0,
-      lessonsCompleted: 0,
-      totalLessons: (course.modules || 4) * 3,
+    await saveEnrollment(courseSlug, () => {
+      enroll({
+        id: course.id,
+        slug: courseSlug,
+        title: course.title,
+        category: course.category,
+        difficulty: course.level,
+        modules: course.modules || 4,
+        duration: course.weeks || "6 Weeks",
+        thumbnail: data.thumbnail,
+        progressPercent: 0,
+        lessonsCompleted: 0,
+        totalLessons: (course.modules || 4) * 3,
+      })
+      onQuickEnroll()
     })
-    enrollInCourse(courseSlug).catch(() => {})
-    onQuickEnroll()
   }
 
   return (
@@ -1544,6 +1550,7 @@ function CourseListCard({
 
       {/* Right Course Details */}
       <div className="flex flex-1 flex-col justify-between p-3.5 sm:px-5 sm:py-3.5">
+        {enrollmentError && <p role="alert" className="py-2 text-xs text-destructive">{enrollmentError}</p>}
         <div className="space-y-2">
           {/* Partner Attribution */}
           <p className="text-[11px] font-mono text-muted-foreground truncate">
@@ -1556,7 +1563,7 @@ function CourseListCard({
             onClick={() => onSelect?.()}
             className="block group-hover:text-primary transition-colors"
           >
-            <h3 className="font-serif text-lg sm:text-xl font-medium text-foreground leading-snug">
+            <h3 className="font-sans font-bold text-lg sm:text-xl font-medium text-foreground leading-snug">
               {course.title}
             </h3>
           </Link>
@@ -1598,7 +1605,7 @@ function CourseListCard({
         {/* Footer Actions */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-3">
           <div className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
             <span>Verified Certificate Included</span>
           </div>
 
@@ -1631,10 +1638,12 @@ function CourseListCard({
               <>
                 <button
                   onClick={handleEnrollClick}
+                  disabled={enrolling}
+                  aria-busy={enrolling}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-primary hover:bg-primary-active px-3.5 py-1.5 text-xs font-semibold text-primary-foreground shadow-xs transition-all cursor-pointer active:scale-[0.98]"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  <span>Enroll</span>
+                  <span>{enrolling ? "Saving..." : enrollmentError ? "Retry enrollment" : "Enroll"}</span>
                 </button>
                 <Link
                   href={href}

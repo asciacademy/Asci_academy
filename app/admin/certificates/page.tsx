@@ -120,7 +120,7 @@ export default function AdminCertificatesPage() {
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-primary/10 text-primary border border-primary/20 mb-2 font-bold">
             Credential Authority
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          <h1 className="font-sans font-bold text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Verifiable Certificate Ledger
           </h1>
           <p className="text-xs text-muted-foreground mt-1">
@@ -229,7 +229,7 @@ export default function AdminCertificatesPage() {
                       <span
                         className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase tracking-wider font-semibold ${
                           cert.status === "Verified"
-                            ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-bold"
+                            ? "bg-primary/10 text-primary border-primary/30 font-bold"
                             : cert.status === "Revoked"
                             ? "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30"
                             : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30"
@@ -254,7 +254,7 @@ export default function AdminCertificatesPage() {
                           className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold cursor-pointer border transition-colors ${
                             cert.status === "Verified"
                               ? "text-rose-600 dark:text-rose-400 border-rose-500/30 hover:bg-rose-500/10"
-                              : "text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10"
+                              : "text-primary border-primary/30 hover:bg-primary/10"
                           }`}
                         >
                           {cert.status === "Verified" ? "Revoke" : "Re-activate"}

@@ -59,9 +59,17 @@ export const CURRICULUM_COURSES: CurriculumCourse[] = [
   ...CYBERSECURITY_COURSES,
 ]
 
+const COURSE_SLUG_ALIASES: Record<string, string> = {
+  golang: "golang-microservices",
+  go: "golang-microservices",
+  rust: "rust-systems-programming",
+  csharp: "c-sharp",
+}
+
 export function getCurriculumCourseBySlug(slug: string): CurriculumCourse | undefined {
   if (!slug) return undefined
-  const s = slug.toLowerCase().replace(/_/g, "-")
+  const raw = slug.toLowerCase().replace(/_/g, "-")
+  const s = COURSE_SLUG_ALIASES[raw] || raw
   return CURRICULUM_COURSES.find(c => {
     const cSlug = c.slug?.toLowerCase().replace(/_/g, "-")
     const cId = c.id?.toLowerCase().replace(/_/g, "-")

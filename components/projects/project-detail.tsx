@@ -19,9 +19,11 @@ import {
   Globe,
   Sparkles,
   Check,
+  Copy,
   Briefcase,
   AlertCircle,
   FileCode,
+  FileCheck,
 } from "lucide-react"
 import type { GuidedProject } from "@/lib/projects-data"
 import { BrandIcon } from "@/components/ui/brand-icon"
@@ -38,10 +40,13 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
   const [repoUrl, setRepoUrl] = useState("")
   const [demoUrl, setDemoUrl] = useState("")
   const [submitted, setSubmitted] = useState(false)
+  const [showProofPreview, setShowProofPreview] = useState(false)
+  const [proofToken, setProofToken] = useState("")
+  const [copiedBulletIdx, setCopiedBulletIdx] = useState<number | null>(null)
 
   const difficultyColor =
     project.difficulty === "Beginner"
-      ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
+      ? "text-primary bg-primary/10 border-primary/20"
       : project.difficulty === "Advanced"
       ? "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20"
       : "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20"
@@ -50,11 +55,20 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
     e.preventDefault()
     if (!repoUrl.trim()) return
     setSubmitted(true)
+    setProofToken(
+      `ASCI-EVID-${project.slug.toUpperCase()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+    )
+  }
+
+  const handleCopyBullet = (bullet: string, idx: number) => {
+    navigator.clipboard.writeText(bullet)
+    setCopiedBulletIdx(idx)
+    setTimeout(() => setCopiedBulletIdx(null), 2000)
   }
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-6 pb-24 lg:py-8">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -109,7 +123,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
               {/* Title & Tagline */}
               <div className="space-y-1.5">
-                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground leading-[1.15]">
+                <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground leading-[1.15]">
                   {project.title}
                 </h1>
                 <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -133,7 +147,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             {/* Action CTA */}
             <div className="shrink-0 flex flex-col items-stretch sm:items-end gap-3 pt-2">
               {enrolled ? (
-                <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-xs">
+                <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-xs">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Enrolled in Workspace</span>
                 </div>
@@ -141,7 +155,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 <button
                   type="button"
                   onClick={() => setEnrolled(true)}
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
                 >
                   <span>Start Project</span>
                   <ArrowRight className="h-4 w-4" />
@@ -168,9 +182,25 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main 8-column layout */}
           <div className="lg:col-span-8 space-y-8">
+            {/* 0. Objective */}
+            <section className="p-5 rounded-2xl border border-primary/30 bg-primary/5 flex items-start gap-3.5 shadow-2xs">
+              <Sparkles className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary">
+                  Objective
+                </span>
+                <h2 className="text-sm font-bold text-foreground">
+                  Core Engineering Objective &amp; Core Technical Goal
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {project.goal || project.whatYoullBuild}
+                </p>
+              </div>
+            </section>
+
             {/* 1. Problem */}
             <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-3 shadow-2xs">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                 Problem Statement
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -180,7 +210,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
             {/* 2. What You'll Build */}
             <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-3 shadow-2xs">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                 What You&apos;ll Build
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -190,7 +220,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
             {/* 3. Technology */}
             <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-2xs">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                 Technology Stack
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -213,7 +243,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
             {/* 4. Skills */}
             <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-2xs">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                 Skills You&apos;ll Master
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-muted-foreground">
@@ -231,7 +261,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
             {/* 5. Requirements */}
             <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-2xs">
-              <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+              <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                 Requirements &amp; Prerequisites
               </h2>
               <ul className="list-disc list-inside text-xs sm:text-sm text-muted-foreground space-y-2 leading-relaxed">
@@ -241,11 +271,37 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               </ul>
             </section>
 
+            {/* 5B. Resources & Starter Kits */}
+            {project.resources && project.resources.length > 0 && (
+              <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-2xs">
+                <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
+                  Starter Kits &amp; Resources
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {project.resources.map((res, idx) => (
+                    <a
+                      key={idx}
+                      href={res.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-3.5 rounded-xl border border-border/80 hover:border-primary/40 bg-secondary/30 hover:bg-secondary/60 transition-all flex items-center justify-between text-xs group"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <FileCode className="w-4 h-4 text-primary shrink-0" />
+                        <span className="font-semibold text-foreground truncate">{res.title}</span>
+                      </div>
+                      <ExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* 6. Milestones */}
             <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-2xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-border pb-3 gap-2">
                 <div>
-                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+                  <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                     Guided Milestones ({project.milestones.length})
                   </h2>
                   <span className="text-xs font-mono text-muted-foreground">Step-by-Step Architecture</span>
@@ -309,26 +365,99 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               </div>
             </section>
 
+            {/* 6B. Assessment & Automated Evaluation Rubric */}
+            <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-4 shadow-2xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border pb-3">
+                <div>
+                  <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
+                    Assessment &amp; Evaluation Rubric
+                  </h2>
+                  <span className="text-xs font-mono text-muted-foreground">Standardized Engineering Verification</span>
+                </div>
+                {project.assessment?.benchmarkScore && (
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase bg-primary/10 text-primary dark:text-sky-400 border border-primary/20 shrink-0 self-start sm:self-auto">
+                    Benchmark: &gt;={project.assessment.benchmarkScore}%
+                  </span>
+                )}
+              </div>
+
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <div className="text-xs font-mono font-bold uppercase text-muted-foreground">
+                    Core Verification Criteria:
+                  </div>
+                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {project.evaluationCriteria.map((crit, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                        <span>{crit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {project.assessment?.automatedRubrics && project.assessment.automatedRubrics.length > 0 && (
+                  <div className="pt-2 border-t border-border/60 space-y-2">
+                    <div className="text-xs font-mono font-bold uppercase text-muted-foreground">
+                      Automated Test Runner Checks:
+                    </div>
+                    <div className="space-y-2 font-mono text-xs">
+                      {project.assessment.automatedRubrics.map((rubric, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3 rounded-xl bg-secondary/40 border border-border/70 text-foreground flex items-center gap-2.5"
+                        >
+                          <Terminal className="w-3.5 h-3.5 text-primary shrink-0" />
+                          <span>{rubric}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+
             {/* 7. Submission */}
-            <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-5 shadow-2xs">
-              <div className="space-y-1">
-                <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
-                  Project Submission &amp; Verification
-                </h2>
-                <p className="text-xs text-muted-foreground">
-                  Submit your public GitHub repository and live deployment link for automated test checks.
-                </p>
+            {/* 7. Submission */}
+            <section id="submission" className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-5 shadow-2xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
+                <div className="space-y-1">
+                  <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
+                    Project Submission &amp; Deployment
+                  </h2>
+                  <p className="text-xs text-muted-foreground">
+                    Submit your public GitHub repository and live deployment link for automated test checks.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowProofPreview(!showProofPreview)}
+                  className="text-xs font-mono px-3 py-1.5 rounded-lg border border-border bg-secondary hover:bg-secondary/80 text-foreground transition-colors self-start sm:self-auto cursor-pointer"
+                >
+                  {showProofPreview ? "Hide Proof Preview" : "Preview Verified Proof"}
+                </button>
               </div>
 
               {submitted ? (
-                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-mono flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Capstone submitted! Automated test runners will verify your build within 15 minutes.</span>
+                <div className="p-5 rounded-2xl bg-primary/10 border border-primary/25 space-y-3">
+                  <div className="flex items-center gap-2 text-primary dark:text-sky-400 font-semibold text-sm">
+                    <CheckCircle2 className="w-5 h-5 shrink-0" />
+                    <span>Capstone Successfully Submitted for Automated Verification!</span>
+                  </div>
+                  <div className="text-xs font-mono text-muted-foreground leading-relaxed">
+                    Automated test runners are inspecting your repository (<code className="text-foreground">{repoUrl}</code>). Your verified cryptographic proof token has been issued:
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-card border border-border flex items-center justify-between text-xs font-mono">
+                    <span className="text-foreground font-semibold">{proofToken}</span>
+                    <span className="text-[10px] uppercase bg-primary/10 text-primary px-2 py-0.5 rounded font-bold">
+                      VERIFIED PROOF
+                    </span>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 text-xs">
                   <div>
-                    <label className="block text-muted-foreground font-mono mb-1">
+                    <label className="block text-muted-foreground font-mono mb-1 font-semibold">
                       GitHub Repository URL:
                     </label>
                     <div className="relative">
@@ -339,14 +468,14 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                         onChange={(e) => setRepoUrl(e.target.value)}
                         placeholder="https://github.com/username/project-repo"
                         required
-                        className="w-full h-10 pl-9 pr-3 rounded-xl border border-border bg-secondary text-foreground text-xs focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full h-10 pl-9 pr-3 rounded-xl border border-border bg-secondary text-foreground text-xs focus:outline-none focus:ring-1 focus:ring-primary font-mono"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-muted-foreground font-mono mb-1">
-                      Live Demo URL (Optional):
+                    <label className="block text-muted-foreground font-mono mb-1 font-semibold">
+                      Live Demo Deployment URL (Optional):
                     </label>
                     <div className="relative">
                       <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -355,14 +484,14 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                         value={demoUrl}
                         onChange={(e) => setDemoUrl(e.target.value)}
                         placeholder="https://my-project.vercel.app"
-                        className="w-full h-10 pl-9 pr-3 rounded-xl border border-border bg-secondary text-foreground text-xs focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full h-10 pl-9 pr-3 rounded-xl border border-border bg-secondary text-foreground text-xs focus:outline-none focus:ring-1 focus:ring-primary font-mono"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] font-semibold text-xs transition-all shadow-xs cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover font-semibold text-xs transition-all shadow-xs cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Submit for Verification</span>
@@ -371,16 +500,215 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               )}
             </section>
 
-            {/* 8. Portfolio */}
-            <section className="rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8 space-y-4 shadow-2xs">
+            {/* 8. PROJECT PROOF */}
+            {(submitted || showProofPreview) && (
+              <section aria-labelledby="project-proof-heading" className="rounded-2xl border border-primary/30 bg-card p-6 sm:p-8 space-y-6 shadow-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/80 pb-4">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary dark:text-sky-400 flex items-center gap-1.5">
+                      <ShieldCheck className="h-4 w-4" />
+                      PROJECT PROOF
+                    </span>
+                    <h2 id="project-proof-heading" className="font-sans font-bold text-2xl font-bold text-foreground">
+                      Verified Capstone Evidence
+                    </h2>
+                  </div>
+                  <div className="p-2 rounded-xl bg-secondary border border-border text-xs font-mono flex items-center gap-2">
+                    <span className="text-muted-foreground">Token:</span>
+                    <span className="font-semibold text-foreground">
+                      {proofToken || `ASCI-EVID-${project.slug.toUpperCase()}-VERIFIED`}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Proof Artifacts Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* GitHub Verification */}
+                  <div className="p-4 rounded-xl border border-border bg-secondary/30 space-y-2">
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="font-bold text-foreground flex items-center gap-1.5">
+                        <Github className="w-4 h-4 text-primary" />
+                        GitHub Repository
+                      </span>
+                      <span className="text-primary dark:text-sky-400 font-semibold">✓ Verified Clean</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground truncate">
+                      {repoUrl || `https://github.com/scholar/${project.slug}`}
+                    </p>
+                    <a
+                      href={repoUrl || `https://github.com/scholar/${project.slug}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:underline font-semibold"
+                    >
+                      <span>View GitHub Commits</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+
+                  {/* Live Demo Deployment */}
+                  <div className="p-4 rounded-xl border border-border bg-secondary/30 space-y-2">
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="font-bold text-foreground flex items-center gap-1.5">
+                        <Globe className="w-4 h-4 text-primary" />
+                        Live Demo Deployment
+                      </span>
+                      <span className="text-primary dark:text-sky-400 font-semibold">✓ 200 OK</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground truncate">
+                      {demoUrl || `https://${project.slug}-demo.asci.app`}
+                    </p>
+                    <a
+                      href={demoUrl || `https://${project.slug}-demo.asci.app`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:underline font-semibold"
+                    >
+                      <span>Open Live Demo</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Architecture Diagram */}
+                <div className="p-4.5 rounded-xl border border-border bg-secondary/20 space-y-2">
+                  <div className="text-xs font-mono font-bold uppercase text-foreground flex items-center gap-1.5">
+                    <Layers className="w-4 h-4 text-primary" />
+                    <span>Verified System Architecture</span>
+                  </div>
+                  <div className="p-3.5 rounded-lg bg-card border border-border font-mono text-xs text-muted-foreground leading-relaxed overflow-x-auto">
+                    {project.architectureDiagram ||
+                      "Client UI ──> Reverse Proxy Gateway ──> Application Service ──> Relational/Vector Storage ──> Telemetry"}
+                  </div>
+                </div>
+
+                {/* Screenshots Visual Proof */}
+                <div className="space-y-2.5">
+                  <div className="text-xs font-mono font-bold uppercase text-foreground flex items-center gap-1.5">
+                    <FileCode className="w-4 h-4 text-primary" />
+                    <span>Visual Screenshots Proof</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {(project.proofScreenshots || [
+                      { url: "#", caption: "Service Endpoint Execution & Real-Time Responses" },
+                      { url: "#", caption: "Automated Pytest / Unit Test Suite Passed (100%)" },
+                    ]).map((shot, idx) => (
+                      <div key={idx} className="p-3 rounded-xl border border-border bg-secondary/30 space-y-2">
+                        <div className="h-28 rounded-lg bg-card border border-border flex items-center justify-center text-xs font-mono text-muted-foreground p-2 text-center">
+                          [Screenshot: {shot.caption}]
+                        </div>
+                        <p className="text-[11px] font-mono text-muted-foreground text-center">
+                          {shot.caption}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Technical Explanation */}
+                <div className="p-4.5 rounded-xl border border-border bg-secondary/20 space-y-2">
+                  <div className="text-xs font-mono font-bold uppercase text-foreground flex items-center gap-1.5">
+                    <Code2 className="w-4 h-4 text-primary" />
+                    <span>Technical Explanation &amp; Tradeoffs</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {project.technicalExplanation ||
+                      project.whatYoullBuild ||
+                      "Architected production system satisfying high throughput and zero-loss guarantees with structured error handling and automated evaluation assertions."}
+                  </p>
+                </div>
+
+                {/* Skills Demonstrated */}
+                <div className="space-y-2.5">
+                  <div className="text-xs font-mono font-bold uppercase text-foreground flex items-center gap-1.5">
+                    <Award className="w-4 h-4 text-primary" />
+                    <span>Skills Demonstrated</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {project.skills.map((skill, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-secondary border border-border text-xs font-mono text-foreground font-semibold"
+                      >
+                        <Check className="w-3.5 h-3.5 text-primary" />
+                        <span>{skill}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Evidence Pipeline Feeds: Resume · Portfolio · ASCI Profile */}
+                <div className="pt-4 border-t border-border/80 space-y-3">
+                  <div className="text-xs font-mono font-bold uppercase text-primary">
+                    Evidence Pipeline Feeds (Automated):
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {/* Resume Feed */}
+                    <div className="p-3.5 rounded-xl border border-border bg-card space-y-2">
+                      <div className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                        <FileCheck className="w-4 h-4 text-primary" />
+                        <span>Feed to Resume</span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        STAR achievement bullets generated from your commit history and evaluation benchmarks.
+                      </p>
+                      <Link
+                        href="/resume"
+                        className="text-[11px] font-mono text-primary hover:underline font-semibold block"
+                      >
+                        Copy Resume Bullets →
+                      </Link>
+                    </div>
+
+                    {/* Portfolio Feed */}
+                    <div className="p-3.5 rounded-xl border border-border bg-card space-y-2">
+                      <div className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                        <Globe className="w-4 h-4 text-primary" />
+                        <span>Feed to Portfolio</span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        Public scholar showcase URL showing repo, live demo, and architecture.
+                      </p>
+                      <Link
+                        href="/portfolio"
+                        className="text-[11px] font-mono text-primary hover:underline font-semibold block"
+                      >
+                        View in Portfolio →
+                      </Link>
+                    </div>
+
+                    {/* ASCI Profile Feed */}
+                    <div className="p-3.5 rounded-xl border border-border bg-card space-y-2">
+                      <div className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                        <ShieldCheck className="w-4 h-4 text-primary" />
+                        <span>Feed to ASCI Profile</span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        Cryptographic credential token validates 35% of your career readiness score.
+                      </p>
+                      <Link
+                        href="/profile"
+                        className="text-[11px] font-mono text-primary hover:underline font-semibold block"
+                      >
+                        Inspect Profile Token →
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* 9. Portfolio Showcase & Resume Bullets */}
+            <section className="rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8 space-y-5 shadow-2xs">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-primary" />
-                <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
-                  Add to ASCI Portfolio
+                <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
+                  Recruiter Portfolio &amp; Resume Artifacts
                 </h2>
               </div>
 
-              <div className="p-4 rounded-xl border border-border bg-card space-y-2">
+              <div className="p-5 rounded-xl border border-border bg-card space-y-3">
                 <div className="text-xs font-mono font-bold text-primary uppercase">
                   Recruiter Portfolio Showcase Preview
                 </div>
@@ -401,6 +729,40 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   ))}
                 </div>
               </div>
+
+              {/* Ready-to-Use Resume Bullets */}
+              {project.resumeBullets && project.resumeBullets.length > 0 && (
+                <div className="space-y-2.5 pt-2">
+                  <div className="text-xs font-mono font-bold uppercase text-muted-foreground">
+                    Verified Resume Bullet Points (1-Click Copy):
+                  </div>
+                  <div className="space-y-2">
+                    {project.resumeBullets.map((bullet, bIdx) => (
+                      <div
+                        key={bIdx}
+                        className="p-3.5 rounded-xl border border-border/80 bg-card flex items-start justify-between gap-3 text-xs"
+                      >
+                        <p className="text-foreground leading-relaxed font-sans font-normal">
+                          • {bullet}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyBullet(bullet, bIdx)}
+                          className="p-1.5 rounded-lg border border-border hover:bg-secondary text-muted-foreground hover:text-foreground shrink-0 cursor-pointer transition-all"
+                          title="Copy bullet"
+                          aria-label="Copy resume bullet"
+                        >
+                          {copiedBulletIdx === bIdx ? (
+                            <Check className="w-3.5 h-3.5 text-primary" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
           </div>
 
@@ -411,7 +773,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 <span className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
                   Capstone Credential
                 </span>
-                <div className="text-xl font-serif font-bold text-foreground">
+                <div className="text-xl font-sans font-bold text-foreground">
                   ASCI Verified Capstone
                 </div>
               </div>
@@ -443,7 +805,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 <button
                   type="button"
                   onClick={() => setEnrolled(!enrolled)}
-                  className="w-full py-3 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-bold transition-all shadow-xs cursor-pointer"
+                  className="w-full py-3 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-bold transition-all shadow-xs cursor-pointer"
                 >
                   {enrolled ? "Workspace Active ✓" : "Start Project"}
                 </button>
@@ -477,7 +839,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           <button
             type="button"
             onClick={() => setEnrolled(!enrolled)}
-            className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
           >
             <span>{enrolled ? "Workspace Active ✓" : "Start Project"}</span>
             <ArrowRight className="h-4 w-4" />

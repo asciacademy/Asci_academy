@@ -27,18 +27,17 @@ export default function JavaScriptLandingPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <div className="h-[72px]" />
 
-      <section className="relative overflow-hidden py-16 lg:py-24 border-b border-border/80 bg-card">
-        <div className="mx-auto max-w-5xl px-6 lg:px-8 text-center">
+      <section className="relative overflow-hidden py-10 sm:py-14 lg:py-16 border-b border-border/80 bg-card">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-6 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-mono font-medium shadow-2xs">
             <Zap className="h-3.5 w-3.5" />
             <span>Web Interactivity Track • {totalLessons} Lessons</span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.15]">
+          <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.15]">
             Learn JavaScript,{" "}
-            <span className="italic font-serif text-primary">the simple way</span>.
+            <span className="italic font-sans font-bold text-primary">the simple way</span>.
           </h1>
 
           <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -67,14 +66,15 @@ export default function JavaScriptLandingPage() {
       </section>
 
       {/* Syllabus */}
-      <section className="py-16 max-w-5xl mx-auto px-6 lg:px-8">
-        <div className="space-y-6">
+      <section className="py-10 sm:py-14 lg:py-16 border-b border-border">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-6">
           {jsParts.map((part) => (
             <div
               key={part.id}
               className="rounded-2xl border border-border/80 bg-card/70 dark:bg-[#050505] p-6 shadow-xs"
             >
-              <h3 className="font-serif text-xl font-normal text-foreground mb-2">
+              <h3 className="font-sans font-bold text-xl font-normal text-foreground mb-2">
                 {part.title}
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground mb-4">
@@ -102,6 +102,7 @@ export default function JavaScriptLandingPage() {
               </div>
             </div>
           ))}
+          </div>
         </div>
       </section>
 

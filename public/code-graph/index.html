@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASCI Academy — Codebase Architecture Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --border: #E6E6E3;
+      --text: #171717;
+      --muted: #667085;
+      --accent: #F05A00;
+      --accent-soft: rgba(240, 90, 0, 0.08);
+      --dark-header: #111111;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      background: var(--dark-header);
+      color: #FFFFFF;
+      padding: 0 20px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #222;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .stats-pill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: #A0A0A0;
+      background: #1C1C1E;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #2C2C2E;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .stats-pill strong {
+      color: #FFFFFF;
+    }
+    .tabs-nav {
+      display: flex;
+      align-items: center;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      height: 48px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 120ms ease;
+      text-decoration: none;
+    }
+    .tab-btn:hover {
+      background: #F4F4F2;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(240, 90, 0, 0.25);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .external-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      transition: all 120ms ease;
+    }
+    .external-link:hover {
+      border-color: #C0C0C0;
+      color: var(--text);
+    }
+    .viewport-container {
+      flex: 1;
+      position: relative;
+      background: #000000;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    #report-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #FAFAF8;
+      overflow-y: auto;
+      padding: 40px;
+      display: none;
+    }
+    .report-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .report-card h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .report-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-box {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 8px;
+    }
+    .stat-box .val {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .stat-box .lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 24px 0 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .hubs-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .hub-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #F4F4F2;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #333;
+    }
+    .view-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .view-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      background: #FAFAF8;
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .view-card:hover {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(240, 90, 0, 0.08);
+    }
+    .view-card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .view-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="badge">ASCI Engine</span>
+      <span class="title">Codebase Knowledge Graph &amp; Architecture</span>
+    </div>
+    <div class="stats-pill">
+      <span>Nodes: <strong>7,268</strong></span>
+      <span>Edges: <strong>22,701</strong></span>
+      <span>Communities: <strong>226</strong></span>
+      <span>Accuracy: <strong>99% Extracted</strong></span>
+    </div>
+  </header>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="switchView('graph')">
+      <span>🌐</span> Force Network Graph
+    </button>
+    <button class="tab-btn" onclick="switchView('tree')">
+      <span>🌳</span> Hierarchy Tree
+    </button>
+    <button class="tab-btn" onclick="switchView('callflow')">
+      <span>⚡</span> Architecture &amp; Call Flows
+    </button>
+    <button class="tab-btn" onclick="switchView('report')">
+      <span>📊</span> Architecture Report
+    </button>
+
+    <div class="actions">
+      <a id="ext-link" href="graph.html" target="_blank" class="external-link">
+        <span>Open View in New Tab ↗</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="viewport-container">
+    <iframe id="main-frame" src="graph.html"></iframe>
+    <div id="report-view">
+      <div class="report-card">
+        <h2>ASCI Academy Architecture Overview</h2>
+        <p>Deterministic abstract syntax tree (AST) graph extracted across 1,634 code files using Graphify. Includes TypeScript, TSX, CSS modules, SQL schemas, and test specs.</p>
+
+        <div class="grid-stats">
+          <div class="stat-box">
+            <div class="val">7,268</div>
+            <div class="lbl">Syntactic Nodes</div>
+          </div>
+          <div class="stat-box">
+            <div class="val">22,701</div>
+            <div class="lbl">Dependency Edges</div>
+          </div>
+          <div class="stat-box">
+            <div class="val">226</div>
+            <div class="lbl">Modular Clusters</div>
+          </div>
+          <div class="stat-box">
+            <div class="val">1,634</div>
+            <div class="lbl">Parsed Files</div>
+          </div>
+        </div>
+
+        <div class="section-title">Major Core Hubs &amp; Connectors</div>
+        <div class="hubs-list">
+          <span class="hub-pill">cn (clsx helper)</span>
+          <span class="hub-pill">Navbar &amp; EditorialNav</span>
+          <span class="hub-pill">OpportunityIntelligence</span>
+          <span class="hub-pill">normalization-pipeline.ts</span>
+          <span class="hub-pill">system-store.ts</span>
+          <span class="hub-pill">curriculum-data.ts</span>
+          <span class="hub-pill">projects-data.ts</span>
+          <span class="hub-pill">unified-course-player.tsx</span>
+          <span class="hub-pill">practice-catalog-data.ts</span>
+          <span class="hub-pill">growth-crm-os</span>
+        </div>
+
+        <div class="section-title">Interactive Views Available</div>
+        <div class="view-card-grid">
+          <div class="view-card" onclick="switchView('graph')">
+            <h3>🌐 Network Graph</h3>
+            <p>Force-directed interactive canvas. Zoom, pan, search for any function or component, and inspect caller/callee trees.</p>
+          </div>
+          <div class="view-card" onclick="switchView('tree')">
+            <h3>🌳 Hierarchy Tree</h3>
+            <p>D3 collapsible multi-level architecture tree. Expand directories and inspect package modularity cleanly.</p>
+          </div>
+          <div class="view-card" onclick="switchView('callflow')">
+            <h3>⚡ Call Flows</h3>
+            <p>Complete Mermaid sequence &amp; execution diagrams detailing how data flows from user actions to backend services.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const views = {
+      graph: 'graph.html',
+      tree: 'tree.html',
+      callflow: 'callflow.html',
+      report: null
+    };
+
+    function switchView(viewName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      const buttons = document.querySelectorAll('.tab-btn');
+      if (viewName === 'graph') buttons[0].classList.add('active');
+      if (viewName === 'tree') buttons[1].classList.add('active');
+      if (viewName === 'callflow') buttons[2].classList.add('active');
+      if (viewName === 'report') buttons[3].classList.add('active');
+
+      const frame = document.getElementById('main-frame');
+      const reportView = document.getElementById('report-view');
+      const extLink = document.getElementById('ext-link');
+
+      if (viewName === 'report') {
+        frame.style.display = 'none';
+        reportView.style.display = 'block';
+        extLink.style.display = 'none';
+      } else {
+        frame.style.display = 'block';
+        reportView.style.display = 'none';
+        extLink.style.display = 'inline-flex';
+        frame.src = views[viewName];
+        extLink.href = views[viewName];
+      }
+    }
+  </script>
+</body>
+</html>

@@ -162,7 +162,7 @@ export default function AlgoRouter() {
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="px-3 py-1 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-mono uppercase font-bold"
+            className="px-3 py-1 bg-primary/20 border border-primary/30 text-primary text-xs font-mono uppercase font-bold"
           >
             Result: {result}
           </motion.div>
@@ -265,10 +265,10 @@ export default function AlgoRouter() {
               let color = "text-zinc-600";
               if (log.includes("NODE:")) color = "text-blue-400";
               if (log.includes("TEST:")) color = "text-yellow-500";
-              if (log.includes("YES")) color = "text-emerald-400 font-semibold";
+              if (log.includes("YES")) color = "text-primary font-semibold";
               if (log.includes("NO")) color = "text-red-400";
               if (log.includes("SET:") || log.includes("UPDATE:")) color = "text-blue-400";
-              if (log.includes("RESULT:")) color = "text-emerald-400 font-bold";
+              if (log.includes("RESULT:")) color = "text-primary font-bold";
               return (
                 <div key={i} className={cn("leading-relaxed break-words", color)}>
                   <span className="opacity-30 mr-1">{">"}</span> {log}

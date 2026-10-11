@@ -281,7 +281,7 @@ export function DailyTasksCard({ onXpAwarded, className = "" }: DailyTasksCardPr
                     <div
                       className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full mt-0.5 border text-[10px] ${
                         task.claimed
-                          ? "bg-emerald-500 text-white border-emerald-600"
+                          ? "bg-primary text-white border-primary"
                           : task.completed
                           ? "bg-primary/20 text-primary border-primary/40 animate-pulse"
                           : "border-muted-foreground/30 text-transparent"
@@ -341,7 +341,7 @@ export function DailyTasksCard({ onXpAwarded, className = "" }: DailyTasksCardPr
         <div className="mt-4 pt-3 border-t border-hairline">
           <div className="flex items-center justify-between p-2.5 rounded-xl bg-secondary/50 border border-hairline">
             <div className="flex items-center gap-2">
-              <Gift className="h-4 w-4 text-[#D4B872]" />
+              <Gift className="h-4 w-4 text-[#0073E6]" />
               <div>
                 <span className="text-xs sm:text-sm font-semibold text-foreground block">
                   Daily Bonus
@@ -354,7 +354,7 @@ export function DailyTasksCard({ onXpAwarded, className = "" }: DailyTasksCardPr
             <span
               className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-full ${
                 allCompleted
-                  ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
+                  ? "bg-primary/15 text-primary border border-primary/30"
                   : "text-muted-foreground"
               }`}
             >
@@ -428,7 +428,7 @@ export function DailyTasksCard({ onXpAwarded, className = "" }: DailyTasksCardPr
                     <span className="text-[10px] font-mono text-muted-foreground uppercase block mb-1">
                       Daily Bonus
                     </span>
-                    <span className="font-sans text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="font-sans text-2xl font-bold text-primary">
                       +{calculateStreakDailyBonus(streakCount)}{" "}
                       <span className="text-xs font-normal text-muted-foreground">XP/d</span>
                     </span>
@@ -513,7 +513,7 @@ export function DailyTasksCard({ onXpAwarded, className = "" }: DailyTasksCardPr
                             <span
                               className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold uppercase tracking-wider ${
                                 badge.tier === "emerald"
-                                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                                  ? "bg-primary/15 text-primary border border-primary/30"
                                   : badge.tier === "gold"
                                   ? "bg-yellow-500/15 text-yellow-600 dark:text-yellow-400 border border-yellow-500/30"
                                   : badge.tier === "silver"
@@ -529,7 +529,7 @@ export function DailyTasksCard({ onXpAwarded, className = "" }: DailyTasksCardPr
                           </p>
                           <div className="flex items-center justify-between text-[10px] font-mono">
                             <span className="text-blue-600 dark:text-blue-400 font-semibold">+{badge.xpReward} XP</span>
-                            <span className={isUnlocked ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-muted-foreground/60"}>
+                            <span className={isUnlocked ? "text-primary font-semibold" : "text-muted-foreground/60"}>
                               {isUnlocked ? "Unlocked ✓" : `${streakCount}/${requiredDays}d`}
                             </span>
                           </div>

@@ -92,14 +92,14 @@ export function PythonConcepts() {
     const active = concepts.find(c => c.id === activeConcept) || concepts[0]
 
     return (
-        <section className="relative py-24 bg-background overflow-hidden border-t border-border/50">
-            <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <section className="relative py-10 sm:py-14 lg:py-16 bg-background overflow-hidden border-t border-border">
+            <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
                 <div className="mb-16">
                     <div className="flex items-center gap-2 mb-4">
                         <Braces className="h-4 w-4 text-primary" />
                         <span className="font-mono text-xs font-bold uppercase tracking-widest text-primary">Python Basics</span>
                     </div>
-                    <h2 className="flex items-center gap-4 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
+                    <h2 className="flex items-center gap-4 font-sans font-bold text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
                         <Terminal className="h-7 w-7 text-primary" />
                         Key Python Concepts
                     </h2>

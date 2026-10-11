@@ -59,7 +59,7 @@ export default function DSAIntermediateCourseDocsLayout() {
       <div className="lg:hidden absolute top-0 left-0 right-0 h-16 border-b border-border bg-card/90 backdrop-blur-xl z-50 flex items-center justify-between px-4">
         <Link href="/programs/dsa-intermediate" className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2">
             <ArrowLeft size={16} />
-            <span className="font-serif text-sm font-semibold tracking-tight text-foreground">
+            <span className="font-sans font-bold text-sm font-semibold tracking-tight text-foreground">
               DSA Intermediate
             </span>
         </Link>
@@ -223,7 +223,7 @@ export default function DSAIntermediateCourseDocsLayout() {
                             <span className="text-xs font-mono uppercase tracking-wider text-primary font-medium block mb-1">
                             {activeLesson.type}
                             </span>
-                            <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground leading-tight">
+                            <h1 className="font-sans font-bold text-3xl sm:text-4xl font-normal tracking-tight text-foreground leading-tight">
                                 {activeLesson.title}
                             </h1>
                         </div>
@@ -250,7 +250,7 @@ export default function DSAIntermediateCourseDocsLayout() {
                  {/* TL;DR Box */}
                  <div className="p-5 border border-border bg-card rounded-2xl relative overflow-hidden shadow-xs">
                     <div className="absolute top-0 left-0 w-1.5 h-full bg-primary" />
-                    <p className="text-base sm:text-lg font-serif italic text-foreground/90 leading-relaxed pl-2">
+                    <p className="text-base sm:text-lg font-sans font-bold italic text-foreground/90 leading-relaxed pl-2">
                         "{activeLesson.tldr}"
                     </p>
                  </div>
@@ -292,8 +292,8 @@ export default function DSAIntermediateCourseDocsLayout() {
                         {/* Mac-style mock window header for code block */}
                         <div className="px-4 py-2.5 border-b border-border/80 dark:border-white/10 bg-[#050505] flex items-center gap-2">
                             <div className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
-                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/50" />
-                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-primary/50" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-primary/70" />
                             <span className="ml-3 font-mono text-[11px] text-muted-foreground">{activeLesson.id}.py</span>
                        </div>
 
@@ -308,7 +308,7 @@ export default function DSAIntermediateCourseDocsLayout() {
                  <div className="pt-8 mt-10 border-t border-border flex flex-col sm:flex-row gap-5 items-center justify-between">
                    <div className="flex flex-col text-center sm:text-left">
                      <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Interactive Workspace</span>
-                     <span className="font-serif text-xl font-normal text-foreground">Interactive Simulation Sandbox</span>
+                     <span className="font-sans font-bold text-xl font-normal text-foreground">Interactive Simulation Sandbox</span>
                    </div>
                    <button 
                      onClick={() => setSimulationLesson({ lesson: activeLesson, color: activeLesson.color || "hsl(var(--primary))" })}

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: '%s | ASCI Academy',
   },
   description:
-    'Comprehensive engineering learning platform for mastering Data Structures, Algorithms, Low-Level Systems, and Full-Stack Engineering. Interactive visualizers, 474 curated coding challenges, multi-language compiler runner, and career-focused curriculum.',
+    'Learn programming with original language tutorials, explained examples, structured courses, JavaScript coding practice, and language self-checks. Build projects and follow your account-saved learning progress.',
   keywords: [
     'ASCI Academy',
     'Data Structures and Algorithms',
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     siteName: 'ASCI Academy',
     title: 'ASCI Academy — Master DSA, Systems & Modern Web Development',
     description:
-      'Master Data Structures, Algorithms, Systems Architecture, and Full-Stack Engineering with 474 interactive problems, step-through visualizers, and verified certificates.',
+      'Explore programming tutorials, structured courses, explained examples, coding practice, and projects with ASCI Academy.',
     images: [
       {
         url: '/logo.png',
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'ASCI Academy — Master DSA, Systems & Modern Web Development',
     description:
-      'Master Data Structures, Algorithms, Systems Architecture, and Full-Stack Engineering with 474 interactive problems and visualizers.',
+      'Learn a language, practise the concepts, and build a project with ASCI Academy.',
     images: ['/logo.png'],
     creator: '@asciacademy',
   },
@@ -106,12 +106,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    { media: '(prefers-color-scheme: light)', color: '#FDFDFC' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B0E14' },
   ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: 'cover',
 }
 
 import { Suspense } from 'react'
@@ -123,11 +124,7 @@ import { RouteProgressBar } from "@/components/route-progress-bar"
 import { XpCelebrationToast } from "@/components/gamification/xp-celebration-toast"
 import { GoogleOneTap } from "@/components/auth/google-one-tap"
 
-import { ScrollRobotWrapper } from "@/components/scroll-robot-wrapper"
-import { SitePopupModal } from "@/components/popups/site-popup-modal"
 import { MobileBottomNav } from "@/components/navigation/mobile-bottom-nav"
-
-import { AsciSplashScreen } from "@/components/splash/asci-splash-screen"
 
 export default function RootLayout({
   children,
@@ -136,6 +133,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+      <head>
+        {process.env.NEXT_PUBLIC_SUPABASE_URL && !process.env.NEXT_PUBLIC_SUPABASE_URL.includes("placeholder") && (
+          <>
+            <link rel="dns-prefetch" href={process.env.NEXT_PUBLIC_SUPABASE_URL} />
+            <link rel="preconnect" href={process.env.NEXT_PUBLIC_SUPABASE_URL} crossOrigin="" />
+          </>
+        )}
+      </head>
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground min-h-screen transition-colors duration-200 overflow-x-hidden w-full max-w-full pb-14 md:pb-0`}
       >
@@ -145,16 +150,14 @@ export default function RootLayout({
             <UserSettingsProvider>
               <AdminProvider>
                 <AxelProvider>
-                  <AsciSplashScreen minimumDuration={800} />
+
                   <Suspense fallback={null}>
                     <RouteProgressBar />
                   </Suspense>
                   <GoogleOneTap />
                   <XpCelebrationToast />
-                  <SitePopupModal />
                   {children}
                   <MobileBottomNav />
-                  <ScrollRobotWrapper />
                 </AxelProvider>
               </AdminProvider>
             </UserSettingsProvider>

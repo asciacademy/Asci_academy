@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { Check, Copy, AlertCircle, Bot, Sparkles, SplitSquareVertical } from "lucide-react"
+import { Check, Copy, AlertCircle, Lightbulb, SplitSquareVertical } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface TestOutputDiffProps {
@@ -38,9 +38,9 @@ export function TestOutputDiff({
   const actTokens = actual.trim().split(/(\s+|[,\(\)\[\]\{\}])/).filter(Boolean)
 
   return (
-    <div className="rounded-lg border border-red-500/20 bg-red-500/[0.03] overflow-hidden my-2.5 font-mono text-xs">
+    <div className="rounded-2xl border border-red-500/20 bg-red-500/[0.03] overflow-hidden my-2.5 font-mono text-xs">
       {/* Diff Header */}
-      <div className="px-3 py-2 bg-red-500/10 border-b border-red-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="px-3.5 py-2.5 bg-red-500/10 border-b border-red-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-red-400 font-semibold text-xs">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span className="truncate">Output Discrepancy Detected</span>
@@ -49,12 +49,11 @@ export function TestOutputDiff({
         {onAskAxel && (
           <button
             onClick={() => onAskAxel({ expected, actual, input, errorMessage })}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground font-sans font-medium text-xs transition-all shadow-xs hover:shadow-primary/25 cursor-pointer w-full sm:w-auto"
-            title="Ask Axel: Explain this error"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-sans font-medium text-xs transition-all shadow-xs cursor-pointer w-full sm:w-auto"
+            title="Diagnose Failure & Invariant Discrepancy"
           >
-            <Bot className="h-3.5 w-3.5" />
-            <span>Ask Axel: &ldquo;Explain this error&rdquo;</span>
-            <Sparkles className="h-3 w-3 text-amber-300" />
+            <Lightbulb className="h-3.5 w-3.5" />
+            <span>Diagnose Failure</span>
           </button>
         )}
       </div>
@@ -83,7 +82,7 @@ export function TestOutputDiff({
               className="text-muted-foreground hover:text-foreground transition-colors p-1"
               title="Copy your output"
             >
-              {copiedActual ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+              {copiedActual ? <Check className="h-3 w-3 text-primary" /> : <Copy className="h-3 w-3" />}
             </button>
           </div>
           <div className="p-2 rounded bg-background/80 border border-red-500/20 text-red-200 overflow-x-auto min-h-[48px] whitespace-pre-wrap break-all">
@@ -92,10 +91,10 @@ export function TestOutputDiff({
         </div>
 
         {/* Expected Output */}
-        <div className="p-3 bg-emerald-950/10">
+        <div className="p-3 bg-primary/10">
           <div className="flex items-center justify-between pb-1.5">
-            <span className="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="text-[10px] uppercase tracking-wider text-primary font-semibold flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               Expected Output
             </span>
             <button
@@ -103,10 +102,10 @@ export function TestOutputDiff({
               className="text-muted-foreground hover:text-foreground transition-colors p-1"
               title="Copy expected output"
             >
-              {copiedExpected ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+              {copiedExpected ? <Check className="h-3 w-3 text-primary" /> : <Copy className="h-3 w-3" />}
             </button>
           </div>
-          <div className="p-2 rounded bg-background/80 border border-emerald-500/20 text-emerald-200 overflow-x-auto min-h-[48px] whitespace-pre-wrap break-all">
+          <div className="p-2 rounded bg-background/80 border border-primary/20 text-primary overflow-x-auto min-h-[48px] whitespace-pre-wrap break-all">
             {expected}
           </div>
         </div>

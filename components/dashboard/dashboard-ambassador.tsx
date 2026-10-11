@@ -70,7 +70,7 @@ export function DashboardAmbassador() {
         <div className="space-y-2.5 max-w-2xl min-w-0">
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 shrink-0 leading-none font-semibold">
-              Unstop Igniters Network
+              ASCI Campus Leaders Network
             </span>
             <span className="text-xs font-mono text-muted-foreground shrink-0 flex items-center gap-1.5">
               <span className="w-1 h-1 rounded-full bg-stone-300 dark:bg-stone-700 hidden sm:inline-block" />
@@ -143,7 +143,7 @@ export function DashboardAmbassador() {
             unit: "Students",
             sub: `${50 - ambassador.joinedPeers} to Diamond Fellow`,
             icon: Users,
-            color: "text-[#D4B872]",
+            color: "text-[#0073E6]",
           },
           {
             label: "Ambassador XP",
@@ -201,7 +201,7 @@ export function DashboardAmbassador() {
                 Milestones unlocked based on campus engagement and verified registrations.
               </p>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#D4B872]/20 text-[#D4B872] border border-[#D4B872]/30">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#0073E6]/20 text-[#0073E6] border border-[#0073E6]/30">
               Current: {ambassador.tier}
             </span>
           </div>
@@ -212,7 +212,7 @@ export function DashboardAmbassador() {
                 key={tier.level}
                 className={`p-4 rounded-xl border transition-all ${
                   tier.status === "unlocked"
-                    ? "border-emerald-500/30 bg-emerald-500/5"
+                    ? "border-primary/30 bg-primary/5"
                     : tier.status === "in_progress"
                     ? "border-primary/40 bg-secondary/50"
                     : "border-hairline bg-secondary/20 opacity-65"
@@ -229,7 +229,7 @@ export function DashboardAmbassador() {
                   </div>
                   <span className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full ${
                     tier.status === "unlocked"
-                      ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10"
+                      ? "text-primary bg-primary/10"
                       : tier.status === "in_progress"
                       ? "text-primary bg-primary/10"
                       : "text-muted-foreground bg-secondary"
@@ -243,7 +243,7 @@ export function DashboardAmbassador() {
                 <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
                   <span>Requirement: {tier.minPeers} peers</span>
                   {tier.status === "unlocked" && (
-                    <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-semibold">
+                    <span className="text-primary flex items-center gap-1 font-semibold">
                       <Check className="w-3.5 h-3.5" />
                       <span>Benefit Active</span>
                     </span>
@@ -259,7 +259,7 @@ export function DashboardAmbassador() {
           <div className="flex items-center justify-between border-b border-hairline pb-4">
             <div>
               <h2 className="font-sans text-xl font-bold text-foreground flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-[#D4B872]" />
+                <Trophy className="w-5 h-5 text-[#F2B705]" />
                 <span>Campus Leaderboard</span>
               </h2>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -281,7 +281,7 @@ export function DashboardAmbassador() {
                 <div className="flex items-center gap-3 min-w-0">
                   <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-semibold shrink-0 ${
                     item.rank === 1
-                      ? "bg-[#D4B872]/20 text-[#D4B872]"
+                      ? "bg-[#0073E6]/20 text-[#0073E6]"
                       : item.rank === 2
                       ? "bg-slate-300/30 text-foreground"
                       : item.rank === 3

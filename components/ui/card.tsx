@@ -7,7 +7,20 @@ function Card({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="card"
       className={cn(
-        'bg-card text-card-foreground flex flex-col rounded-xl border border-border p-5 shadow-xs transition-[border-color,box-shadow] hover:border-slate-300 dark:hover:border-slate-700',
+        'bg-card text-card-foreground flex flex-col rounded-2xl border border-border p-4 sm:p-5 shadow-xs transition-[border-color,box-shadow] duration-150 hover:border-border-hover hover:shadow-sm',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardSoft({ className, ...props }: React.ComponentProps<'div'>) {
+  return (
+    <div
+      data-slot="card-soft"
+      className={cn(
+        'bg-surface-soft text-foreground flex flex-col rounded-[14px] border border-border p-4 sm:p-5 transition-[border-color,box-shadow] duration-150 hover:border-border-hover',
         className,
       )}
       {...props}
@@ -83,6 +96,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<'div'>) {
 
 export {
   Card,
+  CardSoft,
   CardHeader,
   CardFooter,
   CardTitle,

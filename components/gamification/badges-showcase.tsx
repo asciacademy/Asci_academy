@@ -56,14 +56,14 @@ export function BadgesShowcase({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-hairline">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4B872] bg-[#D4B872]/10 px-2.5 py-0.5 rounded-full border border-[#D4B872]/30 font-semibold flex items-center gap-1">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#F2B705] bg-[#F2B705]/10 px-2.5 py-0.5 rounded-full border border-[#F2B705]/30 font-semibold flex items-center gap-1">
               <Award className="w-3 h-3" /> Official Tech Achievements
             </span>
             <span className="text-xs font-mono text-muted-foreground">
               {totalUnlocked} of {BADGES_REGISTRY.length} Claimed
             </span>
           </div>
-          <h3 className="font-serif text-2xl font-normal text-foreground tracking-tight">
+          <h3 className="font-sans font-bold text-2xl font-normal text-foreground tracking-tight">
             Accredited Achievement Badges
           </h3>
         </div>
@@ -110,7 +110,7 @@ export function BadgesShowcase({
               onClick={() => setSelectedBadge(badge)}
               className={`group relative rounded-2xl border p-4 sm:p-5 flex flex-col items-center text-center justify-between cursor-pointer transition-all overflow-hidden ${
                 isUnlocked
-                  ? "bg-card/90 dark:bg-[#0c0d12]/90 border-border/80 dark:border-white/10 hover:border-[#D4B872]/50 shadow-sm hover:shadow-md"
+                  ? "bg-card/90 dark:bg-[#0c0d12]/90 border-border/80 dark:border-white/10 hover:border-[#F2B705]/50 shadow-sm hover:shadow-md"
                   : "bg-secondary/30 border-hairline/60 opacity-60 hover:opacity-85"
               }`}
             >
@@ -126,7 +126,7 @@ export function BadgesShowcase({
 
                 <span className="text-muted-foreground font-semibold flex items-center gap-1">
                   {isUnlocked ? (
-                    <span className="text-emerald-500 flex items-center gap-0.5">
+                    <span className="text-primary flex items-center gap-0.5">
                       <Check className="w-3 h-3 stroke-[3]" /> Unlocked
                     </span>
                   ) : (
@@ -151,7 +151,7 @@ export function BadgesShowcase({
 
               {/* Badge Identification & Details */}
               <div className="w-full mt-2 space-y-1 z-10">
-                <h4 className="font-serif text-sm sm:text-base font-medium text-foreground tracking-tight line-clamp-1 group-hover:text-[#D4B872] transition-colors">
+                <h4 className="font-sans font-bold text-sm sm:text-base font-medium text-foreground tracking-tight line-clamp-1 group-hover:text-[#F2B705] transition-colors">
                   {badge.title}
                 </h4>
                 <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed h-8">
@@ -194,7 +194,7 @@ export function BadgesShowcase({
 
               {/* Stamped Credential Header */}
               <div className="flex items-center gap-2 mb-6 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#D4B872]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#F2B705]" />
                 <span>ASCI Official Achievement · #{selectedBadge.id.toUpperCase()}</span>
               </div>
 
@@ -228,7 +228,7 @@ export function BadgesShowcase({
 
               {/* Title & Description */}
               <div className="text-center space-y-2 relative z-10">
-                <h3 className="font-serif text-2xl font-normal text-foreground">
+                <h3 className="font-sans font-bold text-2xl font-normal text-foreground">
                   {selectedBadge.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto">
@@ -245,7 +245,7 @@ export function BadgesShowcase({
                   <span
                     className={`font-semibold ${
                       unlockedSet.has(selectedBadge.id)
-                        ? "text-emerald-500"
+                        ? "text-primary"
                         : "text-blue-500"
                     }`}
                   >

@@ -62,6 +62,40 @@ describe("Phase 19: Mobile Ecosystem & Ergonomics Re-Design", () => {
         expect(isDetail).toBe(true)
       }
     })
+
+    it("ensures AIAssistantWidget positions above MobileBottomNav on mobile to prevent overlaying Profile", async () => {
+      const fs = await import("fs")
+      const path = await import("path")
+      const widgetContent = fs.readFileSync(
+        path.resolve(process.cwd(), "components/ai-assistant-widget.tsx"),
+        "utf8"
+      )
+      // Must not use raw bottom-4 right-4 which directly collides with MobileBottomNav Profile button
+      expect(widgetContent).not.toContain('className="fixed bottom-4 right-4')
+      // Must elevate above MobileBottomNav on mobile screens (< md)
+      expect(widgetContent).toMatch(/bottom-\[calc\(env\(safe-area-inset-bottom\)\+4\.75rem\)\]/)
+      expect(widgetContent).toContain("md:bottom-6")
+    })
+
+    it("ensures mobile navigation supports account access in header, mobile drawer, and bottom navigation", async () => {
+      const fs = await import("fs")
+      const path = await import("path")
+      const navbarContent = fs.readFileSync(
+        path.resolve(process.cwd(), "components/navbar.tsx"),
+        "utf8"
+      )
+      const bottomNavContent = fs.readFileSync(
+        path.resolve(process.cwd(), "components/navigation/mobile-bottom-nav.tsx"),
+        "utf8"
+      )
+      // Header has mobile account / sign-in access
+      expect(navbarContent).toContain('aria-label="Sign In to Account"')
+      // Mobile drawer has account card with Profile, Dashboard, and Sign Out
+      expect(navbarContent).toContain("ASCI Account")
+      expect(navbarContent).toContain("Sign Out")
+      // Bottom navigation supports avatar when authenticated
+      expect(bottomNavContent).toContain("avatarUrl")
+    })
   })
 
   describe("2. Explore Mobile Surface (/explore)", () => {

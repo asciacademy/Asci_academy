@@ -157,7 +157,7 @@ export default function TwoPointerString() {
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="flex items-center gap-1 px-3 py-1 bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-mono uppercase"
+              className="flex items-center gap-1 px-3 py-1 bg-primary/20 border border-primary/40 text-primary text-xs font-mono uppercase"
             >
               <CheckCircle2 size={14} /> Palindrome
             </motion.div>
@@ -247,7 +247,7 @@ export default function TwoPointerString() {
                 if (isMismatchChar) {
                   charStyle = "bg-red-500/20 border-red-500 text-red-400";
                 } else if (isMatched) {
-                  charStyle = "bg-emerald-500/15 border-emerald-500 text-emerald-400 font-bold";
+                  charStyle = "bg-primary/15 border-primary text-primary font-bold";
                 } else if (isLeft || isRight) {
                   charStyle = "bg-blue-500/20 border-blue-500 text-blue-400 font-bold";
                 }
@@ -289,7 +289,7 @@ export default function TwoPointerString() {
                       <motion.div
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
-                        className="absolute -bottom-6 w-2 h-2 rounded-full bg-emerald-400"
+                        className="absolute -bottom-6 w-2 h-2 rounded-full bg-primary"
                       />
                     )}
                   </motion.div>
@@ -326,9 +326,9 @@ export default function TwoPointerString() {
           <div className="flex-1 overflow-y-auto p-4 font-mono text-[10px] text-zinc-300 space-y-2">
             {logs.map((log, i) => {
               let color = "text-zinc-300 font-medium";
-              if (log.includes("MATCH:")) color = "text-emerald-400 font-semibold";
+              if (log.includes("MATCH:")) color = "text-primary font-semibold";
               if (log.includes("FAIL:")) color = "text-red-400";
-              if (log.includes("RESULT:") && log.includes("IS")) color = "text-emerald-400 font-bold";
+              if (log.includes("RESULT:") && log.includes("IS")) color = "text-primary font-bold";
               if (log.includes("NOT")) color = "text-red-400 font-bold";
               if (log.includes("CHECK:")) color = "text-[#a855f7]";
               if (log.includes("CENTER:")) color = "text-yellow-500";

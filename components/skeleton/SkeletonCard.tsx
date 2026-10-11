@@ -22,7 +22,7 @@ export function SkeletonCard({
     <div
       aria-busy="true"
       className={cn(
-        "relative rounded-xl p-5 md:p-6 overflow-hidden transition-all",
+        "relative rounded-2xl p-5 md:p-6 overflow-hidden transition-all",
         variantStyles,
         className
       )}

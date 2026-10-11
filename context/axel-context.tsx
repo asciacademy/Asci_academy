@@ -50,7 +50,7 @@ export function AxelProvider({ children }: { children: React.ReactNode }) {
   const [state, setAxelState] = useState<AxelState>("idle")
   const [expression, setAxelExpression] = useState<AxelEmotion>("normal")
   const [currentBubble, setCurrentBubble] = useState<string | null>(null)
-  const [speechEnabled, setSpeechEnabled] = useState<boolean>(true)
+  const [speechEnabled, setSpeechEnabled] = useState<boolean>(false)
   const [activeSection, setActiveSection] = useState<string>("hero")
   const [isListening, setIsListening] = useState<boolean>(false)
   const [isThinking, setIsThinking] = useState<boolean>(false)
@@ -271,12 +271,9 @@ export function AxelProvider({ children }: { children: React.ReactNode }) {
   const triggerEvent = useCallback(
     (eventType: string, payload?: any) => {
       if (eventType === "lesson_completed") {
-        setExpression("heart", 4000)
+        setExpression("heart", 3000)
         setAxelState("celebrating")
-        showBubble("Nice! That's another piece of the path finished. 🎉", 5000)
-        if (speechEnabled) {
-          speakText("Nice! That's another piece of the path finished.")
-        }
+        showBubble("Lesson completed! Excellent progress.", 4000)
       } else if (eventType === "quiz_passed") {
         setExpression("cute", 4000)
         setAxelState("happy")

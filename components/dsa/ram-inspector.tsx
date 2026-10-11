@@ -289,7 +289,7 @@ export default function RamInspector() {
               if (log.includes("LOOKUP:")) color = "text-yellow-500";
               if (log.includes("ENCODE:")) color = "text-blue-400";
               if (log.includes("STORE:")) color = "text-indigo-400";
-              if (log.includes("COMPLETE:")) color = "text-emerald-400 font-bold";
+              if (log.includes("COMPLETE:")) color = "text-primary font-bold";
               return (
                 <div key={i} className={cn("leading-relaxed break-words", color)}>
                   <span className="opacity-30 mr-1">{">"}</span> {log}

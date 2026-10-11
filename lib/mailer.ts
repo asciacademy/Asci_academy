@@ -1,14 +1,23 @@
 import nodemailer from "nodemailer"
 import { getSiteUrl } from "@/lib/utils"
-const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "smtp.gmail.com",
-    port: parseInt(process.env.SMTP_PORT || "587"),
-    secure: false,
-    auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-    },
-})
+
+// Lazy-create the transport only when sendMail is first called,
+// avoiding errors during cold starts when SMTP env vars aren't set.
+let _transporter: nodemailer.Transporter | null = null
+function getTransporter(): nodemailer.Transporter {
+    if (!_transporter) {
+        _transporter = nodemailer.createTransport({
+            host: process.env.SMTP_HOST || "smtp.gmail.com",
+            port: parseInt(process.env.SMTP_PORT || "587"),
+            secure: false,
+            auth: {
+                user: process.env.SMTP_USER,
+                pass: process.env.SMTP_PASS,
+            },
+        })
+    }
+    return _transporter
+}
 
 const BASE_STYLES = `
   <style>
@@ -71,7 +80,7 @@ export async function sendMail(payload: MailPayload) {
         return
     }
     try {
-        await transporter.sendMail({
+        await getTransporter().sendMail({
             from: `"ASCI" <${process.env.SMTP_USER}>`,
             ...payload,
         })

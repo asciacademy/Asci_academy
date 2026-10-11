@@ -3,19 +3,15 @@
 import React, { useState, useRef } from "react"
 import {
   X,
-  Share2,
   Copy,
   Check,
   Twitter,
   Linkedin,
   Sparkles,
-  Download,
   Trophy,
   Cpu,
   Clock,
-  ExternalLink
 } from "lucide-react"
-import { AsciLogo } from "@/components/asci-logo"
 import { ProblemDetail } from "@/lib/dsa/problem-catalog"
 import { cn } from "@/lib/utils"
 
@@ -25,8 +21,8 @@ interface SolutionShareModalProps {
   problem: ProblemDetail
   code: string
   language: string
-  runtimeMs?: number
-  memoryMB?: number
+  runtimeMs?: number | null
+  memoryMB?: number | null
   username?: string
 }
 
@@ -36,12 +32,11 @@ export function SolutionShareModal({
   problem,
   code,
   language,
-  runtimeMs = 18,
-  memoryMB = 42,
+  runtimeMs = null,
+  memoryMB = null,
   username = "Engineer",
 }: SolutionShareModalProps) {
   const [copiedCode, setCopiedCode] = useState(false)
-  const [copiedLink, setCopiedLink] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
 
   if (!isOpen) return null
@@ -57,7 +52,7 @@ export function SolutionShareModal({
     setTimeout(() => setCopiedCode(false), 2000)
   }
 
-  const shareText = `Just solved "${problem.title}" (${problem.difficulty}) on ASCI Academy in ${runtimeMs}ms! 🚀 #DSA #Coding #LeetCode #ASCI`
+  const shareText = `Passed the local practice tests for "${problem.title}" (${problem.difficulty}) on ASCI Academy. #DSA #Coding #ASCI`
   const shareUrl = typeof window !== "undefined" ? window.location.href : "https://asci.academy"
 
   const handleShareTwitter = () => {
@@ -72,29 +67,29 @@ export function SolutionShareModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl rounded-3xl border border-primary/30 bg-[#0d0d10] p-6 shadow-2xl flex flex-col space-y-5 overflow-hidden">
+      <div className="relative w-full max-w-2xl rounded-2xl border border-primary/30 bg-[#0d0d10] p-6 shadow-2xl flex flex-col space-y-5 overflow-hidden">
         {/* Modal Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+            <div className="h-9 w-9 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
               <Trophy className="h-5 w-5" />
             </div>
             <div>
               <h3 className="text-base font-bold text-foreground flex items-center gap-2">
                 <span>Proof-of-Work Solution Card</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-mono">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono">
                   Accepted
                 </span>
               </h3>
               <p className="text-xs text-muted-foreground">
-                Share your algorithmic benchmark with peers and recruiters
+                Share your local practice result
               </p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors cursor-pointer"
+            className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -111,7 +106,7 @@ export function SolutionShareModal({
             <div className="flex items-center gap-1.5">
               <span className="h-3 w-3 rounded-full bg-rose-500/80 inline-block" />
               <span className="h-3 w-3 rounded-full bg-amber-500/80 inline-block" />
-              <span className="h-3 w-3 rounded-full bg-emerald-500/80 inline-block" />
+              <span className="h-3 w-3 rounded-full bg-primary/80 inline-block" />
               <span className="text-[11px] text-zinc-400 ml-2 font-sans font-medium">
                 {problem.title} • {language}
               </span>
@@ -129,7 +124,7 @@ export function SolutionShareModal({
             <span
               className={cn(
                 "px-2 py-0.5 rounded font-semibold uppercase text-[10px]",
-                problem.difficulty === "Easy" && "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
+                problem.difficulty === "Easy" && "bg-primary/15 text-primary border border-primary/30",
                 problem.difficulty === "Medium" && "bg-amber-500/15 text-amber-400 border border-amber-500/30",
                 problem.difficulty === "Hard" && "bg-rose-500/15 text-rose-400 border border-rose-500/30"
               )}
@@ -139,16 +134,16 @@ export function SolutionShareModal({
 
             <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">
               <Clock className="h-3 w-3" />
-              <span>{runtimeMs} ms</span>
+              <span>{runtimeMs === null ? "Time not measured" : `${runtimeMs.toFixed(2)} ms`}</span>
             </span>
 
             <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
               <Cpu className="h-3 w-3" />
-              <span>{memoryMB} MB</span>
+              <span>{memoryMB === null ? "Memory not measured" : `${memoryMB} MB`}</span>
             </span>
 
-            <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-sans font-medium ml-auto">
-              Faster than 94.2% of submissions
+            <span className="px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 font-sans font-medium ml-auto">
+              Local practice tests
             </span>
           </div>
 
@@ -180,16 +175,16 @@ export function SolutionShareModal({
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
           <button
             onClick={handleCopyCode}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-border hover:bg-secondary text-xs font-semibold text-foreground flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-full border border-border hover:bg-secondary text-xs font-semibold text-foreground flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            {copiedCode ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+            {copiedCode ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
             <span>{copiedCode ? "Solution Copied!" : "Copy Code"}</span>
           </button>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={handleShareTwitter}
-              className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#1DA1F2]/15 hover:bg-[#1DA1F2]/25 text-[#1DA1F2] border border-[#1DA1F2]/30 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="flex-1 sm:flex-none px-4 py-2.5 rounded-full bg-[#1DA1F2]/15 hover:bg-[#1DA1F2]/25 text-[#1DA1F2] border border-[#1DA1F2]/30 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <Twitter className="h-4 w-4" />
               <span>Share to X</span>
@@ -197,7 +192,7 @@ export function SolutionShareModal({
 
             <button
               onClick={handleShareLinkedIn}
-              className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#0A66C2]/15 hover:bg-[#0A66C2]/25 text-[#0A66C2] border border-[#0A66C2]/30 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="flex-1 sm:flex-none px-4 py-2.5 rounded-full bg-[#0A66C2]/15 hover:bg-[#0A66C2]/25 text-[#0A66C2] border border-[#0A66C2]/30 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <Linkedin className="h-4 w-4" />
               <span>LinkedIn</span>

@@ -5,36 +5,40 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const badgeVariants = cva(
-  'inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none select-none transition-colors overflow-hidden',
+  'inline-flex items-center justify-center rounded-full border px-2.5 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none select-none transition-colors overflow-hidden',
   {
     variants: {
       variant: {
         default:
-          'border-primary/20 bg-primary/10 text-primary [a&]:hover:bg-primary/20',
+          'border-primary/20 bg-primary/10 text-primary font-medium [a&]:hover:bg-primary/20',
+        accent:
+          'border-primary/20 bg-primary/10 text-primary font-medium [a&]:hover:bg-primary/20',
         solid:
-          'border-transparent bg-primary text-primary-foreground [a&]:hover:bg-[#EA5300]',
+          'border-transparent bg-primary text-primary-foreground font-medium [a&]:hover:bg-primary-hover',
         secondary:
-          'border-border/80 bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90',
+          'border-border/80 bg-secondary text-secondary-foreground font-medium [a&]:hover:bg-secondary/90',
+        gold:
+          'border-amber-300/40 bg-[var(--secondary-gold)] text-[#383838] font-semibold',
         destructive:
-          'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800/40 dark:bg-rose-950/40 dark:text-rose-400',
+          'border-[var(--error)]/20 bg-[var(--error)]/10 text-[var(--error)] font-medium',
         outline:
-          'text-foreground border-border bg-card [a&]:hover:bg-secondary',
+          'text-foreground border-border bg-transparent [a&]:hover:bg-secondary',
         success:
-          'border-emerald-200 bg-emerald-50 text-emerald-700 font-semibold dark:border-emerald-800/40 dark:bg-emerald-950/40 dark:text-emerald-400',
+          'border-[var(--tertiary-action)]/20 bg-[var(--tertiary-action)]/10 text-[var(--tertiary-action)] font-medium rounded-[6px]',
         warning:
-          'border-amber-200 bg-amber-50 text-amber-700 font-semibold dark:border-amber-800/40 dark:bg-amber-950/40 dark:text-amber-400',
+          'border-[var(--warning)]/20 bg-[var(--warning)]/10 text-amber-700 dark:text-amber-400 font-medium',
         urgency:
-          'border-rose-200 bg-rose-50 text-rose-700 font-semibold dark:border-rose-800/40 dark:bg-rose-950/40 dark:text-rose-400',
+          'border-[var(--error)]/25 bg-[var(--error)]/10 text-[var(--error)] font-semibold',
         category:
           'border border-border/80 bg-secondary/80 text-foreground font-medium',
         info:
-          'border-sky-200 bg-sky-50 text-sky-700 font-medium dark:border-sky-800/40 dark:bg-sky-950/40 dark:text-sky-400',
+          'border-primary/20 bg-primary/10 text-primary font-medium',
       },
       size: {
-        default: 'px-2 py-0.5 text-xs',
-        sm: 'px-1.5 py-0.25 text-[11px] rounded',
-        pill: 'px-2.5 py-0.5 text-[11px] rounded-full',
-        'pill-sm': 'px-2 py-0.2 text-[10px] rounded-full font-semibold uppercase tracking-wider',
+        default: 'px-2.5 py-0.5 text-xs rounded-full',
+        sm: 'px-2 py-0.25 text-[11px] rounded-full',
+        pill: 'px-3 py-0.5 text-[11px] rounded-full',
+        'pill-sm': 'px-2 py-0.2 text-[10px] rounded-full font-mono uppercase tracking-wider',
       },
     },
     defaultVariants: {
@@ -44,22 +48,56 @@ const badgeVariants = cva(
   },
 )
 
+export interface BadgeProps
+  extends React.ComponentProps<'span'>,
+    VariantProps<typeof badgeVariants> {
+  asChild?: boolean
+  dot?: boolean
+  pill?: boolean
+}
+
 function Badge({
   className,
   variant,
   size,
   asChild = false,
+  dot = false,
+  pill = false,
+  children,
   ...props
-}: React.ComponentProps<'span'> &
-  VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
+}: BadgeProps) {
   const Comp = asChild ? Slot : 'span'
+  const resolvedSize = pill && !size ? 'pill' : size
+
+  const isRestrained = (variant === 'success' || dot) && !pill
 
   return (
     <Comp
       data-slot="badge"
-      className={cn(badgeVariants({ variant, size }), className)}
+      className={cn(
+        badgeVariants({ variant, size: resolvedSize }),
+        isRestrained ? 'rounded-[6px]' : 'rounded-full',
+        className
+      )}
       {...props}
-    />
+    >
+      {dot && (
+        <span
+          className={cn(
+            'size-1.5 rounded-full shrink-0 mr-0.5',
+            variant === 'success'
+              ? 'bg-primary'
+              : variant === 'warning'
+              ? 'bg-amber-500'
+              : variant === 'destructive' || variant === 'urgency'
+              ? 'bg-rose-500'
+              : 'bg-primary'
+          )}
+          aria-hidden="true"
+        />
+      )}
+      {children}
+    </Comp>
   )
 }
 

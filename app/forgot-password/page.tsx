@@ -20,7 +20,7 @@ export default function ForgotPasswordPage() {
     const siteUrl = window.location.origin
 
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-      redirectTo: `${siteUrl}/reset-password`,
+      redirectTo: `${siteUrl}/auth/callback?next=/reset-password`,
     })
 
     setIsLoading(false)
@@ -37,10 +37,12 @@ export default function ForgotPasswordPage() {
         {/* Logo */}
         <div className="flex flex-col items-center mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-2 mb-3">
-            <span className="font-serif text-3xl tracking-tight text-foreground">ASCI</span>
-            <span className="badge-coral text-[10px]">LMS</span>
+            <span className="font-sans font-bold text-3xl tracking-tight text-foreground">ASCI</span>
+            <span className="bg-[#EBF5FF] dark:bg-[#0073E6]/20 border border-[#DEEDFC] dark:border-[#0073E6]/30 text-[#0073E6] dark:text-[#60A5FA] text-[10px] font-mono tracking-wider font-semibold uppercase px-2 py-0.5 rounded-full">
+              Academy
+            </span>
           </Link>
-          <h1 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-foreground" style={{ letterSpacing: "-0.5px" }}>
+          <h1 className="font-sans font-bold text-2xl sm:text-3xl font-normal tracking-tight text-foreground" style={{ letterSpacing: "-0.5px" }}>
             Reset your password
           </h1>
           <p className="text-xs text-body mt-1">
@@ -55,7 +57,7 @@ export default function ForgotPasswordPage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/30">
                 <CheckCircle2 className="h-6 w-6 text-primary" />
               </div>
-              <h2 className="font-serif text-xl font-normal text-foreground">Recovery Link Sent</h2>
+              <h2 className="font-sans font-bold text-xl font-normal text-foreground">Recovery Link Sent</h2>
               <p className="text-xs text-body leading-relaxed">
                 Check <span className="font-medium text-foreground">{email}</span> for a secure password reset link. It expires in 1 hour.
               </p>

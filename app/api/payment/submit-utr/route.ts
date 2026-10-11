@@ -33,7 +33,7 @@ export async function POST(req: Request) {
       return new NextResponse("Order already submitted", { status: 409 })
     }
 
-    // Update DynamoDB with UTR and move to awaiting_verification
+    // Update payment order in Supabase and move to awaiting_verification
     await updatePaymentOrder(orderId, {
       utrNumber: utrNumber.trim(),
       status: "awaiting_verification",

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary-fixed-dim": "#44e181", "primary-fixed": "#d7e3ff", "secondary-container": "#fcda64", "on-secondary": "#ffffff", "surface-dim": "#dcd9d9", "inverse-on-surface": "#f3f0f0", "tertiary-container": "#008845", "outline": "#717785", "secondary-fixed-dim": "#e4c450", "surface-bright": "#fbf9f8", "surface-tint": "#005cbb", "outline-variant": "#c1c6d6", "inverse-surface": "#303030", "on-surface-variant": "#414754", "error": "#ba1a1a", "surface-container": "#f0eded", "primary": "#005bb8", "surface-container-low": "#f6f3f2", "surface-container-high": "#eae8e7", "on-primary-fixed-variant": "#00458f", "surface-variant": "#e4e2e1", "background": "#fbf9f8", "tertiary-fixed": "#66fe9a", "tertiary": "#006c35", "on-tertiary-fixed": "#00210c", "secondary-fixed": "#ffe17a", "on-primary": "#ffffff", "on-tertiary": "#ffffff", "surface-container-highest": "#e4e2e1", "on-tertiary-container": "#fffffa", "on-secondary-fixed-variant": "#554500", "primary-container": "#0073e6", "secondary": "#715c00", "on-error": "#ffffff", "on-tertiary-fixed-variant": "#005227", "on-primary-container": "#fffeff", "on-background": "#1b1c1c", "on-primary-fixed": "#001b3f", "error-container": "#ffdad6", "on-secondary-fixed": "#231b00", "surface": "#fbf9f8", "on-surface": "#1b1c1c", "surface-container-lowest": "#ffffff", "on-error-container": "#93000a", "inverse-primary": "#abc7ff", "on-secondary-container": "#745f00", "primary-fixed-dim": "#abc7ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter-mobile": "0.75rem", "space-xl": "2rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "margin": "2rem" }, fontFamily: { "body-sm": ["Inter"], "title-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "label-md": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "code-inline": ["JetBrains Mono"], "label-sm": ["Inter"], "display": ["Plus Jakarta Sans"] }, fontSize: { "body-sm": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "title-md": ["1.125rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "label-md": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "500" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.02em", "fontWeight": "600" }], "title-sm": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "600" }], "body-md": ["0.9375rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "code-inline": ["0.8125rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "label-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" }], "display": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "800" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen selection:bg-primary selection:text-on-primary"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between"><a class="flex items-center gap-space-xs" data-path="discover" href="#"><img alt="ASCI Academy Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WpQyqqyV2WWtawp1RGaiEf0_q-zXexty30YWbDkfgswA_b4Ej508vEVToMQP54eNgW_BpKtJ3tvG-_XyHEhOfnxrXWIaQ4L5ATYpDP5hgQsoTDi5xv7RDXBMph0H5KnEGCDfA48n7_YdQ50j1Tc_hMB0Cap0axns09gZFQuQNAdWNxkAmluCPgdx9rHZEHvZOsSbRbC-V0jzdHoTSHmWKpXK-xoNX5n1BGyNM-cmH_WXN9YT788X52yPI"/><span class="font-title-sm text-title-sm text-on-surface">ASCI</span></a><button aria-label="Quick Action" class="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">add</span></button></div><nav class="flex flex-col gap-space-xs px-space-sm pt-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-medium rounded-full"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="discover" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label-md text-label-md flex-1">Discover</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="learn" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">menu_book</span><span class="font-label-md text-label-md">Learn</span></div><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant">47</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-medium rounded-full" data-path="practice" href="#"><span class="material-symbols-outlined text-[20px]">terminal</span><span class="font-label-md text-label-md">Practice Arena</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="build" href="#"><span class="material-symbols-outlined text-[20px]">layers</span><span class="font-label-md text-label-md">Build & Sandbox</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="compete" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">emoji_events</span><span class="font-label-md text-label-md">Compete</span></div><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">Live</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="career" href="#"><span class="material-symbols-outlined text-[20px]">work</span><span class="font-label-md text-label-md">Career & Jobs</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="axel-ai" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px] text-primary">smart_toy</span><span class="font-label-md text-label-md">Axel 3D AI</span></div><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-semibold">AI</span></a></nav></div><div class="p-space-sm flex flex-col gap-space-xs"><div class="flex items-center justify-between px-space-md py-space-xs rounded-full bg-surface-container-low"><div class="flex items-center gap-space-xs"><span class="text-[14px]">🔥</span><span class="font-label-sm text-label-sm text-on-surface">7 Days Streak</span></div><span class="font-label-sm text-label-sm text-tertiary font-bold">+50 XP</span></div><button class="w-full flex items-center justify-between px-space-md py-space-xs rounded-full bg-surface-container-lowest hover:bg-surface-container-low text-on-surface-variant transition-colors" type="button"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-label-sm text-label-sm">Quick Search</span></div><kbd class="font-code-inline text-code-inline px-space-xs rounded bg-surface-container text-on-surface-variant">⌘K</kbd></button><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">tune</span><span class="font-label-sm text-label-sm">Preferences</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span><input class="w-full pl-10 pr-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container font-body-sm text-body-sm transition-all" placeholder="Search 47+ Courses, DSA Problems, Hackathons, Mentors..." type="search"/></div></div><div class="flex items-center gap-space-sm"><a class="hidden xl:inline-flex items-center px-space-md py-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md text-label-md transition-colors" data-path="enterprise" href="#">For Universities</a><div class="hidden sm:flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">stars</span><span>2,450 XP (Specialist)</span></div><div class="hidden md:flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface font-label-sm text-label-sm"><span>🔥</span><span>7 Day Streak</span></div><button class="px-space-md py-space-xs rounded-full bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container font-label-md text-label-md font-semibold transition-colors flex items-center gap-space-xs" type="button"><span class="material-symbols-outlined text-[16px]">add_circle</span><span>Host Contest</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 w-full bg-surface min-h-screen px-margin"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Metrics Bar (Density & Gamification Strip) -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-lg">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<!-- User Performance Stats Block -->
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Streak Capsule -->
+<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full">
+<span class="text-xl">🔥</span>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-sm text-title-sm text-on-surface">7 Days</span>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">Top 3%</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Coding Streak</span>
+</div>
+</div>
+<!-- Algorithmic Index -->
+<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold">
+<span class="material-symbols-outlined text-[18px]">military_tech</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-sm text-title-sm text-on-surface">Rank #418</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">Architect Tier</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2,450 XP • 14 Tests Cleared</span>
+</div>
+</div>
+<!-- Weekly Velocity Micro Sparkline -->
+<div class="hidden xl:flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Weekly Velocity</span>
+<span class="font-title-sm text-title-sm text-on-surface">28 Solved</span>
+</div>
+<svg class="w-20 h-6 text-primary" fill="none" viewbox="0 0 80 24">
+<path d="M2 18 L15 14 L28 19 L42 8 L56 12 L70 3 L78 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<circle cx="70" cy="3" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+</div>
+<!-- Action Group -->
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Submission History</span>
+</button>
+<button class="px-space-md py-space-xs rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-all shadow-sm flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+<span>Launch Algorithmic Benchmark</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Arena Split Grid (Visualizers & POTD) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- LEFT: Problem of the Day & Live Sandboxed IDE (7 Columns) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<!-- Header & Difficulty Pill -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">POTD #148</span>
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-tertiary font-label-sm text-label-sm font-semibold">Medium • Linked Lists</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Memory Efficiency Special</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-error">timer</span>
+<span>Resets in: <strong class="text-on-surface font-code-inline text-code-inline">04:18:22</strong></span>
+</div>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">Sort Linked List & Constant Heap Space Optimization</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+          Given the <code class="font-code-inline text-code-inline px-1 py-0.5 rounded bg-surface-container text-on-surface">head</code> of a singly linked list, return the list sorted in ascending order. Implement the solution in <strong class="text-on-surface font-medium">O(n log n)</strong> time and strictly <strong class="text-on-surface font-medium">O(1)</strong> auxiliary heap memory using an iterative or in-place merge routine.
+        </p>
+<!-- Socratic Axel AI Hint Drawer Preview -->
+<div class="bg-primary-fixed/30 rounded-lg p-space-sm mb-space-md flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+</div>
+<div class="flex-1">
+<span class="font-label-sm text-label-sm text-primary font-bold">Axel Socratic Advisor:</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Notice standard recursion allocates stack frames proportional to <code class="font-code-inline text-code-inline px-1 bg-surface-container-lowest rounded">O(log N)</code>. To achieve strictly constant memory, consider a bottom-up split with step sizes of 1, 2, 4, 8...
+            </p>
+</div>
+<button class="text-primary hover:text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold shrink-0" type="button">Ask Axel</button>
+</div>
+<!-- Code Editor Surface -->
+<div class="rounded-lg overflow-hidden bg-inverse-surface text-inverse-on-surface shadow-md">
+<!-- Editor Tabs & Language Selector -->
+<div class="bg-inverse-surface px-space-md py-space-xs flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<button class="lang-tab px-space-sm py-1 rounded font-code-inline text-code-inline bg-on-surface-variant/40 text-inverse-on-surface" id="tab-py" onclick="switchLang('py')" type="button">Python 3.12</button>
+<button class="lang-tab px-space-sm py-1 rounded font-code-inline text-code-inline text-outline-variant hover:text-inverse-on-surface" id="tab-java" onclick="switchLang('java')" type="button">Java 21</button>
+<button class="lang-tab px-space-sm py-1 rounded font-code-inline text-code-inline text-outline-variant hover:text-inverse-on-surface" id="tab-ts" onclick="switchLang('ts')" type="button">TypeScript</button>
+</div>
+<div class="flex items-center gap-space-sm text-outline-variant">
+<button class="hover:text-inverse-on-surface" title="Format Code" type="button"><span class="material-symbols-outlined text-[18px]">format_align_left</span></button>
+<button class="hover:text-inverse-on-surface" title="Reset Boilerplate" type="button"><span class="material-symbols-outlined text-[18px]">refresh</span></button>
+<button class="hover:text-inverse-on-surface" title="Full Screen" type="button"><span class="material-symbols-outlined text-[18px]">fullscreen</span></button>
+</div>
+</div>
+<!-- Code Editor Body Mock -->
+<div class="p-space-md font-code-inline text-code-inline flex gap-space-md overflow-x-auto bg-inverse-surface text-inverse-on-surface leading-6">
+<!-- Line Numbers -->
+<div class="text-outline select-none text-right pr-space-xs font-mono opacity-60">
+              1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11
+            </div>
+<!-- Code Syntax -->
+<pre class="flex-1 font-mono focus:outline-none" contenteditable="true" spellcheck="false"><span class="text-secondary-fixed">class</span> <span class="text-tertiary-fixed">Solution</span>:
+    <span class="text-secondary-fixed">def</span> <span class="text-primary-fixed">sortList</span>(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        <span class="text-outline"># Bottom-up iterative merge sorting to guarantee O(1) space</span>
+        <span class="text-secondary-fixed">if</span> not head or not head.next:
+            <span class="text-secondary-fixed">return</span> head
+            
+        length = self.getLength(head)
+        dummy = ListNode(<span class="text-tertiary-fixed-dim">0</span>, head)
+        step = <span class="text-tertiary-fixed-dim">1</span>
+        <span class="text-secondary-fixed">while</span> step < length:
+            dummy.next = self.splitAndMerge(dummy.next, step)
+            step <<= <span class="text-tertiary-fixed-dim">1</span>
+        <span class="text-secondary-fixed">return</span> dummy.next</pre>
+</div>
+<!-- Test Cases Bar -->
+<div class="bg-inverse-surface/90 px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline-variant mr-1">Validation:</span>
+<span class="px-space-xs py-0.5 rounded-full bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Case 1
+              </span>
+<span class="px-space-xs py-0.5 rounded-full bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Case 2
+              </span>
+<span class="px-space-xs py-0.5 rounded-full bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Hidden 3
+              </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="text-outline-variant font-code-inline text-code-inline text-[11px]">Runtime: 41ms (P96)</span>
+</div>
+</div>
+</div>
+<!-- Terminal Output / Run Actions -->
+<div class="mt-space-md flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Allocated Memory: 21.4MB • 0 Stack Overflow Exceptions</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>Run Tests</span>
+</button>
+<button class="px-space-lg py-space-xs rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-all shadow-sm flex items-center gap-space-xs" type="button">
+<span>Submit (+150 XP)</span>
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT: ASCI Visualizer Suite Launchpad (5 Columns) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex-1 flex flex-col justify-between">
+<div>
+<!-- Header -->
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Interactive Sandbox</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">ASCI Exclusive</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">Visualizer Suite</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            Step through state changes, inspect frame stacks, and compare asymptotic computational curves live.
+          </p>
+<!-- 4 Visualizer Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<!-- 1. CallStackDive -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">+40 XP</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-on-surface group-hover:text-primary transition-colors">CallStackDive</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+                  Recursive frame depth tracing & tail-call elimination simulator.
+                </p>
+</div>
+<button class="mt-space-sm w-full py-1 px-space-sm rounded-full bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center justify-center gap-1 shadow-sm" type="button">
+<span>Launch</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- 2. RAMInspector -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">memory</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">+50 XP</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-on-surface group-hover:text-primary transition-colors">RAMInspector</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+                  Stack vs Heap layout, pointer arithmetic & garbage collection sweeps.
+                </p>
+</div>
+<button class="mt-space-sm w-full py-1 px-space-sm rounded-full bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center justify-center gap-1 shadow-sm" type="button">
+<span>Launch</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- 3. BigORacer -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">show_chart</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">+30 XP</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-on-surface group-hover:text-primary transition-colors">BigORacer</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+                  Asymptotic speed benchmark: O(1) vs O(log N) vs O(N²) curve race.
+                </p>
+</div>
+<button class="mt-space-sm w-full py-1 px-space-sm rounded-full bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center justify-center gap-1 shadow-sm" type="button">
+<span>Launch</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- 4. SortingMatrix -->
+<div class="p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">view_column</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">+45 XP</span>
+</div>
+<h4 class="font-title-sm text-title-sm text-on-surface group-hover:text-primary transition-colors">SortingMatrix</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+                  Live element swapping, pivot partitioning & binary tree traversals.
+                </p>
+</div>
+<button class="mt-space-sm w-full py-1 px-space-sm rounded-full bg-surface-container-lowest group-hover:bg-primary group-hover:text-on-primary text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center justify-center gap-1 shadow-sm" type="button">
+<span>Launch</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Embedded Mini Benchmark Gauge -->
+<div class="mt-space-md p-space-sm bg-surface-container-low rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<svg class="w-10 h-10 text-primary" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="82, 100" stroke-linecap="round" stroke-width="3"></path>
+<text class="font-code-inline text-[9px] fill-current text-on-surface font-bold" text-anchor="middle" x="18" y="20.5">82%</text>
+</svg>
+<div>
+<div class="font-title-sm text-title-sm text-on-surface">Visual Comprehension</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Top percentile in memory diagnostics</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">insights</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Assessment Tracks & Corporate Prep Drill Arena -->
+<div class="w-full flex flex-col gap-space-md mb-space-xl">
+<!-- Category Filter Bar -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Curated Assessment Tracks</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mock coding screens, company-specific hiring tests, and algorithmic benchmarks.</p>
+</div>
+<!-- Filters Pill Switcher -->
+<div class="flex items-center gap-space-xs p-1 bg-surface-container-low rounded-full">
+<button class="px-space-md py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md font-semibold shadow-sm" type="button">All Tracks</button>
+<button class="px-space-md py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Company Packs</button>
+<button class="px-space-md py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Core CS Fundamentals</button>
+</div>
+</div>
+<!-- 4 Assessment Track Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: Google OA -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Tier 1 FAANG</span>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>90 Mins</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary text-xs">G</div>
+<h4 class="font-title-sm text-title-sm text-on-surface">Google SWE OA Simulator</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            2 Hard DSA Problems with focus on Dynamic Programming on Trees and Dijkstra shortest paths.
+          </p>
+<div class="flex items-center gap-space-xs mb-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">2 Questions</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">Proctored</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">Score: 92% Req</span>
+</div>
+</div>
+<button class="w-full py-space-xs rounded-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-space-xs" type="button">
+<span>Start Assessment</span>
+<span class="material-symbols-outlined text-[18px]">launch</span>
+</button>
+</div>
+<!-- Card 2: Amazon SDE-1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Most Popular</span>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>70 Mins</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center font-bold text-on-secondary-container text-xs">A</div>
+<h4 class="font-title-sm text-title-sm text-on-surface">Amazon SDE-1 OA Pack</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            Array manipulation, sliding windows, and Amazon Leadership Principles workstyle assessment.
+          </p>
+<div class="flex items-center gap-space-xs mb-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">2 DSA + LP</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">450 XP</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">Leaderboard</span>
+</div>
+</div>
+<button class="w-full py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-space-xs" type="button">
+<span>Start Assessment</span>
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+<!-- Card 3: System Design & Architecture -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold">Core CS</span>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>60 Mins</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center font-bold text-tertiary text-xs">S</div>
+<h4 class="font-title-sm text-title-sm text-on-surface">Distributed Architecture</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            CAP Theorem, Cache-aside patterns, Sharding schemas, and High-Throughput API Gateway design.
+          </p>
+<div class="flex items-center gap-space-xs mb-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">25 MCQs + 1 Case</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">Verified Cert</span>
+</div>
+</div>
+<button class="w-full py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-space-xs" type="button">
+<span>Start Assessment</span>
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+<!-- Card 4: TCS NQT & Infosys InfyTQ -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold">Campus Drive</span>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>120 Mins</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<div class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center font-bold text-on-surface text-xs">T</div>
+<h4 class="font-title-sm text-title-sm text-on-surface">TCS NQT & InfyTQ Prime</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            Comprehensive national level test prep covering Advanced Quantitative, Logic, & Hands-on Coding.
+          </p>
+<div class="flex items-center gap-space-xs mb-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">4 Sections</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-inline text-code-inline text-[11px]">Direct Interview</span>
+</div>
+</div>
+<button class="w-full py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-space-xs" type="button">
+<span>Start Assessment</span>
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Verifiable Gravit Credential Banner -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[32px]">workspace_premium</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs mb-1">
+<span class="font-label-sm text-label-sm font-bold text-tertiary px-space-xs py-0.5 rounded-full bg-tertiary-fixed/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span> 85th Percentile Cleared
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">• Cryptographically Verified</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Industry-Recognized Gravit Skill Credential</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-2xl">
+            Pass the benchmark assessment to unlock your official competency certificate. Endorsed by 120+ hiring partners and signed by Gravit CEO C. Mokshagna Theja.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 w-full md:w-auto justify-end">
+<!-- Certificate QR & Signature Micro Card -->
+<div class="hidden sm:flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-lg">
+<div class="w-10 h-10 bg-inverse-surface rounded p-1 flex items-center justify-center">
+<!-- Simulated QR -->
+<svg class="w-full h-full text-inverse-on-surface" fill="currentColor" viewbox="0 0 24 24">
+<rect height="6" width="6" x="2" y="2"></rect>
+<rect height="6" width="6" x="16" y="2"></rect>
+<rect height="6" width="6" x="2" y="16"></rect>
+<rect height="2" width="4" x="10" y="4"></rect>
+<rect height="4" width="4" x="10" y="10"></rect>
+<rect height="2" width="4" x="16" y="12"></rect>
+<rect height="4" width="4" x="10" y="18"></rect>
+<rect height="4" width="4" x="18" y="18"></rect>
+</svg>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">C. Mokshagna Theja</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">CEO, Gravit Inc.</span>
+</div>
+</div>
+<button class="px-space-lg py-space-xs rounded-full bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container font-label-md text-label-md font-semibold transition-colors flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Claim Credential</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function switchLang(lang) {
+    document.querySelectorAll('.lang-tab').forEach(el => {
+      el.classList.remove('bg-on-surface-variant/40', 'text-inverse-on-surface');
+      el.classList.add('text-outline-variant');
+    });
+    const active = document.getElementById('tab-' + lang);
+    if(active) {
+      active.classList.add('bg-on-surface-variant/40', 'text-inverse-on-surface');
+      active.classList.remove('text-outline-variant');
+    }
+  }
+</script></main></div></body></html>

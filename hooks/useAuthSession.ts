@@ -28,6 +28,16 @@ export function useAuthSession({ redirectTo = "/login" }: Options = {}) {
     useEffect(() => {
         const supabase = createClient()
 
+        const getEffectiveRedirect = () => {
+            if (!redirectTo) return ""
+            if (redirectTo === "/login" && typeof window !== "undefined" && window.location.pathname !== "/login" && window.location.pathname !== "/") {
+                return `/login?next=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`
+            }
+            return redirectTo
+        }
+
+        const effectiveDest = getEffectiveRedirect()
+
         // 1. Initial session check
         supabase.auth.getSession()
             .then(async (res: any) => {
@@ -48,14 +58,14 @@ export function useAuthSession({ redirectTo = "/login" }: Options = {}) {
                     }
                 } catch {}
 
-                if (redirectTo) {
-                    router.replace(redirectTo)
+                if (effectiveDest) {
+                    router.replace(effectiveDest)
                 }
                 setLoading(false)
             })
             .catch(() => {
-                if (redirectTo) {
-                    router.replace(redirectTo)
+                if (effectiveDest) {
+                    router.replace(effectiveDest)
                 }
                 setLoading(false)
             })
@@ -65,7 +75,9 @@ export function useAuthSession({ redirectTo = "/login" }: Options = {}) {
             if (event === "SIGNED_OUT") {
                 setUser(null)
                 setLoading(false)
-                router.replace(redirectTo)
+                if (effectiveDest) {
+                    router.replace(effectiveDest)
+                }
                 return
             }
             if (session?.user) {
@@ -80,7 +92,9 @@ export function useAuthSession({ redirectTo = "/login" }: Options = {}) {
                 // Page was restored from bfcache — re-check session
                 const { data: { session } } = await supabase.auth.getSession()
                 if (!session?.user) {
-                    router.replace(redirectTo)
+                    if (effectiveDest) {
+                        router.replace(effectiveDest)
+                    }
                     return
                 }
                 setUser(session.user)

@@ -117,7 +117,7 @@ export function CPythonPipelineFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             CPython Systems Architecture
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             The CPython Compilation &amp; Execution Pipeline
           </h3>
         </div>
@@ -176,7 +176,7 @@ export function CPythonPipelineFlowchart() {
             <span className={cn("px-2.5 py-0.5 rounded-full border text-xs font-mono font-semibold", current.color)}>
               {current.badge}
             </span>
-            <h4 className="font-serif text-lg font-medium text-foreground">
+            <h4 className="font-sans font-bold text-lg font-medium text-foreground">
               {current.title}
             </h4>
           </div>
@@ -236,7 +236,7 @@ export function PythonMemoryModelFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Memory Model &amp; Pointer Binding
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Namespace Symbol Table vs. Heap PyObject Allocations
           </h3>
         </div>
@@ -387,7 +387,7 @@ export function PythonGilAsyncioFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Concurrency &amp; Execution Model
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             The GIL vs. Asyncio Event Loop vs. Multiprocessing
           </h3>
         </div>
@@ -570,7 +570,7 @@ export function RegexStateAutomataFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Regular Expression Engine (re Module)
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Finite State Automaton &amp; Backtracking Simulator
           </h3>
         </div>
@@ -705,7 +705,7 @@ export function FileSystemStreamFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Operating System I/O Architecture
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             Buffered Streams, Page Cache &amp; Context Managers
           </h3>
         </div>
@@ -778,7 +778,7 @@ export function SqliteAcidPipelineFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Relational Persistence Architecture
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             SQLite B-Tree Indexing &amp; Write-Ahead Logging (WAL)
           </h3>
         </div>
@@ -886,7 +886,7 @@ export function GuiEventMatrixFlowchart() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
             Human-Interface System Automation
           </span>
-          <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
             PyAutoGUI Screen Coordinate Matrix &amp; Safety Failsafes
           </h3>
         </div>
@@ -1021,7 +1021,7 @@ export function VisualPythonLessonFlowchart({
         <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
           Visual Python Runtime Schematic
         </span>
-        <h3 className="font-serif text-xl font-medium text-foreground">
+        <h3 className="font-sans font-bold text-xl font-medium text-foreground">
           {title}
         </h3>
       </div>

@@ -1,107 +1,133 @@
-import { describe, it, expect } from "vitest"
+import { describe, it, expect, beforeAll } from "vitest"
 
 const BASE_URL = process.env.TEST_BASE_URL || "http://localhost:3000"
+const required = process.env.SMOKE_TEST_REQUIRED === "1"
 
 async function probeUrl(path: string, options: RequestInit = {}) {
-  try {
-    const res = await fetch(`${BASE_URL}${path}`, {
-      redirect: "manual",
-      signal: AbortSignal.timeout(4000),
-      ...options,
-    })
-    return { status: res.status, headers: res.headers, ok: res.ok, res }
-  } catch (err) {
-    return { status: 0, error: err }
-  }
+  return fetch(new URL(path, BASE_URL), {
+    ...options,
+    redirect: "manual",
+    signal: AbortSignal.timeout(10000),
+  })
 }
 
-describe("Integration Smoke Tests - Live Application Server & Routes", () => {
-  it("verifies public marketing & catalog routes respond with HTTP 200", async () => {
-    const publicPaths = [
+// Probe once during collection so an optional offline suite is reported as skipped,
+// rather than passing tests that never exercised the application.
+let serverError: unknown
+let rootResponse: Response | undefined
+try {
+  rootResponse = await probeUrl("/")
+} catch (error) {
+  serverError = error
+}
+
+describe.skipIf(!rootResponse && !required)(
+  `Live application routes${!rootResponse && !required ? " (skipped: no server reachable)" : ""}`,
+  () => {
+    beforeAll(() => {
+      if (!rootResponse) {
+        throw new Error(`Required smoke-test server is unreachable at ${BASE_URL}`, {
+          cause: serverError,
+        })
+      }
+      expect(rootResponse.status, "Root route must be healthy").toBe(200)
+    })
+
+    it.each([
       "/",
       "/courses",
-      "/programs",
       "/courses/generative-ai-rag",
       "/dsa",
-      "/experience",
       "/pricing",
-      "/degrees",
       "/community",
       "/live-classes",
+      "/projects",
+      "/career",
       "/login",
       "/signup",
-    ]
+      "/tutorials",
+      "/tutorials/python",
+      "/tutorials/python/values-and-names",
+      "/tutorials/c-sharp",
+      "/courses?language=python",
+      "/courses?language=rust&q=no-matching-course",
+      "/practice",
+      "/practice?language=python",
+      "/practice/snack-budget",
+      "/practice/python-basket-slice",
+    ])("serves public route %s", async (path) => {
+      const response = await probeUrl(path)
+      expect(response.status, path).toBe(200)
+    }, 15000)
 
-    await Promise.all(
-      publicPaths.map(async (path) => {
-        const probe = await probeUrl(path)
-        // If server is currently running locally, check status; if server offline, skip gracefully
-        if (probe.status !== 0) {
-          expect([200, 307, 308]).toContain(probe.status)
-        }
-      })
+    it("exposes the primary Academy navigation destinations and landmarks", async () => {
+      const response = await probeUrl("/courses")
+      expect(response.status).toBe(200)
+      const html = await response.text()
+
+      expect(html).toContain('<header')
+      expect(html).toContain('<main id="academy-main"')
+      expect(html).toContain('<footer')
+      expect(html).toContain('nav aria-label="Main navigation"')
+      for (const destination of ["/tutorials", "/courses", "/practice", "/projects", "/career", "/dashboard"]) {
+        expect(html).toContain(`href="${destination}"`)
+      }
+      expect(html).toMatch(/<form[^>]*role="search"[^>]*action="\/courses"[^>]*method="get"/)
+    }, 15000)
+
+    it.each([
+      ["/plus", "/pricing"],
+      ["/courseraplus", "/pricing"],
+      ["/programs", "/courses"],
+      ["/degrees", "/courses"],
+      ["/experience", "/courses"],
+    ])("permanently redirects %s to %s", async (path, destination) => {
+      const response = await probeUrl(path)
+      expect(response.status).toBe(308)
+      expect(response.headers.get("location")).toBeTruthy()
+      expect(new URL(response.headers.get("location")!, BASE_URL).pathname).toBe(destination)
+    }, 15000)
+
+    describe.each([undefined, "demo_bypass=admin", "demo_bypass=student"])(
+      "denies unauthenticated access with cookie %s",
+      (cookie) => {
+        it.each(["/admin", "/admin/courses", "/admin/live-classes", "/dashboard", "/profile"])(
+          "protects %s",
+          async (path) => {
+            const response = await probeUrl(path, {
+              headers: cookie ? { Cookie: cookie } : {},
+            })
+            expect([401, 403, 307, 308], path).toContain(response.status)
+            if (response.status === 307 || response.status === 308) {
+              const location = response.headers.get("location")
+              expect(location, "Auth redirect must have a destination").toBeTruthy()
+              const destination = new URL(location!, BASE_URL)
+              expect(destination.origin).toBe(new URL(BASE_URL).origin)
+              expect(destination.pathname).toBe("/login")
+            }
+          },
+          15000,
+        )
+      },
     )
-  }, 30000)
 
-  it("verifies legacy plus routes issue permanent redirect to /pricing", async () => {
-    const probePlus = await probeUrl("/plus")
-    if (probePlus.status !== 0) {
-      expect([307, 308]).toContain(probePlus.status)
-    }
-
-    const probeCourseraPlus = await probeUrl("/courseraplus")
-    if (probeCourseraPlus.status !== 0) {
-      expect([307, 308]).toContain(probeCourseraPlus.status)
-    }
-  }, 30000)
-
-  it("verifies protected administrative routes require auth or allow demo bypass", async () => {
-    // Unauthenticated request should redirect (307)
-    const unauthProbe = await probeUrl("/admin")
-    if (unauthProbe.status !== 0) {
-      expect([200, 307]).toContain(unauthProbe.status)
-    }
-
-    // Authenticated admin with cookie demo_bypass=admin
-    const authAdminProbe = await probeUrl("/admin", {
-      headers: { Cookie: "demo_bypass=admin" },
-    })
-    if (authAdminProbe.status !== 0) {
-      expect(authAdminProbe.status).toBe(200)
-    }
-
-    // Admin courses manager
-    const adminCoursesProbe = await probeUrl("/admin/courses", {
-      headers: { Cookie: "demo_bypass=admin" },
-    })
-    if (adminCoursesProbe.status !== 0) {
-      expect(adminCoursesProbe.status).toBe(200)
-    }
-
-    // Admin live-classes manager
-    const adminLiveProbe = await probeUrl("/admin/live-classes", {
-      headers: { Cookie: "demo_bypass=admin" },
-    })
-    if (adminLiveProbe.status !== 0) {
-      expect(adminLiveProbe.status).toBe(200)
-    }
-  })
-
-  it("verifies Axel AI chat endpoint accepts POST and responds with valid JSON", async () => {
-    const probe = await probeUrl("/api/axel/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: "Hello Axel, what is BFS?",
-        context: { pathname: "/courses", activeSection: "hero" },
-      }),
-    })
-
-    if (probe.status !== 0) {
-      expect(probe.status).toBe(200)
-      const data = await probe.res.json()
-      expect(data.message).toBeTruthy()
-      expect(data.emotion).toBeTruthy()
-    }
-  }, 15000)
-})
+    it.each([
+      ["/courses/not-a-real-course", 'data-testid="course-detail-hero"'],
+      ["/practice/not-a-real-exercise", 'id="practice-code"'],
+      ["/tutorials/not-a-language", 'id="concept-title"'],
+      ["/tutorials/python/not-a-lesson", 'id="concept-title"'],
+    ])(
+      "does not substitute unrelated content for %s", async (path, unrelatedMarker) => {
+        const response = await probeUrl(path)
+        // Next.js documents 200 for a streamed notFound response (root loading.tsx
+        // may flush headers first). Verify the actual error UI and noindex marker,
+        // not just a status that could hide an unrelated exercise fallback.
+        expect([200, 404]).toContain(response.status)
+        const html = await response.text()
+        expect(html).toMatch(/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i)
+        expect(html).toMatch(/could not be found|isn(?:&#x27;|&#39;|')t in the library|not found/i)
+        expect(html).not.toContain(unrelatedMarker)
+      }, 15000,
+    )
+  },
+)

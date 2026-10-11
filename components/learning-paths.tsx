@@ -109,7 +109,7 @@ const roadmaps = {
       },
       {
         phase: "Phase 4", title: "Containerization, Observability & Cloud", weeks: "Weeks 18-22",
-        topics: ["Docker container optimization & security hardening", "OpenTelemetry distributed tracing with Jaeger", "Prometheus metrics & Grafana alert dashboards", "Zero-downtime blue/green deployment strategies"],
+        topics: ["Docker container optimization & security hardening", "OpenTelemetry distributed tracing with Jaeger", "Prometheus metrics & Grafana alert dashboards", "Zero-downtime canary deployment strategies"],
         icon: Cloud
       }
     ]
@@ -285,7 +285,7 @@ export function LearningPaths() {
               <Compass className="h-3.5 w-3.5" />
               <span className="tracking-widest uppercase font-mono text-[11px]">Engineering Curriculum Roadmaps</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-foreground leading-[1.1]">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-foreground leading-[1.1]">
               Step-by-Step Learning Roadmaps
             </h2>
             <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -349,7 +349,7 @@ export function LearningPaths() {
               </span>
             </div>
             <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
               <span>4 Phased Progression Milestones • 100% Hands-On Capstones</span>
             </div>
           </div>
@@ -362,7 +362,7 @@ export function LearningPaths() {
                 <span className="text-[11px] font-mono uppercase tracking-widest text-primary font-semibold block mb-2">
                   Target Engineering Outcome
                 </span>
-                <p className="text-base sm:text-lg font-serif text-foreground leading-snug">
+                <p className="text-base sm:text-lg font-sans font-bold text-foreground leading-snug">
                   &ldquo;{activeRoadmap.outcomes}&rdquo;
                 </p>
               </div>
@@ -407,7 +407,7 @@ export function LearningPaths() {
               {/* Direct Action Buttons */}
               <div className="pt-4 border-t border-hairline/60 flex flex-wrap items-center gap-3">
                 <Link
-                  href="/programs"
+                  href="/courses"
                   className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 transition-all cursor-pointer group"
                 >
                   <span>Explore Track Roadmaps</span>
@@ -462,7 +462,7 @@ export function LearningPaths() {
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-hairline bg-secondary/80 text-primary transition-all group-hover:scale-105 group-hover:bg-primary/10 group-hover:border-primary/30">
                         <IconComp className="h-5 w-5" />
                       </div>
-                      <h3 className="font-serif text-base sm:text-lg font-medium text-foreground leading-snug">
+                      <h3 className="font-sans font-bold text-base sm:text-lg font-medium text-foreground leading-snug">
                         {path.title}
                       </h3>
                     </div>
@@ -474,7 +474,7 @@ export function LearningPaths() {
                           key={topic}
                           className="flex items-start gap-2.5 text-xs text-muted-foreground group-hover:text-foreground/90 transition-colors"
                         >
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-primary mt-0.5" />
                           <span className="leading-relaxed">{topic}</span>
                         </div>
                       ))}

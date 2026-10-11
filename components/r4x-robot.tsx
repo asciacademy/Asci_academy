@@ -169,7 +169,7 @@ export function R4XRobot({
       onClick={onClick}
       className={`relative w-full h-full flex items-center justify-center pointer-events-auto select-none ${className}`}
     >
-      {/* Editorial Emerald & Soft Gold Cybernetic Loader with smooth crossfade exit */}
+      {/* Editorial Soft Gold Cybernetic Loader with smooth crossfade exit */}
       <div
         className={`absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10 select-none transition-opacity duration-700 ease-out ${
           isLoaded ? "opacity-0 pointer-events-none" : "opacity-100"

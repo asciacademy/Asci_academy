@@ -1,63 +1,69 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger)
+}
 
 /**
- * Scroll reveal using IntersectionObserver (CSS-driven, no GSAP dependency).
- * Elements start visible by default and get a smooth entrance animation when scrolled into view.
- * This approach never leaves content invisible if JS fails.
+ * Scroll reveal with GSAP ScrollTrigger and automatic cleanup.
  */
 export function useScrollReveal<T extends HTMLElement>(
   options?: {
     y?: number
+    x?: number
     duration?: number
     delay?: number
     start?: string
+    ease?: string
   }
 ) {
   const ref = useRef<T>(null)
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || typeof window === "undefined") return
 
-    // Set initial hidden state via inline styles
-    const y = options?.y ?? 40
-    const duration = options?.duration ?? 0.7
+    const y = options?.y ?? 35
+    const x = options?.x ?? 0
+    const duration = options?.duration ?? 0.6
     const delay = options?.delay ?? 0
+    const start = options?.start ?? "top 85%"
+    const ease = options?.ease ?? "power2.out"
 
-    el.style.opacity = "0"
-    el.style.transform = `translateY(${y}px)`
-    el.style.transition = `opacity ${duration}s ease-out ${delay}s, transform ${duration}s ease-out ${delay}s`
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.style.opacity = "1"
-            el.style.transform = "translateY(0px)"
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    )
-
-    observer.observe(el)
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y, x },
+        {
+          opacity: 1,
+          y: 0,
+          x: 0,
+          duration,
+          delay,
+          ease,
+          scrollTrigger: {
+            trigger: el,
+            start,
+            toggleActions: "play none none none",
+          },
+        }
+      )
+    })
 
     return () => {
-      observer.disconnect()
-      // Reset to visible on cleanup so content is never hidden
-      el.style.opacity = "1"
-      el.style.transform = "translateY(0px)"
+      ctx.revert()
     }
-  }, [options?.y, options?.duration, options?.delay])
+  }, [options?.y, options?.x, options?.duration, options?.delay, options?.start, options?.ease])
 
   return ref
 }
 
 /**
- * Staggered children reveal using IntersectionObserver.
+ * Staggered children reveal using GSAP ScrollTrigger.
  */
 export function useStaggerReveal<T extends HTMLElement>(
   childSelector: string,
@@ -66,54 +72,47 @@ export function useStaggerReveal<T extends HTMLElement>(
     duration?: number
     stagger?: number
     start?: string
+    ease?: string
   }
 ) {
   const ref = useRef<T>(null)
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
-
-    const children = el.querySelectorAll(childSelector) as NodeListOf<HTMLElement>
-    if (children.length === 0) return
+    if (!el || typeof window === "undefined") return
 
     const y = options?.y ?? 30
-    const duration = options?.duration ?? 0.6
+    const duration = options?.duration ?? 0.55
     const stagger = options?.stagger ?? 0.08
+    const start = options?.start ?? "top 85%"
+    const ease = options?.ease ?? "power2.out"
 
-    // Set initial hidden state on each child
-    children.forEach((child, i) => {
-      child.style.opacity = "0"
-      child.style.transform = `translateY(${y}px)`
-      child.style.transition = `opacity ${duration}s ease-out ${i * stagger}s, transform ${duration}s ease-out ${i * stagger}s`
+    const ctx = gsap.context(() => {
+      const children = el.querySelectorAll(childSelector)
+      if (children.length > 0) {
+        gsap.fromTo(
+          children,
+          { opacity: 0, y },
+          {
+            opacity: 1,
+            y: 0,
+            duration,
+            stagger,
+            ease,
+            scrollTrigger: {
+              trigger: el,
+              start,
+              toggleActions: "play none none none",
+            },
+          }
+        )
+      }
     })
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            children.forEach((child) => {
-              child.style.opacity = "1"
-              child.style.transform = "translateY(0px)"
-            })
-            observer.unobserve(el)
-          }
-        })
-      },
-      { threshold: 0.05, rootMargin: "0px 0px -30px 0px" }
-    )
-
-    observer.observe(el)
-
     return () => {
-      observer.disconnect()
-      // Reset to visible on cleanup
-      children.forEach((child) => {
-        child.style.opacity = "1"
-        child.style.transform = "translateY(0px)"
-      })
+      ctx.revert()
     }
-  }, [childSelector, options?.y, options?.duration, options?.stagger])
+  }, [childSelector, options?.y, options?.duration, options?.stagger, options?.start, options?.ease])
 
   return ref
 }

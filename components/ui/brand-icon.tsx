@@ -82,6 +82,45 @@ export type BrandIconName =
   | "stanford"
   | "iit"
   | "asci"
+  // Domain & Category Icons
+  | "cybersecurity"
+  | "security"
+  | "ethical-hacking"
+  | "infosec"
+  | "web"
+  | "webdev"
+  | "frontend"
+  | "fullstack"
+  | "code"
+  | "coding"
+  | "programming"
+  | "cloud"
+  | "cloud-computing"
+  | "data-science"
+  | "analytics"
+  | "data-analytics"
+  | "devops"
+  | "mobile"
+  | "android"
+  | "ios"
+  // Frontier Tech & Companies
+  | "anthropic"
+  | "claude"
+  | "deepseek"
+  | "deeplearning"
+  | "nvidia"
+  | "oracle"
+  | "stripe"
+  | "atlassian"
+  | "flipkart"
+  | "swiggy"
+  | "zomato"
+  | "hackerrank"
+  | "leetcode"
+  | "codeforces"
+  | "kaggle"
+  | "unstop"
+  | "devfolio"
 
 export interface BrandIconProps extends React.SVGProps<SVGSVGElement> {
   name: BrandIconName | string
@@ -772,6 +811,234 @@ export function BrandIcon({ name, size = 24, className = "", ...props }: BrandIc
         </svg>
       )
 
+    // ─────────────────────────────────────────────────────────────
+    // DOMAIN & CATEGORY ICONS
+    // ─────────────────────────────────────────────────────────────
+    case "cybersecurity":
+    case "security":
+    case "ethical-hacking":
+    case "infosec":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#0C4A6E" />
+          <path d="M12 4l7 3v5c0 5-3.5 9-7 10-3.5-1-7-5-7-10V7l7-3z" fill="#0284C7" stroke="#38BDF8" strokeWidth="1"/>
+          <path d="M10 11.5l1.5 1.5 3-3" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      )
+
+    case "web":
+    case "webdev":
+    case "web-development":
+    case "frontend":
+    case "fullstack":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#4338CA" />
+          <rect x="4" y="5" width="16" height="14" rx="2" fill="#312E81" stroke="#818CF8" strokeWidth="1"/>
+          <circle cx="7" cy="7.5" r="0.8" fill="#F87171"/>
+          <circle cx="9.5" cy="7.5" r="0.8" fill="#FBBF24"/>
+          <circle cx="12" cy="7.5" r="0.8" fill="#38bdf8"/>
+          <path d="M4 10h16" stroke="#818CF8" strokeWidth="0.8"/>
+          <path d="M8 13l2 2-2 2M13 17h4" stroke="#E0E7FF" strokeWidth="1.2" strokeLinecap="round"/>
+        </svg>
+      )
+
+    case "code":
+    case "coding":
+    case "programming":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#1E293B" />
+          <path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.5 7l-3 10" stroke="#38BDF8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      )
+
+    case "cloud":
+    case "cloud-computing":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#0284C7" />
+          <path d="M7.5 16h9a3.5 3.5 0 0 0 .5-6.9 4.5 4.5 0 0 0-8.5-1.5A3.5 3.5 0 0 0 7.5 16z" fill="#FFFFFF"/>
+        </svg>
+      )
+
+    case "data-science":
+    case "analytics":
+    case "data-analytics":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#6D28D9" />
+          <path d="M5 18h14M7 15l3-4 3 2 4-6" stroke="#C4B5FD" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+          <circle cx="7" cy="15" r="1.5" fill="#DDD6FE"/>
+          <circle cx="10" cy="11" r="1.5" fill="#DDD6FE"/>
+          <circle cx="13" cy="13" r="1.5" fill="#DDD6FE"/>
+          <circle cx="17" cy="7" r="1.5" fill="#FFFFFF"/>
+        </svg>
+      )
+
+    case "devops":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#0F172A" />
+          <path d="M7 9a3 3 0 1 0 0 6c2 0 3-3 5-3s3 3 5 3a3 3 0 1 0 0-6c-2 0-3 3-5 3s-3-3-5-3z" stroke="#38BDF8" strokeWidth="1.8" fill="none"/>
+        </svg>
+      )
+
+    case "mobile":
+    case "android":
+    case "ios":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#005bb5" />
+          <rect x="7" y="4" width="10" height="16" rx="2" fill="#161D2B" stroke="#7dd3fc" strokeWidth="1"/>
+          <circle cx="12" cy="17.5" r="0.8" fill="#bae6fd"/>
+          <path d="M10 6h4" stroke="#7dd3fc" strokeWidth="0.8" strokeLinecap="round"/>
+        </svg>
+      )
+
+    // ─────────────────────────────────────────────────────────────
+    // FRONTIER COMPANIES & PLATFORMS
+    // ─────────────────────────────────────────────────────────────
+    case "anthropic":
+    case "claude":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#D97706" />
+          <path d="M12 4l2 5.5L19.5 11l-5.5 1.5L12 18l-2-5.5L4.5 11 10 9.5 12 4z" fill="#FFFBEB"/>
+        </svg>
+      )
+
+    case "deepseek":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#1E40AF" />
+          <path d="M6 13c2-4 7-6 12-3-1 3-3 5-6 6-3 1-5-1-6-3z" fill="#60A5FA"/>
+          <circle cx="15" cy="10" r="1.2" fill="#FFFFFF"/>
+        </svg>
+      )
+
+    case "deeplearning":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#EA580C" />
+          <circle cx="7" cy="7" r="2" fill="#FFFFFF"/>
+          <circle cx="7" cy="17" r="2" fill="#FFFFFF"/>
+          <circle cx="17" cy="12" r="2.5" fill="#FFFFFF"/>
+          <path d="M9 7l6 4M9 17l6-4" stroke="#FFFFFF" strokeWidth="1.5"/>
+        </svg>
+      )
+
+    case "nvidia":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#18181B" />
+          <path d="M6 12c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6a5.8 5.8 0 0 1-4.2-1.8" stroke="#76B900" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
+          <path d="M8.5 12c0-1.9 1.6-3.5 3.5-3.5s3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5c-1 0-1.9-.4-2.5-1" stroke="#76B900" strokeWidth="1.5" fill="none"/>
+        </svg>
+      )
+
+    case "oracle":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#C74634" />
+          <rect x="6" y="8" width="12" height="8" rx="4" fill="none" stroke="#FFFFFF" strokeWidth="2.2"/>
+        </svg>
+      )
+
+    case "stripe":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#635BFF" />
+          <path d="M12.5 8c-1.8 0-2.8.9-2.8 2.2 0 2.2 3.2 1.8 3.2 2.8 0 .5-.5.7-1.2.7-.9 0-1.8-.4-2.2-.7l-.5 1.6c.6.4 1.7.7 2.7.7 2 0 3-1 3-2.3 0-2.3-3.2-1.9-3.2-2.8 0-.4.4-.6 1-.6.7 0 1.5.3 1.9.5l.5-1.5c-.6-.3-1.5-.6-2.4-.6z" fill="#FFFFFF"/>
+        </svg>
+      )
+
+    case "atlassian":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#0052CC" />
+          <path d="M11.8 6a6 6 0 0 0-4.8 6.5l2.4 4.5c.3.5.9.8 1.5.8h1.2a1 1 0 0 0 1-1.2L11.8 6z" fill="#2684FF"/>
+          <path d="M12.2 11.5a4 4 0 0 0-3.2 4.3l1.2 2.2c.2.4.6.6 1 .6h1a.8.8 0 0 0 .8-.9l-.8-6.2z" fill="#FFFFFF"/>
+        </svg>
+      )
+
+    case "flipkart":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#2874F0" />
+          <path d="M7 6h10l-1.5 12h-7L7 6z" fill="#FFE500"/>
+          <path d="M11 9v6h2V9h-2z" fill="#2874F0"/>
+        </svg>
+      )
+
+    case "swiggy":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#FC8019" />
+          <path d="M12 4a5 5 0 0 0-5 5c0 3.8 4.2 8.5 4.6 9a.5.5 0 0 0 .8 0c.4-.5 4.6-5.2 4.6-9a5 5 0 0 0-5-5zm0 7.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#FFFFFF"/>
+        </svg>
+      )
+
+    case "zomato":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#E23744" />
+          <path d="M8 8h8l-6 8h6" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+        </svg>
+      )
+
+    case "hackerrank":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#00EA64" />
+          <path d="M8 6v12M16 6v12M8 12h8" stroke="#000000" strokeWidth="2.5" strokeLinecap="round"/>
+        </svg>
+      )
+
+    case "leetcode":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#262626" />
+          <path d="M15 6l-5 5 5 5" stroke="#FFA116" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M10 16h6" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round"/>
+        </svg>
+      )
+
+    case "codeforces":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#18181B" />
+          <rect x="6" y="11" width="3" height="7" rx="1" fill="#FFC107"/>
+          <rect x="10.5" y="7" width="3" height="11" rx="1" fill="#2196F3"/>
+          <rect x="15" y="9" width="3" height="9" rx="1" fill="#F44336"/>
+        </svg>
+      )
+
+    case "kaggle":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#20BEFF" />
+          <path d="M8 5v14M16 6l-6 6 6 7" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      )
+
+    case "unstop":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#1C4980" />
+          <circle cx="12" cy="12" r="6" stroke="#00BAF2" strokeWidth="2.2" fill="none"/>
+          <path d="M12 9v6M9 12h6" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round"/>
+        </svg>
+      )
+
+    case "devfolio":
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
+          <rect width="24" height="24" rx="4" fill="#3770FF" />
+          <path d="M7 6h5a5 5 0 0 1 0 10H7V6z" fill="#FFFFFF"/>
+        </svg>
+      )
+
     case "asci":
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} {...props}>
@@ -784,21 +1051,38 @@ export function BrandIcon({ name, size = 24, className = "", ...props }: BrandIc
       )
 
     default: {
-      // Deterministic initials fallback with clean styled badge
       const cleanLabel = normalized.replace(/[^a-z0-9]/g, "").toUpperCase()
-      const initials = (cleanLabel.slice(0, 2) || "AS").toUpperCase()
+      const initials = (cleanLabel.slice(0, 2) || "CO").toUpperCase()
       
+      let hash = 0
+      for (let i = 0; i < normalized.length; i++) {
+        hash = (hash << 5) - hash + normalized.charCodeAt(i)
+        hash |= 0
+      }
+      const PALETTES = [
+        { bg: "#1E293B", text: "#F8FAFC", border: "#334155" }, // Slate
+        { bg: "#1E3A8A", text: "#DBEAFE", border: "#2563EB" }, // Blue
+        { bg: "#312E81", text: "#E0E7FF", border: "#4F46E5" }, // Indigo
+        { bg: "#581C87", text: "#F3E8FF", border: "#7C3AED" }, // Purple
+        { bg: "#134E4A", text: "#CCFBF1", border: "#0D9488" }, // Teal
+        { bg: "#111722", text: "#F2F8FE", border: "#0073E6" }, // Sapphire
+        { bg: "#7C2D12", text: "#FFEDD5", border: "#EA580C" }, // Amber
+        { bg: "#831843", text: "#FCE7F3", border: "#DB2777" }, // Rose
+      ]
+      const theme = PALETTES[Math.abs(hash) % PALETTES.length]
+
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" className={className} {...props}>
-          <rect width="24" height="24" rx="4" fill="#F1F5F9" stroke="#E2E8F0" />
+          <rect width="24" height="24" rx="5" fill={theme.bg} stroke={theme.border} strokeWidth="1" />
           <text
             x="12"
-            y="15.5"
+            y="15.2"
             textAnchor="middle"
             fontSize="8.5"
-            fontFamily="monospace"
-            fontWeight="bold"
-            fill="#0F172A"
+            fontFamily="system-ui, -apple-system, sans-serif"
+            fontWeight="700"
+            fill={theme.text}
+            letterSpacing="0.5"
           >
             {initials}
           </text>

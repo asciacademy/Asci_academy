@@ -75,7 +75,7 @@ export function FeaturedOpportunitiesRail() {
       case "Internship":
         return "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20"
       case "Full-Time Job":
-        return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
+        return "bg-primary/10 text-primary border-primary/20"
     }
   }
 

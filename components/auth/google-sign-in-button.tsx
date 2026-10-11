@@ -66,8 +66,8 @@ export function GoogleSignInButton({
 
     try {
       const supabase = createClient()
-      const nextParam = next ? `?next=${encodeURIComponent(next)}` : ""
-      const callbackUrl = `${window.location.origin}/auth/callback${nextParam}`
+      const targetNext = next || "/dashboard"
+      const callbackUrl = `${window.location.origin}/auth/callback?next=${encodeURIComponent(targetNext)}`
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {

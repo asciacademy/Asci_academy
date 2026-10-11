@@ -70,14 +70,14 @@ export default function ChallengesPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+      <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
         {/* Header */}
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary border border-border text-[11px] font-mono font-semibold text-muted-foreground">
             <Flame className="w-3.5 h-3.5 text-primary" />
             <span>CODING &amp; HIRING CHALLENGES</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-serif font-normal text-foreground tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-sans font-bold font-normal text-foreground tracking-tight">
             Developer Challenges
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">

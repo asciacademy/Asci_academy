@@ -28,19 +28,18 @@ export default function CLandingPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <div className="h-[72px]" />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-16 lg:py-24 border-b border-border/80 bg-card">
-        <div className="mx-auto max-w-5xl px-6 lg:px-8 text-center">
+      <section className="relative overflow-hidden py-10 sm:py-14 lg:py-16 border-b border-border/80 bg-card">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-6 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-mono font-medium shadow-2xs">
             <Terminal className="h-3.5 w-3.5" />
             <span>Foundational Systems • {totalLessons} Lessons</span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.15]">
+          <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.15]">
             Learn C Programming,{" "}
-            <span className="italic font-serif text-primary">the simple way</span>.
+            <span className="italic font-sans font-bold text-primary">the simple way</span>.
           </h1>
 
           <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -58,7 +57,7 @@ export default function CLandingPage() {
             </Link>
 
             <Link
-              href="/programs"
+              href="/courses"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 hover:bg-secondary px-6 py-3 text-sm font-medium text-foreground transition-all cursor-pointer"
             >
               <BookOpen className="w-4 h-4 text-muted-foreground" />
@@ -85,12 +84,13 @@ export default function CLandingPage() {
       </section>
 
       {/* Syllabus Overview Section */}
-      <section className="py-16 max-w-5xl mx-auto px-6 lg:px-8">
+      <section className="py-10 sm:py-14 lg:py-16 border-b border-border">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-mono uppercase tracking-widest text-primary block mb-2 font-semibold">
             Curriculum Roadmap
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-foreground">
+          <h2 className="font-sans font-bold text-3xl sm:text-4xl font-normal text-foreground">
             What You Will Learn
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -105,7 +105,7 @@ export default function CLandingPage() {
               className="rounded-2xl border border-border/80 bg-card/70 dark:bg-[#050505] p-6 shadow-xs"
             >
               <div className="flex items-center justify-between gap-4 mb-3">
-                <h3 className="font-serif text-xl font-normal text-foreground">
+                <h3 className="font-sans font-bold text-xl font-normal text-foreground">
                   {part.title}
                 </h3>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
@@ -141,7 +141,7 @@ export default function CLandingPage() {
 
         {/* CTA Bottom Banner */}
         <div className="mt-14 p-8 rounded-3xl border border-border/80 bg-card/70 dark:bg-[#050505] text-center max-w-3xl mx-auto shadow-xs">
-          <h3 className="font-serif text-2xl sm:text-3xl font-normal text-foreground">
+          <h3 className="font-sans font-bold text-2xl sm:text-3xl font-normal text-foreground">
             Ready to start learning C?
           </h3>
           <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-md mx-auto">
@@ -156,6 +156,7 @@ export default function CLandingPage() {
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
+        </div>
         </div>
       </section>
 

@@ -8,7 +8,7 @@ export function AnalyticsSkeleton() {
     <div
       aria-busy="true"
       aria-label="Loading analytics"
-      className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 select-none"
+      className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 select-none"
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-5">

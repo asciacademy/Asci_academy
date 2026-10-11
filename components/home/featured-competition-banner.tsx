@@ -26,7 +26,7 @@ export function FeaturedCompetitionBanner() {
 
             {/* Title & Tagline */}
             <div>
-              <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground tracking-tight">
+              <h3 className="font-sans text-xl sm:text-2xl font-bold text-foreground tracking-tight">
                 AI Innovation Challenge
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
@@ -36,17 +36,17 @@ export function FeaturedCompetitionBanner() {
 
             {/* Key Metadata Badges */}
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-mono">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary border border-border text-foreground font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary border border-border text-foreground font-semibold">
                 <Globe2 className="w-3.5 h-3.5 text-blue-500" />
                 <span>Online</span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/10 border border-primary/20 text-primary font-bold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold">
                 <Trophy className="w-3.5 h-3.5" />
                 <span>₹50,000 Prize</span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary border border-border text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary border border-border text-muted-foreground">
                 <Clock className="w-3.5 h-3.5 text-amber-500" />
                 <span>Ends in 8 days</span>
               </span>
@@ -62,7 +62,7 @@ export function FeaturedCompetitionBanner() {
 
             <Link
               href="/competitions"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-primary hover:bg-[#EA5300] text-primary-foreground text-xs sm:text-sm font-semibold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs sm:text-sm font-semibold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
             >
               <span>View Challenge</span>
               <ArrowRight className="w-4 h-4" />

@@ -59,7 +59,7 @@ export function StreakFreezeModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative w-full max-w-md rounded-3xl border border-primary/30 bg-[#0d0d12] p-6 shadow-2xl flex flex-col space-y-5 overflow-hidden font-sans">
         {/* Ambient Top Glow */}
-        <div className="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 h-32 w-48 rounded-full bg-gradient-to-r from-amber-500/20 to-emerald-500/20 blur-2xl" />
+        <div className="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 h-32 w-48 rounded-full bg-gradient-to-r from-amber-500/20 to-primary/20 blur-2xl" />
 
         {/* Modal Header */}
         <div className="flex items-center justify-between relative z-10">
@@ -100,7 +100,7 @@ export function StreakFreezeModal({
             className={cn(
               "px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 border",
               hasShield
-                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
+                ? "bg-primary/10 text-primary border-primary/30"
                 : "bg-amber-500/10 text-amber-400 border-amber-500/30"
             )}
           >
@@ -123,8 +123,8 @@ export function StreakFreezeModal({
         {/* Action Button */}
         <div className="pt-2">
           {hasShield ? (
-            <div className="w-full py-3 px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-2">
-              <Check className="h-4 w-4 text-emerald-400" />
+            <div className="w-full py-3 px-4 rounded-xl bg-primary/15 border border-primary/30 text-primary text-xs font-semibold flex items-center justify-center gap-2">
+              <Check className="h-4 w-4 text-primary" />
               <span>Shield Active — You are covered for 1 missed day!</span>
             </div>
           ) : (

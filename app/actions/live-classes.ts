@@ -113,6 +113,7 @@ export async function createAdminLiveClass(formData: LiveClassFormData) {
     revalidatePath("/live-classes")
     revalidatePath("/admin/live-classes")
     revalidatePath("/dashboard")
+    revalidatePath("/")
     return { success: true, liveClass: data }
   } catch (err: any) {
     return { success: false, error: err.message || "Failed to create live class" }
@@ -159,6 +160,7 @@ export async function updateAdminLiveClass(id: string, formData: Partial<LiveCla
     revalidatePath("/live-classes")
     revalidatePath("/admin/live-classes")
     revalidatePath("/dashboard")
+    revalidatePath("/")
     return { success: true, liveClass: data }
   } catch (err: any) {
     return { success: false, error: err.message || "Failed to update live class" }
@@ -181,6 +183,7 @@ export async function toggleLiveClassStatus(id: string, newStatus: LiveClassStat
     revalidatePath("/live-classes")
     revalidatePath("/admin/live-classes")
     revalidatePath("/dashboard")
+    revalidatePath("/")
     return { success: true }
   } catch (err: any) {
     return { success: false, error: err.message || "Failed to toggle status" }
@@ -203,6 +206,7 @@ export async function deleteAdminLiveClass(id: string) {
     revalidatePath("/live-classes")
     revalidatePath("/admin/live-classes")
     revalidatePath("/dashboard")
+    revalidatePath("/")
     return { success: true }
   } catch (err: any) {
     return { success: false, error: err.message || "Failed to delete live class" }
@@ -233,6 +237,7 @@ export async function registerForLiveClass(classId: string) {
 
     revalidatePath("/live-classes")
     revalidatePath("/dashboard")
+    revalidatePath("/")
     return { success: true }
   } catch (err: any) {
     return { success: false, error: err.message || "Failed to register" }

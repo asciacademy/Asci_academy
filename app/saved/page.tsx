@@ -8,7 +8,10 @@ import { Footer } from "@/components/footer"
 import { BrandIcon } from "@/components/ui/brand-icon"
 import { useWishlist, type WishlistItem } from "@/lib/user-learning-store"
 
-type SavedFilter = "all" | "courses" | "projects" | "competitions" | "jobs"
+import { OptimisticActionStore } from "@/lib/interaction/optimistic-actions"
+import { MARKETPLACE_OPPORTUNITIES } from "@/lib/opportunities/marketplace-data"
+
+type SavedFilter = "all" | "courses" | "internships" | "projects" | "competitions" | "jobs"
 
 interface SavedEntry {
   id: string
@@ -25,20 +28,8 @@ export default function SavedItemsPage() {
   const [activeFilter, setActiveFilter] = useState<SavedFilter>("all")
   const { wishlist, remove } = useWishlist()
 
-  // Sample items to ensure users always see how clean saved rows look
-  const initialSavedItems: SavedEntry[] = wishlist.length > 0 ? wishlist.map((i: WishlistItem) => {
-    const courseSlug = i.courseSlug || i.id
-    return {
-      id: i.id,
-      title: i.title,
-      type: "courses",
-      category: i.category || "Course",
-      slug: courseSlug,
-      brand: courseSlug.includes("python") ? "python" : courseSlug.includes("react") ? "react" : "algorithm",
-      href: `/courses/${courseSlug}`,
-      metadata: "Beginner · 24 lessons · Certificate",
-    }
-  }) : [
+  // Base fallback items
+  const baseItems: SavedEntry[] = [
     {
       id: "saved-1",
       title: "Python Programming",
@@ -71,21 +62,74 @@ export default function SavedItemsPage() {
     },
     {
       id: "saved-4",
-      title: "Software Engineer Intern",
-      type: "jobs",
-      category: "Job",
-      slug: "se-intern-google",
+      title: "AI Engineer Intern",
+      type: "internships",
+      category: "Internship",
+      slug: "acme-labs-ai-engineer-intern",
       brand: "google",
-      href: "/career",
-      metadata: "Google · Bangalore / Remote · ₹45,000/mo",
+      href: "/opportunities/acme-labs-ai-engineer-intern",
+      metadata: "Acme Labs · Remote · ₹50,000/mo",
     },
   ]
 
-  const [savedList, setSavedList] = useState<SavedEntry[]>(initialSavedItems)
+  const [savedList, setSavedList] = useState<SavedEntry[]>(() => {
+    if (wishlist.length > 0) {
+      const wishlistMapped: SavedEntry[] = wishlist.map((i: WishlistItem) => {
+        const courseSlug = i.courseSlug || i.id
+        return {
+          id: i.id,
+          title: i.title,
+          type: "courses",
+          category: i.category || "Course",
+          slug: courseSlug,
+          brand: courseSlug.includes("python") ? "python" : courseSlug.includes("react") ? "react" : "algorithm",
+          href: `/courses/${courseSlug}`,
+          metadata: "Beginner · 24 lessons · Certificate",
+        }
+      })
+      return [...wishlistMapped, ...baseItems.filter(b => b.type !== "courses")]
+    }
+    return baseItems
+  })
+
+  // Hydrate saved opportunities from client-side storage
+  React.useEffect(() => {
+    try {
+      const savedIds = OptimisticActionStore.getIds("save")
+      if (savedIds.length > 0) {
+        const matchingOpps = MARKETPLACE_OPPORTUNITIES.filter(o => savedIds.includes(o.id))
+        const oppEntries: SavedEntry[] = matchingOpps.map(opp => ({
+          id: opp.id,
+          title: opp.title,
+          type: opp.type === "internship" ? "internships" : "jobs",
+          category: opp.type === "internship" ? "Internship" : "Job",
+          slug: opp.slug || opp.id,
+          brand: "google",
+          href: `/opportunities/${opp.slug || opp.id}`,
+          metadata: `${opp.company?.name || "Verified Org"} · ${opp.location || "Remote"} · ${
+            opp.stipend_amount ? `₹${opp.stipend_amount.toLocaleString("en-IN")}/mo` : "Verified"
+          }`,
+        }))
+
+        setSavedList(prev => {
+          const existingIds = new Set(prev.map(p => p.id))
+          const newEntries = oppEntries.filter(e => !existingIds.has(e.id))
+          return [...newEntries, ...prev]
+        })
+      }
+    } catch {
+      // Safe fallback
+    }
+  }, [])
 
   const handleRemove = (id: string) => {
     setSavedList((prev: SavedEntry[]) => prev.filter((item: SavedEntry) => item.id !== id))
     remove(id)
+    try {
+      OptimisticActionStore.set("save", id, false)
+    } catch {
+      // Safe fallback
+    }
   }
 
   const filteredItems = savedList.filter((item: SavedEntry) => {
@@ -96,10 +140,10 @@ export default function SavedItemsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
-      <main className="flex-1 max-w-[1000px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+      <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
         {/* Header */}
         <div className="space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-serif font-normal text-foreground tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-sans font-bold font-normal text-foreground tracking-tight">
             Saved Items
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
@@ -109,7 +153,7 @@ export default function SavedItemsPage() {
 
         {/* Filter Pills */}
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-secondary border border-border/80 w-fit text-xs font-semibold overflow-x-auto">
-          {(["all", "courses", "projects", "competitions", "jobs"] as SavedFilter[]).map((filter) => (
+          {(["all", "courses", "internships", "projects", "competitions", "jobs"] as SavedFilter[]).map((filter) => (
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}

@@ -142,7 +142,7 @@ export function DashboardRightPanel({
               {effectiveAvatar ? (
                 <img src={effectiveAvatar} alt={userName} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full bg-gradient-to-tr from-primary via-emerald-800 to-primary flex items-center justify-center text-xl font-bold text-white shadow-sm">
+                <div className="w-full h-full bg-gradient-to-tr from-primary via-primary-active to-amber-600 flex items-center justify-center text-xl font-bold text-white shadow-sm">
                   {userName ? userName.charAt(0).toUpperCase() : "A"}
                 </div>
               )}
@@ -203,8 +203,8 @@ export function DashboardRightPanel({
             </p>
 
             {/* Real Points / XP Badge */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D4B872]/15 text-[#D4B872] border border-[#D4B872]/30 text-xs font-semibold">
-              <span className="text-[#D4B872]">🪙</span>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0073E6]/15 text-[#0073E6] border border-[#0073E6]/30 text-xs font-semibold">
+              <span className="text-[#0073E6]">🪙</span>
               <span>{totalXP ? totalXP.toLocaleString() : "0"} XP</span>
             </div>
           </div>
@@ -412,7 +412,7 @@ export function DashboardRightPanel({
                   <div
                     className={`w-3 sm:w-3.5 rounded-full transition-all duration-300 ${
                       isPeak
-                        ? "bg-gradient-to-t from-primary via-emerald-600 to-[#D4B872] shadow-xs"
+                        ? "bg-gradient-to-t from-primary via-primary/80 to-[#0073E6] shadow-xs"
                         : "bg-muted-foreground/20 hover:bg-primary/40"
                     }`}
                     style={{ height: `${heightPercent}%` }}

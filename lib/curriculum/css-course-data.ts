@@ -47,7 +47,7 @@ p {
     <span style="background: #0284c7; color: white; padding: 6px 14px; border-radius: 9999px; font-weight: 600; font-size: 14px; box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.4);">
       .feature-badge
     </span>
-    <span style="background: #10b981; color: white; padding: 6px 14px; border-radius: 9999px; font-weight: 600; font-size: 14px;">
+    <span style="background: #0073E6; color: white; padding: 6px 14px; border-radius: 9999px; font-weight: 600; font-size: 14px;">
       .status-active
     </span>
   </div>
@@ -173,7 +173,7 @@ p {
     <div style="display: flex; gap: 16px; font-size: 14px;">
       <span style="color: #cbd5e1; cursor: pointer;">Docs</span>
       <span style="color: #cbd5e1; cursor: pointer;">Pricing</span>
-      <span style="color: #10b981; font-weight: 600; cursor: pointer;">Dashboard</span>
+      <span style="color: #0073E6; font-weight: 600; cursor: pointer;">Dashboard</span>
     </div>
   </div>
 </div>`,
@@ -228,7 +228,7 @@ p {
       <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase;">Active Nodes</div>
       <div style="font-size: 20px; font-weight: bold; color: white; margin-top: 4px;">1,428</div>
     </div>
-    <div style="background: #1e293b; padding: 14px; border-radius: 8px; border-left: 3px solid #10b981;">
+    <div style="background: #1e293b; padding: 14px; border-radius: 8px; border-left: 3px solid #0073E6;">
       <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase;">API Latency</div>
       <div style="font-size: 20px; font-weight: bold; color: white; margin-top: 4px;">14ms</div>
     </div>

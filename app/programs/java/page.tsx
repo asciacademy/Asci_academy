@@ -67,11 +67,10 @@ export default function JavaMasterLandingPage() {
   return (
     <main className="min-h-screen bg-background text-foreground selection:bg-primary/20">
       <Navbar />
-      <div className="h-[72px]" />
 
       {/* ════════ HERO SECTION ════════ */}
-      <section className="relative overflow-hidden border-b border-border py-16 lg:py-24 bg-card">
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-border py-10 sm:py-14 lg:py-16 bg-card">
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
             {/* Left: Editorial Content */}
@@ -81,9 +80,9 @@ export default function JavaMasterLandingPage() {
                 <span>3-Tier Master Curriculum • Beginner to Advanced</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.1]">
+              <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.1]">
                 Java Software Engineering &amp; <br className="hidden sm:inline" />
-                <span className="italic font-serif text-primary">Systems Architecture</span>
+                <span className="italic font-sans font-bold text-primary">Systems Architecture</span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -139,7 +138,7 @@ export default function JavaMasterLandingPage() {
                 <div className="flex items-center justify-between pb-5 border-b border-border">
                   <div>
                     <span className="text-[11px] font-mono uppercase tracking-widest text-primary font-semibold block">Track Structure</span>
-                    <h3 className="font-serif text-lg font-medium text-foreground">3 Progressive Skill Levels</h3>
+                    <h3 className="font-sans font-bold text-lg font-medium text-foreground">3 Progressive Skill Levels</h3>
                   </div>
                   <span className="rounded-full bg-primary/10 text-primary border border-primary/20 px-3 py-0.5 text-xs font-mono font-medium">
                     100% Free
@@ -186,13 +185,13 @@ export default function JavaMasterLandingPage() {
       </section>
 
       {/* ════════ INTERACTIVE LEVEL SELECTOR & ROADMAP ════════ */}
-      <section className="py-16 lg:py-24 border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="py-10 sm:py-14 lg:py-16 border-b border-border">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-primary font-semibold block mb-2">Curriculum Roadmap</span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+              <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
                 Explore Curriculum by Experience Tier
               </h2>
             </div>
@@ -223,7 +222,7 @@ export default function JavaMasterLandingPage() {
                 <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                   Tier Focus: {selectedLevel}
                 </span>
-                <h3 className="font-serif text-xl font-normal text-foreground mt-0.5">
+                <h3 className="font-sans font-bold text-xl font-normal text-foreground mt-0.5">
                   {selectedLevel === "Beginner" && "Foundational Machine Mechanics & Syntax Mastery"}
                   {selectedLevel === "Intermediate" && "Object-Oriented Architecture, Collections & Concurrency"}
                   {selectedLevel === "Hard" && "JVM Internals, Enterprise Systems & Production Projects"}
@@ -268,7 +267,7 @@ export default function JavaMasterLandingPage() {
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-lg font-medium text-foreground mb-2 group-hover:text-primary transition-colors leading-snug">
+                    <h3 className="font-sans font-bold text-lg font-medium text-foreground mb-2 group-hover:text-primary transition-colors leading-snug">
                       {chapter.title}
                     </h3>
 
@@ -305,11 +304,11 @@ export default function JavaMasterLandingPage() {
       </section>
 
       {/* ════════ VISUAL ARCHITECTURAL SCHEMATICS & FLOWCHARTS ════════ */}
-      <section className="py-16 lg:py-24 border-b border-border bg-card/30">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="py-10 sm:py-14 lg:py-16 border-b border-border bg-card/30">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-mono uppercase tracking-widest text-primary font-semibold block mb-3">Architectural Mental Models</span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
               Understand How Java Works Under the Hood
             </h2>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
@@ -328,12 +327,12 @@ export default function JavaMasterLandingPage() {
       </section>
 
       {/* ════════ REAL-WORLD ENTERPRISE PROJECTS SHOWCASE ════════ */}
-      <section id="projects" className="py-16 lg:py-24 border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section id="projects" className="py-10 sm:py-14 lg:py-16 border-b border-border">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-mono uppercase tracking-widest text-primary font-semibold block mb-3">Hard Tier • Capstone Engineering</span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
               Production-Grade Enterprise Projects
             </h2>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
@@ -369,7 +368,7 @@ export default function JavaMasterLandingPage() {
                   <span>•</span>
                   <span>{activeProject.estimatedHours}</span>
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
+                <h3 className="font-sans font-bold text-2xl sm:text-3xl font-medium text-foreground">
                   {activeProject.title}
                 </h3>
               </div>
@@ -420,8 +419,8 @@ export default function JavaMasterLandingPage() {
                 <div className="px-4 py-2.5 border-b border-border/70 dark:border-white/10 bg-[#050505] flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/50" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-primary/50" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-primary/70" />
                     <span className="ml-2 font-mono text-[11px] text-muted-foreground">production_blueprint.java</span>
                   </div>
                   <span className="text-[10px] font-mono text-primary font-semibold">Java 21 LTS</span>
@@ -438,12 +437,12 @@ export default function JavaMasterLandingPage() {
       </section>
 
       {/* ════════ CURATED REFERENCE BOOKS & OFFICIAL PDF SPECIFICATIONS ════════ */}
-      <section className="py-16 lg:py-24 border-b border-border bg-card/20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="py-10 sm:py-14 lg:py-16 border-b border-border bg-card/20">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-mono uppercase tracking-widest text-primary font-semibold block mb-3">Hard Tier • Literature & Specifications</span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
               Curated Reference Books &amp; Official PDFs
             </h2>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
@@ -466,7 +465,7 @@ export default function JavaMasterLandingPage() {
                   </div>
 
                   <div>
-                    <h3 className="font-serif text-xl font-medium text-foreground leading-snug">
+                    <h3 className="font-sans font-bold text-xl font-medium text-foreground leading-snug">
                       {book.title}
                     </h3>
                     <p className="text-xs text-primary font-mono mt-1">{book.author}</p>
@@ -508,12 +507,12 @@ export default function JavaMasterLandingPage() {
       </section>
 
       {/* ════════ INTERACTIVE DIAGNOSTIC & PLACEMENT QUIZ ════════ */}
-      <section id="placement-quiz" className="py-16 lg:py-24 border-b border-border">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
+      <section id="placement-quiz" className="py-10 sm:py-14 lg:py-16 border-b border-border">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono uppercase tracking-widest text-primary font-semibold block mb-3">Diagnostic Placement Evaluation</span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
               Test Your Java Mastery Level
             </h2>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
@@ -612,12 +611,12 @@ export default function JavaMasterLandingPage() {
               ) : (
                 <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-serif text-lg font-bold">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-sans font-bold text-lg font-bold">
                       {calculateScore()} / {JAVA_DIAGNOSTIC_QUIZ.length}
                     </div>
                     <div>
                       <span className="text-xs font-mono uppercase text-muted-foreground block">Placement Recommendation:</span>
-                      <span className="font-serif text-base font-semibold text-foreground">
+                      <span className="font-sans font-bold text-base font-semibold text-foreground">
                         {calculateScore() <= 2 && "Beginner Tier: Start with JVM foundations & syntax"}
                         {calculateScore() >= 3 && calculateScore() <= 4 && "Intermediate Tier: Dive into OOPs, Collections & Concurrency"}
                         {calculateScore() >= 5 && "Hard Tier: You are ready for JVM Internals & Enterprise Projects!"}
@@ -643,7 +642,7 @@ export default function JavaMasterLandingPage() {
       {/* ════════ BOTTOM LAUNCH CTA ════════ */}
       <section className="py-20 bg-card">
         <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="font-serif text-3xl lg:text-4xl text-foreground font-normal tracking-tight mb-4">
+          <h2 className="font-sans font-bold text-3xl lg:text-4xl text-foreground font-normal tracking-tight mb-4">
             Begin Your Full Java Systems Journey
           </h2>
           <p className="text-muted-foreground text-sm sm:text-base mb-8 max-w-xl mx-auto leading-relaxed">

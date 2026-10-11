@@ -1,37 +1,33 @@
 import { redirect } from "next/navigation"
-import { cookies } from "next/headers"
 import { createClient } from "@/utils/supabase/server"
 import { AdminSidebar } from "@/components/admin/admin-sidebar"
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-    const cookieStore = await cookies()
-    const isDemoAdmin = cookieStore.get("demo_bypass")?.value === "admin"
-
     const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
 
-    if (!user && !isDemoAdmin) {
-        redirect("/login")
+    if (authError || !user) {
+        redirect("/login?next=/admin")
     }
 
     let profile: any = null
     if (user) {
-        const { data } = await supabase
+        const { data, error } = await supabase
             .from("profiles")
             .select("role, name, email")
             .eq("id", user.id)
             .maybeSingle()
-        profile = data
+        profile = error ? null : data
     }
 
-    const isAdmin = isDemoAdmin || profile?.role === "admin" || profile?.role === "super_admin"
+    const isAdmin = profile?.role === "admin" || profile?.role === "super_admin"
 
     if (!isAdmin) {
-        redirect("/dashboard")
+        redirect("/")
     }
 
-    const userName = profile?.name || user?.email || (isDemoAdmin ? "Lead Administrator" : "Admin")
-    const userRole = profile?.role || (isDemoAdmin ? "super_admin" : "admin")
+    const userName = profile?.name || user.email || "Admin"
+    const userRole = profile.role
 
     return (
         <div className="flex min-h-screen bg-background text-foreground font-sans">

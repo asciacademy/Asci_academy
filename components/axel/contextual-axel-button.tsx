@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { Bot, Lightbulb, Compass, Code2, AlertTriangle, Sparkles, HelpCircle, Terminal } from "lucide-react"
+import { Lightbulb, Code2, AlertTriangle, Terminal, Compass } from "lucide-react"
 import { useAxel } from "@/context/axel-context"
 
 export type AxelContext = "course" | "lesson" | "dsa" | "code" | "project"
@@ -17,16 +17,14 @@ export interface ContextualAxelButtonProps {
 }
 
 /**
- * Phase 16: Contextual Intelligence Layer
+ * Contextual Engineering Intelligence Layer
  * 
- * Replaces visually dominant 3D widgets with targeted, high-value contextual triggers:
- * - COURSE: Ask Axel "Explain this"
- * - LESSON: Ask Axel "Give me an example"
- * - DSA: Ask Axel "Give me a hint"
- * - CODE: Ask Axel "Explain this error"
- * - PROJECT: Ask Axel "Help me debug"
- * 
- * Integrates directly with Gemini via useAxel().
+ * Replaces intrusive novelty mascots with targeted, high-value engineering triggers:
+ * - COURSE: Explain Concept
+ * - LESSON: Code Demonstration
+ * - DSA: Algorithmic Invariant Hint
+ * - CODE: Analyze Runtime Error
+ * - PROJECT: Debug Milestone Architecture
  */
 export function ContextualAxelButton({
   context,
@@ -40,44 +38,44 @@ export function ContextualAxelButton({
   const axelContext = useAxelSafe()
   const [clicked, setClicked] = useState(false)
 
-  // Configure action verb, user prompt, and icons according to Phase 16 specs
+  // Configure action verb, user prompt, and icons
   const config = {
     course: {
-      action: "Explain this",
-      subtext: "Get clear conceptual intuition",
+      action: "Explain Concept",
+      subtext: "Architectural overview & principles",
       icon: Lightbulb,
       prompt: topicTitle
         ? `Explain this course concept: "${topicTitle}". Give me an intuitive, real-world explanation and the 3 key takeaways I should understand.`
         : "Explain the core concepts and principles taught in this course.",
     },
     lesson: {
-      action: "Give me an example",
-      subtext: "Practical code demonstration",
+      action: "Code Example",
+      subtext: "Idiomatic code demonstration",
       icon: Code2,
       prompt: topicTitle
         ? `Give me a practical, idiomatic code example demonstrating "${topicTitle}". Keep it clean, well-commented, and show standard engineering practices.`
         : "Give me a practical code example illustrating the concept in this lesson.",
     },
     dsa: {
-      action: "Give me a hint",
-      subtext: "Socratic problem-solving nudge",
-      icon: Sparkles,
+      action: "Diagnostic Hint",
+      subtext: "Algorithmic invariant hint",
+      icon: Lightbulb,
       prompt: topicTitle
         ? `I am working on the algorithmic problem "${topicTitle}". Give me a subtle Socratic hint on the optimal data structure or traversal technique without spoiling the full solution or writing the complete code.`
         : "Give me a hint for this problem without spoiling the full answer.",
     },
     code: {
-      action: "Explain this error",
-      subtext: "Debug compiler & runtime errors",
+      action: "Analyze Error",
+      subtext: "Compiler & runtime failure diagnosis",
       icon: AlertTriangle,
       prompt: errorMessage
         ? `Explain this code error: "${errorMessage}". ${codeSnippet ? `\nCode context:\n\`\`\`\n${codeSnippet}\n\`\`\`` : ""}\nWhat caused this error and what is the exact step-by-step fix?`
         : `Explain this code execution error: "${topicTitle || "Test assertion failed"}". What is the most likely cause and how do I fix it?`,
     },
     project: {
-      action: "Help me debug",
-      subtext: "Architecture & troubleshooting",
-      icon: Compass,
+      action: "Debug Milestone",
+      subtext: "System architecture inspection",
+      icon: Terminal,
       prompt: topicTitle
         ? `I'm building the project "${topicTitle}". Help me debug this milestone, verify my component architecture, and check for common concurrency, schema, or API pitfalls.`
         : "Help me debug my project architecture and troubleshoot common pitfalls in this milestone.",
@@ -96,7 +94,7 @@ export function ContextualAxelButton({
       axelContext.sendMessage(config.prompt)
     } else if (typeof window !== "undefined") {
       // Safe fallback navigation if outside provider
-      window.location.href = `/axel?prompt=${encodeURIComponent(config.prompt)}`
+      window.location.href = `/dsa`
     }
   }
 
@@ -106,13 +104,12 @@ export function ContextualAxelButton({
       <button
         type="button"
         onClick={handleTrigger}
-        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
-        title={`Ask Axel: ${actionLabel}`}
-        aria-label={`Ask Axel: ${actionLabel}`}
+        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-[9px] border border-[#0073E6]/30 bg-[#0073E6]/10 hover:bg-[#0073E6]/20 text-[#0073E6] text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
+        title={`Diagnostic: ${actionLabel}`}
+        aria-label={`Diagnostic: ${actionLabel}`}
       >
-        <Bot className="w-3.5 h-3.5 shrink-0" />
-        <span className="font-mono text-[11px] opacity-80">Ask Axel</span>
-        <span className="text-[11px] font-bold">• {actionLabel}</span>
+        <Icon className="w-3.5 h-3.5 shrink-0" />
+        <span className="text-[11px] font-bold">{actionLabel}</span>
       </button>
     )
   }
@@ -123,11 +120,11 @@ export function ContextualAxelButton({
       <button
         type="button"
         onClick={handleTrigger}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-border bg-secondary hover:bg-secondary/80 text-foreground hover:text-primary text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
-        title={`Ask Axel: "${actionLabel}"`}
-        aria-label={`Ask Axel: "${actionLabel}"`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[9px] border border-border bg-secondary hover:bg-secondary/80 text-foreground hover:text-[#0073E6] text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
+        title={`Diagnostic: "${actionLabel}"`}
+        aria-label={`Diagnostic: "${actionLabel}"`}
       >
-        <Bot className="w-3.5 h-3.5 text-primary shrink-0" />
+        <Icon className="w-3.5 h-3.5 text-[#0073E6] shrink-0" />
         <span>{actionLabel}</span>
       </button>
     )
@@ -137,21 +134,21 @@ export function ContextualAxelButton({
   if (variant === "banner") {
     return (
       <div
-        className={`p-4 rounded-xl border border-primary/25 bg-card/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs ${className}`}
+        className={`p-4 rounded-[14px] border border-[#0073E6]/20 bg-card/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs ${className}`}
       >
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20">
-            <Bot className="w-4 h-4" />
+          <div className="w-9 h-9 rounded-[9px] bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center shrink-0 border border-[#0073E6]/20">
+            <Icon className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-mono font-bold text-primary uppercase tracking-wider">
-                Axel Intelligence
+              <span className="text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider">
+                Engineering Diagnostics
               </span>
               <span className="text-xs text-muted-foreground">• {config.subtext}</span>
             </div>
             <p className="text-xs text-foreground font-medium mt-0.5">
-              Need assistance with {topicTitle || "this topic"}? Ask Axel for contextual guidance.
+              Need assistance with {topicTitle || "this topic"}? Run interactive diagnostic verification.
             </p>
           </div>
         </div>
@@ -159,10 +156,10 @@ export function ContextualAxelButton({
         <button
           type="button"
           onClick={handleTrigger}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary-active text-xs font-semibold transition-all shrink-0 cursor-pointer shadow-2xs"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[9px] bg-[#0073E6] text-white hover:bg-[#005CB8] text-xs font-semibold transition-all shrink-0 cursor-pointer shadow-2xs"
         >
           <Icon className="w-3.5 h-3.5" />
-          <span>Ask Axel: &ldquo;{actionLabel}&rdquo;</span>
+          <span>{actionLabel}</span>
         </button>
       </div>
     )
@@ -173,16 +170,16 @@ export function ContextualAxelButton({
     <button
       type="button"
       onClick={handleTrigger}
-      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-primary/30 bg-primary/5 hover:bg-primary/15 text-foreground hover:text-primary text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
-      title={`Ask Axel: "${actionLabel}"`}
-      aria-label={`Ask Axel: "${actionLabel}"`}
+      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[9px] border border-[#0073E6]/30 bg-[#0073E6]/5 hover:bg-[#0073E6]/15 text-foreground hover:text-[#0073E6] text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
+      title={`Diagnostic: "${actionLabel}"`}
+      aria-label={`Diagnostic: "${actionLabel}"`}
     >
-      <div className="w-5 h-5 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
-        <Bot className="w-3.5 h-3.5" />
+      <div className="w-5 h-5 rounded-[6px] bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center shrink-0">
+        <Icon className="w-3.5 h-3.5" />
       </div>
       <div className="flex items-center gap-1">
-        <span className="text-muted-foreground font-mono text-[11px]">Ask Axel:</span>
-        <span className="font-bold text-primary">&ldquo;{actionLabel}&rdquo;</span>
+        <span className="text-muted-foreground font-mono text-[11px]">Diagnostic:</span>
+        <span className="font-bold text-[#0073E6]">{actionLabel}</span>
       </div>
     </button>
   )

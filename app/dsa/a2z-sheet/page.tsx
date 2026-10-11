@@ -16,13 +16,12 @@ export const metadata: Metadata = {
 
 export default function AsciA2ZSheetPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-white lg:bg-[#DEEDFC] dark:bg-background text-foreground">
       <Navbar />
-      <div className="h-[72px]" />
 
       {/* Hero Header */}
-      <section id="a2z-hero" className="relative overflow-hidden border-b border-hairline bg-card py-12 sm:py-16 scroll-mt-24">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="a2z-hero" className="relative overflow-hidden border-b border-hairline bg-card/80 backdrop-blur-md py-8 sm:py-12 scroll-mt-24">
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumbs */}
           <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-6 font-mono">
             <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
@@ -34,13 +33,13 @@ export default function AsciA2ZSheetPage() {
 
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="text-center lg:text-left max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-medium text-primary mb-4 shadow-xs">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary mb-4">
                 <Terminal className="h-3.5 w-3.5" />
                 <span className="font-mono uppercase tracking-widest text-[11px]">Flagship Algorithmic Curriculum</span>
               </div>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground leading-[1.15]">
-                ASCI A2Z <span className="italic text-primary">DSA Master Track</span>
+              <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
+                ASCI A2Z <span className="text-primary">DSA Master Track</span>
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -49,15 +48,15 @@ export default function AsciA2ZSheetPage() {
 
               {/* Badges / Highlights */}
               <div className="mt-6 flex flex-wrap items-center gap-3 justify-center lg:justify-start text-xs font-mono">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-card px-3 py-1.5 text-foreground shadow-2xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-card px-3.5 py-1.5 text-foreground">
                   <Layers className="h-3.5 w-3.5 text-primary" />
                   <span>18 Structured Steps</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-card px-3 py-1.5 text-foreground shadow-2xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-card px-3.5 py-1.5 text-foreground">
                   <Terminal className="h-3.5 w-3.5 text-primary" />
                   <span>474 Curated Problems</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-card px-3 py-1.5 text-foreground shadow-2xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-card px-3.5 py-1.5 text-foreground">
                   <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
                   <span>Interactive Progress Persistence</span>
                 </span>
@@ -77,8 +76,8 @@ export default function AsciA2ZSheetPage() {
       </section>
 
       {/* Main Interactive Sheet Section */}
-      <section className="py-10 sm:py-14 bg-background">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-10 sm:py-14 bg-transparent">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <A2ZSheetViewer />
         </div>
       </section>

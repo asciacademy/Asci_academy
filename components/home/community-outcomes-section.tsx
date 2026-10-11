@@ -45,7 +45,7 @@ export function CommunityOutcomesSection() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 divide-y md:divide-y-0 md:divide-x divide-border/60">
           {PROOF_METRICS.map((metric, idx) => (
             <div key={metric.label} className={`space-y-1 ${idx !== 0 ? "pt-3 md:pt-0 md:pl-5" : ""}`}>
-              <div className="text-xl sm:text-2xl font-serif font-bold text-foreground">
+              <div className="text-xl sm:text-2xl font-sans font-bold text-foreground">
                 {metric.value}
               </div>
               <div className="text-xs font-semibold text-foreground font-sans">
@@ -73,7 +73,7 @@ export function CommunityOutcomesSection() {
 
             <h3
               id="community-outcomes-heading"
-              className="font-serif text-xl sm:text-2xl font-normal text-foreground tracking-tight"
+              className="font-sans text-xl sm:text-2xl font-bold text-foreground tracking-tight"
             >
               Learn together.
             </h3>
@@ -92,7 +92,7 @@ export function CommunityOutcomesSection() {
             {COMMUNITY_ACTIVITIES.map((act) => (
               <div
                 key={act.name}
-                className="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-border/70 bg-card text-xs font-sans shadow-2xs"
+                className="flex items-center justify-between gap-3 p-2.5 rounded-2xl border border-border/70 bg-card text-xs font-sans shadow-2xs"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-7 h-7 rounded-full bg-primary/10 text-primary font-bold text-xs flex items-center justify-center shrink-0">

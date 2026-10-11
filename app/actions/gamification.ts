@@ -104,6 +104,17 @@ export async function recordLessonCompletion(
 
     if (existingProgress?.status === "completed") {
       alreadyCompleted = true
+      return {
+        success: true,
+        message: "Lesson already completed. Progress preserved.",
+        xpEarned: 0,
+        newTotalXp: currentXp,
+        newLevel: calculateLevel(currentXp).level,
+        newRank: calculateRank(currentXp).title,
+        newStreak: currentStreak,
+        unlockedBadges: [],
+        courseCompleted: false,
+      }
     } else {
       await supabase.from("lesson_progress").upsert(
         {
@@ -117,7 +128,7 @@ export async function recordLessonCompletion(
     }
 
     // 3. Calculate XP to award with Streak Multipliers & Milestones
-    let xpToAward = alreadyCompleted ? 15 : baseXp // Repeat lessons award small revision XP
+    let xpToAward = baseXp
 
     // Daily streak scaling bonus
     const streakBonus = calculateStreakDailyBonus(currentStreak)

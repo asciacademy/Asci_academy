@@ -51,9 +51,7 @@ export default async function CompetitionDetailPage({
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col justify-between">
       <Navbar />
-      <div className="pt-16 sm:pt-20">
-        <CompetitionDetail competition={competition} user={user} />
-      </div>
+      <CompetitionDetail competition={competition} user={user} />
       <Footer />
     </main>
   )

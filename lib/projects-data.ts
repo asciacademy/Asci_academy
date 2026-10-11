@@ -15,6 +15,18 @@ export type ProjectCategory =
   | "Cloud"
   | "DevOps"
 
+export interface ProjectResource {
+  title: string
+  url: string
+  type: "starter-kit" | "doc" | "api-spec"
+}
+
+export interface ProjectAssessment {
+  criteria: string[]
+  automatedRubrics: string[]
+  benchmarkScore: number
+}
+
 export interface GuidedProject {
   id: string
   slug: string
@@ -25,25 +37,135 @@ export interface GuidedProject {
   estimatedHours: string
   technologies: string[]
   skills: string[]
+  goal?: string
   problemStatement: string
   whatYoullBuild: string
   requirements: string[]
   milestones: ProjectMilestone[]
+  resources?: ProjectResource[]
   evaluationCriteria: string[]
+  assessment?: ProjectAssessment
   submissionRequirements: {
     repoRequired: boolean
     liveDemoRequired: boolean
     dockerRequired?: boolean
   }
+  evidenceArtifacts?: {
+    githubRequired: boolean
+    demoRequired: boolean
+    architectureRequired: boolean
+    assessmentRequired: boolean
+  }
+  resumeBullets?: string[]
   portfolioShowcase: {
     headline: string
     badges: string[]
     recruiterTakeaway: string
   }
   enrolledStudents: number
+  careerRelevance?: string
+  whyRecommended?: string
+  quickStart?: boolean
+  architectureDiagram?: string
+  technicalExplanation?: string
+  proofScreenshots?: Array<{ url: string; caption: string }>
 }
 
 export const GUIDED_PROJECTS: GuidedProject[] = [
+  {
+    id: "proj-rag-knowledge-assistant",
+    slug: "rag-knowledge-assistant",
+    title: "RAG Knowledge Assistant",
+    tagline: "Build a production Retrieval-Augmented Generation system with vector database embeddings and hybrid search.",
+    category: "AI",
+    difficulty: "Intermediate",
+    estimatedHours: "6 hours",
+    technologies: ["Python", "RAG", "FastAPI", "Vector DB"],
+    skills: ["Python", "RAG", "FastAPI", "Vector DB"],
+    careerRelevance: "AI Engineer",
+    whyRecommended: "You've completed RAG fundamentals and need portfolio evidence.",
+    architectureDiagram: "Client Browser ──> FastAPI Streaming Gateway ──> Hybrid Retriever (text-embedding-3-small + BM25) ──> Pinecone Vector DB ──> Grounded Context LLM ──> Attributed Citations",
+    technicalExplanation: "Combines dense vector embeddings with sparse keyword search via Reciprocal Rank Fusion (RRF). Eliminates LLM hallucination through strict source context boundaries, token normalization, and automated citation attribution.",
+    proofScreenshots: [
+      { url: "/images/rag-architecture.png", caption: "Hybrid Retriever & Vector Pipeline Flow" },
+      { url: "/images/rag-demo-ui.png", caption: "FastAPI Streaming Endpoint with Source Attributions" },
+    ],
+    enrolledStudents: 1890,
+    goal: "Build an enterprise document question-answering assistant that retrieves semantically relevant context from thousands of technical documents and generates grounded citations without hallucinations.",
+    problemStatement:
+      "Standard LLMs hallucinate when asked about proprietary documentation or recent updates. This project guides you in creating an end-to-end RAG assistant utilizing dense vector embeddings, hybrid keyword reranking, and grounded attribution.",
+    whatYoullBuild:
+      "A production RAG service with an ingestion pipeline, document chunker, Pinecone vector index, hybrid retriever, and a FastAPI streaming endpoint with evaluation telemetry.",
+    requirements: [
+      "Proficiency in Python and basic REST APIs.",
+      "OpenAI or Ollama API key for embeddings and generation.",
+      "Pinecone or ChromaDB account/local instance.",
+      "Git configured for repository commits.",
+    ],
+    resources: [
+      { title: "RAG Starter Kit Repository", url: "https://github.com/asci-academy/rag-assistant-starter", type: "starter-kit" },
+      { title: "LangChain RAG Architecture Docs", url: "https://python.langchain.com/docs/use_cases/question_answering", type: "doc" },
+      { title: "Pinecone Vector Indexing Specification", url: "https://docs.pinecone.io/guides/get-started", type: "api-spec" },
+    ],
+    milestones: [
+      {
+        step: 1,
+        title: "Document Ingestion & Chunking Pipeline",
+        description: "Implement recursive character chunking with sliding window overlap and metadata extraction from PDF and Markdown files.",
+        deliverables: ["Ingestion script with document loader", "Chunk boundary unit tests", "Token length normalization"],
+      },
+      {
+        step: 2,
+        title: "Vector Indexing & Hybrid Search",
+        description: "Generate embeddings with text-embedding-3-small and upload vectors with Pinecone namespace partitioning; implement Reciprocal Rank Fusion (RRF) with BM25.",
+        deliverables: ["Pinecone upsert batch worker", "Hybrid search query executor", "RRF reranker function"],
+      },
+      {
+        step: 3,
+        title: "Grounded Generation & Streaming API",
+        description: "Construct LangChain prompt chain enforcing strict source citation; expose a FastAPI streaming endpoint with latency and token telemetry.",
+        deliverables: ["FastAPI streaming route (/api/chat)", "Prompt template with citation guardrails", "LangSmith/Tracer integration"],
+      },
+    ],
+    evaluationCriteria: [
+      "Retrieval precision@k >= 0.85 across the standard technical document test suite.",
+      "Groundedness score >= 90% (zero hallucinated citations in benchmark answers).",
+      "P95 query response latency under 1.8 seconds with streaming tokens.",
+    ],
+    assessment: {
+      criteria: [
+        "Vector index similarity metric accurately configured (Cosine vs Dot Product)",
+        "Chunk overlap prevents sentence boundary truncation",
+        "Streaming SSE output correctly handles network interrupts",
+      ],
+      automatedRubrics: [
+        "Unit test coverage >= 80% on retrieval and chunking modules",
+        "Benchmark retrieval accuracy validated on 50 gold-standard queries",
+        "Clean OpenAPI schema exported with response models",
+      ],
+      benchmarkScore: 85,
+    },
+    submissionRequirements: {
+      repoRequired: true,
+      liveDemoRequired: true,
+      dockerRequired: false,
+    },
+    evidenceArtifacts: {
+      githubRequired: true,
+      demoRequired: true,
+      architectureRequired: true,
+      assessmentRequired: true,
+    },
+    resumeBullets: [
+      "Architected production RAG Knowledge Assistant using LangChain, Pinecone, and FastAPI, indexing 15,000+ technical docs with 92% groundedness.",
+      "Implemented hybrid dense-sparse search with Reciprocal Rank Fusion, reducing retrieval latency by 40% and eliminating hallucinations.",
+    ],
+    portfolioShowcase: {
+      headline: "Engineered Enterprise RAG Knowledge Assistant",
+      badges: ["RAG Architecture", "Vector Embeddings", "FastAPI"],
+      recruiterTakeaway: "Demonstrates applied AI engineering excellence with vector indexing, semantic search, and hallucination-free grounded generation.",
+    },
+  },
   {
     id: "proj-job-portal",
     slug: "build-a-job-portal",
@@ -476,6 +598,68 @@ export const GUIDED_PROJECTS: GuidedProject[] = [
       headline: "Zero-Downtime CI/CD Deployment Engine",
       badges: ["CI/CD", "Docker", "DevOps"],
       recruiterTakeaway: "Shows practical enterprise deployment automation and reliability engineering skills.",
+    },
+  },
+  {
+    id: "proj-first-2-hour",
+    slug: "build-your-first-2-hour-project",
+    title: "Build Your First 2-Hour Project",
+    tagline: "Construct a lightweight FastAPI ingestion microservice with SQLite and automated API assertions.",
+    category: "Backend",
+    difficulty: "Beginner",
+    estimatedHours: "2 hours",
+    technologies: ["Python", "FastAPI", "SQLite"],
+    skills: ["Python", "FastAPI", "SQLite", "REST APIs"],
+    careerRelevance: "Software Engineer",
+    whyRecommended: "Build your first 2-hour project to establish your ASCI portfolio baseline.",
+    quickStart: true,
+    enrolledStudents: 3420,
+    goal: "Build and deploy a working backend microservice that accepts JSON payloads, validates schemas, persists data in SQLite, and serves health telemetry.",
+    problemStatement:
+      "Every software engineering journey begins with a working production artifact. In 2 focused hours, you will construct a clean, tested REST service with interactive Swagger documentation and automated tests.",
+    whatYoullBuild:
+      "A tested FastAPI service exposing structured ingestion endpoints, schema validation via Pydantic, and persistent database storage.",
+    requirements: [
+      "Python 3.10+ installed locally.",
+      "Basic understanding of functions and HTTP requests.",
+      "GitHub account for repository creation.",
+    ],
+    milestones: [
+      {
+        step: 1,
+        title: "FastAPI Endpoint & Pydantic Schema",
+        description: "Initialize the project, declare request/response schemas, and build basic HTTP routes.",
+        deliverables: ["main.py service entrypoint", "Pydantic request models", "Interactive Swagger docs"],
+      },
+      {
+        step: 2,
+        title: "SQLite Persistence & Automated Pytest",
+        description: "Connect SQLite database, execute parameterized inserts, and write pytest assertions.",
+        deliverables: ["Database helper module", "Pytest suite verifying 200 OK and 422 Unprocessable Entity"],
+      },
+    ],
+    evaluationCriteria: [
+      "All API endpoints pass automated pytest unit tests with 100% pass rate.",
+      "Repository includes clean README with setup instructions and curl examples.",
+    ],
+    submissionRequirements: {
+      repoRequired: true,
+      liveDemoRequired: true,
+      dockerRequired: false,
+    },
+    evidenceArtifacts: {
+      githubRequired: true,
+      demoRequired: true,
+      architectureRequired: true,
+      assessmentRequired: false,
+    },
+    resumeBullets: [
+      "Engineered lightweight FastAPI microservice with SQLite storage and automated Pytest assertion suite.",
+    ],
+    portfolioShowcase: {
+      headline: "Built First Production FastAPI Microservice",
+      badges: ["Python", "FastAPI", "SQLite"],
+      recruiterTakeaway: "Demonstrates practical API design, schema validation, and database fundamentals.",
     },
   },
 ]

@@ -29,11 +29,11 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
     return (
       <div
         className={cn(
-          "relative flex items-center w-full rounded-lg border border-border bg-card shadow-xs transition-[border-color,box-shadow] focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20",
+          "relative flex items-center w-full rounded-full border border-border bg-card shadow-xs transition-all focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20",
           containerClassName
         )}
       >
-        <Search className="w-4 h-4 ml-3 text-muted-foreground shrink-0 pointer-events-none" />
+        <Search className="w-4 h-4 ml-3.5 text-muted-foreground shrink-0 pointer-events-none" />
         <input
           ref={ref}
           type="text"
@@ -41,7 +41,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           onChange={onChange}
           placeholder={placeholder}
           className={cn(
-            "w-full h-9 bg-transparent px-2.5 py-1.5 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none",
+            "w-full h-10 bg-transparent px-3 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none",
             className
           )}
           {...props}
@@ -50,13 +50,13 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           <button
             type="button"
             onClick={onClear}
-            className="mr-2 p-0.5 rounded text-muted-foreground hover:text-foreground cursor-pointer"
+            className="mr-2.5 p-1 rounded-full text-muted-foreground hover:text-foreground cursor-pointer"
             aria-label="Clear search"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         ) : showShortcut ? (
-          <div className="mr-2.5 hidden sm:flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-border bg-secondary text-[10px] font-mono font-medium text-muted-foreground shrink-0 select-none">
+          <div className="mr-3 hidden sm:flex items-center gap-0.5 px-2 py-0.5 rounded-full border border-border bg-secondary text-[10px] font-mono font-medium text-muted-foreground shrink-0 select-none">
             {shortcutKey}
           </div>
         ) : null}

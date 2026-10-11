@@ -289,7 +289,7 @@ export function AsciSplashScreen({
                     <button
                       type="button"
                       onClick={onRetry}
-                      className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-[#EA5300] transition-all cursor-pointer shadow-xs active:scale-[0.98]"
+                      className="px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary-hover transition-all cursor-pointer shadow-xs active:scale-[0.98]"
                     >
                       Try again
                     </button>
@@ -297,7 +297,7 @@ export function AsciSplashScreen({
                   <button
                     type="button"
                     onClick={dismiss}
-                    className="px-3.5 py-2 rounded-xl border border-border bg-card text-muted-foreground hover:text-foreground text-xs font-medium transition-colors cursor-pointer"
+                    className="px-3.5 py-2 rounded-full border border-border bg-card text-muted-foreground hover:text-foreground text-xs font-medium transition-colors cursor-pointer"
                   >
                     Continue anyway
                   </button>

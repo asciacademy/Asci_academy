@@ -227,7 +227,7 @@ export function TheoryReaderDialog({
                       key={idx}
                       className="rounded-2xl border border-border/70 bg-card/60 p-5 space-y-2.5"
                     >
-                      <h4 className="font-serif text-base font-medium text-foreground">
+                      <h4 className="font-sans font-bold text-base font-medium text-foreground">
                         {section.heading}
                       </h4>
                       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">

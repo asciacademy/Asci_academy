@@ -14,7 +14,6 @@ import {
   RotateCcw, X, Save, Award, Flame, Zap
 } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-import { AxelStage } from "@/components/axel/axel-stage"
 import { BadgesShowcase } from "@/components/gamification/badges-showcase"
 import { extractFirstName } from "@/lib/user-utils"
 
@@ -194,9 +193,8 @@ export function ProfileWorkspace({
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <div className="h-[68px]" />
 
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
         {/* Profile Header Band */}
         <section id="profile-hero" className="mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-hairline pb-8 scroll-mt-24">
           <div className="flex items-center gap-5">
@@ -220,7 +218,7 @@ export function ProfileWorkspace({
 
             <div>
               <div className="flex items-center gap-3 mb-1">
-                <h1 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-foreground">
+                <h1 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                   {userName}
                 </h1>
                 <span className="badge-coral text-[10px]">
@@ -234,27 +232,18 @@ export function ProfileWorkspace({
           <div className="flex items-center gap-6">
             <div className="flex gap-6">
               <div className="text-center">
-                <div className="font-serif text-2xl sm:text-3xl font-normal text-foreground">{profile?.xp ?? 0}</div>
+                <div className="font-mono text-2xl sm:text-3xl font-bold text-foreground">{profile?.xp ?? 0}</div>
                 <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Total XP</div>
               </div>
               <div className="w-px bg-hairline" />
               <div className="text-center">
-                <div className="font-serif text-2xl sm:text-3xl font-normal text-blue-500 flex items-center justify-center gap-1.5">
-                  <Flame className="w-5 h-5 fill-blue-500 text-blue-500" />
+                <div className="font-mono text-2xl sm:text-3xl font-bold text-primary flex items-center justify-center gap-1.5">
+                  <Flame className="w-5 h-5 fill-primary text-primary" />
                   <span>{profile?.streak_count ?? profile?.streak ?? 0}</span>
                 </div>
                 <div className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Day Streak</div>
               </div>
             </div>
-
-            <AxelStage
-              id="profile-hero-robot-anchor"
-              sectionId="profile-hero"
-              label="Profile Overview"
-              emotion="wave"
-              scale={0.46}
-              size="sm"
-            />
           </div>
         </section>
 
@@ -263,7 +252,7 @@ export function ProfileWorkspace({
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
             <div className="rounded-xl border border-hairline bg-background p-6 w-full max-w-lg shadow-xl">
               <div className="flex items-center justify-between mb-5">
-                <h2 className="font-serif text-lg font-normal text-foreground">Choose Profile Avatar</h2>
+                <h2 className="font-sans text-lg font-bold text-foreground">Choose Profile Avatar</h2>
                 <button onClick={() => setShowAvatarPicker(false)} className="p-1 text-muted-foreground hover:text-foreground cursor-pointer">
                   <X className="w-5 h-5" />
                 </button>
@@ -330,7 +319,7 @@ export function ProfileWorkspace({
             {activeTab === "identity" && (
               <form onSubmit={handleSave} className="rounded-xl border border-hairline bg-card p-6 sm:p-8 space-y-6 shadow-xs">
                 <div>
-                  <h2 className="font-serif text-xl font-normal text-foreground">Identity &amp; Bio</h2>
+                  <h2 className="font-sans text-xl font-bold text-foreground">Identity &amp; Bio</h2>
                   <p className="text-xs text-muted-foreground mt-0.5">Manage your public profile details and information.</p>
                 </div>
 
@@ -382,7 +371,7 @@ export function ProfileWorkspace({
             {activeTab === "portfolio" && (
               <form onSubmit={handleSave} className="rounded-xl border border-hairline bg-card p-6 sm:p-8 space-y-6 shadow-xs">
                 <div>
-                  <h2 className="font-serif text-xl font-normal text-foreground">Public Portfolio Handle</h2>
+                  <h2 className="font-sans text-xl font-bold text-foreground">Public Portfolio Handle</h2>
                   <p className="text-xs text-muted-foreground mt-0.5">Configure your external showcase page.</p>
                 </div>
 
@@ -436,7 +425,7 @@ export function ProfileWorkspace({
               <div className="rounded-xl border border-hairline bg-card p-6 sm:p-8 space-y-6 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-hairline pb-4">
                   <div>
-                    <h2 className="font-serif text-xl font-normal text-foreground">Verified Badges &amp; Honors</h2>
+                    <h2 className="font-sans text-xl font-bold text-foreground">Verified Badges &amp; Honors</h2>
                     <p className="text-xs text-muted-foreground mt-0.5">
                       Showcase of cryptographic credentials, mastery milestones, and streak records.
                     </p>
@@ -453,7 +442,7 @@ export function ProfileWorkspace({
             {activeTab === "appearance" && (
               <div className="rounded-xl border border-hairline bg-card p-6 sm:p-8 space-y-6 shadow-xs">
                 <div>
-                  <h2 className="font-serif text-xl font-normal text-foreground">Visual Preferences</h2>
+                  <h2 className="font-sans text-xl font-bold text-foreground">Visual Preferences</h2>
                   <p className="text-xs text-muted-foreground mt-0.5">Editorial themes and high-contrast display modes.</p>
                 </div>
 
@@ -493,7 +482,7 @@ export function ProfileWorkspace({
             {activeTab === "notifications" && (
               <div className="rounded-xl border border-hairline bg-card p-6 sm:p-8 space-y-4 shadow-xs">
                 <div>
-                  <h2 className="font-serif text-xl font-normal text-foreground">Notification Preferences</h2>
+                  <h2 className="font-sans text-xl font-bold text-foreground">Notification Preferences</h2>
                   <p className="text-xs text-muted-foreground mt-0.5">Select email updates and digests.</p>
                 </div>
 
@@ -532,7 +521,7 @@ export function ProfileWorkspace({
               <div className="space-y-6">
                 <div className="rounded-xl border border-hairline bg-card p-6 sm:p-8 space-y-5 shadow-xs">
                   <div>
-                    <h2 className="font-serif text-xl font-normal text-foreground">Security &amp; Authentication</h2>
+                    <h2 className="font-sans text-xl font-bold text-foreground">Security &amp; Authentication</h2>
                     <p className="text-xs text-muted-foreground mt-0.5">Account password and active logins.</p>
                   </div>
 
@@ -558,7 +547,7 @@ export function ProfileWorkspace({
 
                 {/* Danger Zone */}
                 <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-6 sm:p-8 space-y-3">
-                  <h3 className="font-serif text-lg font-normal text-destructive flex items-center gap-2">
+                  <h3 className="font-sans text-lg font-bold text-destructive flex items-center gap-2">
                     <Trash2 className="w-4 h-4" />
                     Danger Zone
                   </h3>
@@ -596,7 +585,7 @@ export function ProfileWorkspace({
             {activeTab === "billing" && (
               <div className="rounded-xl border border-hairline bg-card p-6 sm:p-8 space-y-6 shadow-xs">
                 <div>
-                  <h2 className="font-serif text-xl font-normal text-foreground">Membership &amp; Tuition</h2>
+                  <h2 className="font-sans text-xl font-bold text-foreground">Membership &amp; Tuition</h2>
                   <p className="text-xs text-muted-foreground mt-0.5">Manage cohort enrollment and plan status.</p>
                 </div>
 

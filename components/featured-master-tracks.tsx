@@ -165,7 +165,7 @@ export function FeaturedMasterTracks() {
               <TerminalSquare className="h-3.5 w-3.5" />
               <span>Zero-Setup In-Browser Sandboxes</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-foreground font-normal tracking-tight leading-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground font-normal tracking-tight leading-tight">
               Interactive Guided Labs
             </h2>
             <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -231,7 +231,7 @@ export function FeaturedMasterTracks() {
 
                   {/* Title & Description */}
                   <Link href={lab.overviewUrl} className="group-hover:text-primary transition-colors">
-                    <h3 className="font-serif text-lg font-medium text-foreground tracking-tight leading-snug">
+                    <h3 className="font-sans font-bold text-lg font-medium text-foreground tracking-tight leading-snug">
                       {lab.title}
                     </h3>
                   </Link>

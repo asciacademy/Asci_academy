@@ -74,7 +74,7 @@ export function Pricing() {
               <Zap className="h-3.5 w-3.5" />
               <span>Simple Pricing</span>
             </div>
-            <h2 className="font-serif text-3xl font-normal tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="font-sans font-bold text-3xl font-normal tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               Simple, Transparent Plans
             </h2>
             <p className="mt-3 max-w-xl text-sm sm:text-base text-body leading-relaxed">
@@ -110,18 +110,10 @@ export function Pricing() {
               </button>
             </div>
           </div>
-
-          {/* Dedicated Axel Stage: Reserved layout space so nothing overlays */}
-          <div className="hidden lg:flex relative shrink-0 w-64 h-56 items-center justify-center self-center lg:self-auto">
-            <div
-              id="pricing-robot-anchor"
-              className="w-full h-full relative flex items-center justify-center pointer-events-none select-none"
-              aria-hidden="true"
-            />
-          </div>
         </div>
 
         {/* 3-Tier Grid: Featured is Unstop Navy Surface (#112C4D) */}
+
         <div className="grid gap-6 md:grid-cols-3 w-full">
           {plans.map((plan) => {
             const price = isYearly ? plan.priceYearly : plan.priceMonthly
@@ -172,7 +164,7 @@ export function Pricing() {
 
                   {/* Price in Serif Display */}
                   <div className="mt-6 flex items-baseline gap-1">
-                    <span className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
+                    <span className="font-sans font-bold text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
                       {price}
                     </span>
                     {plan.period && (

@@ -46,10 +46,10 @@ interface UserMenuProps {
  */
 const PROFILE_MENU_ITEMS = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "My Learning", href: "/learning", icon: BookOpen },
+  { label: "Curriculum", href: "/courses", icon: BookOpen },
   { label: "Applications", href: "/applications", icon: Briefcase },
   { label: "Projects", href: "/projects", icon: FolderGit2 },
-  { label: "Saved", href: "/saved", icon: Bookmark },
+  { label: "Saved", href: "/applications?tab=saved", icon: Bookmark },
   { label: "Certificates", href: "/certificates", icon: Award },
   { label: "Achievements", href: "/achievements", icon: Trophy },
   { label: "Profile", href: "/profile", icon: User },
@@ -155,13 +155,20 @@ export function UserMenu({
       {/* Dropdown Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 4, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 2, scale: 0.98 }}
-            transition={{ duration: 0.12, ease: "easeOut" }}
-            className="absolute right-0 top-full pt-1.5 w-[260px] z-50 pointer-events-auto"
-          >
+          <>
+            {/* Mobile backdrop to dismiss cleanly on outside tap */}
+            <div
+              className="fixed inset-0 z-40 bg-black/25 backdrop-blur-xs sm:hidden cursor-pointer"
+              onClick={closeMenu}
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 4, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 2, scale: 0.98 }}
+              transition={{ duration: 0.12, ease: "easeOut" }}
+              className="fixed sm:absolute right-3 sm:right-0 top-14 sm:top-full pt-1.5 w-[calc(100vw-24px)] max-w-[280px] sm:w-[260px] z-50 pointer-events-auto"
+            >
             <div className="relative overflow-hidden rounded-xl border border-border bg-card p-2 shadow-lg">
               {/* User Identity Header */}
               <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-secondary/50 border border-border mb-2">
@@ -176,7 +183,7 @@ export function UserMenu({
                   ) : (
                     userInitials
                   )}
-                  <span className="absolute bottom-0 right-0 h-2 w-2 rounded-full bg-emerald-500 border border-background z-10" />
+                  <span className="absolute bottom-0 right-0 h-2 w-2 rounded-full bg-primary border border-background z-10" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
@@ -270,6 +277,7 @@ export function UserMenu({
               </button>
             </div>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
     </div>

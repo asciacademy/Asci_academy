@@ -109,89 +109,89 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
     <div className="min-h-screen py-10 sm:py-16">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-2xl bg-card border border-emerald-500/40 text-emerald-400 font-mono text-xs uppercase tracking-wider shadow-2xl backdrop-blur-xl">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-2xl bg-card border border-primary/40 text-primary font-mono text-xs uppercase tracking-wider shadow-2xl backdrop-blur-xl">
+          <CheckCircle2 className="w-4 h-4 text-primary" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-widest bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/25">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0073E6] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0073E6]"></span>
             </span>
             <Radio className="w-3.5 h-3.5 ml-0.5" /> Interactive Zoom Masterclasses
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground tracking-tight leading-tight">
-            Live Engineering Masterclasses & Zoom Sessions
+          <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl text-[#151515] dark:text-[#EDEDED] tracking-tight leading-tight">
+            Live Engineering Masterclasses &amp; Cohort Studios
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground font-sans leading-relaxed">
-            Live coding, system architecture breakdowns, and algorithmic sprints led by staff engineers and industry architects. Join live Zoom rooms with real-time interactive Q&A.
+          <p className="text-sm sm:text-base text-[#666666] dark:text-[#94A3B8] font-sans leading-relaxed">
+            Live coding, distributed systems architecture breakdowns, and algorithmic sprints led by staff engineers and industry architects. Join live Zoom rooms with real-time interactive Q&amp;A.
           </p>
         </div>
 
         {/* Spotlight Banner: Live Right Now or Imminent Session */}
         {(liveClass || nextUpcoming) && (
-          <div className="relative rounded-3xl overflow-hidden border border-emerald-500/40 bg-gradient-to-br from-[#07170c] via-[#091f10] to-[#040c06] shadow-2xl text-[#FDFBF7] p-6 sm:p-10">
+          <div className="relative rounded-[18px] overflow-hidden border border-[#E7E7E3] dark:border-[#232D3F] bg-white dark:bg-[#111722] shadow-[0_4px_24px_rgba(0,0,0,0.05)] text-[#151515] dark:text-[#EDEDED] p-6 sm:p-10">
             {/* Ambient Radial Glow */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#D4B872]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#0073E6]/5 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#F59E0B]/5 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
               {/* Left Info (8 cols) */}
               <div className="lg:col-span-8 space-y-4">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   {liveClass ? (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest font-bold bg-[#0073E6]/15 text-[#0073E6] border border-[#0073E6]/30 shadow-xs">
                       <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0073E6] opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0073E6]"></span>
                       </span>
                       Streaming Live Now
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest font-bold bg-[#D4B872]/15 text-[#D4B872] border border-[#D4B872]/30">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest font-bold bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/25">
                       <Clock className="w-3.5 h-3.5" /> Next Upcoming Masterclass
                     </span>
                   )}
 
-                  <span className="text-[11px] font-mono text-zinc-400">
+                  <span className="text-[11px] font-mono text-[#8A8A8A]">
                     {(liveClass || nextUpcoming)?.topic}
                   </span>
                 </div>
 
-                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-white leading-tight">
+                <h2 className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl text-[#151515] dark:text-[#EDEDED] leading-tight">
                   {(liveClass || nextUpcoming)?.title}
                 </h2>
 
-                <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed max-w-2xl">
+                <p className="text-xs sm:text-sm text-[#666666] dark:text-[#94A3B8] font-sans leading-relaxed max-w-2xl">
                   {(liveClass || nextUpcoming)?.description}
                 </p>
 
                 {/* Instructor & Meta */}
-                <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-zinc-300">
+                <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-[#8A8A8A]">
                   <div className="flex items-center gap-2.5">
                     <img
                       src={(liveClass || nextUpcoming)?.instructor_avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop"}
                       alt={(liveClass || nextUpcoming)?.instructor_name}
-                      className="w-9 h-9 rounded-full object-cover border border-emerald-500/40 shrink-0"
+                      className="w-9 h-9 rounded-full object-cover border border-[#E7E7E3] dark:border-[#232D3F] shrink-0"
                     />
                     <div>
-                      <div className="font-medium text-white font-sans">{(liveClass || nextUpcoming)?.instructor_name}</div>
-                      <div className="text-[10px] font-mono text-zinc-400">{(liveClass || nextUpcoming)?.instructor_role}</div>
+                      <div className="font-medium text-[#151515] dark:text-[#EDEDED] font-sans">{(liveClass || nextUpcoming)?.instructor_name}</div>
+                      <div className="text-[10px] font-mono text-[#8A8A8A]">{(liveClass || nextUpcoming)?.instructor_role}</div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-300 border-l border-white/10 pl-4 sm:pl-6">
-                    <Calendar className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>{format(new Date((liveClass || nextUpcoming)?.start_time || Date.now()), "EEE, MMM d • h:mm a")}</span>
+                  <div className="flex items-center gap-2 font-mono text-[11px] text-[#8A8A8A] border-l border-[#E7E7E3] dark:border-[#232D3F] pl-4 sm:pl-6">
+                    <Calendar className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <span suppressHydrationWarning>{format(new Date((liveClass || nextUpcoming)?.start_time || Date.now()), "EEE, MMM d • h:mm a")}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-300">
-                    <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                  <div className="flex items-center gap-2 font-mono text-[11px] text-[#8A8A8A]">
+                    <Clock className="w-3.5 h-3.5 text-[#0073E6]" />
                     <span>{(liveClass || nextUpcoming)?.duration_minutes} Mins</span>
                   </div>
                 </div>
@@ -200,7 +200,7 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
                 <div className="pt-3 flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => setSelectedClassForZoom(liveClass || nextUpcoming)}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white text-xs font-mono font-bold uppercase tracking-wider shadow-lg shadow-emerald-900/40 hover:shadow-emerald-700/50 transition-all cursor-pointer group"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer group"
                   >
                     <Video className="w-4 h-4 group-hover:scale-110 transition-transform" />
                     <span>{liveClass ? "Join Live Zoom Class" : "View Zoom Credentials"}</span>
@@ -211,16 +211,16 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
                     href={generateGoogleCalendarUrl(liveClass || nextUpcoming!)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-[9px] bg-[#F7F7F5] dark:bg-[#181818] hover:bg-[#E7E7E3] dark:hover:bg-[#262626] border border-[#E7E7E3] dark:border-[#262626] text-xs font-mono font-medium text-[#151515] dark:text-[#EDEDED] transition-colors cursor-pointer"
                   >
-                    <CalendarPlus className="w-3.5 h-3.5 text-[#D4B872]" />
+                    <CalendarPlus className="w-3.5 h-3.5 text-[#0073E6]" />
                     <span>Add to Google Calendar</span>
                   </a>
                 </div>
               </div>
 
               {/* Right Media (4 cols) */}
-              <div className="lg:col-span-4 relative rounded-2xl overflow-hidden border border-emerald-500/30 aspect-video lg:aspect-square bg-black/60 shadow-xl group">
+              <div className="lg:col-span-4 relative rounded-[14px] overflow-hidden border border-[#E7E7E3] dark:border-[#232D3F] aspect-video lg:aspect-square bg-[#F7F7F5] dark:bg-[#181818] shadow-md group">
                 <img
                   src={(liveClass || nextUpcoming)?.banner_image || "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop"}
                   alt={(liveClass || nextUpcoming)?.title}
@@ -228,7 +228,7 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
                   <div className="flex items-center justify-between text-xs font-mono text-zinc-300">
-                    <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
+                    <span className="flex items-center gap-1.5 text-[#38BDF8] font-bold">
                       <Users className="w-3.5 h-3.5" /> {(liveClass || nextUpcoming)?.attendees_count || 140} Enrolled
                     </span>
                     <span className="text-[10px] text-zinc-400 uppercase">
@@ -242,56 +242,56 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
         )}
 
         {/* Filter and Search Bar */}
-        <div className="space-y-4 pt-4 border-t border-border/60">
+        <div className="space-y-4 pt-4 border-t border-[#E7E7E3] dark:border-[#232D3F]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             {/* Status Tabs */}
-            <div className="flex items-center gap-1.5 bg-secondary/40 p-1 rounded-2xl border border-border/80 overflow-x-auto">
+            <div className="flex items-center gap-1.5 bg-[#F7F7F5] dark:bg-[#181818] p-1 rounded-[10px] border border-[#E7E7E3] dark:border-[#262626] overflow-x-auto">
               <button
                 onClick={() => setActiveTab("all")}
-                className={`px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
-                  activeTab === "all" ? "bg-primary text-primary-foreground font-bold shadow-xs" : "text-muted-foreground hover:text-foreground"
+                className={`px-3.5 py-1.5 rounded-[8px] text-xs font-mono uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                  activeTab === "all" ? "bg-[#151515] dark:bg-white text-white dark:text-[#0B0E14] font-bold shadow-xs" : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
                 }`}
               >
                 All Sessions ({classes.length})
               </button>
               <button
                 onClick={() => setActiveTab("live")}
-                className={`px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
-                  activeTab === "live" ? "bg-emerald-600 text-white font-bold shadow-xs" : "text-muted-foreground hover:text-emerald-400"
+                className={`px-3.5 py-1.5 rounded-[8px] text-xs font-mono uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+                  activeTab === "live" ? "bg-[#0073E6] text-white font-bold shadow-xs" : "text-[#666666] dark:text-[#94A3B8] hover:text-[#0073E6]"
                 }`}
               >
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0073E6] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0073E6]"></span>
                 </span>
                 Live Now ({classes.filter(c => c.status === "live").length})
               </button>
               <button
                 onClick={() => setActiveTab("upcoming")}
-                className={`px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
-                  activeTab === "upcoming" ? "bg-primary text-primary-foreground font-bold shadow-xs" : "text-muted-foreground hover:text-foreground"
+                className={`px-3.5 py-1.5 rounded-[8px] text-xs font-mono uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                  activeTab === "upcoming" ? "bg-[#151515] dark:bg-white text-white dark:text-[#0B0E14] font-bold shadow-xs" : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
                 }`}
               >
                 Upcoming ({classes.filter(c => c.status === "upcoming").length})
               </button>
               <button
                 onClick={() => setActiveTab("completed")}
-                className={`px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
-                  activeTab === "completed" ? "bg-primary text-primary-foreground font-bold shadow-xs" : "text-muted-foreground hover:text-foreground"
+                className={`px-3.5 py-1.5 rounded-[8px] text-xs font-mono uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+                  activeTab === "completed" ? "bg-[#151515] dark:bg-white text-white dark:text-[#0B0E14] font-bold shadow-xs" : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
                 }`}
               >
-                Recordings & Replays ({classes.filter(c => c.status === "completed").length})
+                Recordings &amp; Replays ({classes.filter(c => c.status === "completed").length})
               </button>
             </div>
 
             {/* Search Input */}
             <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#8A8A8A] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search classes or topics..."
-                className="w-full bg-secondary/40 border border-border/80 rounded-2xl pl-10 pr-4 py-2 text-xs font-sans text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/50"
+                className="w-full bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] rounded-[9px] pl-10 pr-4 py-2 text-xs font-sans text-[#151515] dark:text-[#EDEDED] placeholder:text-[#8A8A8A] focus:outline-hidden focus:border-[#0073E6]"
               />
             </div>
           </div>
@@ -300,10 +300,10 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
           <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
             <button
               onClick={() => setSelectedTopic("All")}
-              className={`px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
                 selectedTopic === "All"
-                  ? "bg-primary text-primary-foreground font-bold border-primary shadow-xs"
-                  : "bg-secondary/40 border-border/80 text-muted-foreground hover:text-foreground"
+                  ? "bg-[#151515] dark:bg-white text-white dark:text-[#0B0E14] font-bold border-[#151515] dark:border-white shadow-xs"
+                  : "bg-[#F7F7F5] dark:bg-[#181818] border-[#E7E7E3] dark:border-[#262626] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
               }`}
             >
               All Topics
@@ -312,10 +312,10 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
               <button
                 key={idx}
                 onClick={() => setSelectedTopic(t)}
-                className={`px-3 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
                   selectedTopic === t
-                    ? "bg-primary text-primary-foreground font-bold border-primary shadow-xs"
-                    : "bg-secondary/40 border-border/80 text-muted-foreground hover:text-foreground"
+                    ? "bg-[#151515] dark:bg-white text-white dark:text-[#0B0E14] font-bold border-[#151515] dark:border-white shadow-xs"
+                    : "bg-[#F7F7F5] dark:bg-[#181818] border-[#E7E7E3] dark:border-[#262626] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
                 }`}
               >
                 {t}
@@ -326,9 +326,9 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
 
         {/* Classes Cards Grid */}
         {filteredClasses.length === 0 ? (
-          <div className="text-center py-20 border border-dashed border-border/80 rounded-3xl bg-secondary/10">
-            <Video className="h-10 w-10 text-muted-foreground/30 mx-auto mb-3" />
-            <p className="text-muted-foreground text-xs font-mono">No live class sessions match your selected filters.</p>
+          <div className="text-center py-20 border border-dashed border-[#E7E7E3] dark:border-[#232D3F] rounded-[18px] bg-[#F7F7F5] dark:bg-[#181818]">
+            <Video className="h-10 w-10 text-[#8A8A8A]/40 mx-auto mb-3" />
+            <p className="text-[#8A8A8A] text-xs font-mono">No live class sessions match your selected filters.</p>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -340,12 +340,14 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
               return (
                 <div
                   key={c.id}
-                  className={`flex flex-col rounded-3xl border bg-card/70 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-emerald-500/40 group ${
-                    isLive ? "border-emerald-500/50 ring-1 ring-emerald-500/30" : "border-border/80"
+                  className={`flex flex-col rounded-[14px] border bg-white dark:bg-[#111722] overflow-hidden transition-all duration-300 hover:shadow-lg group ${
+                    isLive
+                      ? "border-[#0073E6] ring-1 ring-[#0073E6]/30"
+                      : "border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#0073E6]/50"
                   }`}
                 >
                   {/* Poster Image */}
-                  <div className="relative h-48 w-full overflow-hidden bg-black/40">
+                  <div className="relative h-44 w-full overflow-hidden bg-black/40">
                     <img
                       src={c.banner_image || "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop"}
                       alt={c.title}
@@ -355,19 +357,19 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
 
                     {/* Top Badges */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                      <span className="px-2.5 py-1 rounded-full bg-black/70 border border-white/10 backdrop-blur-md text-[10px] font-mono font-semibold uppercase tracking-wider text-[#D4B872]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-black/70 border border-white/10 backdrop-blur-md text-[10px] font-mono font-semibold uppercase tracking-wider text-[#38BDF8]">
                         {c.topic}
                       </span>
                       {isLive ? (
-                        <span className="px-2.5 py-1 rounded-full bg-emerald-600/90 text-white font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-lg">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#0073E6] text-white font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-md">
                           <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> Live Now
                         </span>
                       ) : isCompleted ? (
-                        <span className="px-2.5 py-1 rounded-full bg-black/70 text-zinc-400 font-mono text-[10px] uppercase tracking-wider">
+                        <span className="px-2.5 py-0.5 rounded-full bg-black/70 text-zinc-400 font-mono text-[10px] uppercase tracking-wider">
                           Completed
                         </span>
                       ) : (
-                        <span className="px-2.5 py-1 rounded-full bg-[#2D8CFF]/80 text-white font-mono text-[10px] uppercase font-bold flex items-center gap-1">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#2D8CFF]/90 text-white font-mono text-[10px] uppercase font-bold flex items-center gap-1">
                           <Video className="w-3 h-3" /> Zoom
                         </span>
                       )}
@@ -375,8 +377,8 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
 
                     {/* Date on banner bottom */}
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-zinc-200">
-                      <span className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="flex items-center gap-1.5" suppressHydrationWarning>
+                        <Calendar className="w-3.5 h-3.5 text-[#0073E6]" />
                         {format(new Date(c.start_time), "MMM d, yyyy • h:mm a")}
                       </span>
                       <span className="flex items-center gap-1">
@@ -387,33 +389,33 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
                   </div>
 
                   {/* Body Content */}
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div className="space-y-2">
-                      <h3 className="font-serif text-lg font-normal text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="space-y-1.5">
+                      <h3 className="font-sans font-bold text-[16px] text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0073E6] transition-colors line-clamp-2 leading-snug">
                         {c.title}
                       </h3>
-                      <p className="text-xs text-muted-foreground font-sans line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#666666] dark:text-[#94A3B8] font-sans line-clamp-2 leading-relaxed">
                         {c.description}
                       </p>
                     </div>
 
                     {/* Instructor Info */}
-                    <div className="pt-2 border-t border-border/60 flex items-center justify-between">
+                    <div className="pt-2 border-t border-[#E7E7E3] dark:border-[#232D3F] flex items-center justify-between">
                       <div className="flex items-center gap-2 min-w-0">
                         {c.instructor_avatar && (
                           <img
                             src={c.instructor_avatar}
                             alt={c.instructor_name}
-                            className="w-7 h-7 rounded-full object-cover border border-emerald-500/30 shrink-0"
+                            className="w-7 h-7 rounded-full object-cover border border-[#E7E7E3] dark:border-[#232D3F] shrink-0"
                           />
                         )}
                         <div className="min-w-0">
-                          <div className="text-xs font-medium text-foreground truncate">{c.instructor_name}</div>
-                          <div className="text-[10px] font-mono text-muted-foreground truncate">{c.instructor_role}</div>
+                          <div className="text-xs font-medium text-[#151515] dark:text-[#EDEDED] truncate">{c.instructor_name}</div>
+                          <div className="text-[10px] font-mono text-[#8A8A8A] truncate">{c.instructor_role}</div>
                         </div>
                       </div>
 
-                      <div className="text-[10px] font-mono text-muted-foreground/80 shrink-0">
+                      <div className="text-[10px] font-mono text-[#8A8A8A] shrink-0">
                         {c.attendees_count || 45} attending
                       </div>
                     </div>
@@ -426,12 +428,12 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
                             href={c.recording_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground font-mono text-xs font-semibold uppercase tracking-wider hover:bg-primary-active transition-all"
+                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#0073E6] text-white font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#005CB8] transition-all"
                           >
                             <Play className="w-3.5 h-3.5" /> Watch Replay
                           </a>
                         ) : (
-                          <div className="w-full py-2.5 rounded-xl bg-secondary/50 text-center font-mono text-xs text-muted-foreground">
+                          <div className="w-full py-2.5 rounded-[9px] bg-[#F7F7F5] dark:bg-[#181818] text-center font-mono text-xs text-[#8A8A8A]">
                             Recording Processing
                           </div>
                         )
@@ -439,7 +441,7 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
                         <>
                           <button
                             onClick={() => setSelectedClassForZoom(c)}
-                            className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-mono text-xs font-bold uppercase tracking-wider shadow-xs transition-all cursor-pointer"
                           >
                             <Video className="w-3.5 h-3.5" />
                             <span>{isLive ? "Join Live" : "Zoom Info"}</span>
@@ -447,14 +449,14 @@ export function LiveClassesClient({ initialClasses }: LiveClassesClientProps) {
 
                           <button
                             onClick={() => handleRegister(c)}
-                            className={`px-3 py-2.5 rounded-xl border text-xs font-mono transition-all cursor-pointer ${
+                            className={`px-3 py-2.5 rounded-[9px] border text-xs font-mono transition-all cursor-pointer ${
                               isRegistered
-                                ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-500"
-                                : "bg-card border-border/80 text-muted-foreground hover:text-foreground hover:bg-secondary"
+                                ? "bg-[#0073E6]/10 border-[#0073E6]/40 text-[#0073E6]"
+                                : "bg-white dark:bg-[#111722] border-[#E7E7E3] dark:border-[#232D3F] text-[#8A8A8A] hover:text-[#151515] dark:hover:text-[#EDEDED] hover:bg-[#F7F7F5] dark:hover:bg-[#181818]"
                             }`}
                             title={isRegistered ? "Registered" : "Reserve Seat"}
                           >
-                            {isRegistered ? <Check className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
+                            {isRegistered ? <Check className="w-4 h-4 text-[#0073E6]" /> : <Bookmark className="w-4 h-4" />}
                           </button>
                         </>
                       )}

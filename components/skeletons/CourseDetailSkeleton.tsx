@@ -10,12 +10,9 @@ export function CourseDetailSkeleton() {
       aria-label="Loading course details"
       className="min-h-screen bg-background text-foreground select-none"
     >
-      {/* Top Navbar Clearance */}
-      <div className="h-16 sm:h-[72px]" />
-
       {/* Hero Header Area */}
-      <div className="relative border-b border-border/60 bg-gradient-to-b from-card/60 via-card/30 to-background py-10 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative border-b border-border/60 bg-gradient-to-b from-card/60 via-card/30 to-background py-8 sm:py-10 lg:py-12">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left: Course Details Info */}
             <div className="lg:col-span-7 space-y-6">
@@ -88,7 +85,7 @@ export function CourseDetailSkeleton() {
       </div>
 
       {/* Course Navigation Tabs & Curriculum Accordion */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         {/* Navigation Tabs Bar */}
         <div className="flex items-center gap-3 border-b border-border/60 pb-3">
           <Skeleton className="h-9 w-28 rounded-lg" />

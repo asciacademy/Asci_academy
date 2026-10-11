@@ -203,7 +203,7 @@ export default function AdminLiveClassesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 mb-2 font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-primary/10 text-primary border border-primary/30 mb-2 font-semibold">
             <Radio className="w-3 h-3 animate-pulse" /> Live Streaming Operations
           </div>
           <h1 className="font-sans text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
@@ -232,15 +232,15 @@ export default function AdminLiveClassesPage() {
           <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">Total Sessions</div>
           <div className="text-2xl font-sans font-bold text-foreground mt-1">{classes.length}</div>
         </div>
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 shadow-xs">
-          <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1.5">
+        <div className="p-4 rounded-2xl bg-primary/10 border border-primary/30 shadow-xs">
+          <div className="text-[10px] font-mono uppercase tracking-wider text-primary font-bold flex items-center gap-1.5">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
             Live Right Now
           </div>
-          <div className="text-2xl font-sans font-bold text-emerald-600 dark:text-emerald-400 mt-1">{liveCount}</div>
+          <div className="text-2xl font-sans font-bold text-primary mt-1">{liveCount}</div>
         </div>
         <div className="p-4 rounded-2xl bg-card border border-border/80 shadow-xs">
           <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">Upcoming Scheduled</div>
@@ -519,12 +519,12 @@ export default function AdminLiveClassesPage() {
         <button
           onClick={() => setFilterStatus("live")}
           className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
-            filterStatus === "live" ? "bg-emerald-500 text-white font-bold shadow-xs" : "text-muted-foreground hover:text-emerald-400"
+            filterStatus === "live" ? "bg-primary text-white font-bold shadow-xs" : "text-muted-foreground hover:text-primary"
           }`}
         >
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
           </span>
           Streaming Now ({liveCount})
         </button>
@@ -563,7 +563,7 @@ export default function AdminLiveClassesPage() {
               <div
                 key={c.id}
                 className={`p-5 rounded-3xl border bg-card transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-xs hover:border-primary/40 ${
-                  isLive ? "border-emerald-500/50 bg-emerald-500/[0.03]" : "border-border/80"
+                  isLive ? "border-primary/50 bg-primary/[0.03]" : "border-border/80"
                 }`}
               >
                 <div className="flex items-start gap-4 min-w-0 flex-1">
@@ -571,7 +571,7 @@ export default function AdminLiveClassesPage() {
                   <div className="w-24 h-24 sm:w-32 sm:h-24 rounded-2xl overflow-hidden shrink-0 bg-black/40 border border-border/80 relative group">
                     <img src={c.banner_image || BANNER_PRESETS[0].url} alt={c.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                     {isLive && (
-                      <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded-md bg-emerald-600/90 text-white font-mono text-[9px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
+                      <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded-md bg-primary/90 text-white font-mono text-[9px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
                         <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> Live
                       </div>
                     )}
@@ -585,7 +585,7 @@ export default function AdminLiveClassesPage() {
                         {c.topic}
                       </span>
                       <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-bold ${
-                        isLive ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40"
+                        isLive ? "bg-primary/20 text-primary border border-primary/40"
                           : isUpcoming ? "bg-blue-500/10 text-blue-500 border border-blue-500/30"
                           : "bg-secondary text-muted-foreground"
                       }`}>
@@ -613,7 +613,7 @@ export default function AdminLiveClassesPage() {
                         </span>
                       )}
                       {c.recording_url && (
-                        <span className="text-emerald-500 font-semibold flex items-center gap-0.5">
+                        <span className="text-primary font-semibold flex items-center gap-0.5">
                           ✓ Recording Ready
                         </span>
                       )}
@@ -631,7 +631,7 @@ export default function AdminLiveClassesPage() {
                       isLive
                         ? "bg-amber-500/20 text-amber-400 border border-amber-500/40 hover:bg-amber-500/30"
                         : isUpcoming
-                        ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/30"
+                        ? "bg-primary/20 text-primary border border-primary/40 hover:bg-primary/30"
                         : "bg-secondary/40 text-muted-foreground border border-border/80 hover:bg-secondary"
                     }`}
                   >

@@ -187,9 +187,9 @@ export default function ArrayShifter() {
                             if (isShifting) {
                                 blockStyle = "bg-blue-500/20 border-blue-500 text-blue-400";
                             } else if (isNewlyInserted) {
-                                blockStyle = "bg-emerald-500/20 border-emerald-500 text-emerald-400 border-2";
+                                blockStyle = "bg-primary/20 border-primary text-primary border-2";
                             } else if (index === array.length - 1 && operationCount === 1) { // Appended End
-                                blockStyle = "bg-emerald-500/20 border-emerald-500 text-emerald-400 border-2";
+                                blockStyle = "bg-primary/20 border-primary text-primary border-2";
                             }
 
                             // Calculate fake X offset based on shift state for the active block
@@ -247,7 +247,7 @@ export default function ArrayShifter() {
                    every single existing element one slot to the right to make room. This takes <span className="text-red-400 font-mono font-bold font-italic">O(n) Linear Time</span>.
                    <br/><br/>
                    When appending to the <span className="text-white font-mono">End</span>, the computer simply drops the item into the next available empty continuous address.
-                   This takes <span className="text-emerald-400 font-mono font-bold font-italic">O(1) Constant Time</span>.
+                   This takes <span className="text-primary font-mono font-bold font-italic">O(1) Constant Time</span>.
                 </p>
             </div>
           </div>
@@ -274,7 +274,7 @@ export default function ArrayShifter() {
                     const isFocus = i === logs.length - 1;
                     let color = isFocus ? "text-zinc-200" : "text-zinc-600";
                     if (log.includes("OP:")) color = "text-yellow-500/80";
-                    if (log.includes("SUCCESS:")) color = "text-emerald-400 font-semibold";
+                    if (log.includes("SUCCESS:")) color = "text-primary font-semibold";
                     if (log.includes("ERROR:")) color = "text-red-500";
                     
                     return (

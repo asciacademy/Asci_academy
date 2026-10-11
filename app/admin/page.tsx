@@ -261,12 +261,12 @@ export default function AdminDashboardPage() {
             <span className="text-muted-foreground">•</span>
             <span className="text-muted-foreground">13 Managed Subsystems</span>
             <span className="text-muted-foreground">•</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-primary font-semibold flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               All Services Operational
             </span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
+          <h1 className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
             Administrative Telemetry &amp; Controls
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
@@ -285,7 +285,7 @@ export default function AdminDashboardPage() {
           </button>
           <Link
             href="/admin/courses"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-[#EA5300] text-primary-foreground text-xs font-mono uppercase tracking-wider font-bold transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-mono uppercase tracking-wider font-bold transition-all shadow-xs cursor-pointer"
           >
             <span>Course Builder</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -512,7 +512,7 @@ export default function AdminDashboardPage() {
                           disabled={isPending}
                           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-bold border transition-all cursor-pointer ${
                             course.is_published
-                              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+                              ? "bg-primary/15 text-primary border-primary/30"
                               : "bg-secondary text-muted-foreground border-border hover:text-foreground"
                           }`}
                         >
@@ -636,7 +636,7 @@ export default function AdminDashboardPage() {
                 type="button"
                 onClick={handleSave}
                 disabled={saving || isPending}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-primary hover:bg-[#EA5300] text-primary-foreground text-xs font-mono font-bold uppercase tracking-wider cursor-pointer shadow-xs disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-mono font-bold uppercase tracking-wider cursor-pointer shadow-xs disabled:opacity-50"
               >
                 {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                 <span>Save Changes</span>
@@ -763,12 +763,12 @@ export default function AdminDashboardPage() {
                 className="flex items-center justify-between p-2 rounded-lg bg-secondary/30 border border-border/60 text-xs font-mono"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                   <span className="font-semibold text-foreground truncate">{srv.subsystem}</span>
                 </div>
                 <div className="flex items-center gap-3 shrink-0 text-muted-foreground text-[11px]">
                   <span>{srv.latency}</span>
-                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{srv.status}</span>
+                  <span className="text-primary font-semibold">{srv.status}</span>
                 </div>
               </div>
             ))}

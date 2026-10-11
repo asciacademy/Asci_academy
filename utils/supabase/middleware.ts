@@ -5,11 +5,6 @@ export async function updateSession(request: NextRequest) {
     const pathname = request.nextUrl.pathname
     const isProtected = pathname.startsWith('/dashboard') || pathname.startsWith('/admin') || pathname.startsWith('/profile')
 
-    const hasDemoBypass = request.cookies.has("demo_bypass")
-    if (hasDemoBypass && isProtected) {
-        return NextResponse.next({ request })
-    }
-
     let supabaseResponse = NextResponse.next({
         request,
     })
@@ -20,7 +15,7 @@ export async function updateSession(request: NextRequest) {
         request.headers.get('purpose') === 'prefetch' ||
         request.headers.get('sec-purpose') === 'prefetch' ||
         request.headers.get('x-middleware-prefetch')
-    if (isPrefetch) {
+    if (isPrefetch && !isProtected) {
         return supabaseResponse
     }
 
@@ -28,11 +23,18 @@ export async function updateSession(request: NextRequest) {
     const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
     const isConfigured = supabaseUrl && supabaseKey && !supabaseUrl.includes("placeholder")
 
+    const buildLoginRedirect = (req: NextRequest) => {
+        const url = new URL('/login', req.url)
+        const target = `${req.nextUrl.pathname}${req.nextUrl.search}`
+        if (target !== '/login' && target !== '/') {
+            url.searchParams.set('next', target)
+        }
+        return url
+    }
+
     if (!isConfigured) {
         if (isProtected) {
-            const url = request.nextUrl.clone()
-            url.pathname = '/login'
-            return NextResponse.redirect(url)
+            return NextResponse.redirect(buildLoginRedirect(request))
         }
         return supabaseResponse
     }
@@ -44,9 +46,7 @@ export async function updateSession(request: NextRequest) {
 
     // Fast path: if unauthenticated on protected route and has no auth cookies at all
     if (isProtected && !hasAuthCookie) {
-        const url = request.nextUrl.clone()
-        url.pathname = '/login'
-        return NextResponse.redirect(url)
+        return NextResponse.redirect(buildLoginRedirect(request))
     }
 
     // If route is NOT protected, do not make remote Supabase auth calls in middleware.
@@ -90,9 +90,7 @@ export async function updateSession(request: NextRequest) {
     }
 
     if (isProtected && !user) {
-        const url = request.nextUrl.clone()
-        url.pathname = '/login'
-        const redirectResponse = NextResponse.redirect(url)
+        const redirectResponse = NextResponse.redirect(buildLoginRedirect(request))
         // Ensure any cookies set or updated by Supabase during this attempt are preserved
         supabaseResponse.cookies.getAll().forEach((cookie) => {
             redirectResponse.cookies.set(cookie.name, cookie.value, cookie)

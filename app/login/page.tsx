@@ -7,7 +7,8 @@ import { login } from "@/app/actions/auth"
 import { createClient } from "@/utils/supabase/client"
 import {
   Lock, Mail, Loader2, AlertCircle, KeyRound,
-  Eye, EyeOff, ArrowRight, CheckCircle2, ArrowLeft
+  Eye, EyeOff, ArrowRight, CheckCircle2, ArrowLeft,
+  Sparkles, ShieldCheck, Flame, Trophy, Zap, UserCheck
 } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { AsciLogo } from "@/components/asci-logo"
@@ -25,6 +26,67 @@ function LoginForm() {
   const [otpEmail, setOtpEmail] = useState("")
   const [isSendingOtp, setIsSendingOtp] = useState(false)
 
+  // Dynamic Launch Screen state (Auto Dynamic Screen after Login)
+  const [isRedirecting, setIsRedirecting] = useState(false)
+  const [launchStep, setLaunchStep] = useState(1)
+  const [authenticatedUser, setAuthenticatedUser] = useState<string>("Developer")
+
+  // Existing session state for non-trapping account switching
+  const [existingUser, setExistingUser] = useState<{ name: string; email?: string } | null>(null)
+  const [isSigningOutExisting, setIsSigningOutExisting] = useState(false)
+
+  const resolveTargetDest = () => {
+    const raw = searchParams.get("redirect") || searchParams.get("next") || "/dashboard"
+    return (raw.startsWith("/") && !raw.startsWith("//")) ? raw : "/dashboard"
+  }
+
+  // Detect existing active session safely without infinite redirect loops
+  useEffect(() => {
+    let isMounted = true
+    const checkSession = async () => {
+      try {
+        const supabase = createClient()
+
+        // If user explicitly navigated with ?switch=true or ?logout=true, sign out cleanly
+        const isSwitching = searchParams.get("switch") === "true" || searchParams.get("logout") === "true"
+        if (isSwitching) {
+          await supabase.auth.signOut()
+          if (typeof window !== "undefined") {
+            try {
+              localStorage.removeItem("asci_auth_user")
+              localStorage.removeItem("asci_auth_profile")
+              sessionStorage.clear()
+              document.cookie = "demo_bypass=; path=/; max-age=0"
+            } catch {}
+          }
+          if (isMounted) {
+            setExistingUser(null)
+          }
+          return
+        }
+
+        // If an explicit error is present in the query params, do NOT auto-prompt session
+        const urlError = searchParams.get("error_description") || searchParams.get("error")
+        if (urlError) {
+          return
+        }
+
+        const { data: { user } } = await supabase.auth.getUser()
+        if (user && isMounted) {
+          const name = user.user_metadata?.full_name || user.email?.split("@")[0] || "Developer"
+          setExistingUser({ name, email: user.email || "" })
+          setAuthenticatedUser(name)
+        }
+      } catch {
+        // no active session, stay on login
+      }
+    }
+    checkSession()
+    return () => {
+      isMounted = false
+    }
+  }, [searchParams])
+
   // Surface errors passed back from OAuth or email callbacks via URL parameters
   useEffect(() => {
     const urlError = searchParams.get("error_description") || searchParams.get("error")
@@ -40,20 +102,74 @@ function LoginForm() {
     }
   }, [searchParams])
 
+  const handleSwitchAccount = async () => {
+    setIsSigningOutExisting(true)
+    try {
+      const supabase = createClient()
+      await supabase.auth.signOut()
+      if (typeof window !== "undefined") {
+        try {
+          localStorage.removeItem("asci_auth_user")
+          localStorage.removeItem("asci_auth_profile")
+          sessionStorage.clear()
+          document.cookie = "demo_bypass=; path=/; max-age=0"
+        } catch {}
+      }
+      setExistingUser(null)
+      setError(null)
+    } catch {
+      setExistingUser(null)
+    } finally {
+      setIsSigningOutExisting(false)
+    }
+  }
+
+  const triggerDynamicLaunch = (customDest?: string) => {
+    const targetDest = customDest || resolveTargetDest()
+    setIsRedirecting(true)
+    setLaunchStep(1)
+    setTimeout(() => setLaunchStep(2), 350)
+    setTimeout(() => setLaunchStep(3), 700)
+    setTimeout(() => {
+      window.location.href = targetDest
+    }, 1100)
+  }
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsLoading(true)
     setError(null)
 
     const formData = new FormData(e.currentTarget)
+    const email = (formData.get("email") as string) || ""
+    const username = email.split("@")[0] || "Developer"
+    setAuthenticatedUser(username)
+
+    const targetDest = resolveTargetDest()
+    formData.append("next", targetDest)
+
     try {
       const result = await login(formData)
       if (result?.error) {
         setError(result.error)
         setIsLoading(false)
+        return
       }
+
+      const finalDest = result?.redirectUrl || targetDest
+      triggerDynamicLaunch(finalDest)
     } catch (err: any) {
-      if (err?.message?.includes("NEXT_REDIRECT")) return
+      const msg = String(err?.message || "")
+      const digest = String(err?.digest || "")
+      if (
+        msg.includes("NEXT_REDIRECT") ||
+        digest.includes("NEXT_REDIRECT") ||
+        msg.includes("redirect")
+      ) {
+        // Successful server action redirect triggered
+        triggerDynamicLaunch(targetDest)
+        return
+      }
       setError(err?.message || "Authentication failed. Please check your credentials or continue with Google.")
       setIsLoading(false)
     }
@@ -64,10 +180,11 @@ function LoginForm() {
     setError(null)
     try {
       const supabase = createClient()
+      const targetNext = resolveTargetDest()
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(targetNext)}`,
           queryParams: {
             prompt: "select_account",
             access_type: "offline",
@@ -100,7 +217,7 @@ function LoginForm() {
     setIsSendingReset(true)
     const supabase = createClient()
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback`,
+      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
     })
     setIsSendingReset(false)
     if (error) {
@@ -145,16 +262,91 @@ function LoginForm() {
         setError(error.message)
       }
     } else {
-      router.push(`/verify-otp?email=${encodeURIComponent(otpEmail)}&type=email`)
+      const targetDest = resolveTargetDest()
+      router.push(`/verify-otp?email=${encodeURIComponent(otpEmail)}&type=email&next=${encodeURIComponent(targetDest)}`)
     }
   }
 
+  const targetDest = resolveTargetDest()
+  const destinationLabel = targetDest === "/dashboard" ? "Dashboard" : targetDest.startsWith("/courses") ? "Course Curriculum" : targetDest.startsWith("/career") ? "Career Workspace" : "Destination"
+
+  // ══════════════════════════════════════════════════════════════
+  // AUTO DYNAMIC TRANSITION SCREEN AFTER LOGIN
+  // ══════════════════════════════════════════════════════════════
+  if (isRedirecting) {
+    return (
+      <main className="min-h-screen flex flex-col items-center justify-center bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#112C4D] dark:text-white p-4 relative overflow-hidden transition-colors">
+        {/* Subtle ambient lighting */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#0073E6]/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="w-full max-w-md bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#1E293B] rounded-[14px] p-8 shadow-card text-center relative z-10 space-y-6">
+          {/* Logo with Animated Sapphire Ring */}
+          <div className="relative inline-flex items-center justify-center mx-auto">
+            <div className="absolute -inset-2 rounded-full border-2 border-[#0073E6]/30 border-t-[#0073E6] animate-spin" />
+            <div className="w-16 h-16 rounded-full bg-[#F0F7FF] dark:bg-[#162032] flex items-center justify-center shadow-xs">
+              <AsciLogo size={36} showText={false} />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF5FF] dark:bg-[#0073E6]/20 border border-[#DEEDFC] dark:border-[#0073E6]/30 text-[#0073E6] dark:text-[#60A5FA] text-xs font-mono font-semibold uppercase tracking-wider">
+              <Sparkles className="w-3 h-3 text-[#D4B872]" />
+              <span>Session Authenticated</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#112C4D] dark:text-white">
+              Welcome back, {authenticatedUser} 👋
+            </h2>
+            <p className="text-xs text-[#555555] dark:text-[#94A3B8]">
+              Initializing your ASCI Developer Workspace &amp; learning streak...
+            </p>
+          </div>
+
+          {/* Dynamic 3-Step Sequence */}
+          <div className="bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#1E293B] rounded-[10px] p-4 text-left space-y-3 font-mono text-xs">
+            <div className={`flex items-center gap-2.5 transition-colors ${launchStep >= 1 ? "text-[#0073E6] dark:text-[#60A5FA]" : "text-[#727272]"}`}>
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <span className="flex-1">Security credentials verified</span>
+              {launchStep >= 1 && <span className="text-[10px] font-bold text-[#0073E6] dark:text-[#60A5FA]">DONE</span>}
+            </div>
+
+            <div className={`flex items-center gap-2.5 transition-colors ${launchStep >= 2 ? "text-[#0073E6] dark:text-[#60A5FA]" : "text-[#727272]"}`}>
+              <Flame className="w-4 h-4 shrink-0 text-[#D4B872]" />
+              <span className="flex-1">Active streak &amp; skill progression synced</span>
+              {launchStep >= 2 ? (
+                <span className="text-[10px] font-bold text-[#0073E6] dark:text-[#60A5FA]">DONE</span>
+              ) : (
+                <Loader2 className="w-3 h-3 animate-spin text-[#0073E6]" />
+              )}
+            </div>
+
+            <div className={`flex items-center gap-2.5 transition-colors ${launchStep >= 3 ? "text-[#0073E6] dark:text-[#60A5FA]" : "text-[#727272]"}`}>
+              <Zap className="w-4 h-4 shrink-0 text-[#0073E6]" />
+              <span className="flex-1">Routing to {destinationLabel}...</span>
+              {launchStep >= 3 && <Loader2 className="w-3 h-3 animate-spin text-[#0073E6]" />}
+            </div>
+          </div>
+
+          {/* Smooth Progress Bar */}
+          <div className="w-full bg-[#E2E8F0] dark:bg-[#1E293B] h-1.5 rounded-full overflow-hidden">
+            <div
+              className="bg-[#0073E6] h-full transition-all duration-500 ease-out"
+              style={{ width: launchStep === 1 ? "35%" : launchStep === 2 ? "75%" : "100%" }}
+            />
+          </div>
+        </div>
+      </main>
+    )
+  }
+
+  // ══════════════════════════════════════════════════════════════
+  // ASCI SAPPHIRE & OBSIDIAN LOGIN FORM
+  // ══════════════════════════════════════════════════════════════
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground p-4 sm:p-8 relative transition-colors duration-300">
+    <main className="min-h-screen flex flex-col items-center justify-center bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#112C4D] dark:text-white p-4 sm:p-8 relative transition-colors duration-300">
       <div className="w-full max-w-md flex items-center justify-between mb-4">
         <Link
           href="/"
-          className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
+          className="flex items-center gap-1.5 text-xs font-mono text-[#555555] dark:text-[#94A3B8] hover:text-[#0073E6] dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Home</span>
@@ -166,75 +358,107 @@ function LoginForm() {
         {/* Brand Header */}
         <section id="login-hero" className="flex flex-col items-center mb-6 text-center scroll-mt-24">
           <Link href="/" className="inline-flex items-center gap-2.5 mb-3 group">
-            <AsciLogo size={40} showText={false} />
+            <AsciLogo size={42} showText={false} />
             <div className="flex items-center gap-2">
-              <span className="font-serif text-3xl tracking-tight text-foreground">ASCI</span>
-              <span className="badge-coral text-[10px] font-mono tracking-wider font-semibold uppercase px-2 py-0.5 rounded-full">Academy</span>
+              <span className="font-sans font-bold text-3xl tracking-tight text-[#112C4D] dark:text-white">ASCI</span>
+              <span className="bg-[#EBF5FF] dark:bg-[#0073E6]/20 border border-[#DEEDFC] dark:border-[#0073E6]/30 text-[#0073E6] dark:text-[#60A5FA] text-[10px] font-mono tracking-wider font-semibold uppercase px-2 py-0.5 rounded-full">
+                Academy
+              </span>
             </div>
           </Link>
-          <h1 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-foreground" style={{ letterSpacing: "-0.5px" }}>
-            Welcome back
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#112C4D] dark:text-white">
+            Welcome back to ASCI
           </h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            Access your courses, practice problems, and interactive visualizers.
+          <p className="text-xs text-[#555555] dark:text-[#94A3B8] mt-1.5">
+            Log in to continue your streak, compete in live contests, and track POTD.
           </p>
         </section>
 
-        {/* Auth Card — Anthropic Cream Surface Card */}
-        <div className="rounded-2xl border border-hairline bg-card p-7 sm:p-9 shadow-sm">
+        {/* Auth Card */}
+        <div className="rounded-[14px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] p-7 sm:p-9 shadow-card">
+
+          {/* Active Session Detected Banner (Prevents auto-redirect trap) */}
+          {existingUser && (
+            <div className="mb-6 p-4 rounded-[12px] bg-[#F0F7FF] dark:bg-[#162032] border border-[#DEEDFC] dark:border-[#1E293B] text-left space-y-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-full bg-[#0073E6] text-white flex items-center justify-center text-xs font-bold shrink-0">
+                  <UserCheck className="w-4 h-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs font-semibold text-[#112C4D] dark:text-white truncate">
+                    Currently signed in as {existingUser.name}
+                  </p>
+                  <p className="text-[11px] text-[#555555] dark:text-[#94A3B8] truncate">
+                    {existingUser.email}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => triggerDynamicLaunch()}
+                  className="flex-1 py-2 px-3 rounded-[8px] bg-[#0073E6] hover:bg-[#005CB8] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                >
+                  <span>Continue to {destinationLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSwitchAccount}
+                  disabled={isSigningOutExisting}
+                  className="py-2 px-3 rounded-[8px] border border-[#E2E8F0] dark:border-[#2D3748] bg-white dark:bg-[#111722] hover:bg-[#F8FAFC] dark:hover:bg-[#1A2333] text-xs font-semibold text-[#555555] dark:text-[#CBD5E1] transition-colors cursor-pointer"
+                >
+                  {isSigningOutExisting ? "Switching..." : "Switch Account"}
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Method Toggle */}
-          <div className="grid grid-cols-2 p-1 mb-6 rounded-lg bg-secondary border border-hairline">
+          <div role="tablist" aria-label="Login methods" className="grid grid-cols-2 p-1 mb-6 rounded-[9px] bg-[#F1F5F9] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#1E293B]">
             <button
               type="button"
+              role="tab"
+              aria-selected={loginMode === "password"}
               onClick={() => { setLoginMode("password"); setError(null) }}
-              className={`flex items-center justify-center gap-2 py-2 text-xs font-medium transition-all rounded-md cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2 text-xs font-semibold transition-all rounded-[7px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] ${
                 loginMode === "password"
-                  ? "bg-card text-foreground shadow-xs border border-hairline"
-                  : "text-muted-foreground hover:text-foreground bg-transparent"
+                  ? "bg-white dark:bg-[#162032] text-[#0073E6] dark:text-white shadow-xs border border-[#E2E8F0] dark:border-white/10"
+                  : "text-[#555555] dark:text-[#94A3B8] hover:text-[#112C4D] dark:hover:text-white bg-transparent"
               }`}
             >
-              <Lock className="h-3.5 w-3.5" />
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               Password
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={loginMode === "otp"}
               onClick={() => { setLoginMode("otp"); setError(null) }}
-              className={`flex items-center justify-center gap-2 py-2 text-xs font-medium transition-all rounded-md cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2 text-xs font-semibold transition-all rounded-[7px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] ${
                 loginMode === "otp"
-                  ? "bg-card text-foreground shadow-xs border border-hairline"
-                  : "text-muted-foreground hover:text-foreground bg-transparent"
+                  ? "bg-white dark:bg-[#162032] text-[#0073E6] dark:text-white shadow-xs border border-[#E2E8F0] dark:border-white/10"
+                  : "text-[#555555] dark:text-[#94A3B8] hover:text-[#112C4D] dark:hover:text-white bg-transparent"
               }`}
             >
-              <KeyRound className="h-3.5 w-3.5" />
+              <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
               Email Code
             </button>
           </div>
 
           {/* Feedback Alerts */}
           {error && (
-            <div className="mb-5 flex flex-col gap-2 bg-destructive/10 border border-destructive/20 text-destructive text-xs p-3.5 rounded-md">
+            <div role="alert" aria-live="assertive" className="mb-5 flex flex-col gap-2 bg-[#FFF1F0] dark:bg-[#D63500]/10 border border-[#FFCCC7] dark:border-[#D63500]/30 text-[#D63500] text-xs p-3.5 rounded-[9px]">
               <div className="flex items-start gap-2.5">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex-1 leading-relaxed">{error}</div>
               </div>
-              {error.includes("Google Cloud Configuration") && (
-                <div className="mt-1 rounded border border-border/40 bg-background/80 p-2.5 text-[11px] leading-relaxed text-foreground font-sans space-y-1">
-                  <div className="font-semibold text-primary">Quick Localhost Fix:</div>
-                  <ol className="list-decimal list-inside space-y-0.5 text-muted-foreground">
-                    <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="text-primary underline hover:opacity-80">Google Cloud Credentials</a></li>
-                    <li>Click your OAuth 2.0 Web Client ID</li>
-                    <li>Under <strong className="text-foreground">Authorized JavaScript origins</strong>, add <code className="bg-secondary px-1 py-0.5 rounded font-mono text-[10px] text-foreground">http://localhost:3000</code> and <code className="bg-secondary px-1 py-0.5 rounded font-mono text-[10px] text-foreground">http://localhost</code></li>
-                    <li>Save changes (takes 1-2 min to propagate)</li>
-                  </ol>
-                </div>
-              )}
             </div>
           )}
 
           {resetSent && (
-            <div className="mb-5 flex items-start gap-2.5 bg-primary/10 border border-primary/30 text-primary text-xs p-3 rounded-md">
-              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-primary" />
+            <div role="status" aria-live="polite" className="mb-5 flex items-start gap-2.5 bg-[#F0F7FF] dark:bg-[#0073E6]/10 border border-[#DEEDFC] dark:border-[#0073E6]/30 text-[#0073E6] dark:text-[#60A5FA] text-xs p-3 rounded-[9px]">
+              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#0073E6] dark:text-[#60A5FA]" aria-hidden="true" />
               <div className="flex-1 leading-relaxed">
                 Password recovery link sent. Check your email inbox.
               </div>
@@ -244,18 +468,21 @@ function LoginForm() {
           {/* Mode 1: Password Form */}
           {loginMode === "password" ? (
             <form onSubmit={handleSubmit} className="space-y-4">
+              <input type="hidden" name="next" value={targetDest} />
+
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-foreground">Email Address</label>
+                <label htmlFor="login-email" className="text-xs font-semibold text-[#112C4D] dark:text-white">Email Address</label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#727272]" aria-hidden="true">
                     <Mail className="h-4 w-4" />
                   </div>
                   <input
+                    id="login-email"
                     name="email"
                     type="email"
                     required
                     autoComplete="email"
-                    className="w-full bg-background border border-hairline rounded-md pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+                    className="w-full bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#1E293B] rounded-[9px] pl-9 pr-3 py-2 text-sm text-[#112C4D] dark:text-white placeholder:text-[#727272] focus:outline-none focus:border-[#0073E6] focus:ring-1 focus:ring-[#0073E6] transition-colors"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -263,34 +490,36 @@ function LoginForm() {
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-medium text-foreground">Password</label>
+                  <label htmlFor="login-password" className="text-xs font-semibold text-[#112C4D] dark:text-white">Password</label>
                   <button
                     type="button"
                     onClick={handleForgotPassword}
                     disabled={isSendingReset}
-                    className="text-primary hover:underline text-xs transition-colors"
+                    className="text-[#0073E6] hover:underline text-xs transition-colors focus-visible:outline-none"
                   >
                     {isSendingReset ? "Sending..." : "Forgot password?"}
                   </button>
                 </div>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#727272]" aria-hidden="true">
                     <Lock className="h-4 w-4" />
                   </div>
                   <input
+                    id="login-password"
                     name="password"
                     type={showPassword ? "text" : "password"}
                     required
                     autoComplete="current-password"
-                    className="w-full bg-background border border-hairline rounded-md pl-9 pr-9 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+                    className="w-full bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#1E293B] rounded-[9px] pl-9 pr-9 py-2 text-sm text-[#112C4D] dark:text-white placeholder:text-[#727272] focus:outline-none focus:border-[#0073E6] focus:ring-1 focus:ring-[#0073E6] transition-colors"
                     placeholder="••••••••••••"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground transition-colors"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#727272] hover:text-[#112C4D] dark:hover:text-white transition-colors"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
                   </button>
                 </div>
               </div>
@@ -298,17 +527,18 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={isLoading || isGoogleLoading}
-                className="btn-primary w-full mt-5 py-2.5 rounded-md text-xs font-medium cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                aria-busy={isLoading}
+                className="w-full mt-5 py-2.5 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white text-xs font-semibold cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Signing in...</span>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span>Signing in to Workspace...</span>
                   </>
                 ) : (
                   <>
-                    <span>Sign In</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>Sign In to {destinationLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </>
                 )}
               </button>
@@ -316,51 +546,53 @@ function LoginForm() {
           ) : (
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-foreground">Email Address</label>
+                <label htmlFor="otp-email" className="text-xs font-semibold text-[#112C4D] dark:text-white">Email Address</label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#727272]" aria-hidden="true">
                     <Mail className="h-4 w-4" />
                   </div>
                   <input
+                    id="otp-email"
                     type="email"
                     value={otpEmail}
                     onChange={(e) => { setOtpEmail(e.target.value); setError(null) }}
-                    className="w-full bg-background border border-hairline rounded-md pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+                    className="w-full bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#1E293B] rounded-[9px] pl-9 pr-3 py-2 text-sm text-[#112C4D] dark:text-white placeholder:text-[#727272] focus:outline-none focus:border-[#0073E6] focus:ring-1 focus:ring-[#0073E6] transition-colors"
                     placeholder="you@example.com"
                   />
                 </div>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                We will send a 6-digit login code directly to your email inbox.
+              <p className="text-xs text-[#555555] dark:text-[#94A3B8] leading-relaxed">
+                We will send a 6-digit login passcode directly to your email inbox.
               </p>
               <button
                 type="button"
                 onClick={handleSendOtp}
                 disabled={isSendingOtp || isGoogleLoading}
-                className="btn-primary w-full mt-2 py-2.5 rounded-md text-xs font-medium cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                aria-busy={isSendingOtp}
+                className="w-full mt-2 py-2.5 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white text-xs font-semibold cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
               >
                 {isSendingOtp ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                     <span>Sending passcode...</span>
                   </>
                 ) : (
                   <>
                     <span>Send Login Passcode</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </>
                 )}
               </button>
             </div>
           )}
 
-          {/* Hairline Divider */}
-          <div className="relative my-6">
+          {/* Divider */}
+          <div className="relative my-6" aria-hidden="true">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-hairline" />
+              <div className="w-full border-t border-[#E2E8F0] dark:border-[#1E293B]" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-card px-3 text-muted-foreground">or continue with</span>
+              <span className="bg-white dark:bg-[#111722] px-3 text-[#727272]">or continue with</span>
             </div>
           </div>
 
@@ -369,10 +601,12 @@ function LoginForm() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={isLoading || isGoogleLoading}
-            className="w-full border border-hairline bg-background hover:bg-secondary text-foreground text-xs py-2.5 px-4 rounded-md transition-colors flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer font-medium"
+            aria-busy={isGoogleLoading}
+            aria-label="Sign in with Google"
+            className="w-full border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#162032] hover:bg-[#F8FAFC] dark:hover:bg-[#1B273F] text-[#112C4D] dark:text-white text-xs py-2.5 px-4 rounded-[9px] transition-colors flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer font-semibold shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
           >
             {isGoogleLoading ? (
-              <Loader2 className="w-4 h-4 animate-spin text-primary" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#0073E6]" />
             ) : (
               <>
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
@@ -400,9 +634,12 @@ function LoginForm() {
         </div>
 
         {/* Footer Link */}
-        <p className="text-center mt-6 text-xs text-muted-foreground">
+        <p className="text-center mt-6 text-xs text-[#555555] dark:text-[#94A3B8]">
           Don&apos;t have an account?{" "}
-          <Link href="/signup" className="text-primary hover:underline font-medium">
+          <Link
+            href={`/signup${targetDest !== "/dashboard" ? `?next=${encodeURIComponent(targetDest)}` : ""}`}
+            className="text-[#0073E6] hover:underline font-semibold"
+          >
             Create an account
           </Link>
         </p>
@@ -414,8 +651,8 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <main className="min-h-screen flex items-center justify-center bg-background text-foreground p-4">
-        <Loader2 className="w-6 h-6 animate-spin text-primary" />
+      <main className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#112C4D] dark:text-white p-4">
+        <Loader2 className="w-6 h-6 animate-spin text-[#0073E6]" />
       </main>
     }>
       <LoginForm />

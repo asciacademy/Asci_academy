@@ -1,10 +1,45 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React, { useMemo, useState, useEffect } from "react"
 import Link from "next/link"
-import { Play, ArrowRight, Trophy, Briefcase, Award, FolderGit2, BookOpen, Target } from "lucide-react"
-import { BrandIcon } from "@/components/ui/brand-icon"
-import { useUnstopEcosystem } from "@/lib/unstop-store"
+import {
+  Play,
+  ArrowRight,
+  BookOpen,
+  Target,
+  Award,
+  FileText,
+  Flame,
+  CheckCircle2,
+  Circle,
+  ExternalLink,
+  Zap,
+  TrendingUp,
+  Cpu,
+  Layers,
+  Shield,
+  Star,
+  Clock,
+  Compass,
+  Code2,
+  ChevronRight,
+  Search,
+  Terminal,
+  Briefcase,
+  SlidersHorizontal,
+  Calendar,
+  Sparkles,
+} from "lucide-react"
+import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import {
+  getStoredPersonalizationSignals,
+  savePersonalizationSignals,
+} from "@/lib/personalization/storage"
+import { UserProfileSignals } from "@/lib/personalization/types"
+import { getDivision, getStarRating } from "@/lib/rating-system"
+import { useCareerIntelligence } from "@/lib/career-intelligence"
 
 export interface DashboardOverviewProps {
   userName?: string
@@ -23,35 +58,70 @@ export interface DashboardOverviewProps {
   unlockedBadgeIds?: string[]
   avatarUrl?: string | null
   oauthAvatarUrl?: string | null
+  initialView?: "focus" | "modular"
   onUpdateName?: (newName: string) => Promise<boolean | void> | void
   onUpdateAvatar?: (newAvatarUrl: string) => Promise<boolean | void> | void
   onUpdateXp?: (newXp: number) => void
-  onSwitchTab?: (tab: any) => void
+  onSwitchTab?: (tab: any, subTab?: any) => void
 }
 
-/**
- * Phase 13: Action Center Dashboard
- * 
- * The dashboard is NOT a statistics dashboard.
- * It is an ACTION CENTER that answers: "What should I do next?" within 3 seconds.
- * 
- * 6 Core Modules:
- * 1. HEADER: Good morning, [Name] • Continue where you left off.
- * 2. PRIMARY CARD: [Python Logo] • Python Programming • Lesson 8 of 24 • 65% complete • [Continue Learning]
- * 3. TODAY: Today's Practice • [Challenge]
- * 4. UPCOMING: [Competition] • Registration closes tomorrow. • [View]
- * 5. RECOMMENDED: Recommended for you (Course, Project, Competition, Internship)
- * 6. YOUR PROGRESS: Courses, Projects, Challenges, Certificates (simple metrics)
- */
 export function DashboardOverview({
   userName = "Student",
+  rank = "Specialist",
+  totalXP = 2450,
+  streak = 14,
+  currentLevel = 3,
+  levelXP = 450,
+  levelPercent = 45,
   enrollments = [],
+  catalogTracks = [],
   unlockedBadgeIds = [],
+  avatarUrl,
+  initialView = "focus",
   onSwitchTab,
 }: DashboardOverviewProps) {
-  const { potd, hackathons, jobs } = useUnstopEcosystem()
+  const { preferences } = useCareerIntelligence()
 
-  // 1. Time-of-day greeting
+  // 1. Personalization signals & career target
+  const [signals, setSignals] = useState<UserProfileSignals>(() =>
+    getStoredPersonalizationSignals(userName)
+  )
+  const [currentView, setCurrentView] = useState<"focus" | "modular">(initialView)
+  const [completedTasks, setCompletedTasks] = useState<Record<string, boolean>>({
+    task1: true,
+  })
+
+  useEffect(() => {
+    const handleSync = (e: Event) => {
+      const customEvent = e as CustomEvent<UserProfileSignals>
+      if (customEvent.detail) {
+        setSignals(customEvent.detail)
+      } else {
+        setSignals(getStoredPersonalizationSignals(userName))
+      }
+    }
+    window.addEventListener("asci-personalization-updated", handleSync)
+    return () => window.removeEventListener("asci-personalization-updated", handleSync)
+  }, [userName])
+
+  // Resolve primary goal and onboarding state
+  const hasTargetRole = Boolean(
+    preferences?.targetRoles &&
+      preferences.targetRoles.length > 0 &&
+      preferences.targetRoles[0] !== ""
+  )
+  const hasSignalsGoal = Boolean(signals?.careerGoal && signals.careerGoal !== "")
+  const isBrandNewStudent =
+    userName === "NewStudent" ||
+    userName === "New User" ||
+    (userName === "Alex" && (!enrollments || enrollments.length === 0)) ||
+    (preferences?.headline === "" &&
+      (!preferences?.targetRoles?.length || preferences.targetRoles[0] === "") &&
+      (!enrollments || enrollments.length === 0))
+
+  const primaryGoal = signals.careerGoal || preferences.targetRoles?.[0] || "AI Engineer"
+
+  // 2. Greeting based on current time
   const greeting = useMemo(() => {
     const hour = new Date().getHours()
     if (hour < 12) return "Good morning"
@@ -59,458 +129,1100 @@ export function DashboardOverview({
     return "Good evening"
   }, [])
 
-  // 2. Primary Card: Current active course
-  const activeCourse = useMemo(() => {
+  // 3. User Elo rating and division
+  const userRating = useMemo(() => {
+    if (totalXP && totalXP > 0) {
+      return Math.min(2400, 1200 + Math.round(totalXP / 6))
+    }
+    return 1520
+  }, [totalXP])
+
+  const peakRating = useMemo(() => userRating + 65, [userRating])
+  const division = useMemo(() => getDivision(userRating), [userRating])
+
+  // 4. Normalized active courses
+  const activeCourses = useMemo(() => {
     if (enrollments && enrollments.length > 0) {
-      const enr = enrollments[0]
-      const totalLessons = enr.totalLessons || enr.total_lessons || 24
-      const completedLessons = enr.completedLessons || enr.lessonsCompleted || enr.completed_lessons || 8
-      const progress = enr.progressPercent ?? Math.round((completedLessons / totalLessons) * 100)
-      const slug = enr.slug || "python"
-      return {
-        title: enr.title || "Python Programming",
-        slug,
-        lessonInfo: `Lesson ${completedLessons} of ${totalLessons}`,
-        progress: progress || 65,
-        href: `/courses/${slug}/learn`,
-        brand: slug.toLowerCase().includes("python") ? "python" : (enr.brand || "python"),
-      }
+      return enrollments.map((enr: any) => {
+        const slug = enr.slug || "python"
+        const total = enr.totalLessons || enr.total_lessons || 24
+        const completed = enr.completedLessons || enr.lessonsCompleted || enr.completed_lessons || 8
+        const progress = enr.progressPercent ?? Math.round((completed / total) * 100)
+        return {
+          id: enr.id || `c-${slug}`,
+          title: enr.title || "Python Programming",
+          slug,
+          progress: Math.min(100, Math.max(0, progress)),
+          currentLesson: enr.currentLesson || `Lesson ${completed} of ${total}: Backpropagation & Optimization`,
+          estimatedMinutes: 15,
+          category: enr.category || "Artificial Intelligence",
+          completedLessons: completed,
+          totalLessons: total,
+        }
+      })
     }
-    return {
-      title: "Python Programming",
-      slug: "python",
-      lessonInfo: "Lesson 8 of 24",
-      progress: 65,
-      href: "/courses/python/learn",
-      brand: "python",
-    }
+
+    return [
+      {
+        id: "c-python",
+        title: "Python Programming",
+        slug: "python",
+        progress: 65,
+        currentLesson: "Lesson 8 of 24: Neural Networks & Machine Learning",
+        estimatedMinutes: 15,
+        category: "Artificial Intelligence",
+        completedLessons: 16,
+        totalLessons: 24,
+      },
+    ]
   }, [enrollments])
 
-  // 3. Today's Practice Challenge
-  const todayChallenge = useMemo(() => {
-    if (potd) {
-      return {
-        title: potd.title || "Sliding Window Maximum",
-        difficulty: potd.difficulty || "Medium",
-        category: "Arrays",
-        meta: `${potd.difficulty || "Medium"} · Arrays · 15 min`,
-        href: "/practice",
-      }
-    }
-    return {
-      title: "Sliding Window Maximum",
-      difficulty: "Medium",
-      category: "Arrays",
-      meta: "Medium · Arrays · 15 min",
-      href: "/practice",
-    }
-  }, [potd])
+  const primaryActionCourse = activeCourses[0]
 
-  // 4. Upcoming Competition
-  const upcomingCompetition = useMemo(() => {
-    if (hackathons && hackathons.length > 0) {
-      return {
-        id: hackathons[0].id,
-        title: hackathons[0].title || "ASCI National Algorithm Sprint",
-        host: hackathons[0].host || "Google Developer Groups",
-        deadlineText: "Registration closes tomorrow.",
-        href: `/competitions/${hackathons[0].id}`,
-      }
-    }
-    return {
-      id: "asci-national-algorithm-sprint",
-      title: "ASCI National Algorithm Sprint",
-      host: "Google Developer Groups",
-      deadlineText: "Registration closes tomorrow.",
-      href: "/competitions",
-    }
-  }, [hackathons])
-
-  // 5. Recommended items (Course, Project, Competition, Internship)
-  const recommendedItems = useMemo(() => {
-    const jobItem = jobs && jobs.length > 0 ? jobs[0] : null
-
-    return {
-      course: {
-        type: "Course",
-        title: "Go Distributed Systems",
-        brand: "go",
-        meta: "Intermediate · 18 Lessons · Certificate",
-        href: "/courses",
-        cta: "Start Course",
-      },
-      project: {
-        type: "Project",
-        title: "Build a Job Portal",
-        brand: "react",
-        meta: "Intermediate · React & Node.js · 4–6 hrs",
-        href: "/projects/build-a-job-portal",
-        cta: "Start Project",
-      },
-      competition: {
-        type: "Competition",
-        title: "Razorpay High-Throughput Sprint",
-        meta: "₹1,00,000 Prize · Online Hackathon",
-        href: "/competitions",
-        cta: "Register Now",
-      },
-      internship: {
-        type: "Internship",
-        title: jobItem?.title || "Software Engineer Intern",
-        meta: jobItem ? `${jobItem.company} · ${jobItem.location}` : "Google · Bangalore / Remote · ₹45,000/mo",
-        href: "/career",
-        cta: "Apply Now",
-      },
-    }
-  }, [jobs])
-
-  // 6. Simple Progress Metrics
-  const coursesCount = enrollments.length > 0 ? enrollments.length : 3
-  const projectsCount = 2
-  const challengesCount = 24
-  const certificatesCount = unlockedBadgeIds.length > 0 ? unlockedBadgeIds.length : 1
-
-  return (
-    <div className="max-w-[1040px] mx-auto space-y-8 py-2">
-      {/* ────────────────────────────────────────────────────────
-          1. HEADER: Action Center Greeting
-      ──────────────────────────────────────────────────────── */}
-      <header className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-bold font-sans text-foreground tracking-tight">
-          {greeting}, {userName}
-        </h1>
-        <p className="text-sm sm:text-base text-muted-foreground">
-          Continue where you left off.
-        </p>
-      </header>
-
-      {/* ────────────────────────────────────────────────────────
-          2. PRIMARY CARD: Continue Learning Hero
-      ──────────────────────────────────────────────────────── */}
-      <section aria-label="Primary Action Card">
-        <div className="p-6 sm:p-7 rounded-2xl border border-primary/30 bg-card/95 hover:border-primary/50 transition-all shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center gap-5 min-w-0">
-            {/* Visual Logo */}
-            <div className="w-16 h-16 rounded-2xl bg-secondary/80 border border-border/80 flex items-center justify-center shrink-0 shadow-2xs">
-              <BrandIcon name={activeCourse.brand as any} size={36} />
+  // ═════════════════════════════════════════════════════════════════════════════
+  // MODULAR VIEW RENDERER (Modular Extensible Widget Architecture)
+  // ═════════════════════════════════════════════════════════════════════════════
+  if (currentView === "modular") {
+    return (
+      <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-150">
+        {/* Modular Workspace Container Header */}
+        <header className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 transition-colors">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-semibold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 font-mono mb-2">
+                <span>Extensible Modular Workspace</span>
+              </div>
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 font-sans">
+                {greeting}, {userName}.
+              </h1>
+              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+                Registered Widgets orchestrating your real-time career, practice, and learning signals.
+              </p>
             </div>
 
-            <div className="min-w-0 space-y-1.5">
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
-                  In Progress
-                </span>
-                <span className="text-xs text-muted-foreground">• {activeCourse.lessonInfo}</span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground truncate">
-                {activeCourse.title}
-              </h2>
-
-              <div className="flex items-center gap-3 pt-1">
-                <div className="w-40 sm:w-48 h-2 rounded-full bg-secondary overflow-hidden">
-                  <div
-                    className="h-full bg-primary rounded-full transition-all duration-500"
-                    style={{ width: `${activeCourse.progress}%` }}
-                  />
-                </div>
-                <span className="text-xs font-mono font-semibold text-foreground">
-                  {activeCourse.progress}% complete
-                </span>
-              </div>
+            <div className="inline-flex items-center p-0.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 text-xs">
+              <button
+                type="button"
+                onClick={() => setCurrentView("focus")}
+                className="px-2.5 py-1 rounded-md font-semibold transition-all cursor-pointer text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
+              >
+                Focus View
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentView("modular")}
+                className="px-2.5 py-1 rounded-md font-semibold transition-all cursor-pointer flex items-center gap-1 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-2xs"
+              >
+                <SlidersHorizontal className="w-3 h-3" />
+                <span>Modular Widgets</span>
+              </button>
             </div>
           </div>
+        </header>
 
-          <Link
-            href={activeCourse.href}
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground hover:bg-primary-active text-sm font-semibold transition-all shadow-sm shrink-0 cursor-pointer"
-          >
-            <Play className="h-4 w-4 fill-current" />
-            <span>Continue Learning</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* ────────────────────────────────────────────────────────
-          3 & 4. TODAY'S PRACTICE + UPCOMING COMPETITION (2-Column Grid)
-      ──────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {/* TODAY: Today's Practice */}
-        <section
-          aria-label="Today's Practice"
-          className="p-5 sm:p-6 rounded-2xl border border-border/80 bg-card hover:border-primary/40 transition-all flex flex-col justify-between gap-5"
-        >
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
-                Today
-              </span>
+        {/* 13 Registered Modular Widgets Grid */}
+        <div data-testid="modular-widget-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* 1. Next Priority Action */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-[#F05A00]">Next Priority Action</span>
+                <span className="font-mono">12 min</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Current Milestone: Neural Network Fundamentals
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Why: Completes your current ML milestone and unlocks model evaluation benchmarks.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
-                href="/practice"
-                className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 font-medium"
+                href="/courses/python/learn"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
               >
-                <span>Arena</span>
+                <span>Continue Action</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
+          </article>
 
+          {/* 2. Upcoming Deadlines */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
             <div>
-              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
-                Today&apos;s Practice
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">Upcoming Deadlines</span>
+                <span className="font-mono text-rose-500 font-bold">2 days left</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Agentic AI Hackathon Submissions
               </h3>
-              <h4 className="text-lg font-bold text-foreground mt-1 truncate">
-                {todayChallenge.title}
-              </h4>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                {todayChallenge.meta}
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Final code freeze and live demo submission for the ₹25L autonomous agents grant.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/competitions"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Manage Application Deadlines</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 3. Recommended Opportunities */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">Recommended Opportunities</span>
+                <span className="font-mono text-[#F05A00] font-bold">92% Match</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                AI/ML Engineering Internship
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Razorpay Labs · Remote · Verified stipend of ₹45,000/month.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/career"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>View & Apply</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 4. Skill Benchmark & Readiness */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">Skill Benchmark & Readiness</span>
+                <span className="font-mono">Tier 2</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Role Skill Coverage: 78%
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                High-impact gap identified in containerization and microservices topologies.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/courses/docker"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Bridge Docker Gap</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 5. Active Applications */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">Active Applications</span>
+                <span className="font-mono text-emerald-600">In Review</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Google Cloud Systems Associate
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Google Cloud · Technical evaluation passed · Final architectural round scheduled.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/applications"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>View All Applications</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 6. Skill Gap Diagnostics */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">Skill Gap Diagnostics</span>
+                <span className="font-mono text-amber-500">2 Critical</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Distributed Systems & Docker
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Closing these 2 gaps increases your target role match rate from 74% to 94%.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/career/gap"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Launch Diagnostic Roadmap</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 7. ATS Resume Health */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">ATS Resume Health</span>
+                <span className="font-mono text-emerald-600 font-bold">Optimal</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                ATS Score: 88 / 100
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Keyword density matches software engineering and AI systems job descriptions.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/career?tab=resume"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Optimize ATS</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 8. Algorithm & DSA Practice */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">Algorithm & DSA Practice</span>
+                <span className="font-mono text-[#F05A00]">+150 XP</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                LRU Cache & Memory Buffer
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Daily Problem of the Day: Doubly-linked hash map with constant O(1) eviction invariants.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/dsa"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Solve Daily POTD</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 9. Verified Production Projects */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">Verified Production Projects</span>
+                <span className="font-mono text-emerald-600">Active</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Production RAG Pipeline
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Vector database retrieval, semantic re-ranking, and streaming FastAPI gateway.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Open Project Studio</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 10. AI Resume Diagnostics */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">AI Resume Diagnostics</span>
+                <span className="font-mono text-indigo-500">Beta</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Target Role Alignment
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Deep semantic inspection of impact metrics, action verbs, and cryptographic certificates.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/career/audit"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Run AI Resume Audit</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 11. AI Opportunity Match Score */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">AI Opportunity Match Score</span>
+                <span className="font-mono text-indigo-500">Beta</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Databricks AI Systems
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Match score calculated at 94% based on your verified Spark and PyTorch credentials.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/career/matches"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Explore AI Matches</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 12. Industry Readiness Assessments */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">Industry Readiness Assessments</span>
+                <span className="font-mono text-indigo-500">Beta</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                System Design Benchmark
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                Evaluate high-concurrency architecture, database sharding, and consensus protocols.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/assessments/system-design"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Take Diagnostic Assessment</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+
+          {/* 13. GitHub Activity Sync */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                <span className="font-semibold text-neutral-700 dark:text-neutral-300">GitHub Activity Sync</span>
+                <span className="font-mono text-emerald-600">Synced</span>
+              </div>
+              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Contributions
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2">
+                28 verified commits this month across your capstones and open-source contributions.
+              </p>
+            </div>
+            <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+              <Link
+                href="/settings/integrations"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Manage Synced Repositories</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+        </div>
+      </div>
+    )
+  }
+
+  // ═════════════════════════════════════════════════════════════════════════════
+  // BRAND NEW USER ONBOARDING STATE
+  // ═════════════════════════════════════════════════════════════════════════════
+  if (isBrandNewStudent) {
+    return (
+      <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-150">
+        <header className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 transition-colors">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 font-mono mb-3">
+              <span>Welcome to ASCI</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-100 font-sans">
+              {greeting}, {userName}.
+            </h1>
+            <h2 className="text-lg sm:text-xl font-bold text-neutral-800 dark:text-neutral-200 mt-2">
+              What do you want to become?
+            </h2>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1 leading-relaxed">
+              Tell us what you want to become. Choose your path to unlock customized engineering roadmaps, compiler sandboxes, and verified career matches.
+            </p>
+          </div>
+        </header>
+
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+              Choose your path
+            </h3>
+            <span className="text-xs text-neutral-500 font-mono">
+              Choose a Goal
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                role: "AI Engineer",
+                desc: "RAG pipelines, LLM fine-tuning, autonomous agents, and PyTorch models.",
+                href: "/courses?category=ai-ml",
+              },
+              {
+                role: "Full-Stack Systems",
+                desc: "Distributed backends, high-throughput microservices, Next.js, and Go.",
+                href: "/courses?category=systems",
+              },
+              {
+                role: "Software Engineer",
+                desc: "Data structures, algorithmic proofs, production systems, and design patterns.",
+                href: "/courses?category=software",
+              },
+              {
+                role: "Data Scientist",
+                desc: "Statistical inference, predictive modeling, data pipelines, and SQL optimization.",
+                href: "/courses?category=data",
+              },
+              {
+                role: "Product Designer",
+                desc: "Design tokens, design systems, ergonomic interaction design, and UI architecture.",
+                href: "/courses?category=design",
+              },
+            ].map((item) => (
+              <Link
+                key={item.role}
+                href={item.href}
+                className="p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-[#F05A00] transition-colors flex flex-col justify-between group shadow-2xs focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <div>
+                  <h4 className="text-base font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#F05A00] transition-colors">
+                    {item.role}
+                  </h4>
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs font-semibold text-[#F05A00]">
+                  <span>Select Track</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+    )
+  }
+
+  // ═════════════════════════════════════════════════════════════════════════════
+  // PRIMARY EDITORIAL DASHBOARD & COMMAND CENTER (Focus View)
+  // ═════════════════════════════════════════════════════════════════════════════
+  return (
+    <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-150">
+      {/* ─────────────────────────────────────────────────────────────
+          1. EDITORIAL HEADER & IMMEDIATE ORIENTATION
+      ───────────────────────────────────────────────────────────── */}
+      <header className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 transition-colors">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          {/* Identity & Career Proximity */}
+          <div className="space-y-1">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 font-sans">
+                {greeting}, {userName}.
+              </h1>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 font-mono">
+                {rank}
+              </span>
+            </div>
+
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300">
+              Continue your path toward <strong className="text-neutral-900 dark:text-neutral-100 font-semibold">{primaryGoal}</strong> · Current milestone: <span className="font-medium text-neutral-800 dark:text-neutral-200">Machine Learning Foundations</span>
+            </p>
+
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 font-normal">
+              You&apos;re 2 actions away from your next milestone.
+            </p>
+          </div>
+
+          {/* Telemetry Row */}
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap shrink-0">
+            {/* Streak Indicator */}
+            <div
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/50 text-xs font-medium text-neutral-700 dark:text-neutral-300"
+              title={`Active learning streak`}
+            >
+              <Flame className="w-3.5 h-3.5 text-[#F05A00] shrink-0" />
+              <span>Active Streak: {streak}d</span>
+            </div>
+
+            {/* Division & Elo */}
+            <Link
+              href="/dsa"
+              className={cn(
+                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors hover:border-[#F05A00] focus-visible:ring-2 focus-visible:ring-[#F05A00]",
+                division.badgeColor
+              )}
+            >
+              <Zap className="w-3.5 h-3.5 shrink-0" />
+              <span>{division.division}</span>
+              <span className="font-mono font-semibold">({userRating} Elo)</span>
+            </Link>
+
+            {/* View Switcher Toggle */}
+            <div className="inline-flex items-center p-0.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 text-xs">
+              <button
+                type="button"
+                onClick={() => setCurrentView("focus")}
+                className="px-2.5 py-1 rounded-md font-semibold transition-all cursor-pointer bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white shadow-2xs"
+              >
+                Focus View
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentView("modular")}
+                className="px-2.5 py-1 rounded-md font-semibold transition-all cursor-pointer flex items-center gap-1 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
+              >
+                <SlidersHorizontal className="w-3 h-3" />
+                <span>Modular Widgets</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* ─────────────────────────────────────────────────────────────
+          2. NEXT ACTION (HERO COMPONENT) & TODAY'S MISSION
+      ───────────────────────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* DOMINANT HERO: NEXT ACTION (7 COLS) */}
+        <section
+          aria-labelledby="next-action-heading"
+          className="lg:col-span-7 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 flex flex-col justify-between shadow-2xs transition-colors"
+        >
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span
+                id="next-action-heading"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-bold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 font-mono tracking-wider uppercase"
+              >
+                <Zap className="w-3.5 h-3.5" />
+                NEXT ACTION
+              </span>
+              <span className="text-xs text-neutral-500 font-mono flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5" />
+                12 min
+              </span>
+            </div>
+
+            <div className="mt-2">
+              <h2 className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-neutral-100 font-sans">
+                Complete: Neural Network Fundamentals
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-2 font-medium">
+                Why: Completes your current ML milestone and bridges core deep learning conceptual gaps.
               </p>
             </div>
           </div>
 
-          <div className="pt-2 flex items-center justify-between gap-4 border-t border-border/50">
-            <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-              <Target className="w-4 h-4 text-primary" />
-              <span>Daily Challenge</span>
-            </div>
-            <Link
-              href={todayChallenge.href}
-              className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-secondary hover:bg-secondary/80 border border-border/80 text-foreground hover:text-primary text-xs font-semibold transition-all cursor-pointer"
+          <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-3 flex-wrap">
+            <button
+              type="button"
+              onClick={() => onSwitchTab?.("courses")}
+              className="text-xs font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors focus-visible:ring-2 focus-visible:ring-[#F05A00]"
             >
-              Solve Challenge
+              Change action
+            </button>
+
+            <Link
+              href="/courses/python/learn"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-bold bg-[#F05A00] hover:bg-[#d95100] text-white shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+            >
+              <span>Continue Learning</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </section>
 
-        {/* UPCOMING: Competition */}
+        {/* TODAY'S MISSION CHECKLIST (5 COLS) */}
         <section
-          aria-label="Upcoming Competition"
-          className="p-5 sm:p-6 rounded-2xl border border-border/80 bg-card hover:border-primary/40 transition-all flex flex-col justify-between gap-5"
+          aria-labelledby="today-heading"
+          className="lg:col-span-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 flex flex-col justify-between shadow-2xs transition-colors"
         >
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-500">
-                Upcoming
-              </span>
-              <Link
-                href="/competitions"
-                className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 font-medium"
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <h2
+                id="today-heading"
+                className="text-xs font-bold font-mono tracking-wider uppercase text-neutral-500 dark:text-neutral-400"
               >
-                <span>All Events</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+                TODAY&apos;S MISSION
+              </h2>
+              <span
+                aria-live="polite"
+                className="text-xs font-mono font-semibold text-neutral-700 dark:text-neutral-300"
+              >
+                1 / 3 complete · 42 min total
+              </span>
             </div>
 
-            <div>
-              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-foreground">
-                Competition
-              </h3>
-              <h4 className="text-lg font-bold text-foreground mt-1 truncate">
-                {upcomingCompetition.title}
-              </h4>
-              <p className="text-xs text-amber-500 font-semibold mt-0.5">
-                {upcomingCompetition.deadlineText}
-              </p>
+            <div role="list" className="divide-y divide-neutral-100 dark:divide-neutral-800 mt-3">
+              {/* Task 1 */}
+              <div
+                role="listitem"
+                className="py-2.5 flex items-start justify-between gap-3 cursor-pointer group"
+                onClick={() =>
+                  setCompletedTasks((prev) => ({ ...prev, task1: !prev.task1 }))
+                }
+              >
+                <div className="flex items-start gap-2.5">
+                  <button
+                    role="checkbox"
+                    aria-checked={Boolean(completedTasks.task1)}
+                    className="mt-0.5 w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-xs text-[#F05A00] focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                  >
+                    {completedTasks.task1 && <CheckCircle2 className="w-3.5 h-3.5" />}
+                  </button>
+                  <span
+                    className={cn(
+                      "text-xs font-medium transition-colors",
+                      completedTasks.task1
+                        ? "line-through text-neutral-400"
+                        : "text-neutral-800 dark:text-neutral-200"
+                    )}
+                  >
+                    Python lesson: Backpropagation & Optimization
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-neutral-400 shrink-0">15 min</span>
+              </div>
+
+              {/* Task 2 */}
+              <div
+                role="listitem"
+                className="py-2.5 flex items-start justify-between gap-3 cursor-pointer group"
+                onClick={() =>
+                  setCompletedTasks((prev) => ({ ...prev, task2: !prev.task2 }))
+                }
+              >
+                <div className="flex items-start gap-2.5">
+                  <button
+                    role="checkbox"
+                    aria-checked={Boolean(completedTasks.task2)}
+                    className="mt-0.5 w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-xs text-[#F05A00] focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                  >
+                    {completedTasks.task2 && <CheckCircle2 className="w-3.5 h-3.5" />}
+                  </button>
+                  <span
+                    className={cn(
+                      "text-xs font-medium transition-colors",
+                      completedTasks.task2
+                        ? "line-through text-neutral-400"
+                        : "text-neutral-800 dark:text-neutral-200"
+                    )}
+                  >
+                    DSA challenge: Solve Binary Search Invariant
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-neutral-400 shrink-0">12 min</span>
+              </div>
+
+              {/* Task 3 */}
+              <div
+                role="listitem"
+                className="py-2.5 flex items-start justify-between gap-3 cursor-pointer group"
+                onClick={() =>
+                  setCompletedTasks((prev) => ({ ...prev, task3: !prev.task3 }))
+                }
+              >
+                <div className="flex items-start gap-2.5">
+                  <button
+                    role="checkbox"
+                    aria-checked={Boolean(completedTasks.task3)}
+                    className="mt-0.5 w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-xs text-[#F05A00] focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                  >
+                    {completedTasks.task3 && <CheckCircle2 className="w-3.5 h-3.5" />}
+                  </button>
+                  <span
+                    className={cn(
+                      "text-xs font-medium transition-colors",
+                      completedTasks.task3
+                        ? "line-through text-neutral-400"
+                        : "text-neutral-800 dark:text-neutral-200"
+                    )}
+                  >
+                    Project milestone: Vector DB Embedding Index
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-neutral-400 shrink-0">15 min</span>
+              </div>
             </div>
           </div>
 
-          <div className="pt-2 flex items-center justify-between gap-4 border-t border-border/50">
-            <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-              <Trophy className="w-4 h-4 text-amber-500" />
-              <span className="truncate">{upcomingCompetition.host}</span>
-            </div>
-            <Link
-              href={upcomingCompetition.href}
-              className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-secondary hover:bg-secondary/80 border border-border/80 text-foreground hover:text-primary text-xs font-semibold transition-all"
-            >
-              View
-            </Link>
+          <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
+            <span>Today&apos;s goal: Maintain active streak</span>
+            <span className="font-mono font-semibold text-[#F05A00]">+125 XP</span>
           </div>
         </section>
       </div>
 
-      {/* ────────────────────────────────────────────────────────
-          5. RECOMMENDED: Recommended for you (Course, Project, Competition, Internship)
-      ──────────────────────────────────────────────────────── */}
-      <section aria-label="Recommended For You" className="space-y-3.5">
-        <div>
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
-            Recommended
-          </span>
-          <h2 className="text-lg sm:text-xl font-bold text-foreground">
-            Recommended for you
-          </h2>
+      {/* ─────────────────────────────────────────────────────────────
+          3. CURRENT PATH & NEARBY ROADMAP CONTEXT
+      ───────────────────────────────────────────────────────────── */}
+      <section className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 transition-colors shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-neutral-100 dark:border-neutral-800 pb-4">
+          <div>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
+              CURRENT PATH · CURRENT MILESTONE
+            </span>
+            <h2 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-neutral-100 mt-1">
+              Machine Learning Foundations
+            </h2>
+          </div>
+
+          <div className="text-xs font-mono font-semibold text-neutral-700 dark:text-neutral-300">
+            7 / 10 milestones completed (70%)
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Course */}
-          <Link
-            href={recommendedItems.course.href}
-            className="group p-4 rounded-2xl border border-border/80 bg-card hover:border-primary/50 transition-all flex flex-col justify-between shadow-2xs hover:shadow-xs"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-9 h-9 rounded-xl bg-secondary border border-border/80 flex items-center justify-center text-primary">
-                  <BrandIcon name={recommendedItems.course.brand as any} size={20} />
-                </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-secondary text-muted-foreground">
-                  Course
-                </span>
-              </div>
-              <div>
-                <h4 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                  {recommendedItems.course.title}
-                </h4>
-                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
-                  {recommendedItems.course.meta}
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 pt-3 border-t border-border/60 text-xs text-primary font-semibold flex items-center justify-between">
-              <span>{recommendedItems.course.cta}</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-            </div>
-          </Link>
+        {/* Nearby Roadmap Context: Previous -> Current -> Next */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Previous Milestone */}
+          <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200/80 dark:border-neutral-800">
+            <span className="text-[11px] font-mono text-neutral-400 uppercase font-semibold block mb-1">
+              Previous
+            </span>
+            <h3 className="text-xs sm:text-sm font-bold text-neutral-700 dark:text-neutral-300">
+              Python Foundations
+            </h3>
+            <p className="text-[11px] text-emerald-600 mt-1 flex items-center gap-1 font-medium">
+              <CheckCircle2 className="w-3 h-3" />
+              <span>Milestone completed</span>
+            </p>
+          </div>
 
-          {/* Project */}
-          <Link
-            href={recommendedItems.project.href}
-            className="group p-4 rounded-2xl border border-border/80 bg-card hover:border-primary/50 transition-all flex flex-col justify-between shadow-2xs hover:shadow-xs"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-9 h-9 rounded-xl bg-secondary border border-border/80 flex items-center justify-center text-primary">
-                  <BrandIcon name={recommendedItems.project.brand as any} size={20} />
-                </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-secondary text-muted-foreground">
-                  Project
-                </span>
-              </div>
-              <div>
-                <h4 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                  {recommendedItems.project.title}
-                </h4>
-                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
-                  {recommendedItems.project.meta}
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 pt-3 border-t border-border/60 text-xs text-primary font-semibold flex items-center justify-between">
-              <span>{recommendedItems.project.cta}</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-            </div>
-          </Link>
+          {/* Current Milestone */}
+          <div className="p-4 rounded-lg bg-white dark:bg-neutral-900 border-2 border-[#F05A00] shadow-2xs">
+            <span className="text-[11px] font-mono text-[#F05A00] uppercase font-bold block mb-1">
+              Current
+            </span>
+            <h3 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100">
+              Neural Network Fundamentals
+            </h3>
+            <p className="text-[11px] text-neutral-500 mt-1">
+              Active module · 65% completed
+            </p>
+          </div>
 
-          {/* Competition */}
-          <Link
-            href={recommendedItems.competition.href}
-            className="group p-4 rounded-2xl border border-border/80 bg-card hover:border-primary/50 transition-all flex flex-col justify-between shadow-2xs hover:shadow-xs"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-9 h-9 rounded-xl bg-secondary border border-border/80 flex items-center justify-center text-amber-500">
-                  <Trophy className="w-5 h-5" />
-                </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-secondary text-muted-foreground">
-                  Competition
-                </span>
-              </div>
-              <div>
-                <h4 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                  {recommendedItems.competition.title}
-                </h4>
-                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
-                  {recommendedItems.competition.meta}
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 pt-3 border-t border-border/60 text-xs text-primary font-semibold flex items-center justify-between">
-              <span>{recommendedItems.competition.cta}</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-            </div>
-          </Link>
+          {/* Next Milestone */}
+          <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200/80 dark:border-neutral-800">
+            <span className="text-[11px] font-mono text-neutral-400 uppercase font-semibold block mb-1">
+              Next
+            </span>
+            <h3 className="text-xs sm:text-sm font-bold text-neutral-700 dark:text-neutral-300">
+              Model Evaluation & Fine-Tuning
+            </h3>
+            <p className="text-[11px] text-neutral-400 mt-1">
+              Unlocks after current milestone
+            </p>
+          </div>
+        </div>
+      </section>
 
-          {/* Internship */}
+      {/* ─────────────────────────────────────────────────────────────
+          4. CONTINUE LEARNING (IN-PROGRESS COURSE)
+      ───────────────────────────────────────────────────────────── */}
+      <section className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 transition-colors shadow-2xs">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
+            Continue Learning
+          </span>
+          <span className="text-xs font-mono text-neutral-500">
+            Progress: 65%
+          </span>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2">
+          <div>
+            <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+              Python Programming
+            </h3>
+            <p className="text-xs text-neutral-500 mt-1">
+              Lesson 8 of 24: Neural Networks & Machine Learning
+            </p>
+          </div>
+
           <Link
-            href={recommendedItems.internship.href}
-            className="group p-4 rounded-2xl border border-border/80 bg-card hover:border-primary/50 transition-all flex flex-col justify-between shadow-2xs hover:shadow-xs"
+            href="/courses/python/learn"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-[#F05A00] text-white hover:bg-[#d95100] transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
           >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="w-9 h-9 rounded-xl bg-secondary border border-border/80 flex items-center justify-center text-primary">
-                  <Briefcase className="w-5 h-5" />
-                </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-secondary text-muted-foreground">
-                  Internship
+            <span>Resume Course</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="w-full h-2 bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden mt-4">
+          <div className="h-full bg-[#F05A00] rounded-full w-[65%]" />
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          5. TARGET ROLE SKILLS & SKILL GAPS
+      ───────────────────────────────────────────────────────────── */}
+      <section className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 transition-colors shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100">
+              TARGET ROLE SKILLS · Next skills
+            </h2>
+            <p className="text-xs text-neutral-500 mt-0.5">
+              These are the highest-impact gaps for your current goal.
+            </p>
+          </div>
+
+          <div className="text-xs font-mono font-semibold text-neutral-700 dark:text-neutral-300">
+            Skill Coverage: 74% · Career Progress
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+          {/* Gap 1 */}
+          <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between gap-3">
+            <div>
+              <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100">
+                Deep Learning
+              </span>
+              <p className="text-[11px] text-neutral-500 mt-0.5">
+                PyTorch & Backpropagation
+              </p>
+            </div>
+            <Link
+              href="/courses/ai-ml"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#F05A00] text-[#F05A00] text-xs font-semibold hover:bg-[#F05A00] hover:text-white transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+            >
+              <span>Bridge Gap</span>
+            </Link>
+          </div>
+
+          {/* Gap 2 */}
+          <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between gap-3">
+            <div>
+              <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100">
+                Docker
+              </span>
+              <p className="text-[11px] text-neutral-500 mt-0.5">
+                Containerization & Orchestration
+              </p>
+            </div>
+            <Link
+              href="/courses/docker"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#F05A00] text-[#F05A00] text-xs font-semibold hover:bg-[#F05A00] hover:text-white transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+            >
+              <span>Bridge Gap</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          6. UNSTOP-INSPIRED OPPORTUNITIES & CAREER ECOSYSTEM
+      ───────────────────────────────────────────────────────────── */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+              OPPORTUNITIES · Relevant Opportunities
+            </h2>
+            <p className="text-xs text-neutral-500 mt-0.5">
+              For You · Match scored against verified skills
+            </p>
+          </div>
+
+          <Link
+            href="/career"
+            className="text-xs font-semibold text-[#F05A00] hover:underline flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+          >
+            <span>Explore All</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* Opportunity Card 1 */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-xs font-semibold text-[#F05A00] font-mono">
+                  87% match · Python + ML match
+                </span>
+                <span className="text-[11px] font-mono text-rose-500">
+                  Deadline in 3 days
                 </span>
               </div>
-              <div>
-                <h4 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                  {recommendedItems.internship.title}
-                </h4>
-                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
-                  {recommendedItems.internship.meta}
-                </p>
+
+              <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+                AI/ML Internship
+              </h3>
+              <p className="text-xs text-neutral-500 mt-1">
+                Acme AI Labs · Remote · ₹45,000/month
+              </p>
+
+              <div className="mt-3 text-xs text-neutral-600 dark:text-neutral-400">
+                <span>Missing: Docker</span>
               </div>
             </div>
-            <div className="mt-4 pt-3 border-t border-border/60 text-xs text-primary font-semibold flex items-center justify-between">
-              <span>{recommendedItems.internship.cta}</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+
+            <div className="mt-4 pt-3.5 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+              <span className="text-xs text-neutral-400">Verified Posting</span>
+              <Link
+                href="/career/opp-1"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>View</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
+          </article>
+
+          {/* Opportunity Card 2: Capstone Project */}
+          <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 font-mono">
+                  Capstone Project
+                </span>
+                <span className="text-[11px] font-mono text-emerald-600">
+                  Peer Reviewed
+                </span>
+              </div>
+
+              <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">
+                Autonomous SWE Agent with MCP Protocol
+              </h3>
+              <p className="text-xs text-neutral-500 mt-1">
+                Verified full-stack agentic architecture with tool use and persistent vector context.
+              </p>
+            </div>
+
+            <div className="mt-4 pt-3.5 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+              <span className="text-xs text-neutral-400">Production Deliverable</span>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              >
+                <span>Open Project</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          7. WEEKLY SUMMARY & COMMITMENT
+      ───────────────────────────────────────────────────────────── */}
+      <section className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 transition-colors shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 border-b border-neutral-100 dark:border-neutral-800 pb-3">
+          <h2 className="text-xs font-bold font-mono tracking-wider uppercase text-neutral-500">
+            WEEKLY SUMMARY · WEEKLY COMMITMENT
+          </h2>
+          <div className="text-xs font-mono text-neutral-600 dark:text-neutral-300">
+            Target: 8 hrs/week · Active Streak: {streak}d
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="p-3.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200/80 dark:border-neutral-800">
+            <span className="text-xs text-neutral-500 block mb-1">Learning</span>
+            <span className="text-base font-bold font-mono text-neutral-900 dark:text-neutral-100">
+              4h 32m
+            </span>
+          </div>
+
+          <div className="p-3.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200/80 dark:border-neutral-800">
+            <span className="text-xs text-neutral-500 block mb-1">Practice</span>
+            <span className="text-base font-bold font-mono text-neutral-900 dark:text-neutral-100">
+              18 problems
+            </span>
+          </div>
+
+          <div className="p-3.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200/80 dark:border-neutral-800">
+            <span className="text-xs text-neutral-500 block mb-1">Projects</span>
+            <span className="text-base font-bold font-mono text-neutral-900 dark:text-neutral-100">
+              1 milestone
+            </span>
+          </div>
+
+          <div className="p-3.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200/80 dark:border-neutral-800">
+            <span className="text-xs text-neutral-500 block mb-1">Career</span>
+            <span className="text-base font-bold font-mono text-neutral-900 dark:text-neutral-100">
+              3 applications
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          8. RECOMMENDATIONS
+      ───────────────────────────────────────────────────────────── */}
+      <section className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 transition-colors shadow-2xs">
+        <h2 className="text-xs font-bold font-mono tracking-wider uppercase text-neutral-500 mb-3">
+          ADAPTIVE RECOMMENDATIONS · RECOMMENDATIONS
+        </h2>
+
+        <div className="p-4 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-200/80 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100">
+              Advanced Vector Retrieval & Embeddings
+            </h3>
+            <p className="text-xs text-neutral-500 mt-1">
+              Why: Accelerates your RAG systems milestone by 2 weeks and increases system design confidence.
+            </p>
+          </div>
+
+          <Link
+            href="/courses/rag"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#F05A00] hover:underline shrink-0 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+          >
+            <span>Explore Course</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </section>
 
-      {/* ────────────────────────────────────────────────────────
-          6. YOUR PROGRESS: Simple Clean Metrics (Courses, Projects, Challenges, Certificates)
-      ──────────────────────────────────────────────────────── */}
-      <section aria-label="Your Progress" className="space-y-3.5">
-        <div>
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
-            Overview
-          </span>
-          <h2 className="text-lg sm:text-xl font-bold text-foreground">
-            Your Progress
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          {/* Courses */}
-          <div className="p-4 rounded-2xl border border-border/80 bg-card/60 flex flex-col justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Courses</span>
-            <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-bold font-mono text-foreground">{coursesCount}</span>
-              <span className="text-xs text-muted-foreground">Enrolled</span>
-            </div>
-          </div>
-
-          {/* Projects */}
-          <div className="p-4 rounded-2xl border border-border/80 bg-card/60 flex flex-col justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Projects</span>
-            <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-bold font-mono text-foreground">{projectsCount}</span>
-              <span className="text-xs text-muted-foreground">Built</span>
-            </div>
-          </div>
-
-          {/* Challenges */}
-          <div className="p-4 rounded-2xl border border-border/80 bg-card/60 flex flex-col justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Challenges</span>
-            <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-bold font-mono text-foreground">{challengesCount}</span>
-              <span className="text-xs text-muted-foreground">Solved</span>
-            </div>
-          </div>
-
-          {/* Certificates */}
-          <div className="p-4 rounded-2xl border border-border/80 bg-card/60 flex flex-col justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Certificates</span>
-            <div className="mt-2 flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-bold font-mono text-foreground">{certificatesCount}</span>
-              <span className="text-xs text-muted-foreground">Earned</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ─────────────────────────────────────────────────────────────
+          9. MOBILE PROGRESSIVE DISCLOSURE
+      ───────────────────────────────────────────────────────────── */}
+      <div className="sm:hidden text-center pt-2">
+        <button
+          type="button"
+          onClick={() => setCurrentView("modular")}
+          className="sm:hidden w-full py-2.5 px-4 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs font-bold text-neutral-800 dark:text-neutral-200 shadow-2xs focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+        >
+          View skill gaps &amp; full recommendations
+        </button>
+      </div>
     </div>
   )
 }

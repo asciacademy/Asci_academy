@@ -3,7 +3,7 @@ import { SkeletonButton } from "@/components/skeleton/SkeletonButton"
 
 export default function PricingLoading() {
   return (
-    <main className="min-h-screen bg-background text-foreground select-none py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+    <main className="min-h-screen bg-background text-foreground select-none py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto space-y-12">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <Skeleton className="h-6 w-36 mx-auto" rounded="full" />
@@ -15,7 +15,7 @@ export default function PricingLoading() {
       </div>
 
       {/* 3 Pricing Plan Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch w-full mx-auto">
         {Array.from({ length: 3 }).map((_, i) => (
           <div
             key={i}

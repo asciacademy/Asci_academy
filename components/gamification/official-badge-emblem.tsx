@@ -68,15 +68,15 @@ export function OfficialBadgeEmblem({
       bannerTextCol: "#fef08a",
     },
     emerald: {
-      rimOuter: ["#047857", "#6ee7b7", "#064e3b", "#D4B872"],
-      rimInner: ["#34d399", "#064e3b", "#10b981"],
-      enamelCore: ["#064e3b", "#022c22", "#062112"],
-      accent: "#D4B872",
-      glow: "rgba(16, 185, 129, 0.55)",
+      rimOuter: ["#1d4ed8", "#93c5fd", "#1e3a8a", "#F2B705"],
+      rimInner: ["#60a5fa", "#1e3a8a", "#2563eb"],
+      enamelCore: ["#1e3a8a", "#0f172a", "#020617"],
+      accent: "#F2B705",
+      glow: "rgba(37, 99, 235, 0.55)",
       stars: 4,
-      bannerText: "EMERALD",
-      bannerBg: "#064e3b",
-      bannerTextCol: "#D4B872",
+      bannerText: "ELITE",
+      bannerBg: "#1e3a8a",
+      bannerTextCol: "#F2B705",
     },
   }[tier]
 
@@ -462,7 +462,7 @@ export function OfficialBadgeEmblem({
       case "relentless_force":
         return (
           <g>
-            {/* Twin Roaring Dragon / Phoenix Flames Wrapping Emerald Diamond */}
+            {/* Twin Roaring Dragon / Phoenix Flames Wrapping Diamond */}
             <path
               d="M50 26 C40 36 34 46 34 56 C34 66 42 70 50 70 C58 70 66 66 66 56 C66 46 60 36 50 26 Z"
               fill={palette.accent}
@@ -482,7 +482,7 @@ export function OfficialBadgeEmblem({
             />
             {/* Central Relentless Core Diamond */}
             <polygon points="50,40 57,50 50,60 43,50" fill="#ffffff" stroke={palette.accent} strokeWidth="1.5" />
-            <circle cx="50" cy="50" r="2" fill="#064e3b" />
+            <circle cx="50" cy="50" r="2" fill="#161D2B" />
           </g>
         )
 
@@ -506,7 +506,7 @@ export function OfficialBadgeEmblem({
               strokeLinecap="round"
             />
             {/* Central Medallion Shield with '100' */}
-            <circle cx="50" cy="46" r="9" fill="#064e3b" stroke="#ffffff" strokeWidth="1.2" />
+            <circle cx="50" cy="46" r="9" fill="#161D2B" stroke="#ffffff" strokeWidth="1.2" />
             <text x="50" y="50" fontSize="8" fontWeight="900" fontFamily="sans-serif" fill="#ffffff" textAnchor="middle" letterSpacing="0.2">
               100
             </text>
@@ -539,7 +539,7 @@ export function OfficialBadgeEmblem({
       case "grand_master_prime":
         return (
           <g>
-            {/* Imperial Crown with Emerald Star */}
+            {/* Imperial Crown with Star */}
             <path
               d="M33 55 L31 40 L41 48 L50 32 L59 48 L69 40 L67 55 Z"
               fill={palette.accent}
@@ -554,7 +554,7 @@ export function OfficialBadgeEmblem({
             <circle cx="50" cy="30" r="3" fill="#ffffff" />
             <circle cx="69" cy="38" r="2.5" fill="#ffffff" />
             {/* Prime Diamond Jewel */}
-            <polygon points="50,45 54,50 50,55 46,50" fill="#047857" stroke="#ffffff" strokeWidth="0.8" />
+            <polygon points="50,45 54,50 50,55 46,50" fill="#005bb5" stroke="#ffffff" strokeWidth="0.8" />
           </g>
         )
 

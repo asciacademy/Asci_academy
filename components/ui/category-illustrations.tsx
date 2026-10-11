@@ -108,7 +108,7 @@ export function CategoryIllustration({
           <rect x="8" y="14" width="64" height="12" rx="10" fill="#1E293B" />
           <circle cx="16" cy="20" r="2" fill="#EF4444" />
           <circle cx="22" cy="20" r="2" fill="#F59E0B" />
-          <circle cx="28" cy="20" r="2" fill="#10B981" />
+          <circle cx="28" cy="20" r="2" fill="#0073E6" />
           
           {/* Code Prompt >_ */}
           <path

@@ -8,8 +8,25 @@ import {
     LayoutDashboard, Users, BookOpen, MessageSquare, Settings,
     Megaphone, ChevronLeft, ChevronRight, LogOut, Shield, ExternalLink,
     Menu, X, Briefcase, CreditCard, Video, Trophy, FolderGit2,
-    GraduationCap, Award, BarChart3, FileCode, Sparkles
+    GraduationCap, Award, BarChart3, FileCode, Sparkles, TrendingUp,
+    UserCheck, Building2, UserPlus, Flame, Presentation, Gift, Target,
+    Search, CheckSquare, Send
 } from "lucide-react"
+
+export const GROWTH_NAV_LINKS = [
+    { name: "Growth OS", href: "/admin/growth", icon: TrendingUp, badge: "OS" },
+    { name: "Leads", href: "/admin/leads", icon: UserCheck },
+    { name: "Colleges", href: "/admin/colleges", icon: Building2 },
+    { name: "Ambassadors", href: "/admin/ambassadors", icon: UserPlus },
+    { name: "Campaigns", href: "/admin/campaigns", icon: Flame },
+    { name: "Masterclasses", href: "/admin/masterclasses", icon: Presentation },
+    { name: "Payments & ₹499", href: "/admin/payments", icon: CreditCard },
+    { name: "Rewards Ledger", href: "/admin/rewards", icon: Gift },
+    { name: "Product Analytics", href: "/admin/analytics-product", icon: BarChart3 },
+    { name: "Tasks & Follow-ups", href: "/admin/growth/tasks", icon: CheckSquare },
+    { name: "Communications", href: "/admin/growth/communications", icon: Send },
+    { name: "Campus Portal", href: "/campus", icon: ExternalLink, isExternal: true },
+]
 
 export const ADMIN_NAV_LINKS = [
     { name: "Overview", href: "/admin", icon: LayoutDashboard, exact: true },
@@ -57,7 +74,7 @@ export function AdminSidebar({ userName, userRole }: { userName: string; userRol
                 >
                     <Menu className="h-5 w-5" />
                 </button>
-                <Link href="/admin" className="font-serif text-lg text-[#FDFBF7]">
+                <Link href="/admin" className="font-sans font-bold text-lg text-[#FDFBF7]">
                     ASCI
                 </Link>
                 <span className="text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-primary/20 text-primary border border-primary/30">
@@ -105,7 +122,7 @@ export function AdminSidebar({ userName, userRole }: { userName: string; userRol
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center gap-2.5 min-w-0"
                     >
-                        <span className="font-serif text-xl tracking-tight text-[#FDFBF7]">
+                        <span className="font-sans font-bold text-xl tracking-tight text-[#FDFBF7]">
                             ASCI
                         </span>
                         {isExpanded && (
@@ -153,26 +170,78 @@ export function AdminSidebar({ userName, userRole }: { userName: string; userRol
                 )}
 
                 {/* Navigation Menu */}
-                <div className="flex-1 px-3 py-3 space-y-1 overflow-y-auto">
-                    {ADMIN_NAV_LINKS.map(link => {
-                        const active = isActive(link.href, link.exact)
-                        return (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                onClick={() => setMobileOpen(false)}
-                                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
-                                    active
-                                        ? "bg-primary text-primary-foreground font-semibold shadow-xs"
-                                        : "text-zinc-400 hover:text-[#FDFBF7] hover:bg-white/5"
-                                }`}
-                                title={collapsed ? link.name : undefined}
-                            >
-                                <link.icon className={`h-4 w-4 shrink-0 ${active ? "text-primary-foreground" : "text-zinc-400"}`} />
-                                {isExpanded && <span>{link.name}</span>}
-                            </Link>
-                        )
-                    })}
+                <div className="flex-1 px-3 py-3 space-y-4 overflow-y-auto custom-scrollbar">
+                    {/* Growth OS Section */}
+                    <div className="space-y-1">
+                        {isExpanded && (
+                            <div className="px-3 py-1 flex items-center justify-between">
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-amber-500/90 font-bold">
+                                    Growth OS
+                                </span>
+                                <span className="text-[9px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30 px-1.5 py-0.2 rounded">
+                                    CRM
+                                </span>
+                            </div>
+                        )}
+                        {GROWTH_NAV_LINKS.map(link => {
+                            const active = isActive(link.href, false)
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                                        active
+                                            ? "bg-amber-500 text-black font-semibold shadow-xs"
+                                            : "text-zinc-400 hover:text-[#FDFBF7] hover:bg-white/5"
+                                    }`}
+                                    title={collapsed ? link.name : undefined}
+                                >
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                        <link.icon className={`h-4 w-4 shrink-0 ${active ? "text-black" : "text-amber-500/80"}`} />
+                                        {isExpanded && <span className="truncate">{link.name}</span>}
+                                    </div>
+                                    {isExpanded && link.badge && (
+                                        <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded uppercase font-semibold ${
+                                            active ? "bg-black/20 text-black" : "bg-white/10 text-amber-400"
+                                        }`}>
+                                            {link.badge}
+                                        </span>
+                                    )}
+                                </Link>
+                            )
+                        })}
+                    </div>
+
+                    {/* LMS & Operations Section */}
+                    <div className="space-y-1 pt-2 border-t border-white/5">
+                        {isExpanded && (
+                            <div className="px-3 py-1">
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 font-bold">
+                                    LMS Platform
+                                </span>
+                            </div>
+                        )}
+                        {ADMIN_NAV_LINKS.map(link => {
+                            const active = isActive(link.href, link.exact)
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                                        active
+                                            ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                                            : "text-zinc-400 hover:text-[#FDFBF7] hover:bg-white/5"
+                                    }`}
+                                    title={collapsed ? link.name : undefined}
+                                >
+                                    <link.icon className={`h-4 w-4 shrink-0 ${active ? "text-primary-foreground" : "text-zinc-400"}`} />
+                                    {isExpanded && <span className="truncate">{link.name}</span>}
+                                </Link>
+                            )
+                        })}
+                    </div>
                 </div>
 
                 {/* Footer Controls */}

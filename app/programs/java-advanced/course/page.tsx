@@ -59,7 +59,7 @@ export default function JavaAdvancedCourseDocsLayout() {
       <div className="lg:hidden absolute top-0 left-0 right-0 h-16 border-b border-border bg-card/90 backdrop-blur-xl z-50 flex items-center justify-between px-4">
         <Link href="/programs/java-advanced" className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2">
             <ArrowLeft size={16} />
-            <span className="font-serif text-sm font-semibold tracking-tight text-foreground">
+            <span className="font-sans font-bold text-sm font-semibold tracking-tight text-foreground">
               Java Advanced
             </span>
         </Link>
@@ -213,7 +213,7 @@ export default function JavaAdvancedCourseDocsLayout() {
                             <span className="text-xs font-mono uppercase tracking-wider text-primary font-medium block mb-1">
                             {activeLesson?.difficulty ? "Challenge" : "Architecture Concept"}
                             </span>
-                            <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground leading-tight">
+                            <h1 className="font-sans font-bold text-3xl sm:text-4xl font-normal tracking-tight text-foreground leading-tight">
                                 {activeLesson?.title}
                             </h1>
                         </div>
@@ -267,8 +267,8 @@ export default function JavaAdvancedCourseDocsLayout() {
                      <div className="rounded-2xl border border-border/80 dark:border-white/10 bg-black overflow-hidden text-blue-400 font-mono text-xs">
                        <div className="px-4 py-2.5 border-b border-border/80 dark:border-white/10 bg-[#050505] flex items-center gap-2">
                             <div className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
-                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/50" />
-                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-primary/50" />
+                            <div className="w-2.5 h-2.5 rounded-full bg-primary/70" />
                             <span className="ml-3 font-mono text-[11px] text-muted-foreground">solution.java</span>
                        </div>
 
@@ -282,7 +282,7 @@ export default function JavaAdvancedCourseDocsLayout() {
                  <div className="pt-8 mt-10 border-t border-border flex flex-col sm:flex-row gap-5 items-center justify-between">
                    <div className="flex flex-col text-center sm:text-left">
                      <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">JVM Benchmark</span>
-                     <span className="font-serif text-xl font-normal text-foreground">Interactive Simulation Sandbox</span>
+                     <span className="font-sans font-bold text-xl font-normal text-foreground">Interactive Simulation Sandbox</span>
                    </div>
                    <button 
                      onClick={() => setSimulationLesson({ lesson: activeLesson, color: "hsl(var(--primary))" })}

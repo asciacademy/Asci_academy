@@ -177,7 +177,7 @@ export default function PythonCourseDocsLayout() {
           className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
         >
           <ArrowLeft size={16} />
-          <span className="font-serif text-sm font-semibold tracking-tight text-foreground truncate max-w-[200px]">
+          <span className="font-sans font-bold text-sm font-semibold tracking-tight text-foreground truncate max-w-[200px]">
             Python Track
           </span>
         </Link>
@@ -477,7 +477,7 @@ export default function PythonCourseDocsLayout() {
               <span>{currentChapter.title}</span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground">
+            <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground">
               {activeLesson.title}
             </h1>
 
@@ -490,7 +490,7 @@ export default function PythonCourseDocsLayout() {
           {activeLesson.tldr && (
             <div className="p-5 border border-border bg-card rounded-2xl relative overflow-hidden shadow-xs">
               <div className="absolute top-0 left-0 w-1.5 h-full bg-primary" />
-              <p className="text-base sm:text-lg font-serif italic text-foreground/90 leading-relaxed pl-2">
+              <p className="text-base sm:text-lg font-sans font-bold italic text-foreground/90 leading-relaxed pl-2">
                 &ldquo;{activeLesson.tldr}&rdquo;
               </p>
             </div>
@@ -555,7 +555,7 @@ export default function PythonCourseDocsLayout() {
               <div className="px-4 py-2.5 border-b border-border/80 dark:border-white/10 bg-[#050505] flex items-center justify-between text-[11px] text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/50" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-primary/50" />
                   <div className="w-2.5 h-2.5 rounded-full bg-primary/70" />
                   <span className="ml-2 font-mono text-muted-foreground">{activeLesson.slug}.py</span>
                 </div>
@@ -580,17 +580,17 @@ export default function PythonCourseDocsLayout() {
                       Standard Output (stdout)
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md text-[10px]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="inline-flex items-center gap-1 text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-md text-[10px]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                     exit code: 0
                   </span>
                 </div>
                 <div className="p-4 space-y-2 bg-[#09090b]">
                   <div className="flex items-center gap-2 text-zinc-400 text-xs select-none">
-                    <span className="text-emerald-400 font-bold">$</span>
+                    <span className="text-primary font-bold">$</span>
                     <span className="text-zinc-300 font-mono">python3 {activeLesson.slug}.py</span>
                   </div>
-                  <pre className="text-emerald-300 dark:text-emerald-400 font-mono text-xs sm:text-sm whitespace-pre-wrap leading-relaxed pl-3 border-l-2 border-emerald-500/40">
+                  <pre className="text-primary font-mono text-xs sm:text-sm whitespace-pre-wrap leading-relaxed pl-3 border-l-2 border-primary/40">
                     {activeLesson.expectedOutput}
                   </pre>
                 </div>
@@ -612,7 +612,7 @@ export default function PythonCourseDocsLayout() {
                     className="p-5 rounded-2xl border border-border bg-card space-y-2 shadow-2xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-serif text-sm sm:text-base font-bold text-foreground">
+                      <span className="font-sans font-bold text-sm sm:text-base font-bold text-foreground">
                         {q.question}
                       </span>
                       {q.companyTags && (
@@ -647,7 +647,7 @@ export default function PythonCourseDocsLayout() {
                 <HelpCircle className="h-4 w-4 text-primary" />
               </div>
 
-              <h4 className="font-serif text-base sm:text-lg font-medium text-foreground">
+              <h4 className="font-sans font-bold text-base sm:text-lg font-medium text-foreground">
                 {activeLesson.quiz.question}
               </h4>
 
@@ -733,7 +733,7 @@ export default function PythonCourseDocsLayout() {
                 className="flex flex-col text-left p-3 rounded-2xl border border-border bg-card hover:bg-secondary transition-all cursor-pointer max-w-[45%]"
               >
                 <span className="text-[10px] font-mono text-muted-foreground">&larr; Previous Lesson</span>
-                <span className="font-serif text-sm font-bold text-foreground truncate mt-0.5">
+                <span className="font-sans font-bold text-sm font-bold text-foreground truncate mt-0.5">
                   {prevLesson.lesson.title}
                 </span>
               </button>
@@ -745,7 +745,7 @@ export default function PythonCourseDocsLayout() {
                 className="flex flex-col text-right p-3 rounded-2xl border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-all cursor-pointer max-w-[45%]"
               >
                 <span className="text-[10px] font-mono text-primary">Next Lesson &rarr;</span>
-                <span className="font-serif text-sm font-bold text-foreground truncate mt-0.5">
+                <span className="font-sans font-bold text-sm font-bold text-foreground truncate mt-0.5">
                   {nextLesson.lesson.title}
                 </span>
               </button>

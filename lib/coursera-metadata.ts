@@ -81,7 +81,9 @@ const THUMBNAILS = {
   nvidia_gpu: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=1200&q=80",
   meta_llama: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
   anthropic_claude: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-  deepseek_ai: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80"
+  deepseek_ai: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80",
+  csharp_enterprise: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+  php_backend: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
 }
 
 export const COURSERA_PARTNERS: Record<string, { name: string; type: string; color: string }> = {
@@ -1451,6 +1453,140 @@ export const COURSERA_COURSE_DETAILS: Record<string, CourseraExtraData> = {
       { title: "Branching & Merge Conflicts", timestamp: "18:00", seconds: 1080 },
       { title: "Docker Containerization & CI/CD", timestamp: "38:00", seconds: 2280 }
     ]
+  },
+
+  // 18. C# & .NET 9 Enterprise Systems Masterclass
+  "c-sharp": {
+    partner: "Microsoft Learn & .NET Foundation",
+    partnerLogo: "microsoft",
+    partnerType: "Enterprise Tech",
+    credentialType: "Specialization",
+    seriesCount: 3,
+    thumbnail: THUMBNAILS.csharp_enterprise,
+    rating: 4.9,
+    ratingCount: "28,900 ratings",
+    enrolledCount: "115,000 enrolled",
+    skills: ["C# 13", ".NET 9", "ASP.NET Core", "Entity Framework Core", "LINQ", "Docker", "SQL Server"],
+    whatYouWillLearn: [
+      "Master modern C# 13 language features: top-level statements, record structs, pattern matching, and file-scoped namespaces",
+      "Architect cloud-native REST APIs using ASP.NET Core minimal APIs and dependency injection",
+      "Query databases with high performance using Entity Framework Core 9 and LINQ expressions",
+      "Deploy containerized .NET microservices with health checks, OpenTelemetry, and Docker"
+    ],
+    instructors: [
+      {
+        name: "Scott Hanselman",
+        role: "VP of Developer Community",
+        institution: "Microsoft",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+        bio: "Veteran technologist and community educator specializing in the modern .NET ecosystem."
+      }
+    ],
+    appliedLearningProject: {
+      title: "Enterprise Order Fulfillment Microservice with .NET 9 & EF Core",
+      description: "Build an event-driven ASP.NET Core 9 Web API integrating SQL Server, EF Core migrations, and Docker Compose.",
+      deliverable: "Production repository featuring swagger documentation, unit tests with xUnit, and docker-compose orchestration.",
+      tools: ["C# 13", ".NET 9", "ASP.NET Core", "EF Core", "Docker"]
+    },
+    careerOutcomes: {
+      percentage: 95,
+      outcomeText: "of learners built cloud-ready .NET microservices and secured enterprise engineering roles.",
+      averageSalary: "₹28,00,000 / year",
+      topEmployers: ["Microsoft", "Accenture", "Infosys", "Deloitte", "Cognizant"]
+    },
+    faqs: [
+      {
+        question: "Does this course cover cross-platform .NET 9 on macOS and Linux?",
+        answer: "Yes! Modern .NET 9 is 100% open source and cross-platform across Linux, macOS, and Windows."
+      }
+    ],
+    reviews: [
+      {
+        id: "rev-cs-1",
+        author: "Pooja Hegde",
+        role: "Senior Backend Engineer",
+        company: "Wipro",
+        rating: 5,
+        date: "March 2026",
+        comment: "The LINQ query optimization and EF Core tracking sections are masterfully crafted. Super practical.",
+        verified: true
+      }
+    ],
+    officialVideoId: "0bL_VqE_3lI",
+    officialVideoSource: "YouTube",
+    officialPortalUrl: "https://learn.microsoft.com/dotnet/",
+    videoChapters: [
+      { title: "C# 13 & .NET 9 Fundamentals", timestamp: "00:00", seconds: 0 },
+      { title: "ASP.NET Core Minimal APIs", timestamp: "20:00", seconds: 1200 },
+      { title: "Entity Framework Core & LINQ", timestamp: "45:00", seconds: 2700 }
+    ]
+  },
+
+  // 19. Modern PHP 8.4 & Web Architecture Masterclass
+  "php": {
+    partner: "The PHP Foundation & Laravel",
+    partnerLogo: "linux",
+    partnerType: "Open Source Foundation",
+    credentialType: "Specialization",
+    seriesCount: 3,
+    thumbnail: THUMBNAILS.php_backend,
+    rating: 4.8,
+    ratingCount: "22,400 ratings",
+    enrolledCount: "98,000 enrolled",
+    skills: ["PHP 8.4", "Laravel MVC", "Composer", "PDO Security", "MySQL", "PHPUnit", "REST APIs"],
+    whatYouWillLearn: [
+      "Master modern PHP 8.4 features: property hooks, asymmetric visibility, named arguments, and strict types",
+      "Prevent SQL injections and security vulnerabilities using PDO prepared statements",
+      "Architect clean RESTful backend APIs with Laravel 11 MVC and Eloquent ORM",
+      "Package dependencies with Composer and automate testing with PHPUnit"
+    ],
+    instructors: [
+      {
+        name: "Taylor Otwell",
+        role: "Creator of Laravel",
+        institution: "Laravel Foundation",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+        bio: "Open source software developer and architect behind the Laravel PHP framework ecosystem."
+      }
+    ],
+    appliedLearningProject: {
+      title: "Production Laravel REST API with JWT Auth & MySQL",
+      description: "Construct a modular web service with Laravel routing, database migrations, Eloquent relationships, and PHPUnit suites.",
+      deliverable: "Standard PSR-12 compliant PHP application repository with Docker and automated tests.",
+      tools: ["PHP 8.4", "Laravel", "Composer", "MySQL", "PHPUnit"]
+    },
+    careerOutcomes: {
+      percentage: 93,
+      outcomeText: "of students transitioned from legacy PHP to modern PHP 8.4 fullstack web architecture.",
+      averageSalary: "₹22,00,000 / year",
+      topEmployers: ["Automattic", "Laravel", "Shopify", "Slack", "Freshworks"]
+    },
+    faqs: [
+      {
+        question: "Is PHP still relevant in 2026?",
+        answer: "Modern PHP 8.4 with JIT compilation and Laravel powers over 75% of the web with high performance and massive job demand."
+      }
+    ],
+    reviews: [
+      {
+        id: "rev-php-1",
+        author: "Karan Malhotra",
+        role: "Fullstack Web Architect",
+        company: "Zoho",
+        rating: 5,
+        date: "March 2026",
+        comment: "Completely changes the perception of PHP. Modern PHP 8.4 with strict typing is exceptionally fast and clean.",
+        verified: true
+      }
+    ],
+    officialVideoId: "OK_JCtrrv-c",
+    officialVideoSource: "YouTube",
+    officialPortalUrl: "https://www.php.net/",
+    videoChapters: [
+      { title: "PHP 8.4 Syntax & Type System", timestamp: "00:00", seconds: 0 },
+      { title: "PDO Database Security & Transactions", timestamp: "18:30", seconds: 1110 },
+      { title: "Laravel MVC & API Architecture", timestamp: "40:00", seconds: 2400 }
+    ]
   }
 }
 
@@ -1460,9 +1596,9 @@ export function getCourseraDataForCourse(slug: string, title: string, category: 
     return COURSERA_COURSE_DETAILS[slug]
   }
 
-  let partner = "ASCI Institute of Technology"
-  let partnerLogo = "asci"
-  let partnerType: "University" | "Enterprise" | "Foundation" | "Institute" | "AI Research Institute" | string = "Institute"
+  let partner = "Meta & W3C"
+  let partnerLogo = "meta"
+  let partnerType: "University" | "Enterprise" | "Foundation" | "Institute" | "AI Research Institute" | string = "Enterprise"
   let credentialType: "Specialization" | "Professional Certificate" | "Course" | "Degree Pathway" = "Specialization"
   let thumbnail = THUMBNAILS.ai_agent
   let officialVideoId = "3hLmDS179YE"
@@ -1520,7 +1656,7 @@ export function getCourseraDataForCourse(slug: string, title: string, category: 
     }
   } else if (category === "DSA") {
     partner = "Stanford Online"
-    partnerLogo = "asci"
+    partnerLogo = "stanford"
     partnerType = "University"
     credentialType = "Specialization"
     thumbnail = THUMBNAILS.dsa_algorithms
@@ -1528,7 +1664,7 @@ export function getCourseraDataForCourse(slug: string, title: string, category: 
     officialPortalUrl = "https://online.stanford.edu/"
   } else if (category === "Backend") {
     partner = "Oracle & Spring Foundation"
-    partnerLogo = "asci"
+    partnerLogo = "oracle"
     partnerType = "Enterprise"
     credentialType = "Specialization"
     thumbnail = THUMBNAILS.java_backend

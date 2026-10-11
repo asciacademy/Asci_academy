@@ -27,7 +27,7 @@ You MUST respond strictly with a valid JSON object following this exact schema:
   "state": "idle" | "happy" | "celebrating" | "encouraging" | "confused" | "surprised",
   "action": {
     "type": "navigate" | "open_course" | "open_lesson" | "open_visualizer" | "open_dashboard" | "none",
-    "target": "/courses/dsa" | "/dashboard" | "/programs/dsa" | etc.,
+    "target": "/courses/dsa" | "/" | "/programs/dsa" | etc.,
     "label": "Button label for the action"
   },
   "suggestions": ["Follow-up question 1", "Follow-up question 2", "Follow-up question 3"],
@@ -36,7 +36,7 @@ You MUST respond strictly with a valid JSON object following this exact schema:
     "items": [
       { "duration": "10 min", "label": "Review concept", "actionTarget": "/courses/dsa" },
       { "duration": "15 min", "label": "Practice problem", "actionTarget": "/programs/dsa" },
-      { "duration": "5 min", "label": "Quick recap", "actionTarget": "/dashboard" }
+      { "duration": "5 min", "label": "Quick recap", "actionTarget": "/" }
     ]
   }
 }
@@ -252,7 +252,7 @@ function generateFallbackAxelResponse(prompt: string, context: StudentContext): 
         items: [
           { duration: "10 min", label: "Review core intuition & visualizer", actionTarget: "/programs/dsa" },
           { duration: "15 min", label: "Solve one targeted problem", actionTarget: "/courses" },
-          { duration: "5 min", label: "Analyze Big-O complexity & recap", actionTarget: "/dashboard" },
+          { duration: "5 min", label: "Analyze Big-O complexity & recap", actionTarget: "/" },
         ],
       },
       action: {
@@ -263,7 +263,7 @@ function generateFallbackAxelResponse(prompt: string, context: StudentContext): 
       suggestions: [
         "Why are queues used in BFS?",
         "Explain Dynamic Programming memoization",
-        "Show my streak on Dashboard",
+        "Show my streak in Workspace",
       ],
     }
   }
@@ -314,8 +314,8 @@ function generateFallbackAxelResponse(prompt: string, context: StudentContext): 
       state: "celebrating",
       action: {
         type: "open_dashboard",
-        target: "/dashboard",
-        label: "View Progress Dashboard",
+        target: "/",
+        label: "View Progress in Workspace",
       },
       suggestions: [
         "What should I study today?",

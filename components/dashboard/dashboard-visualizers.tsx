@@ -291,7 +291,7 @@ public class QuickSort {
         <div className="flex items-center gap-4 shrink-0 self-start md:self-auto">
           {/* Quick status */}
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-hairline bg-secondary text-xs font-mono">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <span className="text-foreground">Ready to Run</span>
           </div>
         </div>
@@ -438,7 +438,7 @@ public class QuickSort {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hairline bg-card text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                   title="Copy snippet"
                 >
-                  {codeCopied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                  {codeCopied ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{codeCopied ? "Copied" : "Copy"}</span>
                 </button>
 
@@ -485,7 +485,7 @@ public class QuickSort {
                     <Terminal className="w-3.5 h-3.5 text-primary" />
                     <span>stdout terminal</span>
                   </div>
-                  <span className="text-[10px] text-emerald-400 font-mono">Status: Clean</span>
+                  <span className="text-[10px] text-primary font-mono">Status: Clean</span>
                 </div>
 
                 <div className="flex-1 overflow-y-auto space-y-1.5 custom-scrollbar text-zinc-300 font-mono text-xs pr-2">
@@ -494,7 +494,7 @@ public class QuickSort {
                       key={idx}
                       className={
                         log.startsWith("✓")
-                          ? "text-emerald-400 font-semibold"
+                          ? "text-primary font-semibold"
                           : log.startsWith("Step")
                           ? "text-zinc-200"
                           : "text-zinc-400"

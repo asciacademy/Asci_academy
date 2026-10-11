@@ -167,7 +167,7 @@ export function DashboardAssessments() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5 shadow-2xs">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
             Badges Earned
           </span>
           <p className="text-xl font-sans font-bold text-foreground mt-1">{passedCount}</p>
@@ -178,7 +178,7 @@ export function DashboardAssessments() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5 shadow-2xs">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <Award className="w-3.5 h-3.5 text-[#D4B872]" />
+            <Award className="w-3.5 h-3.5 text-[#F2B705]" />
             Average Score
           </span>
           <p className="text-xl font-sans font-bold text-foreground mt-1">
@@ -252,7 +252,7 @@ export function DashboardAssessments() {
                 </span>
 
                 {assessment.passed ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 font-semibold">
                     <CheckCircle2 className="w-3 h-3" />
                     Passed ({assessment.userScore}%)
                   </span>
@@ -300,7 +300,7 @@ export function DashboardAssessments() {
                   </div>
                 </div>
                 {assessment.passed && (
-                  <span className="text-[10px] font-mono font-semibold text-emerald-500">Earned</span>
+                  <span className="text-[10px] font-mono font-semibold text-primary">Earned</span>
                 )}
               </div>
             </div>
@@ -315,7 +315,7 @@ export function DashboardAssessments() {
                 {assessment.passed && (
                   <button
                     onClick={() => setSelectedCredential(assessment)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#D4B872]/15 text-[#D4B872] border border-[#D4B872]/30 hover:bg-[#D4B872]/25 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#0073E6]/15 text-[#0073E6] border border-[#0073E6]/30 hover:bg-[#0073E6]/25 transition-colors cursor-pointer"
                   >
                     <Award className="w-3.5 h-3.5" />
                     <span>View Credential</span>
@@ -348,7 +348,7 @@ export function DashboardAssessments() {
               /* Test Result View */
               <div className="text-center py-8 space-y-5 animate-fadeIn">
                 <div className={`w-16 h-16 rounded-full mx-auto flex items-center justify-center ${
-                  testResult.passed ? "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20" : "bg-destructive/10 text-destructive border border-destructive/20"
+                  testResult.passed ? "bg-primary/10 text-primary border border-primary/20" : "bg-destructive/10 text-destructive border border-destructive/20"
                 }`}>
                   {testResult.passed ? <CheckCircle2 className="w-8 h-8" /> : <AlertCircle className="w-8 h-8" />}
                 </div>
@@ -376,7 +376,7 @@ export function DashboardAssessments() {
                   </div>
                   <div>
                     <span className="text-[10px] font-mono uppercase text-muted-foreground block">Status</span>
-                    <span className={`text-sm font-semibold uppercase ${testResult.passed ? "text-emerald-500" : "text-destructive"}`}>
+                    <span className={`text-sm font-semibold uppercase ${testResult.passed ? "text-primary" : "text-destructive"}`}>
                       {testResult.passed ? "Passed" : "Not Passed"}
                     </span>
                   </div>
@@ -390,7 +390,7 @@ export function DashboardAssessments() {
                         setActiveTest(null)
                         if (finishedTest) setSelectedCredential(finishedTest)
                       }}
-                      className="px-5 py-2.5 rounded-xl bg-[#D4B872]/20 text-[#D4B872] border border-[#D4B872]/40 text-xs font-medium hover:bg-[#D4B872]/30 cursor-pointer flex items-center gap-1.5"
+                      className="px-5 py-2.5 rounded-xl bg-[#0073E6]/20 text-[#0073E6] border border-[#0073E6]/40 text-xs font-medium hover:bg-[#0073E6]/30 cursor-pointer flex items-center gap-1.5"
                     >
                       <Award className="w-4 h-4" />
                       <span>View Verified Credential</span>
@@ -539,13 +539,13 @@ export function DashboardAssessments() {
       ══════════════════════════════════════════════ */}
       {selectedCredential && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn overflow-y-auto">
-          <div className="bg-card border-2 border-[#D4B872]/40 rounded-3xl max-w-2xl w-full p-8 shadow-2xl space-y-6 relative my-8">
+          <div className="bg-card border-2 border-[#0073E6]/40 rounded-3xl max-w-2xl w-full p-8 shadow-2xl space-y-6 relative my-8">
             {/* Top Close Button & Axel Proctor Anchor */}
             <div className="flex items-center justify-between border-b border-hairline pb-4" id="dashboard-credential-header">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#D4B872] animate-pulse" />
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D4B872] font-semibold">
-                  Official Cryptographic Credential
+                <span className="w-2.5 h-2.5 rounded-full bg-[#0073E6] animate-pulse" />
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#0073E6] font-semibold">
+                  Verified Skill Certificate
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -567,14 +567,14 @@ export function DashboardAssessments() {
             </div>
 
             {/* Certificate Decorative Parchment */}
-            <div className="p-8 rounded-2xl border border-[#D4B872]/30 bg-secondary/30 relative overflow-hidden text-center space-y-5">
+            <div className="p-8 rounded-2xl border border-[#0073E6]/30 bg-secondary/30 relative overflow-hidden text-center space-y-5">
               {/* Watermark / Seal */}
-              <div className="w-16 h-16 rounded-2xl bg-[#D4B872]/15 border border-[#D4B872]/40 mx-auto flex items-center justify-center text-[#D4B872] shadow-inner">
+              <div className="w-16 h-16 rounded-2xl bg-[#0073E6]/15 border border-[#0073E6]/40 mx-auto flex items-center justify-center text-[#0073E6] shadow-inner">
                 <Shield className="w-9 h-9" />
               </div>
 
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#D4B872] font-semibold">
+                <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#0073E6] font-semibold">
                   ASCI Academy · Verification of Excellence
                 </span>
                 <h2 className="font-sans text-2xl sm:text-3xl font-bold text-foreground mt-1">
@@ -594,10 +594,10 @@ export function DashboardAssessments() {
                   <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 font-semibold">
                     Category: {selectedCredential.category}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-[#D4B872]/15 text-[#D4B872] border border-[#D4B872]/30 font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-[#0073E6]/15 text-[#0073E6] border border-[#0073E6]/30 font-semibold">
                     Top 6% Nationwide (94th Percentile)
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 font-semibold">
                     Verified Score: {selectedCredential.userScore || 90}%
                   </span>
                 </div>
@@ -619,9 +619,9 @@ export function DashboardAssessments() {
                 </div>
                 <div className="p-3 rounded-xl bg-card/60 border border-hairline col-span-2 sm:col-span-1">
                   <span className="text-[9px] font-mono uppercase text-muted-foreground block">Verification Registry</span>
-                  <span className="text-xs font-mono font-semibold text-emerald-500 flex items-center gap-1">
+                  <span className="text-xs font-mono font-semibold text-primary flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Verified On-Chain
+                    Verified by ASCI Registry
                   </span>
                 </div>
               </div>
@@ -629,7 +629,7 @@ export function DashboardAssessments() {
               {/* Skills Verified List */}
               <div className="pt-2">
                 <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-2">
-                  Skills Validated Through Proctored Code Evaluation
+                  Skills Validated Through Assessment
                 </span>
                 <div className="flex flex-wrap items-center justify-center gap-1.5">
                   {selectedCredential.skillsCovered.map((skill) => (
@@ -647,7 +647,7 @@ export function DashboardAssessments() {
             {/* Bottom Modal Actions */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-hairline">
               {copyStatus ? (
-                <span className="text-xs font-mono text-emerald-500 font-semibold animate-fadeIn">
+                <span className="text-xs font-mono text-primary font-semibold animate-fadeIn">
                   ✓ {copyStatus}
                 </span>
               ) : (

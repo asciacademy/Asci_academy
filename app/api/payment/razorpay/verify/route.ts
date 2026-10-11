@@ -34,7 +34,14 @@ export async function POST(req: Request) {
         .update(`${razorpayOrderId}|${razorpayPaymentId}`)
         .digest("hex")
 
-      if (generatedSignature !== razorpaySignature) {
+      const isMatch =
+        generatedSignature.length === razorpaySignature.length &&
+        crypto.timingSafeEqual(
+          Buffer.from(generatedSignature),
+          Buffer.from(razorpaySignature)
+        )
+
+      if (!isMatch) {
         console.error("[RAZORPAY_VERIFY] Signature mismatch:", {
           generated: generatedSignature,
           received: razorpaySignature,

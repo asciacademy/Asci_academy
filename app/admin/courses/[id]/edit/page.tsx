@@ -131,16 +131,24 @@ export default function EditCourseDashboard() {
     const handleReorderModule = async (moduleId: string, direction: "up" | "down", e: React.MouseEvent) => {
         e.stopPropagation()
         startTransition(async () => {
-            await reorderModule(courseId, moduleId, direction)
-            loadData()
+            const res = await reorderModule(courseId, moduleId, direction)
+            if (res && "error" in res && res.error) {
+                notify("err", res.error)
+            } else {
+                loadData()
+            }
         })
     }
 
     const handleReorderLesson = async (moduleId: string, lessonId: string, direction: "up" | "down", e: React.MouseEvent) => {
         e.stopPropagation()
         startTransition(async () => {
-            await reorderLesson(moduleId, lessonId, direction)
-            loadData()
+            const res = await reorderLesson(moduleId, lessonId, direction)
+            if (res && "error" in res && res.error) {
+                notify("err", res.error)
+            } else {
+                loadData()
+            }
         })
     }
 
@@ -194,7 +202,11 @@ export default function EditCourseDashboard() {
                 thumbnail_url: courseEditForm.thumbnail_url,
             })
             if (courseEditForm.is_published !== course.is_published) {
-                await toggleCoursePublish(courseId, course.is_published)
+                const pubRes = await toggleCoursePublish(courseId, course.is_published)
+                if (!pubRes.success) {
+                    notify("err", pubRes.error || "Failed to update publish state")
+                    return
+                }
             }
             if (courseEditForm.is_premium !== course.is_premium) {
                 await toggleCoursePremium(courseId, course.is_premium)

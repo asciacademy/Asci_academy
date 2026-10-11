@@ -3,191 +3,655 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --font-display: var(--font-inter), sans-serif;
+  --font-serif: var(--font-inter), sans-serif;
+  /* Compatibility alias for legacy landing-page classes; no second font is loaded. */
+  --font-plus-jakarta: var(--font-inter);
+  --font-ui: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  /* ASCI Academy Brand System Colors (Blue-First) */
+  --color-asci-blue: #146EF5;
+  --color-asci-deep-blue: #0B5FFF;
+  --color-asci-dark-navy: #111827;
+  --color-asci-blue-supporting: #3B82F6;
+  --color-asci-blue-light: #60A5FA;
+  --color-asci-blue-soft: #DBEAFE;
+  --color-asci-surface-soft: #F1F6FF;
+  --color-asci-bg-secondary: #F8FAFC;
+  --color-asci-muted: #64748B;
+  --color-asci-border: #E5E7EB;
+
+  /* ASCI Academy Core Design System Color Tokens */
+  --color-obsidian: #0B0E14;
+  --color-obsidian-surface: #111722;
+  --color-obsidian-border: #232D3F;
+  --color-pearl: #F8FAFC;
+  --color-white: #FFFFFF;
+  --color-pearl-border: #E2E8F0;
+  --color-action-sapphire: #0073E6;
+  --color-brand-sapphire: #1C49C2;
+  --color-soft-sapphire: #F2F8FE;
+  --color-imperial-gold: #F59E0B;
+
+  /* Legacy references mapped to Obsidian & Pearl tokens (Zero Green) */
+  --color-forest: #0B0E14;
+  --color-forest-dark: #07090E;
+  --color-forest-surface: #111722;
+  --color-forest-elevated: #161D2B;
+  --color-forest-border: #232D3F;
+  --color-gold: #F59E0B;
+  --color-gold-hover: #D97706;
+  --color-gold-dim: #B45309;
+  --color-gold-glow: rgba(245, 158, 11, 0.15);
+
+  /* Dynamic Momentum Tokens */
+  --color-primary-blue: #1C49C2;
+  --color-electric-blue: #0073E6;
+  --color-momentum-canvas: #FAF8FF;
+  --color-momentum-card: #FFFFFF;
+  --color-soft-blue: #F2F3FF;
+  --color-light-blue: #DEEDFC;
+  --color-momentum-border: #E2E8F0;
+  --color-primary-text: #0F172A;
+  --color-secondary-text: #475569;
+  --color-muted-text: #64748B;
+  --color-metadata-text: #94A3B8;
+  --color-success-sapphire: #0073E6;
+  --color-ai-violet: #7C3AED;
+
+  --color-primary: #F05A00;
+  --color-primary-container: #FFF2EB;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #F05A00;
+  --color-primary-fixed: #d7e3ff;
+  --color-on-primary-fixed: #001b3f;
+  --color-primary-fixed-dim: #abc7ff;
+  --color-on-primary-fixed-variant: #00458f;
+
+  --color-secondary: #715c00;
+  --color-secondary-container: #fcda64;
+  --color-secondary-fixed: #ffe17a;
+  --color-on-secondary-fixed: #231b00;
+  --color-on-secondary-container: #745f00;
+
+  --color-tertiary: #0073e6;
+  --color-tertiary-container: #1c49c2;
+  --color-tertiary-fixed: #d7e3ff;
+  --color-on-tertiary-fixed: #001b3f;
+  --color-tertiary-fixed-dim: #abc7ff;
+
+  --color-surface: #fbf9f8;
+  --color-surface-dim: #dcd9d9;
+  --color-surface-bright: #fbf9f8;
+  --color-surface-variant: #e4e2e1;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f3f2;
+  --color-surface-container: #f0eded;
+  --color-surface-container-high: #eae8e7;
+  --color-surface-container-highest: #e4e2e1;
+
+  --color-on-surface: #1b1c1c;
+  --color-on-surface-variant: #414754;
+  --color-outline: #717785;
+  --color-outline-variant: #c1c6d6;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+}
+
 /* ─────────────────────────────────────────────
    UNSTOP DESIGN SYSTEM TOKENS
    Canvas #F6F8FA · Sapphire #1C4980 · Action Blue #0073E6 · Pure White Cards #FFFFFF
 ───────────────────────────────────────────── */
 
 :root {
-  /* ASCI Academy Ecosystem Palette */
-  --background: #F8F9FA;
-  --foreground: #0F172A;
-  --card: #FFFFFF;
-  --card-foreground: #0F172A;
-  --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
-  
-  /* Primary Action Color: ASCI Orange */
-  --primary: #FF5B00;
-  --primary-foreground: #FFFFFF;
-  --primary-active: #D44900;
-  --primary-hover: #EA5300;
-  --primary-subtle: #FFF4ED;
-  
-  --interactive: #FF5B00;
-  --interactive-foreground: #FFFFFF;
-  --interactive-hover: #EA5300;
-  
-  --secondary: #F1F5F9;
-  --secondary-foreground: #0F172A;
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
-  --accent: #FFF4ED;
-  --accent-foreground: #FF5B00;
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
-  --border: #E2E8F0;
-  --input: #E2E8F0;
-  --ring: #FF5B00;
+  /* Phase 0: ASCI Academy Global Design System */
+  --canvas-main: #FDFDFC;
+  --canvas-secondary: #F7F7F5;
+  --text-primary: #151515;
+  --text-secondary: #666666;
+  --text-muted: #8A8A8A;
+  --border-subtle: #E7E7E3;
+  --border-strong: #D8D8D3;
+  --accent-primary: #F05A00;
+  --accent-highlight: #D94F00;
+  --dark-section: #111111;
+  --dark-secondary: #181818;
+  --radius-control: 8px;
+  --radius-button: 9px;
+  --radius-card: 14px;
+  --radius-container: 20px;
 
-  /* Extended surfaces */
-  --surface: #F8F9FA;
-  --surface-2: #F1F5F9;
+  /* ─────────────────────────────────────────────
+     ASCI ACADEMY MASTER DESIGN SYSTEM TOKENS
+     Source: design.md & Unstop-inspired Design System
+  ───────────────────────────────────────────── */
+
+  /* Base Canvas & Surfaces (ASCI Light-First) */
+  --background-desktop: #FFFFFF;
+  --background-mobile: #FFFFFF;
+  --background: #FFFFFF;
+  --surface: #FAFAFA;
+  --surface-soft: #F7F7F7;
+  --card: #FFFFFF;
+  --card-foreground: #171717;
+  --popover: #FFFFFF;
+  --popover-foreground: #171717;
+
+  /* Text & Ink: High contrast scannability */
+  --foreground: #171717;
+  --foreground-secondary: #404040;
+  --text: #171717;
+  --ink: #171717;
+  --body: #404040;
+  --body-strong: #171717;
+  --muted: #F7F7F7;
+  --muted-foreground: #737373;
+  --muted-soft: #737373;
+  --accent-soft: rgba(255, 106, 0, 0.08);
+
+  /* ASCI orange: dark foreground keeps small CTA labels high-contrast. */
+  --primary: #F05A00;
+  --primary-foreground: #171717;
+  --primary-hover: #D94F00;
+  --primary-active: #B74400;
+  --primary-container: rgba(240, 90, 0, 0.12);
+  --primary-subtle: rgba(240, 90, 0, 0.08);
+
+  --interactive: #F05A00;
+  --interactive-foreground: #171717;
+  --interactive-hover: #D94F00;
+
+  /* Surfaces & Secondary */
+  --secondary: #F7F7F7;
+  --secondary-foreground: #171717;
+  --accent: rgba(240, 90, 0, 0.08);
+  --accent-foreground: #F05A00;
+
+  /* Status Colors */
+  --success: #16A34A;
+  --success-foreground: #FFFFFF;
+  --tertiary-action: #16A34A;
+  --warning: #F59E0B;
+  --warning-foreground: #171717;
+  --error: #DC2626;
+  --danger: #DC2626;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+
+  /* Borders & Dividers */
+  --border: #E5E5E5;
+  --border-subtle: #EEEEEE;
+  --border-hover: #D4D4D4;
+  --border-selected: #F05A00;
+  --hairline: #E5E5E5;
+  --hairline-soft: #EEEEEE;
+  --input: #E5E5E5;
+  --ring: #F05A00;
+
+  /* Extended Surfaces */
   --surface-card: #FFFFFF;
   --surface-elevated: #FFFFFF;
-  --surface-cream-strong: #E2E8F0;
-  --surface-dark: #0F172A;
-  --surface-dark-elevated: #1E293B;
-  --surface-dark-soft: #334155;
+  --surface-dark: #112C4D;
+  --surface-dark-elevated: #1C4980;
+  --surface-dark-soft: #23589B;
   --on-dark: #FFFFFF;
-  --on-dark-soft: #94A3B8;
+  --on-dark-soft: #DEEDFC;
 
-  /* Semantic */
-  --success: #10B981;
-  --warning: #F59E0B;
-  --info: #0284C7;
-  --error: #EF4444;
+  /* Restrained shape language: 8px controls, 9px buttons, 14px cards; pills are for badges. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-card: 14px;
+  --radius-pill: 9999px;
+  --radius: 10px;
 
-  /* Ink hierarchy */
-  --ink: #0F172A;
-  --body: #334155;
-  --body-strong: #0F172A;
-  --muted-soft: #64748B;
-  --hairline: #E2E8F0;
-  --hairline-soft: #F1F5F9;
+  /* Elevation (Unstop standard: default md, hover lg, never exceed lg) */
+  --shadow-default: none;
+  --shadow-hover: none;
 
-  /* Shape & Elevation (Disciplined, no bloated radii) */
-  --radius: 0.625rem;
+  /* Skeleton Loading Tokens */
+  --skeleton-base: #E2E2E2;
+  --skeleton-highlight: #F2F8FE;
+  --skeleton-border: rgba(0, 115, 230, 0.06);
+}
 
-  /* Skeleton Loading Tokens (Light Mode) */
-  --skeleton-base: #E2E8F0;
-  --skeleton-highlight: #F8F9FA;
-  --skeleton-border: rgba(15, 23, 42, 0.06);
+@media (max-width: 1023px) {
+  :root {
+    --background: #FFFFFF;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   ACCESSIBILITY & INTERACTION FOUNDATION (WCAG 2.2 AA)
+   - scroll-padding-top prevents sticky navigation from obscuring focused targets
+   - universal focus-visible provides 2px high-contrast indication
+   - prefers-reduced-motion neutralizes animations for vestibular sensitivity
+───────────────────────────────────────────── */
+html {
+  scroll-padding-top: 80px;
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring, #F05A00);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   UNSTOP LIGHT TYPOGRAPHY & COMPONENT UTILITIES
+   Font: Inter exclusively | Scale: 46px, 35px, 27px, 21px, 16px, 14px, 13px, 12px, 10px
+───────────────────────────────────────────── */
+
+.type-headline-display {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 55px;
+  letter-spacing: 0px;
+}
+
+.type-headline-lg {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 35px;
+  font-weight: 600;
+  line-height: 42px;
+  letter-spacing: 0px;
+}
+
+.type-headline-md {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: 0px;
+}
+
+.type-headline-sm {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 25px;
+  letter-spacing: 0px;
+}
+
+.type-body-lg {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0px;
+}
+
+.type-body-md {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0px;
+}
+
+.type-body-sm {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0px;
+}
+
+.type-label-lg {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0px;
+}
+
+.type-label-md {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0px;
+}
+
+.type-label-sm {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+  letter-spacing: 0px;
+}
+
+.type-caption {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0px;
+}
+
+/* Unstop Light Components */
+.btn-unstop-primary {
+  background-color: #0073E6;
+  color: #FFFFFF;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: 9999px;
+  padding: 10px 18px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease-out;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-unstop-primary:hover {
+  background-color: #005CB8;
+  color: #FFFFFF;
+}
+.btn-unstop-primary:active {
+  background-color: #004C99;
+  transform: scale(0.98);
+}
+
+.btn-unstop-secondary {
+  background-color: #DCEBFE;
+  color: #174073;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: 9999px;
+  padding: 10px 18px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease-out;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-unstop-secondary:hover {
+  background-color: #BFDCF9;
+  color: #174073;
+}
+
+.btn-unstop-tertiary {
+  background-color: transparent;
+  color: #0073E6;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: 9999px;
+  padding: 0px 8px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease-out;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-unstop-tertiary:hover {
+  color: #005CB8;
+  background-color: rgba(0, 115, 230, 0.08);
+}
+
+.card-unstop {
+  background-color: #FFFFFF;
+  color: #1F1F1F;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #E2E2E2;
+}
+
+.card-unstop-soft {
+  background-color: #DCEBFE;
+  color: #1F1F1F;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #BFDCF9;
+}
+
+.input-unstop {
+  background-color: #FFFFFF;
+  color: #1F1F1F;
+  border-radius: 9999px;
+  padding: 10px 16px;
+  height: 40px;
+  border: 1px solid #E2E2E2;
+  outline: none;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+.input-unstop:focus {
+  border-color: #0073E6;
+  box-shadow: 0 0 0 2px rgba(0, 115, 230, 0.2);
+}
+
+.chip-unstop {
+  background-color: #FFFFFF;
+  color: #383838;
+  border-radius: 9999px;
+  padding: 8px 14px;
+  border: 1px solid #E2E2E2;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip-unstop:hover {
+  border-color: #0073E6;
+  color: #0073E6;
+  background-color: #F2F8FE;
+}
+.chip-unstop-active {
+  background-color: #0073E6;
+  color: #FFFFFF;
+  border-color: #0073E6;
 }
 
 .dark {
-  /* ASCI Dark / Slate & Carbon Theme */
-  --background: #0B0F19;
-  --foreground: #F8FAFC;
-  --card: #131B2E;
-  --card-foreground: #F8FAFC;
-  --popover: #131B2E;
-  --popover-foreground: #F8FAFC;
-  --primary: #FF6A1A;
-  --primary-foreground: #FFFFFF;
-  --primary-active: #EA5300;
-  --interactive: #FF6A1A;
-  --interactive-foreground: #FFFFFF;
-  --interactive-hover: #FF7D38;
-  --primary-hover: #FF7D38;
-  --primary-subtle: rgba(255, 106, 26, 0.15);
-  --secondary: #1E293B;
-  --secondary-foreground: #94A3B8;
-  --muted: #1A243B;
-  --muted-foreground: #94A3B8;
-  --accent: rgba(255, 106, 26, 0.15);
-  --accent-foreground: #FF7D38;
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #FF6A1A;
+  /* ─────────────────────────────────────────────
+     ASCI DARK WORKSPACE
+  ───────────────────────────────────────────── */
+  --background: #0B0E14;
+  --foreground: #F3F4F6;
+  --card: #111722;
+  --card-foreground: #F3F4F6;
+  --popover: #111722;
+  --popover-foreground: #F3F4F6;
 
-  /* Extended surfaces */
-  --surface: #0B0F19;
-  --surface-2: #131B2E;
-  --surface-card: #131B2E;
-  --surface-elevated: #1A243B;
-  --surface-cream-strong: #1E293B;
-  --surface-dark: #070A12;
-  --surface-dark-elevated: #0B0F19;
-  --surface-dark-soft: #131B2E;
-  --on-dark: #F8FAFC;
-  --on-dark-soft: #94A3B8;
-
-  /* Semantic */
-  --success: #05C165;
-  --warning: #FFC700;
-  --info: #388BFD;
-  --error: #EF4444;
-
-  /* Ink hierarchy */
-  --ink: #F8FAFC;
-  --body: #CBD5E1;
+  --text: #F3F4F6;
+  --ink: #F3F4F6;
+  --body: #D1D5DB;
   --body-strong: #FFFFFF;
-  --muted-soft: #94A3B8;
-  --hairline: rgba(255, 255, 255, 0.12);
-  --hairline-soft: rgba(255, 255, 255, 0.06);
 
-  /* Skeleton Loading Tokens (Dark Mode) */
-  --skeleton-base: rgba(255, 255, 255, 0.06);
-  --skeleton-highlight: rgba(255, 255, 255, 0.12);
-  --skeleton-border: rgba(255, 255, 255, 0.1);
+  --primary: #FF8A52;
+  --primary-foreground: #171717;
+  --primary-hover: #FFA174;
+  --primary-active: #F05A00;
+  --primary-container: rgba(255, 138, 82, 0.16);
+  --primary-subtle: rgba(255, 138, 82, 0.12);
+
+  --interactive: #FF8A52;
+  --interactive-foreground: #171717;
+  --interactive-hover: #FFA174;
+
+  --secondary: #161D2B;
+  --secondary-foreground: #D1D5DB;
+  --muted: #151C2A;
+  --muted-foreground: #9CA3AF;
+  --accent: rgba(255, 138, 82, 0.12);
+  --accent-foreground: #FF9B6A;
+
+  --secondary-gold: #FFDD66;
+  --secondary-gold-foreground: #111722;
+  --tertiary-action: #338FEA;
+  --success: #338FEA;
+  --warning: #F6B10A;
+  --error: #D63500;
+  --destructive: #D63500;
+  --destructive-foreground: #FFFFFF;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-selected: #FF8A52;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-soft: rgba(255, 255, 255, 0.04);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #FF8A52;
+
+  --surface-card: #111722;
+  --surface-elevated: #182030;
+  --surface-dark: #07090E;
+  --surface-dark-elevated: #0B0E14;
+  --surface-dark-soft: #111722;
+  --on-dark: #F3F4F6;
+  --on-dark-soft: #9CA3AF;
+
+  --skeleton-base: rgba(255, 255, 255, 0.05);
+  --skeleton-highlight: rgba(255, 255, 255, 0.1);
+  --skeleton-border: rgba(255, 255, 255, 0.08);
 }
 
 @theme inline {
   --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: var(--font-inter), 'Inter', sans-serif;
   --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
-  --font-display: var(--font-inter), 'Inter', sans-serif;
+  --font-display: var(--font-inter), sans-serif;
+
+  --color-asci-blue: #146EF5;
+  --color-asci-deep-blue: #0B5FFF;
+  --color-asci-dark-navy: #111827;
+  --color-asci-blue-supporting: #3B82F6;
+  --color-asci-blue-light: #60A5FA;
+  --color-asci-blue-soft: #DBEAFE;
+  --color-asci-surface-soft: #F1F6FF;
+  --color-asci-bg-secondary: #F8FAFC;
+  --color-asci-muted: #64748B;
+  --color-asci-border: #E5E7EB;
+
+  --color-canvas-main: var(--canvas-main);
+  --color-canvas-secondary: var(--canvas-secondary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-highlight: var(--accent-highlight);
+  --color-dark-section: var(--dark-section);
+  --color-dark-secondary: var(--dark-secondary);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
+  /* Primary ASCI brand action */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-container: var(--primary-container);
+  --color-primary-subtle: var(--primary-subtle);
+
+  /* Accents */
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-gold: var(--secondary-gold);
+  --color-secondary-gold-foreground: var(--secondary-gold-foreground);
+  --color-tertiary-action: var(--tertiary-action);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-error: var(--error);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-success: var(--success);
-  --color-info: var(--info);
+  --color-surface-soft: var(--surface-soft);
+  --color-foreground-secondary: var(--foreground-secondary);
 
-  /* Extended Unstop tokens */
+  /* Surfaces & Ink */
   --color-surface-card: var(--surface-card);
   --color-surface-dark: var(--surface-dark);
   --color-surface-dark-elevated: var(--surface-dark-elevated);
   --color-on-dark: var(--on-dark);
   --color-on-dark-soft: var(--on-dark-soft);
   --color-ink: var(--ink);
-  --color-skeleton-base: var(--skeleton-base);
-  --color-skeleton-highlight: var(--skeleton-highlight);
-  --color-skeleton-border: var(--skeleton-border);
   --color-body: var(--body);
   --color-hairline: var(--hairline);
   --color-interactive: var(--interactive);
   --color-interactive-hover: var(--interactive-hover);
-  --color-warning: var(--warning);
-  --color-error: var(--error);
 
-  /* Radii */
+  --color-skeleton-base: var(--skeleton-base);
+  --color-skeleton-highlight: var(--skeleton-highlight);
+  --color-skeleton-border: var(--skeleton-border);
+
+  /* Spacing Tokens */
+  --spacing-space-1: 4px;
+  --spacing-space-2: 8px;
+  --spacing-space-3: 12px;
+  --spacing-space-4: 16px;
+  --spacing-space-5: 20px;
+  --spacing-space-6: 24px;
+  --spacing-space-8: 32px;
+  --spacing-space-10: 40px;
+  --spacing-space-12: 48px;
+  --spacing-space-16: 64px;
+  --spacing-space-20: 80px;
+  --spacing-space-24: 96px;
+
+  /* Radii Tokens */
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-card: 14px;
   --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-default: none;
+  --shadow-hover: none;
 }
 
 @layer base {
@@ -201,6 +665,10 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
     overflow-x: clip;
     max-width: 100vw;
   }
@@ -217,48 +685,314 @@
     -webkit-overflow-scrolling: touch;
   }
 
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-sans);
     letter-spacing: -0.025em;
   }
 
   .font-serif {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     font-feature-settings: 'kern' 1, 'liga' 1;
     text-rendering: optimizeLegibility;
   }
 }
 
 /* ─────────────────────────────────────────────
-   TYPOGRAPHY UTILITIES
+   PHASE 0: ASCI ACADEMY CANONICAL TYPOGRAPHIC SCALE
+   Display: Instrument Serif
+   UI / Body: Inter
+   Technical: JetBrains Mono
 ───────────────────────────────────────────── */
+.type-hero {
+  font-family: var(--font-sans);
+  font-size: clamp(44px, 5.5vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.type-section-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(34px, 3.8vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.type-subheading {
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  font-weight: 400;
+}
+
+.type-body-small {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.type-tech-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.type-tech-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ─────────────────────────────────────────────
+   LEGACY TYPOGRAPHY SCALE (design.md compatibility)
+───────────────────────────────────────────── */
+.type-display {
+  font-family: var(--font-sans);
+  font-size: 2.25rem; /* 36px */
+  line-height: 2.75rem; /* 44px */
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.type-headline-lg {
+  font-family: var(--font-sans);
+  font-size: 1.5rem; /* 24px */
+  line-height: 2rem; /* 32px */
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.type-headline-md {
+  font-family: var(--font-sans);
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.75rem; /* 28px */
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.type-title-lg {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.type-body-lg {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem; /* 24px */
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.type-body-md {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.type-body-sm {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.125rem; /* 18px */
+  font-weight: 400;
+}
+
+.type-label-md {
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem; /* 20px */
+  font-weight: 500;
+}
+
+.type-label-sm {
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px */
+  line-height: 1rem; /* 16px */
+  font-weight: 500;
+}
+
+.type-micro {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11px */
+  line-height: 0.875rem; /* 14px */
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────────
+   PHASE 0: SHAPE HIERARCHY & RESTRAINED ELEVATION
+   Controls: 8px · Buttons: 8–10px · Cards: 12–16px · Containers: 20px
+   Pill: strictly for tags, status, categories, filters only
+───────────────────────────────────────────── */
+.radius-control { border-radius: 8px; }
+.radius-button { border-radius: 9px; }
+.radius-card { border-radius: 14px; }
+.radius-container { border-radius: 20px; }
+.radius-pill { border-radius: 9999px; }
+
+.shadow-restrained {
+  box-shadow: none;
+}
+.shadow-card-restrained {
+  box-shadow: none;
+}
+
+/* ─────────────────────────────────────────────
+   SHAPE LANGUAGE & ELEVATION (design.md)
+───────────────────────────────────────────── */
+.shape-pill {
+  border-radius: 9999px;
+}
+
+.shape-card {
+  border-radius: 16px;
+}
+
+.elevation-default {
+  box-shadow: none;
+}
+
+.elevation-hover {
+  box-shadow: none;
+}
+
+.asci-display {
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.asci-h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.asci-h2 {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.asci-h3 {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.asci-h4 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.asci-body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.asci-small {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+.asci-caption {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.asci-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 
 .font-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.05;
 }
 
 .font-display-lg {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 48px;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .font-display-md {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 36px;
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 
 .font-display-sm {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 28px;
   letter-spacing: -0.3px;
   line-height: 1.2;
@@ -306,6 +1040,99 @@
   line-height: 1.4;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+}
+
+/* Master Design System Semantic Typography Tokens */
+.text-page-title {
+  font-size: clamp(32px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.text-section-title {
+  font-size: clamp(20px, 2.5vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.text-card-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.text-body {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-meta {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.text-tech-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Master Design System Border Hierarchy */
+.border-default {
+  border: 1px solid var(--border);
+}
+
+.border-hover {
+  border: 1px solid var(--border-hover);
+}
+
+.border-selected {
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.border-error {
+  border: 1px solid var(--destructive);
+  box-shadow: 0 0 0 1px var(--destructive);
+}
+
+/* Master Zero-Shadow Enforcement: Flat, crisp modern borders matching creative editorial design */
+[class*="shadow-"],
+[class*="shadow["],
+.shadow,
+.shadow-sm,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl,
+.shadow-xs,
+.shadow-2xs,
+.shadow-subtle,
+.shadow-card,
+.shadow-card-restrained,
+.shadow-restrained,
+.shadow-dropdown,
+.shadow-modal,
+.elevation-default,
+.elevation-hover {
+  box-shadow: none !important;
+}
+
+[class*="hover:shadow"]:hover,
+[class*="group-hover:shadow"]:hover {
+  box-shadow: none !important;
+}
+
+[class*="drop-shadow"] {
+  filter: none !important;
 }
 
 /* ─────────────────────────────────────────────
@@ -591,7 +1418,6 @@
 [class*="shadow-blue-"],
 [class*="shadow-indigo-"],
 [class*="shadow-primary"],
-[class*="shadow-emerald-"],
 [class*="shadow-cyan-"],
 [class*="shadow-purple-"],
 [class*="shadow-amber-"] {
@@ -770,7 +1596,7 @@ html {
 /* Backward-compatible card styling without glowing box-shadows */
 .card-glow-orange,
 .card-glow-gold,
-.card-glow-green,
+.card-glow-blue,
 .card-glow-violet {
   transition: border-color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s;
 }
@@ -784,8 +1610,8 @@ html {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
 }
-.card-glow-green:hover {
-  border-color: rgba(16, 185, 129, 0.5);
+.card-glow-blue:hover {
+  border-color: rgba(37, 99, 235, 0.5);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
 }
@@ -811,20 +1637,20 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgb(212 184 114 / 0.2) 0%, rgb(212 184 114 / 0.08) 100%);
-  border: 1px solid rgb(212 184 114 / 0.25);
-  color: #D4B872;
+  background: linear-gradient(135deg, rgb(242 183 5 / 0.2) 0%, rgb(242 183 5 / 0.08) 100%);
+  border: 1px solid rgb(242 183 5 / 0.25);
+  color: #F2B705;
   border-radius: 12px;
   flex-shrink: 0;
 }
 
-.icon-block-green {
+.icon-block-blue {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgb(16 185 129 / 0.12) 0%, rgb(16 185 129 / 0.05) 100%);
-  border: 1px solid rgb(16 185 129 / 0.2);
-  color: #10b981;
+  background: linear-gradient(135deg, rgb(37 99 235 / 0.12) 0%, rgb(37 99 235 / 0.05) 100%);
+  border: 1px solid rgb(37 99 235 / 0.2);
+  color: #2563eb;
   border-radius: 12px;
   flex-shrink: 0;
 }
@@ -866,8 +1692,8 @@ html {
   width: 100%;
 }
 
-.gradient-strip-green {
-  background: linear-gradient(90deg, #065f46 0%, #10b981 100%);
+.gradient-strip-blue {
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
   height: 3px;
   border-radius: 3px 3px 0 0;
   width: 100%;
@@ -905,21 +1731,21 @@ html {
 }
 
 .live-pill-gold {
-  background: linear-gradient(135deg, rgb(212 184 114 / 0.15) 0%, rgb(212 184 114 / 0.07) 100%);
-  border: 1px solid rgb(212 184 114 / 0.35);
+  background: linear-gradient(135deg, rgb(242 183 5 / 0.15) 0%, rgb(242 183 5 / 0.07) 100%);
+  border: 1px solid rgb(242 183 5 / 0.35);
   color: #b45309;
 }
 .dark .live-pill-gold {
-  color: #D4B872;
+  color: #F2B705;
 }
 
-.live-pill-green {
-  background: linear-gradient(135deg, rgb(16 185 129 / 0.1) 0%, rgb(16 185 129 / 0.05) 100%);
-  border: 1px solid rgb(16 185 129 / 0.25);
-  color: #059669;
+.live-pill-blue {
+  background: linear-gradient(135deg, rgb(37 99 235 / 0.1) 0%, rgb(37 99 235 / 0.05) 100%);
+  border: 1px solid rgb(37 99 235 / 0.25);
+  color: #2563eb;
 }
-.dark .live-pill-green {
-  color: #10b981;
+.dark .live-pill-blue {
+  color: #2563eb;
 }
 
 .live-pill-violet {
@@ -968,8 +1794,8 @@ html {
 
 /* Count-up animation utility — triggers via JS but needs opacity setup */
 .stat-number {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 700;
   letter-spacing: -0.5px;
   line-height: 1;
   color: var(--foreground);
@@ -1126,6 +1952,81 @@ html {
 }
 
 /* ─────────────────────────────────────────────
+   PHASE 10: MICRO-INTERACTIONS & POLISH SYSTEM
+   - Fast, snappy transitions (150ms–250ms)
+   - Subtle hover: background change, border emphasis, icon movement
+   - Clear click: pressed state, loading state, success state
+   - Non-hover-only essential controls
+───────────────────────────────────────────── */
+
+/* 1. Fast Transitions (150ms–250ms) */
+.transition-fast {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 180ms;
+}
+
+/* 2. Interactive Card Micro-Interactions */
+.interactive-card {
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.interactive-card:hover {
+  border-color: rgba(var(--primary-rgb, 255, 91, 0), 0.35);
+  background-color: var(--card-hover, rgba(255, 255, 255, 0.95));
+}
+.dark .interactive-card:hover {
+  border-color: rgba(var(--primary-rgb, 255, 106, 26), 0.4);
+  background-color: var(--card-hover, rgba(17, 23, 34, 0.98));
+}
+
+/* 3. Subtle Icon Movement on Hover */
+.group:hover .icon-hover-move {
+  transform: translate3d(2px, 0, 0);
+  transition: transform 150ms ease-out;
+}
+.group:hover .icon-hover-bounce {
+  transform: translate3d(0, -1px, 0);
+  transition: transform 150ms ease-out;
+}
+
+/* 4. Click Pressed State */
+.interactive-click:active,
+.btn-press:active {
+  transform: translate3d(0, 1px, 0) scale(0.98);
+  transition: transform 80ms ease-out;
+}
+
+/* 5. Essential Controls Rule: Never make essential controls hover-only */
+[data-essential="true"],
+.essential-control {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* ─────────────────────────────────────────────
+   MARQUEE ANIMATION FOR LOGOS & TICKERS
+───────────────────────────────────────────── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ─────────────────────────────────────────────
    ACCESSIBILITY: PREFERS REDUCED MOTION
 ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -1134,10 +2035,137 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    transform: none !important;
   }
   .skeleton,
   .animate-skeleton-shimmer {
     animation: none !important;
     background: var(--skeleton-base) !important;
   }
-}
+  .group:hover .icon-hover-move,
+  .group:hover .icon-hover-bounce,
+  .interactive-click:active,
+  .btn-press:active,
+  .asci-card-hover:hover,
+  .asci-reveal {
+    transform: none !important;
+  }
+  .animate-hero-lcp,
+  .animate-hero-preview,
+  .animate-marquee {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   PERFORMANCE-FOCUSED HERO ENTRY (LCP ACCELERATION)
+   Executes directly on compositor thread before JS hydration.
+   Content: opacity + translateY 16px
+   Product: subtle scale 0.98 -> 1
+───────────────────────────────────────────── */
+@keyframes heroEntryFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroProductScale {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-lcp {
+  animation: heroEntryFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-hero-preview {
+  animation: heroProductScale 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+  will-change: transform, opacity;
+}
+
+/* ─────────────────────────────────────────────
+   FOCUS & STICKY NAVIGATION ANCHOR CLEARANCE (WCAG 2.4.11)
+   Ensures sticky header (58px–68px) never obscures focused content or section anchors.
+───────────────────────────────────────────── */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+/* ─────────────────────────────────────────────
+   SCROLLBAR UTILITIES (Zero visible scrollbar)
+───────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+
+
+/* LENIS SMOOTH SCROLL */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────
+   ASCI MICRO-INTERACTIONS & MOTION (100–150ms)
+───────────────────────────────────────────── */
+@keyframes asci-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.asci-reveal {
+  animation: asci-fade-in-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.asci-card-hover {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+}
+
+.asci-card-hover:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.06);
+}

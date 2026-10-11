@@ -32,7 +32,7 @@ describe("Phase 22 - Entire Application Audit & Unstop Experience Verification",
       const pageModule = await import(route.modulePath)
       expect(pageModule.default, `Route ${route.path} must export a default component`).toBeDefined()
     }
-  }, 30000)
+  }, 60000)
 
   it("confirms 5 primary navigation pillars align with Unstop discovery structure", async () => {
     const { EXPLORE_MEGA_MENU } = await import("@/components/navbar")

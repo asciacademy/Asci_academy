@@ -32,7 +32,7 @@ export function GoogleOneTap({
 
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
   const isEnvDisabled = process.env.NEXT_PUBLIC_DISABLE_GOOGLE_ONE_TAP === "true"
-  const isDisabled = disabled || isEnvDisabled
+  const isDisabled = disabled || isEnvDisabled || !clientId
 
   // Guard against FedCM / One Tap dual-path firing the credential callback twice
   const isProcessingRef = useRef(false)
@@ -74,9 +74,8 @@ export function GoogleOneTap({
         if (data?.session) {
           console.info("[Google One Tap] Successfully signed in user:", data.user?.email)
           router.refresh()
-          if (redirectTo) {
-            router.push(redirectTo)
-          }
+          const dest = redirectTo || "/dashboard"
+          window.location.href = dest
         }
       } catch (err: any) {
         console.error("[Google One Tap] Authentication callback failure:", err?.message || err)

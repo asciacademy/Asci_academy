@@ -1,7 +1,6 @@
 "use server"
 
 import { createClient } from "@/utils/supabase/server"
-import { cookies } from "next/headers"
 import crypto from "crypto"
 import { Certificate, CertificateGenerationPayload } from "@/lib/certificate-types"
 import { getCurriculumCourseBySlug } from "@/lib/curriculum-data"
@@ -23,8 +22,6 @@ export async function generateCertificateAction(
 ): Promise<{ success: boolean; certificate?: Certificate; error?: string }> {
   try {
     const supabase = await createClient()
-    const cookieStore = await cookies()
-    const isDemoBypass = Boolean(cookieStore.get("demo_bypass")?.value)
     const isCourseUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(payload.courseId)
 
     let userId: string | undefined
@@ -32,8 +29,11 @@ export async function generateCertificateAction(
     let userEmail: string = "student@asci.academy"
 
     // Authenticated user check
-    const { data: authData } = await supabase.auth.getUser()
+    const { data: authData, error: authError } = await supabase.auth.getUser()
     const user = authData?.user
+    if (authError || !user) {
+      return { success: false, error: "Please log in to generate a certificate." }
+    }
 
     if (user) {
       userId = user.id
@@ -52,16 +52,10 @@ export async function generateCertificateAction(
       if (profile?.email) {
         userEmail = profile.email
       }
-    } else if (isDemoBypass) {
-      userId = "demo-user-id"
-      userName = payload.recipientName || "Alex Thorne"
-      userEmail = "demo@example.com"
-    } else if (!payload.recipientName) {
-      return { success: false, error: "Please log in or provide recipient name to generate a certificate." }
     }
 
     // Check if certificate already exists for this user and course
-    if (userId && userId !== "demo-user-id") {
+    if (userId) {
       const targetSlug = payload.courseSlug || payload.courseId
 
       let certQuery = supabase
@@ -94,7 +88,8 @@ export async function generateCertificateAction(
           `)
 
         courseQuery = isCourseUuid ? courseQuery.eq("id", payload.courseId) : courseQuery.eq("slug", targetSlug)
-        const { data: courseData } = await courseQuery.maybeSingle()
+        const { data: courseData, error: courseError } = await courseQuery.maybeSingle()
+        if (courseError) return { success: false, error: "Unable to verify course completion." }
 
         if (courseData && Array.isArray(courseData.modules)) {
           let totalLessons = 0
@@ -109,12 +104,13 @@ export async function generateCertificateAction(
           })
 
           if (totalLessons > 0) {
-            const { data: userProgress } = await supabase
+            const { data: userProgress, error: progressError } = await supabase
               .from("lesson_progress")
               .select("lesson_id")
               .eq("user_id", userId)
               .eq("status", "completed")
               .in("lesson_id", lessonIds)
+            if (progressError) return { success: false, error: "Unable to verify course completion." }
 
             const completedCount = userProgress?.length || 0
             const percent = Math.round((completedCount / totalLessons) * 100)
@@ -122,21 +118,23 @@ export async function generateCertificateAction(
             const courseUuid = isCourseUuid ? payload.courseId : courseData.id
             let isEnrollmentCompleted = false
             if (courseUuid) {
-              const { data: enrollment } = await supabase
+              const { data: enrollment, error: enrollmentError } = await supabase
                 .from("enrollments")
                 .select("status")
                 .eq("user_id", userId)
                 .eq("course_id", courseUuid)
                 .maybeSingle()
-              isEnrollmentCompleted = enrollment?.status === "completed"
+              isEnrollmentCompleted = !enrollmentError && enrollment?.status === "completed"
             }
 
-            if (percent < 100 && !isEnrollmentCompleted) {
+            if (completedCount < totalLessons && !isEnrollmentCompleted) {
               return {
                 success: false,
                 error: `Course incomplete (${completedCount}/${totalLessons} lessons completed, ${percent}%). Certificates are strictly awarded upon 100% course completion, not merely upon enrollment.`
               }
             }
+          } else {
+            return { success: false, error: "Unable to verify course completion." }
           }
         } else {
           // Fallback check: look up in static CURRICULUM_COURSES
@@ -154,45 +152,34 @@ export async function generateCertificateAction(
             })
 
             if (totalLessons > 0) {
-              const { data: userProgress } = await supabase
+              const { data: userProgress, error: progressError } = await supabase
                 .from("lesson_progress")
                 .select("lesson_id")
                 .eq("user_id", userId)
                 .eq("status", "completed")
                 .in("lesson_id", lessonIds)
+              if (progressError) return { success: false, error: "Unable to verify course completion." }
 
               const completedCount = userProgress?.length || 0
               const percent = Math.round((completedCount / totalLessons) * 100)
 
-              if (percent < 100 && !payload.isCompleted) {
+              if (completedCount < totalLessons) {
                 return {
                   success: false,
                   error: `Course incomplete (${completedCount}/${totalLessons} lessons completed, ${percent}%). Certificates are strictly awarded upon 100% course completion.`
                 }
               }
+            } else {
+              return { success: false, error: "Unable to verify course completion." }
             }
           } else {
             // General fallback check if course definition is unavailable
-            const fallbackPercent = payload.progressPercent ?? 0
-            if (fallbackPercent < 100 && !payload.isCompleted) {
-              return {
-                success: false,
-                error: `Course incomplete (${fallbackPercent}%). Certificates are strictly awarded upon 100% course completion.`
-              }
-            }
+            return { success: false, error: "Unable to verify course completion." }
           }
         }
       } catch (err) {
-        console.warn("Notice: Course progress check fallback:", err)
-      }
-    } else {
-      // Demo / Guest mode strict completion verification
-      const progress = payload.progressPercent ?? (payload.isCompleted ? 100 : 0)
-      if (progress < 100 && !payload.isCompleted) {
-        return {
-          success: false,
-          error: `Course incomplete (${progress}%). Certificates are strictly conferred upon 100% full curriculum completion.`
-        }
+        console.warn("Course progress verification failed:", err)
+        return { success: false, error: "Unable to verify course completion." }
       }
     }
 
@@ -235,7 +222,7 @@ export async function generateCertificateAction(
     }
 
     // Try persisting to Supabase
-    if (userId && userId !== "demo-user-id") {
+    if (userId) {
       const { data, error } = await supabase
         .from("certificates")
         .insert({
@@ -258,13 +245,13 @@ export async function generateCertificateAction(
         .maybeSingle()
 
       if (error) {
-        console.warn("Supabase certificate insert notice (using memory/fallback):", error.message)
+        return { success: false, error: "Failed to save certificate." }
       } else if (data) {
         return { success: true, certificate: data as Certificate }
       }
     }
 
-    return { success: true, certificate: newCertificate }
+    return { success: false, error: "Failed to save certificate." }
   } catch (err: any) {
     console.error("Error in generateCertificateAction:", err)
     return { success: false, error: err?.message || "Failed to generate certificate." }

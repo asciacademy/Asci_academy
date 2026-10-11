@@ -32,13 +32,14 @@ import { useUnstopEcosystem, HackathonItem } from "@/lib/unstop-store"
 import { useAdmin } from "@/context/admin-context"
 import { AxelStage } from "@/components/axel/axel-stage"
 
+import { BrandIcon } from "@/components/ui/brand-icon"
+import { detectOrganizerIcon } from "@/components/cards/competition-card"
+
 // ══════════════════════════════════════════════
 // AUTHENTIC HACKATHON HOST / ORGANIZER LOGOS
 // ══════════════════════════════════════════════
 function HackathonHostLogo({ host, logo, className = "w-11 h-11" }: { host: string; logo?: string; className?: string }) {
-  const norm = host.toLowerCase()
-
-  if (logo && (logo.startsWith("http") || logo.startsWith("/"))) {
+  if (logo && (logo.startsWith("http") || (logo.startsWith("/") && !logo.includes("asci-logo.png")))) {
     return (
       <div className={`${className} rounded-xl overflow-hidden bg-card border border-hairline flex items-center justify-center p-1.5 shrink-0 shadow-2xs`}>
         <img src={logo} alt={host} className="w-full h-full object-contain" />
@@ -46,57 +47,10 @@ function HackathonHostLogo({ host, logo, className = "w-11 h-11" }: { host: stri
     )
   }
 
-  if (norm.includes("google")) {
-    return (
-      <div className={`${className} rounded-xl bg-white border border-stone-200/80 dark:border-stone-800 flex items-center justify-center shrink-0 shadow-2xs p-2`}>
-        <svg viewBox="0 0 24 24" className="w-full h-full">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.03 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-        </svg>
-      </div>
-    )
-  }
-
-  if (norm.includes("aws") || norm.includes("amazon")) {
-    return (
-      <div className={`${className} rounded-xl bg-[#232F3E] text-[#FF9900] border border-amber-500/20 flex items-center justify-center shrink-0 shadow-2xs font-bold text-xs font-mono tracking-tight`}>
-        AWS
-      </div>
-    )
-  }
-
-  if (norm.includes("razorpay")) {
-    return (
-      <div className={`${className} rounded-xl bg-[#0C2340] border border-hairline flex items-center justify-center shrink-0 shadow-2xs p-2`}>
-        <svg viewBox="0 0 24 24" className="w-full h-full fill-[#3395FF]">
-          <path d="M14.07 1.5L4 13.2h6.15L7.93 22.5 20 9.8h-5.93z" />
-        </svg>
-      </div>
-    )
-  }
-
-  if (norm.includes("devfolio") || norm.includes("eth")) {
-    return (
-      <div className={`${className} rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-2xs font-bold text-xs font-mono`}>
-        DEV
-      </div>
-    )
-  }
-
-  if (norm.includes("asci")) {
-    return (
-      <div className={`${className} rounded-xl bg-blue-950/40 border border-blue-500/30 flex items-center justify-center shrink-0 shadow-2xs p-1.5`}>
-        <img src="/images/asci-logo.png" alt="ASCI" className="w-full h-full object-contain" />
-      </div>
-    )
-  }
-
-  // Fallback Monogram
+  const brand = detectOrganizerIcon(logo || host, "competition")
   return (
-    <div className={`${className} rounded-xl bg-gradient-to-br from-emerald-600/20 to-teal-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 font-bold text-xs font-mono uppercase`}>
-      {host.slice(0, 2)}
+    <div className={`${className} rounded-xl bg-secondary/80 border border-hairline flex items-center justify-center shrink-0 shadow-2xs overflow-hidden`}>
+      <BrandIcon name={brand} size={24} />
     </div>
   )
 }
@@ -447,17 +401,17 @@ export function DashboardHackathons() {
           Admin Controls Ribbon (Visible to Administrators)
       ══════════════════════════════════════════════ */}
       {isAdmin && (
-        <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-emerald-900/20 to-teal-950/40 backdrop-blur-md p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 shadow-inner">
+            <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 shadow-inner">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                   Admin Mode Active
                 </span>
-                <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
+                <span className="inline-flex items-center rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-mono text-primary">
                   Arena &amp; Challenge Suite
                 </span>
               </div>
@@ -488,7 +442,7 @@ export function DashboardHackathons() {
                 })
                 setShowHackModal(true)
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Hackathon</span>
@@ -498,7 +452,7 @@ export function DashboardHackathons() {
                 setTempSectionConfig(sectionConfig)
                 setShowSectionModal(true)
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-900/30 hover:bg-emerald-800/40 text-emerald-200 text-xs font-medium transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-secondary hover:bg-secondary/80 text-foreground text-xs font-medium transition-all cursor-pointer"
             >
               <Sliders className="h-3.5 w-3.5" />
               <span>Customize Section</span>
@@ -522,7 +476,7 @@ export function DashboardHackathons() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5 shadow-2xs">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-[#D4B872]" />
+            <Users className="w-3.5 h-3.5 text-[#0073E6]" />
             Registered Competitors
           </span>
           <p className="text-xl font-sans font-bold text-foreground mt-1">{totalCompetitors.toLocaleString()}+</p>
@@ -542,7 +496,7 @@ export function DashboardHackathons() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5 shadow-2xs">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <Award className="w-3.5 h-3.5 text-[#D4B872]" />
+            <Award className="w-3.5 h-3.5 text-[#F2B705]" />
             Contest Rating
           </span>
           <p className="text-xl font-sans font-bold text-foreground mt-1">1,640 ELO</p>
@@ -617,12 +571,12 @@ export function DashboardHackathons() {
                     key={entry.rank}
                     className={`rounded-2xl border p-5 flex flex-col justify-between transition-all relative overflow-hidden ${
                       isFirst
-                        ? "border-[#D4B872]/60 bg-card shadow-sm"
+                        ? "border-[#0073E6]/60 bg-card shadow-sm"
                         : "border-hairline bg-card shadow-2xs"
                     }`}
                   >
                     {isFirst && (
-                      <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#D4B872] via-amber-400 to-[#D4B872]" />
+                      <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#0073E6] via-amber-400 to-[#0073E6]" />
                     )}
 
                     <div>
@@ -630,7 +584,7 @@ export function DashboardHackathons() {
                         <span
                           className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
                             isFirst
-                              ? "bg-[#D4B872]/20 text-[#D4B872] border border-[#D4B872]/40 shadow-2xs"
+                              ? "bg-[#0073E6]/20 text-[#0073E6] border border-[#0073E6]/40 shadow-2xs"
                               : entry.rank === 2
                               ? "bg-slate-500/15 text-slate-700 dark:text-slate-300 border border-slate-500/30"
                               : "bg-amber-900/15 text-amber-700 dark:text-amber-300 border border-amber-900/30"
@@ -638,7 +592,7 @@ export function DashboardHackathons() {
                         >
                           {entry.badge}
                         </span>
-                        <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+                        <span className="text-xs font-mono text-primary font-semibold">
                           +{entry.solved} solved
                         </span>
                       </div>
@@ -646,7 +600,7 @@ export function DashboardHackathons() {
                       <div className="flex items-center gap-3 mb-3">
                         <div
                           className={`w-12 h-12 rounded-2xl flex items-center justify-center font-sans text-sm font-bold text-foreground overflow-hidden border ${
-                            isFirst ? "border-[#D4B872]/50" : "border-hairline"
+                            isFirst ? "border-[#0073E6]/50" : "border-hairline"
                           }`}
                         >
                           <img
@@ -713,7 +667,7 @@ export function DashboardHackathons() {
                   <span>78%</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-primary to-[#D4B872] rounded-full" style={{ width: "78%" }} />
+                  <div className="h-full bg-gradient-to-r from-primary to-[#0073E6] rounded-full" style={{ width: "78%" }} />
                 </div>
               </div>
               <button
@@ -763,7 +717,7 @@ export function DashboardHackathons() {
                             />
                             <div>
                               <span className="font-medium text-foreground block">{entry.name}</span>
-                              <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">+{entry.solved} solved</span>
+                              <span className="text-[10px] font-mono text-primary">+{entry.solved} solved</span>
                             </div>
                           </div>
                         </td>
@@ -915,7 +869,7 @@ export function DashboardHackathons() {
                         </span>
                         <span className="text-xs font-semibold text-foreground flex items-center gap-1 truncate">
                           {hackathon.host}
-                          <Sparkles className="w-3 h-3 text-[#D4B872] shrink-0" />
+                          <Sparkles className="w-3 h-3 text-[#F2B705] shrink-0" />
                         </span>
                       </div>
                     </div>
@@ -965,7 +919,7 @@ export function DashboardHackathons() {
                       {hackathon.title}
                     </h3>
                     {hackathon.isRegistered ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold shrink-0">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 font-semibold shrink-0">
                         <CheckCircle2 className="w-3 h-3" />
                         Registered
                       </span>
@@ -986,7 +940,7 @@ export function DashboardHackathons() {
                   <div className="grid grid-cols-3 gap-2 my-4 p-3 rounded-xl bg-secondary/50 border border-hairline text-center">
                     <div>
                       <span className="text-[9px] font-mono uppercase text-muted-foreground block">Prize Pool</span>
-                      <span className="text-sm font-sans font-bold text-[#D4B872]">{hackathon.prizePool}</span>
+                      <span className="text-sm font-sans font-bold text-[#0073E6]">{hackathon.prizePool}</span>
                     </div>
                     <div>
                       <span className="text-[9px] font-mono uppercase text-muted-foreground block">First Prize</span>
@@ -1187,7 +1141,7 @@ export function DashboardHackathons() {
                     disabled={post.invited}
                     className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer flex items-center gap-1 ${
                       post.invited
-                        ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
+                        ? "bg-primary/15 text-primary border border-primary/30"
                         : "bg-primary hover:bg-primary-active text-primary-foreground shadow-xs font-semibold"
                     }`}
                   >
@@ -1282,7 +1236,7 @@ export function DashboardHackathons() {
               </div>
 
               <div className="rounded-xl bg-secondary/40 border border-hairline p-3 text-[11px] text-muted-foreground flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
                 <span>Eligibility verified via your ASCI Academy student profile.</span>
               </div>
 

@@ -19,7 +19,7 @@ export default function VerifyPortalIndexPage() {
     <div className="min-h-screen bg-background text-foreground flex flex-col justify-between">
       {/* Top Bar */}
       <header className="border-b border-hairline bg-card/80 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 group">
             <AsciLogo size={34} showText={false} />
             <div className="flex flex-col">
@@ -33,11 +33,11 @@ export default function VerifyPortalIndexPage() {
           </Link>
 
           <Link
-            href="/dashboard"
+            href="/"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Student Dashboard</span>
+            <span>Student Workspace</span>
           </Link>
         </div>
       </header>
@@ -54,7 +54,7 @@ export default function VerifyPortalIndexPage() {
               <Award className="w-3.5 h-3.5" />
               <span>Gravit Official Academic Registry</span>
             </div>
-            <h1 className="font-serif text-3xl sm:text-5xl font-normal text-foreground tracking-tight">
+            <h1 className="font-sans font-bold text-3xl sm:text-5xl font-normal text-foreground tracking-tight">
               Verify Official Credential
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">

@@ -63,7 +63,7 @@ export function MobileFilterBottomSheet({
         <div className="flex items-center justify-between pb-3 border-b border-border">
           <div className="flex items-center gap-2">
             <Filter className="w-4 h-4 text-primary" />
-            <h3 className="font-serif text-lg font-bold text-foreground">
+            <h3 className="font-sans font-bold text-lg font-bold text-foreground">
               {title}
             </h3>
             {(activeFilterCount > 0 || isFiltered) && (
@@ -117,7 +117,7 @@ export function MobileFilterBottomSheet({
               if (onApply) onApply()
               onClose()
             }}
-            className="flex-1 h-12 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center justify-center"
+            className="flex-1 h-12 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center justify-center"
           >
             Apply Filters
           </button>

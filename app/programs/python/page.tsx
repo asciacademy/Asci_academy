@@ -66,11 +66,10 @@ export default function PythonMasterLandingPage() {
   return (
     <main className="min-h-screen bg-background text-foreground selection:bg-primary/20">
       <Navbar />
-      <div className="h-[72px]" />
 
       {/* ════════ HERO SECTION ════════ */}
-      <section className="relative overflow-hidden border-b border-border py-16 lg:py-24 bg-card">
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-border py-10 sm:py-14 lg:py-16 bg-card">
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
             {/* Left: Editorial Content */}
@@ -80,9 +79,9 @@ export default function PythonMasterLandingPage() {
                 <span>3-Tier Master Curriculum &middot; Beginner to Advanced</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.1]">
+              <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.1]">
                 Python Software Engineering &amp; <br className="hidden sm:inline" />
-                <span className="italic font-serif text-primary">Systems Architecture</span>
+                <span className="italic font-sans font-bold text-primary">Systems Architecture</span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -131,8 +130,8 @@ export default function PythonMasterLandingPage() {
                 <div className="flex items-center justify-between border-b border-border pb-4 mb-5">
                   <div className="flex items-center gap-2.5">
                     <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-emerald-500/50" />
-                    <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-primary/50" />
+                    <div className="w-3 h-3 rounded-full bg-primary/80" />
                     <span className="ml-2 font-mono text-xs text-muted-foreground">
                       cpython_runtime.spec
                     </span>
@@ -190,12 +189,12 @@ export default function PythonMasterLandingPage() {
 
       {/* ════════ INTERACTIVE VISUAL FLOWCHARTS SECTION ════════ */}
       <section className="py-20 border-b border-border bg-card/10">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 space-y-12">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl">
             <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block mb-2">
               Visual Architecture &amp; Mechanics
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
               Understand Python From First Principles
             </h2>
             <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
@@ -218,7 +217,7 @@ export default function PythonMasterLandingPage() {
 
       {/* ════════ CURRICULUM BROWSER SECTION ════════ */}
       <section id="curriculum" className="py-20 border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 space-y-8">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 space-y-8">
           
           {/* Section Header & Tier Tabs */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -226,7 +225,7 @@ export default function PythonMasterLandingPage() {
               <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block mb-2">
                 Structured Syllabus
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+              <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
                 The 3-Tier Curriculum Tracks
               </h2>
               <p className="mt-2 text-muted-foreground text-sm sm:text-base">
@@ -275,7 +274,7 @@ export default function PythonMasterLandingPage() {
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-lg font-medium text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="font-sans font-bold text-lg font-medium text-foreground group-hover:text-primary transition-colors">
                     {chapter.title}
                   </h3>
                   <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
@@ -310,12 +309,12 @@ export default function PythonMasterLandingPage() {
 
       {/* ════════ ENTERPRISE PRODUCTION PROJECTS SECTION ════════ */}
       <section className="py-20 border-b border-border bg-card/20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 space-y-10">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl">
             <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block mb-2">
               Capstone Engineering
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
               Production Enterprise Projects
             </h2>
             <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
@@ -351,7 +350,7 @@ export default function PythonMasterLandingPage() {
                   </span>
                   <span className="text-xs font-mono text-muted-foreground">Full Architecture Blueprint</span>
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-medium text-foreground">
+                <h3 className="font-sans font-bold text-2xl sm:text-3xl font-medium text-foreground">
                   {activeProject.title}
                 </h3>
                 <p className="text-sm font-mono text-primary mt-1">
@@ -415,12 +414,12 @@ export default function PythonMasterLandingPage() {
 
       {/* ════════ CURATED BOOKS & OFFICIAL SPECS SECTION ════════ */}
       <section className="py-20 border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 space-y-10">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl">
             <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block mb-2">
               Authoritative Reference
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
               Curated Books &amp; Official PEP Specifications
             </h2>
             <p className="mt-3 text-muted-foreground text-sm sm:text-base leading-relaxed">
@@ -443,7 +442,7 @@ export default function PythonMasterLandingPage() {
                   </div>
 
                   <div>
-                    <h3 className="font-serif text-lg font-medium text-foreground group-hover:text-primary transition-colors">
+                    <h3 className="font-sans font-bold text-lg font-medium text-foreground group-hover:text-primary transition-colors">
                       {book.title}
                     </h3>
                     <p className="text-xs font-mono text-primary mt-0.5">
@@ -490,7 +489,7 @@ export default function PythonMasterLandingPage() {
             <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
               Skill Calibration
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
               Diagnostic Placement Quiz
             </h2>
             <p className="text-muted-foreground text-sm leading-relaxed">
@@ -510,7 +509,7 @@ export default function PythonMasterLandingPage() {
                   </span>
                 </div>
 
-                <h4 className="font-serif text-base sm:text-lg font-medium text-foreground">
+                <h4 className="font-sans font-bold text-base sm:text-lg font-medium text-foreground">
                   {q.question}
                 </h4>
 
@@ -556,7 +555,7 @@ export default function PythonMasterLandingPage() {
             {!quizSubmitted ? (
               <>
                 <div>
-                  <span className="font-serif text-lg font-medium text-foreground block">
+                  <span className="font-sans font-bold text-lg font-medium text-foreground block">
                     Ready to Evaluate Your Standing?
                   </span>
                   <span className="text-xs text-muted-foreground">
@@ -576,7 +575,7 @@ export default function PythonMasterLandingPage() {
                 <div className="space-y-1 text-center sm:text-left">
                   <div className="flex items-center gap-2">
                     <Award className="h-5 w-5 text-primary" />
-                    <span className="font-serif text-xl font-medium text-foreground">
+                    <span className="font-sans font-bold text-xl font-medium text-foreground">
                       Your Score: {calculateScore()} / {PYTHON_DIAGNOSTIC_QUIZ.length}
                     </span>
                   </div>

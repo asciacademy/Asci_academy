@@ -15,7 +15,7 @@ export async function POST(_req: Request) {
     }
 
     // Downgrade the user to free tier immediately
-    await supabase
+    const { error: updateError } = await supabase
       .from("profiles")
       .update({
         subscription_status: "cancelled",
@@ -23,6 +23,14 @@ export async function POST(_req: Request) {
         current_period_end: new Date().toISOString(),
       })
       .eq("id", user.id)
+
+    if (updateError) {
+      console.error("[SUBSCRIPTION_CANCEL] Profile update failed:", updateError.message)
+      return new NextResponse(
+        JSON.stringify({ error: "Failed to cancel subscription. Please try again." }),
+        { status: 500, headers: { "Content-Type": "application/json" } }
+      )
+    }
 
     return NextResponse.json({ success: true })
   } catch (error: any) {

@@ -3,11 +3,9 @@ import { Skeleton, SkeletonBadge, SkeletonButton, SkeletonText } from "@/compone
 export default function DSALoading() {
   return (
     <main className="min-h-screen bg-background text-foreground select-none">
-      <div className="h-[72px]" />
-
       {/* Hero Header Skeleton */}
-      <section className="border-b border-hairline/60 bg-card/60 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-hairline/60 bg-card/60 py-10 sm:py-14">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <SkeletonBadge className="h-6 w-44 rounded-full" />
             <div className="space-y-2">
@@ -21,9 +19,9 @@ export default function DSALoading() {
 
       {/* Flagship Sheet & Grid Cards */}
       <section className="py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Flagship Large Bento Card */}
-          <div className="rounded-3xl border border-hairline/70 bg-card p-6 sm:p-8 space-y-6 shadow-md">
+          <div className="rounded-3xl border border-hairline/70 bg-card p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-2">
                 <SkeletonBadge className="h-5 w-28" />
@@ -47,7 +45,7 @@ export default function DSALoading() {
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-hairline/60 bg-card p-6 space-y-4 shadow-xs"
+                className="rounded-2xl border border-hairline/60 bg-card p-6 space-y-4"
               >
                 <div className="flex items-center justify-between">
                   <Skeleton className="h-8 w-8 rounded-lg" />

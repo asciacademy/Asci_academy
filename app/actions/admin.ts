@@ -2,7 +2,7 @@
 
 import { createClient } from "@/utils/supabase/server"
 import { revalidatePath } from "next/cache"
-import { createModule, createLesson } from "./curriculum"
+import { createModule, createLesson, validateCurriculumBeforePublish } from "./curriculum"
 import { normalizeImageUrl } from "@/lib/popups-data"
 
 // ─── Admin Authorization Guard ────────────────────────────────
@@ -30,7 +30,7 @@ async function requireAdmin() {
 
 // ─── Users ───────────────────────────────────────────────────
 export async function getAllUsers() {
-    const supabase = await createClient()
+    const supabase = await requireAdmin()
     const { data, error } = await supabase
         .from("profiles")
         .select("id, name, email, role, rank, xp, created_at, bio, avatar_url, is_banned")
@@ -101,7 +101,7 @@ export async function banUser(userId: string, banned: boolean) {
 
 // ─── Courses ─────────────────────────────────────────────────
 export async function getAdminCourses() {
-    const supabase = await createClient()
+    const supabase = await requireAdmin()
     
     // Fetch base courses
     let { data, error } = await supabase
@@ -143,7 +143,14 @@ export async function getAdminCourses() {
 export async function toggleCoursePublish(courseId: string, isPublished: boolean) {
     try {
         const supabase = await requireAdmin()
-        const { error } = await supabase.from("courses").update({ is_published: !isPublished }).eq("id", courseId)
+        const willBePublished = !isPublished
+        if (willBePublished) {
+            const validation = await validateCurriculumBeforePublish(courseId)
+            if (!validation.valid) {
+                return { success: false, error: validation.error || "Cannot publish course without valid curriculum." }
+            }
+        }
+        const { error } = await supabase.from("courses").update({ is_published: willBePublished }).eq("id", courseId)
         if (error) return { success: false, error: error.message }
         revalidatePath("/admin/courses")
         revalidatePath("/courses")
@@ -186,6 +193,7 @@ export async function updateCourseDetails(courseId: string, values: {
         revalidatePath("/admin/courses")
         revalidatePath("/courses")
         revalidatePath("/dashboard")
+        revalidatePath("/")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -220,6 +228,7 @@ export async function createCourse(values: {
             revalidatePath("/admin/courses")
             revalidatePath("/courses")
             revalidatePath("/dashboard")
+        revalidatePath("/")
             return { success: true }
         }
 
@@ -253,6 +262,7 @@ export async function createCourse(values: {
         revalidatePath("/admin/courses")
         revalidatePath("/courses")
         revalidatePath("/dashboard")
+        revalidatePath("/")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -269,6 +279,7 @@ export async function deleteCourse(courseId: string) {
         revalidatePath("/admin/courses")
         revalidatePath("/courses")
         revalidatePath("/dashboard")
+        revalidatePath("/")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -388,7 +399,7 @@ export async function batchDeleteCourses(courseIds: string[]) {
 
 // ─── Testimonials ─────────────────────────────────────────────
 export async function getAllTestimonialsAdmin() {
-    const supabase = await createClient()
+    const supabase = await requireAdmin()
     const { data, error } = await supabase
         .from("testimonials")
         .select("*, profiles(name, email)")
@@ -425,7 +436,7 @@ export async function deleteTestimonial(id: string) {
 
 // ─── Stats ────────────────────────────────────────────────────
 export async function getAdminStats() {
-    const supabase = await createClient()
+    const supabase = await requireAdmin()
     const [usersRes, coursesRes, testimonialsRes, enrollRes, jobsRes, applicationsRes] = await Promise.all([
         supabase.from("profiles").select("id", { count: "exact", head: true }),
         supabase.from("courses").select("id", { count: "exact", head: true }),
@@ -458,7 +469,7 @@ export async function getAdminStats() {
 
 // ─── Recent Activity ──────────────────────────────────────────
 export async function getRecentActivity() {
-    const supabase = await createClient()
+    const supabase = await requireAdmin()
     const { data } = await supabase
         .from("profiles")
         .select("id, name, email, role, created_at")
@@ -470,7 +481,7 @@ export async function getRecentActivity() {
 // ─── Announcements ────────────────────────────────────────────
 // ─── Announcements & Pop-up Ads / Posters ──────────────────────
 export async function getAnnouncements() {
-    const supabase = await createClient()
+    const supabase = await requireAdmin()
     const { data, error } = await supabase
         .from("announcements")
         .select("*")
@@ -675,7 +686,7 @@ export async function getActiveSitePopup() {
 
 // ─── Opportunities / Hiring Drives ─────────────────────────────
 export async function getAdminOpportunities() {
-    const supabase = await createClient()
+    const supabase = await requireAdmin()
     const { data: rawJobs, error } = await supabase
         .from("jobs")
         .select("*")
@@ -760,8 +771,44 @@ export async function createAdminOpportunity(values: {
         }).select().single()
 
         if (error) return { success: false, error: error.message }
+
+        // Dual-write into unified opportunities table so it immediately appears in /opportunities and /jobs
+        try {
+            const isInternship = values.roleType.toLowerCase().includes("internship")
+            const oppSlug = `job-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`
+            const deadlineIso = new Date(Date.now() + (values.closingInDays || 14) * 86400000).toISOString()
+            await supabase.from("opportunities").insert({
+                slug: oppSlug,
+                type: isInternship ? "internship" : "job",
+                title: values.title.trim(),
+                description: values.description.trim(),
+                short_description: values.description.trim().substring(0, 240),
+                registration_url: `/jobs/${id}`,
+                logo_url: values.companyLogo?.trim() || null,
+                location: values.location.trim(),
+                mode: values.workMode?.toLowerCase().includes("remote") ? "online" : values.workMode?.toLowerCase().includes("hybrid") ? "hybrid" : "in-person",
+                experience_requirements: values.experience.trim(),
+                education_requirements: values.batchEligibility ? [values.batchEligibility.trim()] : [],
+                skills: values.skills || [],
+                categories: [values.roleType],
+                registration_deadline: deadlineIso,
+                expires_at: deadlineIso,
+                status: "published",
+                verification_status: "verified",
+                verification_confidence: 1.0,
+                featured: Boolean(values.featured),
+                published_at: new Date().toISOString()
+            })
+        } catch (syncErr) {
+            console.error("Non-blocking error syncing admin job to opportunities table:", syncErr)
+        }
+
         revalidatePath("/admin/opportunities")
         revalidatePath("/dashboard")
+        revalidatePath("/")
+        revalidatePath("/opportunities")
+        revalidatePath("/jobs")
+        revalidatePath("/internships")
         return { success: true, opportunity: data }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -809,6 +856,7 @@ export async function updateAdminOpportunity(jobId: string, values: Partial<{
         if (error) return { success: false, error: error.message }
         revalidatePath("/admin/opportunities")
         revalidatePath("/dashboard")
+        revalidatePath("/")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -820,8 +868,17 @@ export async function deleteAdminOpportunity(jobId: string) {
         const supabase = await requireAdmin()
         const { error } = await supabase.from("jobs").delete().eq("id", jobId)
         if (error) return { success: false, error: error.message }
+        try {
+            await supabase.from("opportunities").delete().eq("registration_url", `/jobs/${jobId}`)
+        } catch {
+            // Non-blocking
+        }
         revalidatePath("/admin/opportunities")
         revalidatePath("/dashboard")
+        revalidatePath("/")
+        revalidatePath("/opportunities")
+        revalidatePath("/jobs")
+        revalidatePath("/internships")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -835,6 +892,7 @@ export async function toggleOpportunityFeatured(jobId: string, currentFeatured: 
         if (error) return { success: false, error: error.message }
         revalidatePath("/admin/opportunities")
         revalidatePath("/dashboard")
+        revalidatePath("/")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -884,7 +942,44 @@ export async function createAdminHackathon(values: {
         }).select().single()
 
         if (error) return { success: false, error: error.message }
+
+        // Dual-write into unified opportunities table so it immediately appears in /opportunities and /competitions
+        try {
+            const isHackathon = values.title.toLowerCase().includes("hackathon")
+            const deadlineIso = values.deadline && values.deadline.match(/^\d{4}-\d{2}-\d{2}/)
+                ? new Date(values.deadline).toISOString()
+                : new Date(Date.now() + 14 * 86400000).toISOString()
+            const numericPrize = parseFloat(values.prizePool.replace(/[^0-9.]/g, "")) || 50000
+            await supabase.from("opportunities").insert({
+                slug,
+                type: isHackathon ? "hackathon" : "competition",
+                title: values.title.trim(),
+                description: values.problemStatement.trim(),
+                short_description: values.problemStatement.trim().substring(0, 240),
+                registration_url: `/competitions/${slug}`,
+                logo_url: values.hostLogo?.trim() || null,
+                location: values.mode === "Online" ? "Online" : "India",
+                mode: values.mode?.toLowerCase() === "online" ? "online" : values.mode?.toLowerCase() === "hybrid" ? "hybrid" : "in-person",
+                skills: values.tags || [],
+                categories: [values.difficulty || "Competition"],
+                prize_pool: numericPrize,
+                prize_pool_currency: "INR",
+                registration_deadline: deadlineIso,
+                expires_at: deadlineIso,
+                status: "published",
+                verification_status: "verified",
+                verification_confidence: 1.0,
+                featured: true,
+                published_at: new Date().toISOString()
+            })
+        } catch (syncErr) {
+            console.error("Non-blocking error syncing admin hackathon to opportunities table:", syncErr)
+        }
+
         revalidatePath("/dashboard")
+        revalidatePath("/")
+        revalidatePath("/opportunities")
+        revalidatePath("/competitions")
         return { success: true, hackathon: data }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -922,6 +1017,9 @@ export async function updateAdminHackathon(hackathonId: string, updates: Partial
         const { error } = await supabase.from("hackathons").update(payload).eq("id", hackathonId)
         if (error) return { success: false, error: error.message }
         revalidatePath("/dashboard")
+        revalidatePath("/")
+        revalidatePath("/opportunities")
+        revalidatePath("/competitions")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -933,7 +1031,15 @@ export async function deleteAdminHackathon(hackathonId: string) {
         const supabase = await requireAdmin()
         const { error } = await supabase.from("hackathons").delete().eq("id", hackathonId)
         if (error) return { success: false, error: error.message }
+        try {
+            await supabase.from("opportunities").delete().eq("slug", hackathonId)
+        } catch {
+            // Non-blocking
+        }
         revalidatePath("/dashboard")
+        revalidatePath("/")
+        revalidatePath("/opportunities")
+        revalidatePath("/competitions")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -980,6 +1086,7 @@ export async function createAdminMentor(values: {
 
         if (error) return { success: false, error: error.message }
         revalidatePath("/dashboard")
+        revalidatePath("/")
         return { success: true, mentor: data }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -1016,6 +1123,7 @@ export async function updateAdminMentor(mentorId: string, updates: Partial<{
         const { error } = await supabase.from("mentors").update(payload).eq("id", mentorId)
         if (error) return { success: false, error: error.message }
         revalidatePath("/dashboard")
+        revalidatePath("/")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }
@@ -1028,6 +1136,7 @@ export async function deleteAdminMentor(mentorId: string) {
         const { error } = await supabase.from("mentors").delete().eq("id", mentorId)
         if (error) return { success: false, error: error.message }
         revalidatePath("/dashboard")
+        revalidatePath("/")
         return { success: true }
     } catch (e: any) {
         return { success: false, error: e.message || "Unauthorized" }

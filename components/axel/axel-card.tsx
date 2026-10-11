@@ -76,24 +76,24 @@ export function AxelCard({
   return (
     <article
       aria-label="Axel AI Copilot Card"
-      className={`rounded-2xl border border-emerald-500/25 dark:border-emerald-500/30 bg-gradient-to-br from-emerald-950/30 via-card/95 to-card/95 p-4 sm:p-5 shadow-xs backdrop-blur-xl relative overflow-hidden transition-all duration-300 ${className}`}
+      className={`rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 via-card/95 to-card/95 p-4 sm:p-5 shadow-xs backdrop-blur-xl relative overflow-hidden transition-all duration-300 ${className}`}
     >
       {/* Ambient background lighting */}
-      <div className="absolute -top-12 -right-12 w-36 h-36 bg-emerald-500/10 dark:bg-emerald-400/10 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-[#D4B872]/10 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -top-12 -right-12 w-36 h-36 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-[#0073E6]/10 rounded-full blur-2xl pointer-events-none" />
 
       {/* Header Row: Axel Identity + Live Status + Chat Trigger */}
       <div className="flex items-center justify-between gap-3 relative z-10">
         <div className="flex items-center gap-3 min-w-0">
           {/* Animated Avatar */}
           <div className="relative shrink-0">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary/25 via-emerald-800/30 to-[#D4B872]/20 border border-primary/35 flex items-center justify-center text-primary shadow-xs">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary/25 via-primary/15 to-[#0073E6]/20 border border-primary/35 flex items-center justify-center text-primary shadow-xs">
               <Bot className="w-5 h-5 text-primary animate-pulse" />
             </div>
             {/* Live Status Beacon */}
             <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
             </span>
           </div>
 
@@ -102,7 +102,7 @@ export function AxelCard({
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-sm sm:text-base font-bold text-foreground tracking-tight flex items-center gap-1.5">
                 <span>Axel AI Copilot</span>
-                <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-primary/15 text-primary border border-primary/30">
                   {isSpeaking ? "Speaking" : isThinking ? "Thinking" : "Online"}
                 </span>
               </h2>

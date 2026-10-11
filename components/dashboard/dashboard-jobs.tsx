@@ -37,63 +37,14 @@ import {
 import { useUnstopEcosystem, JobOpportunity } from "@/lib/unstop-store"
 import { AxelStage } from "@/components/axel/axel-stage"
 import { useAdmin } from "@/context/admin-context"
+import { BrandIcon } from "@/components/ui/brand-icon"
+import { detectOrganizerIcon } from "@/components/cards/competition-card"
 
 function CompanyLogo({ logo, name }: { logo?: string; name: string }) {
-  const key = (logo || name).toLowerCase()
-
-  if (key.includes("google")) {
-    return (
-      <div className="w-11 h-11 rounded-xl bg-white border border-hairline flex items-center justify-center shrink-0 shadow-2xs">
-        <svg className="w-5.5 h-5.5" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
-          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
-          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
-        </svg>
-      </div>
-    )
-  }
-
-  if (key.includes("zerodha")) {
-    return (
-      <div className="w-11 h-11 rounded-xl bg-[#387ED1]/10 border border-[#387ED1]/25 flex items-center justify-center shrink-0 shadow-2xs">
-        <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 3.5L5.5 14L16 24.5L26.5 14L16 3.5Z" fill="#387ED1" />
-          <path d="M16 24.5L12.5 28.5H19.5L16 24.5Z" fill="#245A99" />
-          <line x1="16" y1="3.5" x2="16" y2="24.5" stroke="white" strokeWidth="1.2" strokeOpacity="0.85" />
-          <line x1="5.5" y1="14" x2="26.5" y2="14" stroke="white" strokeWidth="1.2" strokeOpacity="0.85" />
-        </svg>
-      </div>
-    )
-  }
-
-  if (key.includes("razorpay")) {
-    return (
-      <div className="w-11 h-11 rounded-xl bg-[#0C2340] border border-[#3395FF]/30 flex items-center justify-center shrink-0 shadow-2xs">
-        <svg viewBox="0 0 32 32" className="w-5.5 h-5.5" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18 4L8.5 15.5H15.5L12 28L23.5 13.5H16.5L18 4Z" fill="#3395FF" />
-        </svg>
-      </div>
-    )
-  }
-
-  if (key.includes("asci")) {
-    return (
-      <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 p-1.5 shadow-2xs overflow-hidden">
-        <Image
-          src="/images/asci-logo.png"
-          alt="ASCI Labs"
-          width={32}
-          height={32}
-          className="w-full h-full object-contain"
-        />
-      </div>
-    )
-  }
-
+  const brand = detectOrganizerIcon(logo || name)
   return (
-    <div className="w-11 h-11 rounded-xl bg-secondary border border-hairline flex items-center justify-center shrink-0 text-foreground font-sans font-bold text-xs shadow-2xs">
-      {name.slice(0, 2).toUpperCase()}
+    <div className="w-11 h-11 rounded-xl bg-secondary/80 border border-hairline flex items-center justify-center shrink-0 shadow-2xs overflow-hidden">
+      <BrandIcon name={brand} size={24} />
     </div>
   )
 }
@@ -421,7 +372,7 @@ export function DashboardJobs() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5 shadow-2xs">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <UserCheck className="w-3.5 h-3.5 text-[#D4B872]" />
+            <UserCheck className="w-3.5 h-3.5 text-[#0073E6]" />
             My Applications
           </span>
           <p className="text-xl font-sans font-bold text-foreground mt-1">{appliedJobs.length}</p>
@@ -432,7 +383,7 @@ export function DashboardJobs() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5 shadow-2xs">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
+            <DollarSign className="w-3.5 h-3.5 text-primary" />
             Top Package
           </span>
           <p className="text-xl font-sans font-bold text-foreground mt-1">₹28 LPA</p>
@@ -666,7 +617,7 @@ export function DashboardJobs() {
                     )}
 
                     {job.applied ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold shrink-0">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20 font-semibold shrink-0">
                         <CheckCircle2 className="w-3 h-3" />
                         Applied
                       </span>
@@ -681,8 +632,8 @@ export function DashboardJobs() {
 
                 {/* Key Highlights Strip (Compensation, Location, Experience) */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-medium font-mono">
-                    <DollarSign className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-primary/10 text-primary border border-primary/20 text-xs font-medium font-mono">
+                    <DollarSign className="w-3.5 h-3.5 text-primary" />
                     <span>{job.compensation}</span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-secondary text-muted-foreground text-xs">
@@ -780,7 +731,7 @@ export function DashboardJobs() {
                   <div className="flex items-center justify-between">
                     <span className="text-muted-foreground">ASCI Profile:</span>
                     <span className="font-medium text-foreground flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
                       Verified
                     </span>
                   </div>

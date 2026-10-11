@@ -35,7 +35,7 @@ export default function ConfirmEmailChangePage() {
       <div className="w-full max-w-md">
         <div className="flex flex-col items-center mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-2 mb-3">
-            <span className="font-serif text-3xl tracking-tight text-foreground">ASCI</span>
+            <span className="font-sans font-bold text-3xl tracking-tight text-foreground">ASCI</span>
             <span className="badge-coral text-[10px]">LMS</span>
           </Link>
         </div>
@@ -46,7 +46,7 @@ export default function ConfirmEmailChangePage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary border border-hairline text-primary">
                 <Mail className="h-6 w-6" />
               </div>
-              <h1 className="font-serif text-2xl font-normal text-foreground">Confirming Email Update</h1>
+              <h1 className="font-sans font-bold text-2xl font-normal text-foreground">Confirming Email Update</h1>
               <p className="text-xs text-muted-foreground">Verifying your security credentials...</p>
               <Loader2 className="h-5 w-5 animate-spin text-primary mt-2" />
             </div>
@@ -57,7 +57,7 @@ export default function ConfirmEmailChangePage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/30">
                 <CheckCircle2 className="h-6 w-6 text-primary" />
               </div>
-              <h1 className="font-serif text-2xl font-normal text-foreground">Email Confirmed</h1>
+              <h1 className="font-sans font-bold text-2xl font-normal text-foreground">Email Confirmed</h1>
               <p className="text-xs text-body">Your registered email address has been updated. Redirecting to profile...</p>
               <Loader2 className="h-4 w-4 animate-spin text-primary mt-2" />
             </div>
@@ -68,7 +68,7 @@ export default function ConfirmEmailChangePage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 border border-destructive/20">
                 <AlertCircle className="h-6 w-6 text-destructive" />
               </div>
-              <h1 className="font-serif text-2xl font-normal text-foreground">Verification Failed</h1>
+              <h1 className="font-sans font-bold text-2xl font-normal text-foreground">Verification Failed</h1>
               <p className="text-xs text-body">{errorMsg}</p>
               <Link href="/profile" className="btn-primary inline-flex items-center px-4 py-2 rounded-md text-xs font-medium mt-2">
                 Return to Profile

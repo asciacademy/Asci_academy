@@ -208,7 +208,7 @@ export default function SearchRace() {
                         const isPassed = linear.activeIndex > idx;
 
                         let style = "bg-zinc-900 border-zinc-800 text-zinc-500";
-                        if (isFound) style = "bg-emerald-500/20 border-emerald-500 text-emerald-400 scale-110 z-10 font-bold";
+                        if (isFound) style = "bg-primary/20 border-primary text-primary scale-110 z-10 font-bold";
                         else if (isCurrent) style = "bg-red-500/20 border-red-500 text-red-400 scale-110 z-10";
                         else if (isPassed) style = "bg-black border-zinc-900 text-zinc-700 opacity-50";
 
@@ -253,7 +253,7 @@ export default function SearchRace() {
                         if (race.status !== "idle" && !inRange && !binary.found) {
                             style = "bg-black border-zinc-900 text-zinc-800 opacity-20 scale-95"; // discarded
                         } else if (isFound) {
-                            style = "bg-emerald-500/20 border-emerald-500 text-emerald-400 scale-110 z-10 font-bold";
+                            style = "bg-primary/20 border-primary text-primary scale-110 z-10 font-bold";
                         } else if (isMid) {
                             style = "bg-blue-500/20 border-blue-500 text-blue-400 scale-110 z-10";
                         } else if (inRange && race.status !== "idle") {
@@ -303,7 +303,7 @@ export default function SearchRace() {
                     let color = "text-zinc-300 font-medium";
                     if (log.includes("LINEAR:")) color = "text-red-400";
                     if (log.includes("BINARY:")) color = "text-[#06b6d4]";
-                    if (log.includes("found")) color = "text-emerald-400 font-bold";
+                    if (log.includes("found")) color = "text-primary font-bold";
                     if (log.includes("superior")) color = "text-accent font-bold";
                     
                     return (

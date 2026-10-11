@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo, useRef, useCallback } from "react"
+import { useState, useEffect, useMemo, useCallback } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import Link from "next/link"
 import CodeMirror from "@uiw/react-codemirror"
@@ -10,9 +10,10 @@ import { python } from "@codemirror/lang-python"
 import { java } from "@codemirror/lang-java"
 import {
   Play, Check, CheckCircle2, Circle, ChevronLeft, ChevronRight,
-  Code2, RotateCcw, Copy, Bot, Activity, BookOpen, FileText, History,
-  ListFilter, ExternalLink, Youtube, ArrowRight, Terminal, X,
-  Trophy, AlertCircle, Clock, Cpu, HelpCircle, ChevronDown, Share2, Eye, Lightbulb, Sparkles
+  Code2, RotateCcw, Copy, Activity, BookOpen, FileText, History,
+  ListFilter, ExternalLink, Youtube, ArrowRight, Terminal,
+  Trophy, AlertCircle, Clock, Cpu, Share2, Lightbulb, Sparkles,
+  Loader2
 } from "lucide-react"
 import {
   ResizablePanelGroup,
@@ -21,11 +22,9 @@ import {
 } from "@/components/ui/resizable"
 import {
   ProblemDetail,
-  ProblemDifficulty,
   getAdjacentProblems,
-  ALL_PROBLEMS,
 } from "@/lib/dsa/problem-catalog"
-import { executeCode, RunResult, SingleTestResult } from "@/lib/dsa/code-runner"
+import { executeCode, isRunnableLanguage, type RunResult, type RunStatus } from "@/lib/dsa/code-runner"
 import { ProblemListDrawer } from "./problem-list-drawer"
 import { ProblemVisualizer } from "./problem-visualizer"
 import { AxelTutorDrawer } from "./axel-tutor-drawer"
@@ -34,6 +33,11 @@ import { TestOutputDiff } from "./test-output-diff"
 import { SolutionShareModal } from "./solution-share-modal"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
+import { VerdictBadge } from "./verdict-badge"
+import { saveSubmission } from "@/lib/submissions-store"
+import { calculateProblemRating } from "@/lib/rating-system"
+import { recordDailyTaskProgress } from "@/lib/daily-tasks"
+import { awardUserXpServer } from "@/app/actions/gamification"
 
 const STORAGE_SOLVED_KEY = "asci_a2z_solved_v1"
 
@@ -43,9 +47,9 @@ interface SubmissionRecord {
   id: string
   timestamp: number
   language: SupportedLanguage
-  status: "ACCEPTED" | "WRONG_ANSWER" | "COMPILE_ERROR" | "RUNTIME_ERROR"
-  runtimeMs: number
-  memoryMB: number
+  status: RunStatus
+  runtimeMs: number | null
+  memoryMB: number | null
   testsPassed: number
   totalTests: number
 }
@@ -55,6 +59,10 @@ interface ProblemSolverProps {
 }
 
 export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
+  return <ProblemSolverSession key={initialProblem.id} initialProblem={initialProblem} />
+}
+
+function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
   const router = useRouter()
   const pathname = usePathname()
   const problem = initialProblem
@@ -96,8 +104,8 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
   // Console Tabs & Testcase state
   const [consoleTab, setConsoleTab] = useState<"testcase" | "testresult">("testcase")
   const [selectedCaseIdx, setSelectedCaseIdx] = useState<number>(0)
-  const [editableInputs, setEditableInputs] = useState<any[]>(() => {
-    return problem.testCases.map(tc => tc.input)
+  const [editableInputs, setEditableInputs] = useState<unknown[][]>(() => {
+    return problem.testCases.map(tc => structuredClone(tc.input))
   })
 
   // Execution states
@@ -137,6 +145,8 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
       if (savedSolved) {
         const parsed = JSON.parse(savedSolved)
         if (Array.isArray(parsed)) {
+          // Hydrate the external, browser-only storage after the server render.
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setSolvedIds(new Set(parsed))
         }
       }
@@ -152,21 +162,28 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
       // Load submission history
       const savedSubmissions = localStorage.getItem(`asci_dsa_subs_${problem.id}`)
       if (savedSubmissions) {
-        setSubmissions(JSON.parse(savedSubmissions))
+        const history: SubmissionRecord[] = JSON.parse(savedSubmissions)
+        const normalized = history.map(sub => isRunnableLanguage(sub.language) ? sub : {
+          ...sub, status: "UNSUPPORTED_LANGUAGE" as const, testsPassed: 0, runtimeMs: null, memoryMB: null,
+        })
+        setSubmissions(normalized)
+        localStorage.setItem(`asci_dsa_subs_${problem.id}`, JSON.stringify(normalized))
+        if (history.some(sub => !isRunnableLanguage(sub.language) && sub.status === "ACCEPTED") &&
+          !normalized.some(sub => sub.status === "ACCEPTED")) {
+          setSolvedIds(previous => {
+            const next = new Set(previous)
+            next.delete(problem.id)
+            localStorage.setItem(STORAGE_SOLVED_KEY, JSON.stringify([...next]))
+            return next
+          })
+        }
+      } else {
+        setSubmissions([])
       }
     } catch {
       // ignore
     }
-  }, [problem.id, language])
-
-  // Update inputs whenever problem changes
-  useEffect(() => {
-    setEditableInputs(problem.testCases.map(tc => tc.input))
-    setSelectedCaseIdx(0)
-    setRunResult(null)
-    setConsoleTab("testcase")
-    setRevealedHints({})
-  }, [problem])
+  }, [problem.id, problem.starterCode, language])
 
   // Language extension selector for CodeMirror
   const extensions = useMemo(() => {
@@ -237,7 +254,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
   }
 
   // Run Code (Evaluates sample test cases)
-  const handleRunCode = async () => {
+  const handleRunCode = useCallback(async () => {
     if (isRunning || isSubmitting) return
     setIsRunning(true)
     setConsoleTab("testresult")
@@ -259,35 +276,35 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
       } else {
         toast.error(`Run Code: ${result.status}`)
       }
-    } catch (err: any) {
-      toast.error(err?.message || "Execution error")
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Execution error")
     } finally {
       setIsRunning(false)
     }
-  }
+  }, [isRunning, isSubmitting, problem, editableInputs, code, language])
 
   // Submit Code (Evaluates ALL test cases)
-  const handleSubmitCode = async () => {
+  const handleSubmitCode = useCallback(async () => {
     if (isRunning || isSubmitting) return
     setIsSubmitting(true)
     setConsoleTab("testresult")
 
     try {
-      // Run against all test cases
-      const allCases = problem.testCases.map((tc, idx) => ({
-        input: editableInputs[idx] ?? tc.input,
-        expected: tc.expected,
-      }))
-
-      const result = await executeCode(code, problem.functionName, allCases, language)
+      // Submission grading always uses the original fixtures, never edited sample inputs.
+      const result = await executeCode(code, problem.functionName, problem.testCases, language)
       setRunResult(result)
+
+      if (result.status === "UNSUPPORTED_LANGUAGE" || result.status === "EXECUTION_UNAVAILABLE") {
+        toast.info(result.errorMessage || "Execution unavailable; no credit awarded.")
+        return
+      }
 
       // Add to submission history
       const newSub: SubmissionRecord = {
         id: Math.random().toString(36).substring(7),
         timestamp: Date.now(),
         language,
-        status: result.status as any,
+        status: result.status,
         runtimeMs: result.runtimeMs,
         memoryMB: result.memoryMB,
         testsPassed: result.passedTests,
@@ -300,6 +317,26 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
         localStorage.setItem(`asci_dsa_subs_${problem.id}`, JSON.stringify(updatedSubs))
       } catch {
         // ignore
+      }
+
+      // Record to global submissions stream (CodeChef style feed)
+      try {
+        saveSubmission({
+          problemId: problem.id,
+          problemTitle: problem.title,
+          problemSlug: problem.slug || problem.id,
+          difficulty: problem.difficulty,
+          rating: calculateProblemRating(problem.difficulty, problem.stepNumber),
+          language,
+          status: result.status,
+          runtimeMs: result.runtimeMs,
+          memoryMB: result.memoryMB,
+          testsPassed: result.passedTests,
+          totalTests: result.totalTests,
+          codeSnippet: code.slice(0, 400),
+        })
+      } catch (subErr) {
+        console.warn("Global submission recording error:", subErr)
       }
 
       if (result.status === "ACCEPTED") {
@@ -316,18 +353,42 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
           return next
         })
 
+        // Advance daily quest & streak
+        try {
+          recordDailyTaskProgress("challenge")
+        } catch (taskErr) {
+          console.warn("Daily challenge progress update:", taskErr)
+        }
+
+        // Award XP and update streak server-side & dispatch client notification
+        try {
+          awardUserXpServer(100, `Solved Algorithmic Challenge: ${problem.title}`).catch(console.warn)
+          if (typeof window !== "undefined") {
+            window.dispatchEvent(
+              new CustomEvent("asci-award-xp", {
+                detail: {
+                  amount: 100,
+                  reason: `Solved: ${problem.title} (+100 XP)`,
+                },
+              })
+            )
+          }
+        } catch (xpErr) {
+          console.warn("XP reward notice:", xpErr)
+        }
+
         setCelebrationModalOpen(true)
       } else if (result.status === "WRONG_ANSWER") {
         toast.error(`Wrong Answer: Passed ${result.passedTests} of ${result.totalTests} test cases`)
       } else {
         toast.error(`Submission Failed: ${result.status}`)
       }
-    } catch (err: any) {
-      toast.error(err?.message || "Submission error")
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Submission error")
     } finally {
       setIsSubmitting(false)
     }
-  }
+  }, [isRunning, isSubmitting, code, problem, language, submissions])
 
   // Keyboard Shortcuts: Ctrl+Enter (Run), Ctrl+Shift+Enter (Submit), Alt+Left (Prev), Alt+Right (Next)
   useEffect(() => {
@@ -353,7 +414,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
   }, [handleSubmitCode, handleRunCode, adjacent, router, getTargetUrl])
 
   return (
-    <div className="flex flex-col h-screen w-full max-w-full overflow-hidden bg-background text-foreground font-sans">
+    <div className="flex flex-col h-dvh w-full max-w-full overflow-hidden bg-background text-foreground font-sans">
       {/* ========================================================================= */}
       {/* TOP NAVIGATION BAR                                                        */}
       {/* ========================================================================= */}
@@ -363,10 +424,10 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
           {/* Logo / Back Link */}
           <Link
             href="/dsa/a2z-sheet"
-            className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors shrink-0"
+            className="flex items-center gap-2 p-1.5 rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors shrink-0"
             title="Return to ASCI A2Z Sheet"
           >
-            <div className="h-7 w-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold font-sans text-sm">
+            <div className="h-7 w-7 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold font-sans text-sm">
               A
             </div>
             <span className="hidden md:inline text-xs font-semibold tracking-wide text-foreground">
@@ -379,12 +440,12 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
           {/* Problem List Drawer Trigger */}
           <button
             onClick={() => setDrawerOpen(true)}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border hover:bg-secondary text-xs font-medium text-foreground transition-all shrink-0 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border hover:bg-secondary text-xs font-medium text-foreground transition-all shrink-0 cursor-pointer"
             title="Browse all 474 problems"
           >
             <ListFilter className="h-3.5 w-3.5 text-primary" />
             <span className="hidden sm:inline">Problem List</span>
-            <span className="px-1.5 py-0.5 rounded bg-secondary text-[11px] font-mono text-muted-foreground leading-none">
+            <span className="px-1.5 py-0.5 rounded-full bg-secondary text-[11px] font-mono text-muted-foreground leading-none">
               {adjacent.currentIndex + 1}/{adjacent.total}
             </span>
           </button>
@@ -394,7 +455,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
             <button
               onClick={() => adjacent.prev && router.push(getTargetUrl(adjacent.prev))}
               disabled={!adjacent.prev}
-              className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors"
+              className="p-1.5 rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors"
               title={adjacent.prev ? `Previous: ${adjacent.prev.title} (Alt + ←)` : "First problem"}
             >
               <ChevronLeft className="h-4 w-4" />
@@ -402,7 +463,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
             <button
               onClick={() => adjacent.next && router.push(getTargetUrl(adjacent.next))}
               disabled={!adjacent.next}
-              className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors"
+              className="p-1.5 rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:pointer-events-none transition-colors"
               title={adjacent.next ? `Next: ${adjacent.next.title} (Alt + →)` : "Last problem"}
             >
               <ChevronRight className="h-4 w-4" />
@@ -420,7 +481,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
             {/* Difficulty Badge */}
             <span
               className={cn(
-                "rounded px-2 py-0.5 text-[10px] font-mono font-medium uppercase shrink-0",
+                "rounded-full px-2.5 py-0.5 text-[10px] font-mono font-medium uppercase shrink-0",
                 problem.difficulty === "Easy" && "bg-primary/10 text-primary border border-primary/20",
                 problem.difficulty === "Medium" && "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20",
                 problem.difficulty === "Hard" && "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
@@ -432,7 +493,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
             {/* Solved Status Checkbox */}
             <button
               onClick={toggleSolved}
-              className="p-1 rounded hover:bg-secondary transition-colors shrink-0"
+              className="p-1.5 rounded-full hover:bg-secondary transition-colors shrink-0"
               title={isSolved ? "Mark unsolved" : "Mark as solved"}
             >
               {isSolved ? (
@@ -446,42 +507,42 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
 
         {/* Right Section: Action Buttons */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Axel AI Helper - DSA: Ask Axel "Give me a hint" */}
+          {/* Algorithmic Diagnostic Hint Helper */}
           <button
             onClick={() => setAxelHintOpen(!axelHintOpen)}
             className={cn(
-              "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer",
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] border text-xs font-semibold transition-all cursor-pointer",
               axelHintOpen
-                ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                : "border-primary/30 bg-primary/10 text-primary hover:bg-primary/20"
+                ? "bg-[#0073E6] text-white border-[#0073E6] shadow-xs"
+                : "border-[#0073E6]/30 bg-[#0073E6]/10 text-[#0073E6] hover:bg-[#0073E6]/20"
             )}
-            title="Ask Axel: Give me a hint"
-            aria-label="Ask Axel: Give me a hint"
+            title="Algorithmic Diagnostic Hint"
+            aria-label="Algorithmic Diagnostic Hint"
           >
-            <Bot className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Ask Axel: &ldquo;Give me a hint&rdquo;</span>
+            <Lightbulb className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Diagnostic Hint</span>
           </button>
 
           {/* Run Code Button */}
           <button
             onClick={handleRunCode}
             disabled={isRunning || isSubmitting}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-secondary/60 hover:bg-secondary text-foreground text-xs font-medium transition-all disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-border bg-secondary/60 hover:bg-secondary text-foreground text-xs font-medium transition-all disabled:opacity-50 cursor-pointer"
             title="Run Code on sample test cases (Ctrl + Enter)"
           >
-            <Play className={cn("h-3.5 w-3.5 fill-current", isRunning && "animate-spin")} />
-            <span className="hidden sm:inline">Run</span>
+            {isRunning ? <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" /> : <Play className="h-3.5 w-3.5 fill-current" />}
+            <span className="hidden sm:inline">{isRunning ? "Running…" : "Run"}</span>
           </button>
 
           {/* Submit Button */}
           <button
             onClick={handleSubmitCode}
             disabled={isRunning || isSubmitting}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary hover:bg-primary-active text-primary-foreground text-xs font-semibold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-semibold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
             title="Submit solution against all test cases (Ctrl + Shift + Enter)"
           >
-            <Check className="h-4 w-4 stroke-[2.5]" />
-            <span>Submit</span>
+            {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin text-white" /> : <Check className="h-4 w-4 stroke-[2.5]" />}
+            <span>{isSubmitting ? "Evaluating…" : "Submit"}</span>
           </button>
         </div>
       </header>
@@ -501,7 +562,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                 <button
                   onClick={() => setLeftTab("description")}
                   className={cn(
-                    "flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all",
+                    "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition-all cursor-pointer",
                     leftTab === "description"
                       ? "bg-background text-foreground shadow-2xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
@@ -514,7 +575,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                 <button
                   onClick={() => setLeftTab("visualizer")}
                   className={cn(
-                    "flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all",
+                    "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition-all cursor-pointer",
                     leftTab === "visualizer"
                       ? "bg-background text-foreground shadow-2xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
@@ -527,7 +588,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                 <button
                   onClick={() => setLeftTab("editorial")}
                   className={cn(
-                    "flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all",
+                    "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition-all cursor-pointer",
                     leftTab === "editorial"
                       ? "bg-background text-foreground shadow-2xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
@@ -545,7 +606,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                 <button
                   onClick={() => setLeftTab("submissions")}
                   className={cn(
-                    "flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all",
+                    "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition-all cursor-pointer",
                     leftTab === "submissions"
                       ? "bg-background text-foreground shadow-2xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
@@ -565,13 +626,12 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setAxelHintOpen(prev => !prev)}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary font-medium text-xs transition-all shadow-xs cursor-pointer mr-1"
-                  title="Ask Axel: Give me a hint"
-                  aria-label="Ask Axel: Give me a hint"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-[9px] border border-[#0073E6]/30 bg-[#0073E6]/10 hover:bg-[#0073E6]/20 text-[#0073E6] font-semibold text-xs transition-all shadow-xs cursor-pointer mr-1"
+                  title="Algorithmic Diagnostic Hint"
+                  aria-label="Algorithmic Diagnostic Hint"
                 >
-                  <Bot className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Ask Axel: &ldquo;Give me a hint&rdquo;</span>
-                  <Sparkles className="h-2.5 w-2.5 text-amber-300" />
+                  <Lightbulb className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Diagnostic Hint</span>
                 </button>
 
                 {problem.youtubeUrl && (
@@ -579,7 +639,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     href={problem.youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 rounded-lg hover:bg-rose-500/10 hover:text-rose-500 text-muted-foreground transition-colors"
+                    className="p-1.5 rounded-full hover:bg-rose-500/10 hover:text-rose-500 text-muted-foreground transition-colors"
                     title="Watch video explanation on YouTube"
                   >
                     <Youtube className="h-4 w-4" />
@@ -590,7 +650,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     href={problem.leetcodeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 rounded-lg hover:bg-blue-500/10 hover:text-blue-500 text-muted-foreground transition-colors"
+                    className="p-1.5 rounded-full hover:bg-blue-500/10 hover:text-blue-500 text-muted-foreground transition-colors"
                     title="View original problem on LeetCode"
                   >
                     <ExternalLink className="h-4 w-4" />
@@ -657,7 +717,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     </div>
 
                     <div className="text-sm sm:text-base font-semibold text-foreground leading-snug">
-                      "{problem.simpleMission || problem.description.split("\n")[0]}"
+                      &ldquo;{problem.simpleMission || problem.description.split("\n")[0]}&rdquo;
                     </div>
 
                     {problem.realWorldAnalogy && (
@@ -759,13 +819,13 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                   <div className="space-y-2 pt-2 border-t border-border">
                     <span className="text-xs text-muted-foreground font-medium">Topic Tags:</span>
                     <div className="flex flex-wrap gap-1.5">
-                      <span className="px-2.5 py-1 rounded-md bg-secondary/50 border border-border text-[11px] font-mono text-muted-foreground">
+                      <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-[11px] font-mono text-muted-foreground">
                         {problem.stepTitle}
                       </span>
-                      <span className="px-2.5 py-1 rounded-md bg-secondary/50 border border-border text-[11px] font-mono text-muted-foreground">
+                      <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-[11px] font-mono text-muted-foreground">
                         {problem.subcategoryTitle}
                       </span>
-                      <span className="px-2.5 py-1 rounded-md bg-secondary/50 border border-border text-[11px] font-mono text-muted-foreground">
+                      <span className="px-3 py-1 rounded-full bg-secondary/50 border border-border text-[11px] font-mono text-muted-foreground">
                         {problem.functionName}
                       </span>
                     </div>
@@ -841,11 +901,11 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
 
                   {/* Complexity Targets */}
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 rounded-xl border border-border bg-secondary/20">
+                    <div className="p-3.5 rounded-2xl border border-border bg-secondary/20">
                       <div className="text-[11px] font-mono text-muted-foreground">Target Time Complexity</div>
                       <div className="text-sm font-mono font-bold text-primary mt-1">O(N) to O(N log N)</div>
                     </div>
-                    <div className="p-3 rounded-xl border border-border bg-secondary/20">
+                    <div className="p-3.5 rounded-2xl border border-border bg-secondary/20">
                       <div className="text-[11px] font-mono text-muted-foreground">Target Space Complexity</div>
                       <div className="text-sm font-mono font-bold text-primary mt-1">O(1) to O(N)</div>
                     </div>
@@ -861,24 +921,24 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                       return (
                         <div
                           key={idx}
-                          className="rounded-xl border border-border overflow-hidden bg-secondary/10"
+                          className="rounded-2xl border border-border overflow-hidden bg-secondary/10"
                         >
                           <button
                             onClick={() =>
                               setRevealedHints(prev => ({ ...prev, [idx]: !prev[idx] }))
                             }
-                            className="w-full flex items-center justify-between p-3 text-left hover:bg-secondary/30 transition-colors text-xs font-medium text-foreground"
+                            className="w-full flex items-center justify-between p-3.5 text-left hover:bg-secondary/30 transition-colors text-xs font-medium text-foreground cursor-pointer"
                           >
                             <div className="flex items-center gap-2">
                               <Lightbulb className="h-3.5 w-3.5 text-blue-500" />
                               <span>Hint {idx + 1}</span>
                             </div>
-                            <span className="text-[11px] text-primary">
+                            <span className="text-[11px] font-semibold text-primary">
                               {isRevealed ? "Hide" : "Reveal Hint"}
                             </span>
                           </button>
                           {isRevealed && (
-                            <div className="p-3 border-t border-border bg-background/60 text-xs text-foreground/90 leading-relaxed font-sans animate-in fade-in duration-150">
+                            <div className="p-3.5 border-t border-border bg-background/60 text-xs text-foreground/90 leading-relaxed font-sans animate-in fade-in duration-150">
                               {hint}
                             </div>
                           )}
@@ -889,7 +949,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
 
                   {/* Video Walkthrough if available */}
                   {problem.youtubeUrl && (
-                    <div className="p-4 rounded-xl border border-rose-500/20 bg-rose-500/5 space-y-3">
+                    <div className="p-4 rounded-2xl border border-rose-500/20 bg-rose-500/5 space-y-3">
                       <div className="flex items-center gap-2 text-rose-500 font-semibold text-xs">
                         <Youtube className="h-4 w-4" />
                         <span>Official Video Explanation</span>
@@ -901,7 +961,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                         href={problem.youtubeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium transition-colors"
                       >
                         Watch on YouTube
                         <ExternalLink className="h-3 w-3" />
@@ -924,7 +984,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                   </div>
 
                   {submissions.length === 0 ? (
-                    <div className="p-8 text-center text-muted-foreground text-xs rounded-xl border border-dashed border-border">
+                    <div className="p-8 text-center text-muted-foreground text-xs rounded-2xl border border-dashed border-border">
                       No submissions recorded yet. Click <strong className="text-foreground">Submit</strong> above to test your code against the full test harness.
                     </div>
                   ) : (
@@ -932,18 +992,11 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                       {submissions.map(sub => (
                         <div
                           key={sub.id}
-                          className="p-3 rounded-xl border border-border bg-secondary/20 flex items-center justify-between text-xs"
+                          className="p-3.5 rounded-2xl border border-border bg-secondary/20 flex items-center justify-between text-xs"
                         >
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span
-                                className={cn(
-                                  "font-bold font-mono text-xs",
-                                  sub.status === "ACCEPTED" ? "text-primary" : "text-rose-500"
-                                )}
-                              >
-                                {sub.status === "ACCEPTED" ? "Accepted" : "Wrong Answer"}
-                              </span>
+                              <VerdictBadge status={sub.status} size="xs" />
                               <span className="text-muted-foreground font-mono text-[11px] uppercase">
                                 {sub.language}
                               </span>
@@ -954,7 +1007,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                           </div>
 
                           <div className="text-right space-y-0.5 font-mono text-[11px]">
-                            <div className="text-foreground">{sub.runtimeMs} ms</div>
+                            <div className="text-foreground">{sub.runtimeMs === null ? "Not measured" : `${sub.runtimeMs.toFixed(2)} ms`}</div>
                             <div className="text-muted-foreground">
                               {sub.testsPassed}/{sub.totalTests} passed
                             </div>
@@ -987,6 +1040,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                       onChange={e => {
                         const newLang = e.target.value as SupportedLanguage
                         setLanguage(newLang)
+                        setRunResult(null)
                         const saved = localStorage.getItem(`asci_dsa_code_${problem.id}_${newLang}`)
                         setCode(saved || problem.starterCode[newLang] || problem.starterCode.javascript)
                       }}
@@ -1005,7 +1059,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     {/* Font size adjustment */}
                     <button
                       onClick={() => setFontSize(s => Math.max(12, s - 1))}
-                      className="p-1 rounded hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors"
+                      className="p-1 rounded-full hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                       title="Decrease font size"
                     >
                       A-
@@ -1013,7 +1067,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     <span className="font-mono text-[10px] text-muted-foreground/80">{fontSize}px</span>
                     <button
                       onClick={() => setFontSize(s => Math.min(20, s + 1))}
-                      className="p-1 rounded hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors"
+                      className="p-1 rounded-full hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                       title="Increase font size"
                     >
                       A+
@@ -1024,7 +1078,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     {/* Reset Button */}
                     <button
                       onClick={handleResetCode}
-                      className="p-1.5 rounded hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors"
+                      className="p-1.5 rounded-full hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                       title="Reset code template"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
@@ -1033,7 +1087,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     {/* Copy Button */}
                     <button
                       onClick={handleCopyCode}
-                      className="p-1.5 rounded hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors"
+                      className="p-1.5 rounded-full hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                       title="Copy code"
                     >
                       <Copy className="h-3.5 w-3.5" />
@@ -1041,6 +1095,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                   </div>
                 </div>
 
+                {language !== "javascript" && <p role="status" className="bg-slate-800 px-4 py-3 text-sm text-slate-100">Execution for this language is unavailable. You can edit and copy your draft to a local toolchain. Only JavaScript runs here; unsupported attempts are not graded and earn no credit.</p>}
                 {/* CodeMirror Workspace */}
                 <div className="flex-1 overflow-auto bg-[#1e1e1e] relative">
                   <CodeMirror
@@ -1108,7 +1163,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     <button
                       onClick={() => setConsoleTab("testcase")}
                       className={cn(
-                        "flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all",
+                        "flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer",
                         consoleTab === "testcase"
                           ? "bg-background text-foreground shadow-2xs font-semibold"
                           : "text-muted-foreground hover:text-foreground"
@@ -1121,7 +1176,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     <button
                       onClick={() => setConsoleTab("testresult")}
                       className={cn(
-                        "flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all",
+                        "flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer",
                         consoleTab === "testresult"
                           ? "bg-background text-foreground shadow-2xs font-semibold"
                           : "text-muted-foreground hover:text-foreground"
@@ -1131,10 +1186,10 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                       <span>Test Result</span>
                       {runResult && (
                         <span className={cn(
-                          "px-1.5 py-0.5 rounded text-[10px] font-mono leading-none",
+                          "px-2 py-0.5 rounded-full text-[10px] font-mono leading-none",
                           runResult.status === "ACCEPTED" ? "bg-primary/20 text-primary" : "bg-rose-500/20 text-rose-500"
                         )}>
-                          {runResult.status === "ACCEPTED" ? "Passed" : "Failed"}
+                          {runResult.status === "ACCEPTED" ? "Passed" : ["UNSUPPORTED_LANGUAGE", "EXECUTION_UNAVAILABLE"].includes(runResult.status) ? "Not executed" : "Failed"}
                         </span>
                       )}
                     </button>
@@ -1145,11 +1200,11 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     <div className="flex items-center gap-3 text-[11px] font-mono text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <Clock className="h-3 w-3" />
-                        <span>{runResult.runtimeMs}ms</span>
+                        <span>{runResult.runtimeMs === null ? "Not measured" : `${runResult.runtimeMs.toFixed(2)} ms`}</span>
                       </span>
                       <span className="flex items-center gap-1">
                         <Cpu className="h-3 w-3" />
-                        <span>{runResult.memoryMB}MB</span>
+                        <span>Memory not measured</span>
                       </span>
                     </div>
                   )}
@@ -1167,7 +1222,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                             key={idx}
                             onClick={() => setSelectedCaseIdx(idx)}
                             className={cn(
-                              "px-3 py-1 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer shrink-0",
+                              "px-3 py-1 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer shrink-0",
                               selectedCaseIdx === idx
                                 ? "bg-primary/20 text-primary border border-primary/30"
                                 : "bg-secondary/40 text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -1197,7 +1252,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                                   try {
                                     const parsed = JSON.parse(e.target.value)
                                     setEditableInputs(prev => {
-                                      const next = [...prev]
+                                      const next = prev.map(input => [...input])
                                       if (!next[selectedCaseIdx]) next[selectedCaseIdx] = []
                                       next[selectedCaseIdx][pIdx] = parsed
                                       return next
@@ -1205,14 +1260,14 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                                   } catch {
                                     // Raw string fallback
                                     setEditableInputs(prev => {
-                                      const next = [...prev]
+                                      const next = prev.map(input => [...input])
                                       if (!next[selectedCaseIdx]) next[selectedCaseIdx] = []
                                       next[selectedCaseIdx][pIdx] = e.target.value
                                       return next
                                     })
                                   }
                                 }}
-                                className="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground font-mono text-xs focus:outline-hidden focus:ring-1 focus:ring-primary"
+                                className="w-full px-3.5 py-2 rounded-full border border-border bg-background text-foreground font-mono text-xs focus:outline-hidden focus:ring-1 focus:ring-primary"
                               />
                             </div>
                           )
@@ -1246,21 +1301,15 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                                 <AlertCircle className="h-5 w-5" />
                               )}
                               <div>
-                                <h4 className="font-bold text-sm">
-                                  {runResult.status === "ACCEPTED"
-                                    ? "Accepted"
-                                    : runResult.status === "WRONG_ANSWER"
-                                    ? "Wrong Answer"
-                                    : runResult.status}
-                                </h4>
+                                <h4 className="font-bold text-sm"><VerdictBadge status={runResult.status} /></h4>
                                 <p className="text-[11px] opacity-80">
                                   Passed {runResult.passedTests} of {runResult.totalTests} test cases
                                 </p>
                               </div>
                             </div>
                             <div className="text-right text-xs">
-                              <div>{runResult.runtimeMs} ms</div>
-                              <div className="opacity-70">{runResult.memoryMB} MB</div>
+                              <div>{runResult.runtimeMs === null ? "Not measured" : `${runResult.runtimeMs.toFixed(2)} ms`}</div>
+                              <div className="opacity-70">Memory not measured</div>
                             </div>
                           </div>
 
@@ -1281,12 +1330,12 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                                     })
                                     setAxelHintOpen(true)
                                   }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-sans text-xs font-semibold shadow-xs cursor-pointer"
-                                  title="Ask Axel: Explain this error"
-                                  aria-label="Ask Axel: Explain this error"
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[9px] bg-rose-600 hover:bg-rose-500 text-white font-sans text-xs font-semibold shadow-xs cursor-pointer"
+                                  title="Diagnose Error & Discrepancy"
+                                  aria-label="Diagnose Error & Discrepancy"
                                 >
-                                  <Bot className="w-3.5 h-3.5" />
-                                  <span>Ask Axel: &ldquo;Explain this error&rdquo;</span>
+                                  <AlertCircle className="w-3.5 h-3.5" />
+                                  <span>Diagnose Error</span>
                                 </button>
                               </div>
                             </div>
@@ -1301,7 +1350,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                                     key={idx}
                                     onClick={() => setSelectedCaseIdx(idx)}
                                     className={cn(
-                                      "px-3 py-1 rounded-lg text-xs font-mono font-medium flex items-center gap-1.5 cursor-pointer shrink-0 border transition-all",
+                                      "px-3 py-1 rounded-full text-xs font-mono font-medium flex items-center gap-1.5 cursor-pointer shrink-0 border transition-all",
                                       selectedCaseIdx === idx
                                         ? "border-primary bg-primary/10 text-primary"
                                         : "border-border bg-secondary/30 text-muted-foreground hover:text-foreground",
@@ -1316,7 +1365,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
 
                               {/* Selected Case Inspection */}
                               {runResult.testResults[selectedCaseIdx] && (
-                                <div className="p-3 rounded-xl border border-border bg-card/60 dark:bg-[#141413] space-y-2.5">
+                                <div className="p-3.5 rounded-2xl border border-border bg-card/60 dark:bg-[#141413] space-y-2.5">
                                   {!runResult.testResults[selectedCaseIdx].passed ? (
                                     <TestOutputDiff
                                       expected={runResult.testResults[selectedCaseIdx].expectedFormatted}
@@ -1332,21 +1381,21 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                                     <>
                                       <div>
                                         <span className="text-muted-foreground text-[11px] font-medium block">Input:</span>
-                                        <code className="text-foreground bg-secondary/40 border border-border/70 px-2.5 py-1 rounded block mt-0.5 overflow-x-auto font-mono text-xs">
+                                        <code className="text-foreground bg-secondary/40 border border-border/70 px-2.5 py-1 rounded-lg block mt-0.5 overflow-x-auto font-mono text-xs">
                                           {runResult.testResults[selectedCaseIdx].inputFormatted}
                                         </code>
                                       </div>
 
                                       <div>
                                         <span className="text-muted-foreground text-[11px] font-medium block">Your Output:</span>
-                                        <code className="px-2.5 py-1 rounded block mt-0.5 overflow-x-auto font-mono text-xs font-medium border bg-primary/10 border-primary/30 text-primary">
+                                        <code className="px-2.5 py-1 rounded-lg block mt-0.5 overflow-x-auto font-mono text-xs font-medium border bg-primary/10 border-primary/30 text-primary">
                                           {runResult.testResults[selectedCaseIdx].outputFormatted}
                                         </code>
                                       </div>
 
                                       <div>
                                         <span className="text-muted-foreground text-[11px] font-medium block">Expected Output:</span>
-                                        <code className="text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded block mt-0.5 overflow-x-auto font-mono text-xs font-medium">
+                                        <code className="text-primary bg-primary/10 border border-primary/20 px-2.5 py-1 rounded-lg block mt-0.5 overflow-x-auto font-mono text-xs font-medium">
                                           {runResult.testResults[selectedCaseIdx].expectedFormatted}
                                         </code>
                                       </div>
@@ -1354,12 +1403,12 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                                   )}
 
                                   {runResult.testResults[selectedCaseIdx].stdout.length > 0 && (
-                                    <div className="rounded-lg border border-white/10 bg-[#0c0c0e] p-2.5 space-y-1.5 mt-1">
+                                    <div className="rounded-xl border border-white/10 bg-[#0c0c0e] p-2.5 space-y-1.5 mt-1">
                                       <div className="flex items-center justify-between text-[10px] text-zinc-400 font-mono">
                                         <span className="font-semibold text-zinc-300">Standard Output (console.log):</span>
-                                        <span className="text-emerald-400">stdout</span>
+                                        <span className="text-primary">stdout</span>
                                       </div>
-                                      <pre className="text-emerald-300 dark:text-emerald-400 font-mono text-[11px] overflow-x-auto whitespace-pre-wrap pl-2 border-l border-emerald-500/40 leading-relaxed">
+                                      <pre className="text-primary font-mono text-[11px] overflow-x-auto whitespace-pre-wrap pl-2 border-l border-primary/40 leading-relaxed">
                                         {runResult.testResults[selectedCaseIdx].stdout.join("\n")}
                                       </pre>
                                     </div>
@@ -1400,14 +1449,14 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
             </div>
 
             {/* Performance Stats */}
-            <div className="grid grid-cols-2 gap-3 p-3 rounded-xl border border-border bg-secondary/30 text-left font-mono text-xs">
+            <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl border border-border bg-secondary/30 text-left font-mono text-xs">
               <div>
                 <span className="text-muted-foreground block text-[10px]">Runtime</span>
-                <span className="font-bold text-primary text-sm">{runResult?.runtimeMs || 24} ms</span>
+                <span className="font-bold text-primary text-sm">{runResult?.runtimeMs == null ? "Not measured" : `${runResult.runtimeMs.toFixed(2)} ms`}</span>
               </div>
               <div>
                 <span className="text-muted-foreground block text-[10px]">Memory</span>
-                <span className="font-bold text-foreground text-sm">{runResult?.memoryMB || 42.1} MB</span>
+                <span className="font-bold text-foreground text-sm">Not measured</span>
               </div>
             </div>
 
@@ -1417,7 +1466,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                 setCelebrationModalOpen(false)
                 setShareModalOpen(true)
               }}
-              className="w-full py-2.5 rounded-xl border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
+              className="w-full py-2.5 rounded-full border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
             >
               <Share2 className="h-4 w-4" />
               <span>Generate Proof-of-Work Solution Card</span>
@@ -1428,7 +1477,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setCelebrationModalOpen(false)}
-                className="flex-1 py-2.5 rounded-xl border border-border hover:bg-secondary text-xs font-semibold text-foreground transition-colors"
+                className="flex-1 py-2.5 rounded-full border border-border hover:bg-secondary text-xs font-semibold text-foreground transition-colors cursor-pointer"
               >
                 Review Solution
               </button>
@@ -1438,7 +1487,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
                     setCelebrationModalOpen(false)
                     router.push(getTargetUrl(adjacent.next))
                   }}
-                  className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                  className="flex-1 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
                 >
                   <span>Next Problem</span>
                   <ArrowRight className="h-4 w-4" />
@@ -1446,7 +1495,7 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
               ) : (
                 <Link
                   href="/dsa/a2z-sheet"
-                  className="flex-1 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
                 >
                   <span>A2Z Sheet</span>
                 </Link>
@@ -1465,8 +1514,8 @@ export function ProblemSolver({ initialProblem }: ProblemSolverProps) {
         problem={problem}
         code={code}
         language={language}
-        runtimeMs={runResult?.runtimeMs || 18}
-        memoryMB={runResult?.memoryMB || 42}
+        runtimeMs={runResult?.runtimeMs ?? null}
+        memoryMB={null}
       />
 
       {/* ========================================================================= */}

@@ -50,7 +50,7 @@ export function LearningPathCard({
 
   if (variant === "row") {
     return (
-      <div className="group flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/50 hover:bg-secondary/20 transition-all shadow-2xs">
+      <div className="group flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/50 hover:bg-secondary/20 transition-all">
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="w-11 h-11 rounded-xl bg-secondary/80 border border-border flex items-center justify-center shrink-0">
             <BrandIcon name={brand} size={24} />
@@ -84,7 +84,7 @@ export function LearningPathCard({
 
         <Link
           href={href}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-semibold transition-all shrink-0 shadow-xs cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[9px] bg-[#0073E6] text-white hover:bg-[#005CB8] text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]"
         >
           <span>{hasProgress ? "Continue Path" : "Explore Path"}</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -94,20 +94,20 @@ export function LearningPathCard({
   }
 
   return (
-    <div className="group flex flex-col justify-between p-5 rounded-2xl border border-border bg-card hover:border-primary/50 transition-all shadow-2xs">
+    <div className="group flex flex-col justify-between p-5 rounded-[14px] border border-[#E7E7E3] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0073E6]/50 dark:hover:border-[#0073E6]/50 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
       <div className="space-y-4">
         {/* Visual & Top Meta */}
         <div className="flex items-center justify-between">
-          <div className="w-12 h-12 rounded-xl bg-secondary/80 border border-border/80 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <div className="w-12 h-12 rounded-[10px] bg-[#F7F7F5] dark:bg-[#181818] border border-[#E7E7E3] dark:border-[#262626] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
             <BrandIcon name={brand} size={28} />
           </div>
           <div className="flex items-center gap-1.5">
             {badge && (
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/20">
                 {badge}
               </span>
             )}
-            <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-secondary border border-border text-muted-foreground">
+            <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#F7F7F5] dark:bg-[#181818] border border-[#E7E7E3] dark:border-[#262626] text-[#666666] dark:text-[#94A3B8]">
               {duration}
             </span>
           </div>
@@ -115,19 +115,19 @@ export function LearningPathCard({
 
         {/* Title & Description */}
         <div className="space-y-1.5">
-          <Link href={href} className="block group-hover:text-primary transition-colors">
-            <h3 className="text-base font-bold text-foreground">
+          <Link href={href} className="block group-hover:text-[#0073E6] transition-colors">
+            <h3 className="text-[16px] font-bold text-[#151515] dark:text-[#EDEDED] leading-snug">
               {title}
             </h3>
           </Link>
-          <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+          <p className="text-[12.5px] text-[#666666] dark:text-[#94A3B8] line-clamp-2 leading-relaxed">
             {displayDesc}
           </p>
         </div>
 
         {/* Important Metadata: 7 Courses • 6 Projects • 12 Challenges */}
-        <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground pt-2 border-t border-border/60">
-          <span className="font-semibold text-foreground">{coursesCount} Courses</span>
+        <div className="flex items-center gap-2 text-xs font-mono text-[#8A8A8A] pt-2 border-t border-[#E7E7E3] dark:border-[#232D3F]">
+          <span className="font-semibold text-[#151515] dark:text-[#EDEDED]">{coursesCount} Courses</span>
           <span>•</span>
           <span>{projectsCount} Projects</span>
           <span>•</span>
@@ -137,13 +137,13 @@ export function LearningPathCard({
         {/* Progress bar if present */}
         {hasProgress && (
           <div className="space-y-1 pt-1">
-            <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#8A8A8A]">
               <span>Progress</span>
-              <span className="text-primary font-bold">{progress}% Complete</span>
+              <span className="text-[#0073E6] font-bold">{progress}% Complete</span>
             </div>
-            <div className="w-full h-1.5 rounded-full bg-secondary overflow-hidden">
+            <div className="w-full h-1.5 rounded-full bg-[#F7F7F5] dark:bg-[#181818] overflow-hidden">
               <div
-                className="h-full bg-primary rounded-full transition-all duration-300"
+                className="h-full bg-[#0073E6] rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -152,10 +152,10 @@ export function LearningPathCard({
       </div>
 
       {/* Action */}
-      <div className="pt-4 mt-4 border-t border-border/60">
+      <div className="pt-4 mt-4 border-t border-[#E7E7E3] dark:border-[#232D3F]">
         <Link
           href={href}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#F7F7F5] dark:bg-[#181818] hover:bg-[#0073E6] hover:text-white text-[#151515] dark:text-[#EDEDED] text-xs font-semibold transition-all cursor-pointer border border-[#E7E7E3] dark:border-[#262626] hover:border-[#0073E6]"
         >
           <span>{hasProgress ? "Continue Path" : "Explore Path"}</span>
           <ArrowRight className="w-3.5 h-3.5" />

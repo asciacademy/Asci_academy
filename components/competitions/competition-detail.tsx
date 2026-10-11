@@ -78,8 +78,8 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-6 pb-24 lg:py-8">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div className="min-h-screen bg-background text-foreground py-8 sm:py-10 lg:py-12">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -126,7 +126,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
                 </div>
 
                 {/* Competition Name */}
-                <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-foreground leading-snug">
+                <h1 className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-foreground leading-snug">
                   {competition.title}
                 </h1>
 
@@ -141,7 +141,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
             {/* Top Action */}
             <div className="shrink-0 flex items-center">
               {registered ? (
-                <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-xs">
+                <div className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-xs">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Successfully Registered</span>
                 </div>
@@ -149,7 +149,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
                 <button
                   type="button"
                   onClick={() => setShowModal(true)}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer w-full sm:w-auto"
                 >
                   <span>Register Now</span>
                   <ArrowRight className="h-4 w-4" />
@@ -229,7 +229,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
               {activeTab === "overview" && (
                 <div className="space-y-5">
                   <div>
-                    <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground mb-2">
+                    <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground mb-2">
                       About {competition.title}
                     </h2>
                     <p className="text-muted-foreground leading-relaxed">
@@ -266,7 +266,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
               {/* TAB 2: TIMELINE */}
               {activeTab === "timeline" && (
                 <div className="space-y-5">
-                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+                  <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                     Challenge Timeline &amp; Rounds
                   </h2>
 
@@ -328,7 +328,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
               {/* TAB 3: RULES */}
               {activeTab === "rules" && (
                 <div className="space-y-4">
-                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+                  <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                     Rules &amp; Guidelines
                   </h2>
                   <ul className="list-disc list-inside text-xs text-muted-foreground space-y-2.5 leading-relaxed">
@@ -344,7 +344,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
               {/* TAB 4: PRIZES */}
               {activeTab === "prizes" && (
                 <div className="space-y-5">
-                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+                  <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                     Prizes &amp; Rewards
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -375,7 +375,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
               {/* TAB 5: ELIGIBILITY */}
               {activeTab === "eligibility" && (
                 <div className="space-y-4">
-                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+                  <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                     Eligibility Criteria
                   </h2>
                   <div className="space-y-3 text-xs">
@@ -415,7 +415,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
               {/* TAB 6: FAQS */}
               {activeTab === "faqs" && (
                 <div className="space-y-4">
-                  <h2 className="font-serif text-xl sm:text-2xl font-normal text-foreground">
+                  <h2 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground">
                     Frequently Asked Questions
                   </h2>
                   <div className="space-y-3 text-xs">
@@ -449,7 +449,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
                 <span className="text-[11px] font-mono uppercase text-muted-foreground block mb-1">
                   Total Prize Pool
                 </span>
-                <div className="text-3xl font-serif font-bold text-primary font-mono">
+                <div className="text-3xl font-sans font-bold text-primary font-mono">
                   {competition.prizePool}
                 </div>
               </div>
@@ -457,14 +457,14 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
               {/* Register Now Primary Action */}
               <div>
                 {registered ? (
-                  <div className="w-full text-center py-3 rounded-xl bg-emerald-600/10 text-emerald-600 border border-emerald-600/20 text-xs font-bold font-mono">
+                  <div className="w-full text-center py-3 rounded-xl bg-primary/10 text-primary border border-primary/20 text-xs font-bold font-mono">
                     ✓ Registered for Challenge
                   </div>
                 ) : (
                   <button
                     type="button"
                     onClick={() => setShowModal(true)}
-                    className="w-full py-3 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-bold transition-all shadow-xs cursor-pointer"
+                    className="w-full py-3 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-bold transition-all shadow-xs cursor-pointer"
                   >
                     Register Now
                   </button>
@@ -511,7 +511,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
             <span className="text-sm font-bold text-foreground truncate block font-mono">{competition.prizePool}</span>
           </div>
           {registered ? (
-            <div className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold shrink-0">
+            <div className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shrink-0">
               <CheckCircle2 className="h-3.5 w-3.5" />
               <span>Registered</span>
             </div>
@@ -519,7 +519,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-semibold shrink-0 shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-semibold shrink-0 shadow-xs cursor-pointer"
             >
               <span>Register Now</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -532,7 +532,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
             <div className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-2xl space-y-4">
               <div className="flex items-center justify-between border-b border-border pb-3">
-                <h3 className="font-serif text-lg font-bold text-foreground">
+                <h3 className="font-sans text-lg font-bold text-foreground">
                   Register for {competition.title}
                 </h3>
                 <button
@@ -561,7 +561,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
                     onChange={(e) => setTeamName(e.target.value)}
                     placeholder="e.g. ByteCraft Pioneers"
                     required
-                    className="w-full h-10 px-3 rounded-xl border border-border bg-secondary text-foreground text-xs focus:outline-none focus:ring-1 focus:ring-primary"
+                    className="w-full h-10 px-4 rounded-full border border-border bg-secondary text-foreground text-xs focus:outline-none focus:ring-1 focus:ring-primary"
                   />
                 </div>
 
@@ -573,14 +573,14 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
                   <button
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 rounded-xl border border-border text-foreground hover:bg-secondary cursor-pointer"
+                    className="px-4 py-2 rounded-full border border-border text-foreground hover:bg-secondary cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isRegistering}
-                    className="px-5 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] font-semibold shadow-xs cursor-pointer"
+                    className="px-5 py-2 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover font-semibold shadow-xs cursor-pointer"
                   >
                     {isRegistering ? "Registering..." : "Confirm Registration"}
                   </button>
@@ -601,7 +601,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
             </div>
           </div>
           {registered ? (
-            <div className="inline-flex items-center gap-1.5 px-4 h-11 rounded-xl bg-emerald-600 text-white text-xs font-semibold shrink-0">
+            <div className="inline-flex items-center gap-1.5 px-4 h-11 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shrink-0">
               <CheckCircle2 className="h-4 w-4" />
               <span>Registered</span>
             </div>
@@ -609,7 +609,7 @@ export function CompetitionDetail({ competition, user }: CompetitionDetailProps)
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0"
             >
               <span>Register Now</span>
               <ArrowRight className="h-4 w-4" />

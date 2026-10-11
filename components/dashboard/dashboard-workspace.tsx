@@ -2,10 +2,12 @@
 
 import { useEffect, useState, useRef, useMemo } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { createClient } from "@/utils/supabase/client"
 import {
   BookOpen, Award, Search, LogOut, ArrowRight,
-  Target, Menu, X, Home, Briefcase, ChevronDown, Video
+  Target, Menu, X, Home, Briefcase, ChevronDown, Video,
+  FolderGit2, Compass, Sparkles, Filter, Code2
 } from "lucide-react"
 import { updateUserProfile } from "@/app/actions/user"
 import { DashboardOverview } from "@/components/dashboard/dashboard-overview"
@@ -20,16 +22,32 @@ import { AsciLogo } from "@/components/asci-logo"
 import { extractFirstName } from "@/lib/user-utils"
 import { useUserSettings } from "@/context/user-settings-context"
 import { getCourseCoverImage } from "@/lib/course-images"
-import { SearchCommandDialog } from "@/components/search-command-dialog"
 import { awardUserXpServer } from "@/app/actions/gamification"
 import { useEnrollments } from "@/lib/user-learning-store"
 import { CURRICULUM_COURSES } from "@/lib/curriculum-data"
+import { GUIDED_PROJECTS } from "@/lib/projects-data"
+import { ProjectCard } from "@/components/cards/project-card"
+import { DashboardShell, type ShellNavId } from "@/components/dashboard/dashboard-shell"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 
+import { CommunityContent } from "@/components/community/community-content"
+import { ApplicationsContent } from "@/app/applications/page"
 
 /* ═══════════════════════════════════════════
-   5 Core Tabs — Simple & Clean
+   Core Workspace Tabs
 ═══════════════════════════════════════════ */
-export type DashboardTab = "home" | "courses" | "live" | "practice" | "opportunities" | "achievements"
+export type DashboardTab =
+  | "home"
+  | "courses"
+  | "live"
+  | "practice"
+  | "build"
+  | "opportunities"
+  | "career"
+  | "achievements"
+  | "community"
+  | "applications"
 
 interface DashboardWorkspaceProps {
   initialData: {
@@ -47,34 +65,56 @@ interface DashboardWorkspaceProps {
 /* Legacy tab → new tab mapping */
 const LEGACY_TAB_MAP: Record<string, DashboardTab> = {
   overview: "home",
+  home: "home",
   courses: "courses",
   curriculum: "courses",
   wishlist: "courses",
   history: "courses",
+  learn: "courses",
   live: "live",
   "live-classes": "live",
   zoom: "live",
   practice: "practice",
   "practice-arena": "practice",
-  career: "opportunities",
+  dsa: "practice",
+  visualizers: "practice",
+  visualizer: "practice",
+  build: "build",
+  projects: "build",
+  career: "career",
+  opportunities: "opportunities",
   jobs: "opportunities",
   hackathons: "opportunities",
   mentorship: "opportunities",
-  "resume-ats": "opportunities",
+  "resume-ats": "career",
+  resume: "career",
   assessments: "opportunities",
   certificates: "achievements",
+  certifications: "achievements",
+  achievements: "achievements",
   badges: "achievements",
+  competitions: "career",
+  contest: "career",
+  contests: "career",
+  community: "community",
+  feed: "community",
+  discussions: "community",
+  forum: "community",
+  questions: "community",
+  applications: "applications",
+  saved: "applications",
   ambassador: "home",
   activity: "home",
-  projects: "home",
 }
 
-/* Legacy sub-tab extraction for DashboardCareer */
+/* Legacy sub-tab extraction for DashboardCareer & Applications */
 const CAREER_SUBTAB_MAP: Record<string, string> = {
   jobs: "jobs",
   hackathons: "hackathons",
   mentorship: "mentorship",
   "resume-ats": "resume",
+  resume: "resume",
+  saved: "saved",
 }
 
 export function DashboardWorkspace({ initialData, user }: DashboardWorkspaceProps) {
@@ -133,7 +173,7 @@ export function DashboardWorkspace({ initialData, user }: DashboardWorkspaceProp
     ]
   )
   const [activeTab, setActiveTab] = useState<DashboardTab>("home")
-  const [careerInitialSubTab, setCareerInitialSubTab] = useState<string | undefined>(undefined)
+  const [activeSubTab, setActiveSubTab] = useState<string | undefined>(undefined)
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
   const [searchDialogOpen, setSearchDialogOpen] = useState(false)
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
@@ -159,12 +199,19 @@ export function DashboardWorkspace({ initialData, user }: DashboardWorkspaceProp
 
   const handleSwitchTab = (tab: DashboardTab, subTab?: string) => {
     setActiveTab(tab)
+    setActiveSubTab(subTab)
     setMobileSidebarOpen(false)
     setProfileDropdownOpen(false)
-    if (tab === "opportunities" && subTab) {
-      setCareerInitialSubTab(subTab)
-    } else if (tab !== "opportunities") {
-      setCareerInitialSubTab(undefined)
+    if (typeof window !== "undefined") {
+      try {
+        const url = new URL(window.location.href)
+        if (tab === "applications" && subTab === "saved") {
+          url.searchParams.set("tab", "saved")
+        } else {
+          url.searchParams.set("tab", tab)
+        }
+        window.history.pushState({}, "", url.toString())
+      } catch {}
     }
   }
 
@@ -200,15 +247,43 @@ export function DashboardWorkspace({ initialData, user }: DashboardWorkspaceProp
   // Parse initial tab from URL query params (legacy compat)
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search)
-      const tabParam = params.get("tab")
-      if (tabParam) {
-        const mapped = LEGACY_TAB_MAP[tabParam]
-        if (mapped) {
-          const careerSub = CAREER_SUBTAB_MAP[tabParam]
-          handleSwitchTab(mapped, careerSub)
+      const parseTabFromLocation = () => {
+        const params = new URLSearchParams(window.location.search)
+        const tabParam = params.get("tab")?.toLowerCase()
+        if (tabParam) {
+          if (tabParam === "saved") {
+            setActiveTab("applications")
+            setActiveSubTab("saved")
+            return
+          }
+          const mapped =
+            LEGACY_TAB_MAP[tabParam] ||
+            ([
+              "home",
+              "courses",
+              "live",
+              "practice",
+              "build",
+              "opportunities",
+              "career",
+              "achievements",
+              "community",
+              "applications",
+            ].includes(tabParam)
+              ? (tabParam as DashboardTab)
+              : null)
+
+          if (mapped) {
+            const sub = CAREER_SUBTAB_MAP[tabParam]
+            setActiveTab(mapped)
+            setActiveSubTab(sub)
+          }
         }
       }
+
+      parseTabFromLocation()
+      window.addEventListener("popstate", parseTabFromLocation)
+      return () => window.removeEventListener("popstate", parseTabFromLocation)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -238,10 +313,15 @@ export function DashboardWorkspace({ initialData, user }: DashboardWorkspaceProp
   const handleSignOut = async () => {
     const supabase = createClient()
     await supabase.auth.signOut()
-    if (typeof document !== "undefined") {
-      document.cookie = "demo_bypass=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;"
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.removeItem("asci_auth_user")
+        localStorage.removeItem("asci_auth_profile")
+        sessionStorage.clear()
+        document.cookie = "demo_bypass=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;"
+      } catch {}
     }
-    window.location.href = "/login"
+    window.location.href = "/login?switch=true"
   }
 
   const userName = extractFirstName(profile, user?.user_metadata, user?.email)
@@ -310,293 +390,269 @@ export function DashboardWorkspace({ initialData, user }: DashboardWorkspaceProp
     })
   }, [initialData?.catalogTracks, allCurriculumTracksFallback, mergedEnrollments])
 
-  /* ═══════════════════════════════════════════
-     5 Sidebar Navigation Items
-  ═══════════════════════════════════════════ */
-  const NAV_ITEMS: { id: DashboardTab; label: string; icon: any }[] = [
-    { id: "home", label: "Home", icon: Home },
-    { id: "courses", label: "My Courses", icon: BookOpen },
-    { id: "live", label: "Live Classes", icon: Video },
-    { id: "practice", label: "Practice", icon: Target },
-    { id: "opportunities", label: "Opportunities", icon: Briefcase },
-    { id: "achievements", label: "Achievements", icon: Award },
-  ]
+  const router = useRouter()
+
+  const shellNavId: ShellNavId = useMemo(() => {
+    switch (activeTab) {
+      case "home":
+        return "home"
+      case "courses":
+      case "live":
+        return "courses"
+      case "practice":
+        return "dsa"
+      case "build":
+        return "projects"
+      case "career":
+      case "opportunities":
+        return "career"
+      case "achievements":
+        return "certificates"
+      case "community":
+        return "community"
+      case "applications":
+        return activeSubTab === "saved" ? "saved" : "applications"
+      default:
+        return "home"
+    }
+  }, [activeTab, activeSubTab])
+
+  const handleShellNavSelect = (id: ShellNavId) => {
+    switch (id) {
+      case "home":
+        handleSwitchTab("home")
+        break
+      case "courses":
+      case "learn":
+        handleSwitchTab("courses")
+        break
+      case "dsa":
+      case "practice":
+        handleSwitchTab("practice")
+        break
+      case "projects":
+      case "build":
+      case "discover":
+        handleSwitchTab("build")
+        break
+      case "career":
+      case "opportunities":
+        handleSwitchTab("career")
+        break
+      case "certificates":
+      case "achievements":
+        handleSwitchTab("achievements")
+        break
+      case "community":
+        handleSwitchTab("community")
+        break
+      case "applications":
+        handleSwitchTab("applications")
+        break
+      case "saved":
+        handleSwitchTab("applications", "saved")
+        break
+      case "notifications":
+        router.push("/notifications")
+        break
+      case "profile":
+        router.push("/profile")
+        break
+      case "settings":
+        router.push("/settings")
+        break
+      case "help":
+        router.push("/help")
+        break
+      default:
+        if (id) {
+          router.push(`/${id}`)
+        }
+        break
+    }
+  }
+
+  const breadcrumbLabels: Record<DashboardTab, string> = {
+    home: "Overview",
+    courses: "Courses & Curriculum",
+    live: "Live Classes",
+    practice: "Practice Arena",
+    build: "Guided Projects",
+    opportunities: "Opportunities",
+    career: "Career Center",
+    achievements: "Certificates & Achievements",
+    community: "Community",
+    applications: "Applications",
+  }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col md:flex-row antialiased">
-      {/* Mobile overlay backdrop */}
-      {mobileSidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-50 md:hidden transition-opacity duration-300"
-          onClick={() => setMobileSidebarOpen(false)}
-          aria-hidden="true"
-        />
-      )}
+    <DashboardShell
+      activeNavId={shellNavId}
+      onNavSelect={handleShellNavSelect}
+      user={{
+        name: userName,
+        email: user?.email,
+        avatar: userAvatar,
+        rank: rank,
+        xp: totalXP,
+        streak: streak,
+      }}
+      onSignOut={handleSignOut}
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: breadcrumbLabels[activeTab] || "Overview" },
+      ]}
+      contextualAction={
+        activeTab === "courses" || activeTab === "live" ? (
+          <Button
+            size="xs"
+            variant={activeTab === "live" ? "primary" : "secondary"}
+            onClick={() => handleSwitchTab(activeTab === "live" ? "courses" : "live")}
+            className="gap-1.5"
+          >
+            <Video className="size-3.5" />
+            <span>{activeTab === "live" ? "View Courses" : "Live Classes"}</span>
+          </Button>
+        ) : (
+          <Button
+            size="xs"
+            variant="secondary"
+            onClick={() => handleSwitchTab("practice")}
+            className="gap-1.5"
+          >
+            <Code2 className="size-3.5 text-primary" />
+            <span>Daily Challenge</span>
+          </Button>
+        )
+      }
+    >
+      <div className="space-y-6">
+        {activeTab === "home" && (
+          <DashboardOverview
+            userName={userName}
+            avatarUrl={userAvatar}
+            oauthAvatarUrl={oauthAvatarUrl}
+            onUpdateName={handleUpdateName}
+            onUpdateAvatar={handleUpdateAvatar}
+            onUpdateXp={(newXp) => setProfile((prev: any) => ({ ...prev, xp: newXp }))}
+            rank={rank}
+            totalXP={totalXP}
+            streak={streak}
+            currentLevel={currentLevel}
+            levelXP={levelXP}
+            levelPercent={levelPercent}
+            isMaxClearance={isMaxClearance}
+            enrollments={mergedEnrollments}
+            weeklyActivity={weeklyActivity}
+            catalogTracks={catalogTracks}
+            recentLogs={initialData?.recentLogs || []}
+            activityEvents={initialData?.activityEvents || []}
+            unlockedBadgeIds={unlockedBadgeIds}
+            onSwitchTab={(tab) => {
+              const mapped = LEGACY_TAB_MAP[tab] || (tab as DashboardTab)
+              const careerSub = CAREER_SUBTAB_MAP[tab]
+              handleSwitchTab(mapped, careerSub)
+            }}
+          />
+        )}
 
-      {/* ══════════════════════════════════════
-          Sidebar — Clean & Fixed
-      ══════════════════════════════════════ */}
-      <aside
-        className={`fixed top-0 left-0 h-screen z-40 border-r border-border/60 bg-card flex flex-col justify-between shrink-0 transition-all duration-300 ease-in-out w-64 max-w-[80vw] ${
-          mobileSidebarOpen ? "translate-x-0 shadow-2xl z-50" : "-translate-x-full md:translate-x-0"
-        }`}
-      >
-        <div className="flex flex-col flex-1 min-h-0">
-          {/* Logo Header */}
-          <div className="h-16 border-b border-border/40 px-5 flex items-center justify-between shrink-0">
-            <Link
-              href="/"
-              onClick={() => setMobileSidebarOpen(false)}
-              className="flex items-center gap-2.5"
-            >
-              <AsciLogo size={28} showText={true} showBadge={false} />
-            </Link>
-            <button
-              onClick={() => setMobileSidebarOpen(false)}
-              className="md:hidden p-1.5 rounded-lg hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-              aria-label="Close sidebar"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+        {activeTab === "courses" && (
+          <DashboardCurriculum
+            enrollments={mergedEnrollments}
+            catalogTracks={catalogTracks}
+            onEnrollTrack={(track) => {
+              const trackSlug = track.slug || track.id
+              if (!enrollments.some((e) => e.id === track.id || e.slug === trackSlug)) {
+                setEnrollments((prev) => [
+                  ...prev,
+                  {
+                    id: track.id,
+                    title: track.title,
+                    slug: trackSlug,
+                    progressPercent: 0,
+                    lessonsCompleted: 0,
+                    totalLessons: (track.modules || 4) * 3,
+                    category: track.category,
+                    difficulty: track.difficulty,
+                  },
+                ])
+              }
+            }}
+          />
+        )}
 
-          {/* Navigation Items */}
-          <nav className="p-3 space-y-0.5 overflow-y-auto flex-1 custom-scrollbar">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleSwitchTab(item.id)}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
-                  activeTab === item.id
-                    ? "bg-primary text-primary-foreground font-semibold shadow-xs"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
-                }`}
-              >
-                <item.icon className={`w-[18px] h-[18px] shrink-0 ${activeTab === item.id ? "text-primary-foreground" : ""}`} />
-                <span>{item.label}</span>
-              </button>
-            ))}
-          </nav>
-        </div>
+        {activeTab === "live" && <DashboardLiveClasses />}
 
-        {/* Sidebar Footer — Simple User Info */}
-        <div className="p-3 border-t border-border/40 shrink-0">
-          <div className="flex items-center justify-between px-2 py-2">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-xs font-semibold text-primary overflow-hidden shrink-0">
-                {userAvatar ? (
-                  <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
-                ) : (
-                  userName.charAt(0).toUpperCase()
-                )}
+        {activeTab === "practice" && <DashboardPracticeArena />}
+
+        {activeTab === "build" && (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border">
+              <div>
+                <h2 className="text-xl font-bold tracking-tight text-foreground">
+                  Guided Projects
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                  Hands-on engineering capstones and systems to build and showcase in your portfolio.
+                </p>
               </div>
-              <span className="text-sm font-medium text-foreground truncate">{userName}</span>
-            </div>
-            <button
-              onClick={handleSignOut}
-              className="p-1.5 text-muted-foreground hover:text-destructive transition-colors rounded-lg cursor-pointer"
-              title="Sign Out"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      {/* ══════════════════════════════════════
-          Main Workspace Area
-      ══════════════════════════════════════ */}
-      <div className="flex-1 flex flex-col min-w-0 md:ml-64">
-        {/* Top Header — Clean & Simple */}
-        <header className="border-b border-border/40 bg-background/95 backdrop-blur-sm sticky top-0 z-30">
-          <div className="h-14 sm:h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
-            {/* Left: Hamburger + Page Title */}
-            <div className="flex items-center gap-3 min-w-0">
-              <button
-                onClick={() => setMobileSidebarOpen(true)}
-                className="md:hidden p-2 rounded-lg border border-border/60 bg-card hover:bg-secondary text-muted-foreground hover:text-foreground transition-all cursor-pointer shrink-0"
-                aria-label="Open sidebar"
-              >
-                <Menu className="w-4 h-4" />
-              </button>
-              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-foreground truncate">
-                {NAV_ITEMS.find(n => n.id === activeTab)?.label || "Dashboard"}
-              </h1>
+              <Badge variant="outline" className="w-fit font-mono text-xs">
+                {GUIDED_PROJECTS.length} Projects Available
+              </Badge>
             </div>
 
-            {/* Right: Search + Profile + Theme */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              {/* Search Bar */}
-              <div
-                className="relative hidden sm:block w-48 md:w-64 lg:w-72 cursor-pointer"
-                onClick={() => setSearchDialogOpen(true)}
-              >
-                <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  readOnly
-                  placeholder="Search courses, problems..."
-                  className="w-full bg-secondary/50 border border-border/60 rounded-lg pl-9 pr-10 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none cursor-pointer transition-all hover:border-border"
-                  onClick={() => setSearchDialogOpen(true)}
-                  onFocus={() => setSearchDialogOpen(true)}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {GUIDED_PROJECTS.map((proj) => (
+                <ProjectCard
+                  key={proj.id}
+                  id={proj.id}
+                  slug={proj.slug}
+                  title={proj.title}
+                  description={proj.tagline || proj.problemStatement}
+                  category={proj.category}
+                  difficulty={proj.difficulty}
+                  estimatedHours={proj.estimatedHours}
+                  technologies={proj.technologies}
+                  milestonesCount={proj.milestones?.length || 3}
                 />
-                <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-muted-foreground bg-background px-1.5 py-0.5 rounded border border-border/60 pointer-events-none">
-                  ⌘K
-                </kbd>
-              </div>
-
-              {/* Mobile Search */}
-              <button
-                onClick={() => setSearchDialogOpen(true)}
-                className="sm:hidden p-2 rounded-lg border border-border/60 bg-card text-muted-foreground hover:text-foreground transition-all cursor-pointer"
-                aria-label="Search"
-              >
-                <Search className="w-4 h-4" />
-              </button>
-
-              {/* Profile Dropdown */}
-              <div className="relative" ref={profileDropdownRef}>
-                <button
-                  onClick={() => setProfileDropdownOpen((prev) => !prev)}
-                  className={`flex items-center gap-2 p-1 sm:px-2.5 sm:py-1.5 rounded-lg border transition-all cursor-pointer ${
-                    profileDropdownOpen
-                      ? "border-primary/40 bg-primary/5"
-                      : "border-border/60 bg-card hover:bg-secondary"
-                  }`}
-                  aria-expanded={profileDropdownOpen}
-                  aria-label="User menu"
-                >
-                  <div className="w-7 h-7 rounded-full overflow-hidden bg-primary/10 border border-primary/20 flex items-center justify-center text-xs font-semibold text-primary">
-                    {userAvatar ? (
-                      <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
-                    ) : (
-                      userName ? userName.charAt(0).toUpperCase() : "U"
-                    )}
-                  </div>
-                  <span className="hidden sm:block text-sm font-medium text-foreground truncate max-w-[100px]">
-                    {userName}
-                  </span>
-                  <ChevronDown className={`hidden sm:block w-3.5 h-3.5 text-muted-foreground transition-transform ${profileDropdownOpen ? "rotate-180" : ""}`} />
-                </button>
-
-                {/* Dropdown */}
-                {profileDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-xl border border-border bg-card shadow-lg p-1.5 z-50 animate-fadeIn">
-                    <Link
-                      href="/profile"
-                      onClick={() => setProfileDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-foreground hover:bg-secondary transition-colors"
-                    >
-                      Profile & Settings
-                    </Link>
-                    <button
-                      onClick={() => {
-                        handleSwitchTab("achievements")
-                        setProfileDropdownOpen(false)
-                      }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-foreground hover:bg-secondary transition-colors text-left cursor-pointer"
-                    >
-                      Certificates & Badges
-                    </button>
-                    <div className="my-1 border-t border-border/60" />
-                    <button
-                      onClick={handleSignOut}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
-                    >
-                      Sign Out
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* Theme Toggle */}
-              <ThemeToggle className="!h-8 !w-8" />
+              ))}
             </div>
           </div>
-        </header>
+        )}
 
-        {/* Workspace Body */}
-        <main className="p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
-          {activeTab === "home" && (
-            <DashboardOverview
+        {activeTab === "opportunities" && (
+          <DashboardCareer initialSubTab={(activeSubTab || "jobs") as any} />
+        )}
+
+        {activeTab === "career" && (
+          <DashboardCareer initialSubTab="resume" />
+        )}
+
+        {activeTab === "achievements" && (
+          <div className="space-y-8">
+            <DashboardCertificates
+              enrollments={mergedEnrollments}
               userName={userName}
-              avatarUrl={userAvatar}
-              oauthAvatarUrl={oauthAvatarUrl}
-              onUpdateName={handleUpdateName}
-              onUpdateAvatar={handleUpdateAvatar}
-              onUpdateXp={(newXp) => setProfile((prev: any) => ({ ...prev, xp: newXp }))}
-              rank={rank}
-              totalXP={totalXP}
-              streak={streak}
-              currentLevel={currentLevel}
-              levelXP={levelXP}
-              levelPercent={levelPercent}
-              isMaxClearance={isMaxClearance}
-              enrollments={mergedEnrollments}
-              weeklyActivity={weeklyActivity}
-              catalogTracks={catalogTracks}
-              recentLogs={initialData?.recentLogs || []}
-              activityEvents={initialData?.activityEvents || []}
-              unlockedBadgeIds={unlockedBadgeIds}
-              onSwitchTab={(tab) => {
-                const mapped = LEGACY_TAB_MAP[tab] || (tab as DashboardTab)
-                const careerSub = CAREER_SUBTAB_MAP[tab]
-                handleSwitchTab(mapped, careerSub)
-              }}
+              onExploreCourses={() => handleSwitchTab("courses")}
             />
-          )}
-
-          {activeTab === "courses" && (
-            <DashboardCurriculum
-              enrollments={mergedEnrollments}
-              catalogTracks={catalogTracks}
-              onEnrollTrack={(track) => {
-                const trackSlug = track.slug || track.id
-                if (!enrollments.some((e) => e.id === track.id || e.slug === trackSlug)) {
-                  setEnrollments((prev) => [
-                    ...prev,
-                    {
-                      id: track.id,
-                      title: track.title,
-                      slug: trackSlug,
-                      progressPercent: 0,
-                      lessonsCompleted: 0,
-                      totalLessons: (track.modules || 4) * 3,
-                      category: track.category,
-                      difficulty: track.difficulty,
-                    },
-                  ])
-                }
-              }}
-            />
-          )}
-
-          {activeTab === "live" && <DashboardLiveClasses />}
-
-          {activeTab === "practice" && <DashboardPracticeArena />}
-
-          {activeTab === "opportunities" && (
-            <DashboardCareer initialSubTab={careerInitialSubTab as any} />
-          )}
-
-          {activeTab === "achievements" && (
-            <div className="space-y-8">
-              <DashboardCertificates
-                enrollments={mergedEnrollments}
-                userName={userName}
-                onExploreCourses={() => handleSwitchTab("courses")}
-              />
-              <div className="space-y-4">
-                <h2 className="text-lg font-bold text-foreground">Badges & Honors</h2>
-                <BadgesShowcase unlockedBadgeIds={unlockedBadgeIds} />
-              </div>
+            <div className="space-y-4">
+              <h2 className="text-lg font-bold text-foreground">Badges & Honors</h2>
+              <BadgesShowcase unlockedBadgeIds={unlockedBadgeIds} />
             </div>
-          )}
-        </main>
-      </div>
+          </div>
+        )}
 
-      {/* Global Search Command Palette */}
-      <SearchCommandDialog open={searchDialogOpen} onOpenChange={setSearchDialogOpen} />
-    </div>
+        {activeTab === "community" && (
+          <CommunityContent embedded />
+        )}
+
+        {activeTab === "applications" && (
+          <ApplicationsContent
+            embedded
+            initialTab={activeSubTab === "saved" ? "saved" : "all"}
+          />
+        )}
+      </div>
+    </DashboardShell>
   )
 }

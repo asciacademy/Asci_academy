@@ -40,17 +40,16 @@ export default function ResultsPage() {
     return (
         <main className="min-h-screen bg-background text-foreground flex flex-col font-sans transition-colors duration-200">
             <Navbar />
-            <div className="h-[68px]" />
-
+            
             {/* 1. Editorial Hero */}
-            <section id="results-hero" className="py-16 lg:py-24 px-6 border-b border-border scroll-mt-24">
-                <div className="mx-auto max-w-7xl">
+            <section id="results-hero" className="py-10 sm:py-14 lg:py-16 border-b border-border scroll-mt-24">
+                <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
                         <div className="max-w-3xl text-center lg:text-left space-y-6">
                             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest bg-primary/10 text-primary border border-primary/20">
                                 Student Results
                             </div>
-                            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground tracking-tight">
+                            <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground tracking-tight">
                                 Student Outcomes &amp; Career Results
                             </h1>
                             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
@@ -70,11 +69,11 @@ export default function ResultsPage() {
             </section>
 
             {/* 2. Metric Counters Grid */}
-            <section id="results-metrics" className="py-16 px-6 max-w-7xl mx-auto w-full border-b border-border scroll-mt-24">
+            <section id="results-metrics" className="py-16 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto w-full border-b border-border scroll-mt-24">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
                     <div>
                         <span className="text-xs font-mono uppercase tracking-widest text-primary">Our Impact</span>
-                        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-foreground mt-1">Measured Career Growth</h2>
+                        <h2 className="font-sans font-bold text-2xl sm:text-3xl font-normal text-foreground mt-1">Measured Career Growth</h2>
                     </div>
                     <AxelStage
                         id="results-metrics-robot-anchor"
@@ -88,7 +87,7 @@ export default function ResultsPage() {
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
                     {metrics.map((m, idx) => (
                         <div key={idx} className="p-6 rounded-2xl bg-card border border-border flex flex-col justify-between shadow-xs">
-                            <div className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-foreground mb-2">
+                            <div className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold font-normal text-foreground mb-2">
                                 {m.value}
                             </div>
                             <div>
@@ -105,11 +104,11 @@ export default function ResultsPage() {
             </section>
 
             {/* 3. Alumni Deep Dives */}
-            <section id="results-stories" className="py-20 px-6 max-w-7xl mx-auto w-full scroll-mt-24">
+            <section id="results-stories" className="py-20 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto w-full scroll-mt-24">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6 border-b border-border/50 pb-6">
                     <div className="max-w-2xl space-y-2">
                         <span className="text-xs font-mono uppercase tracking-widest text-primary">Graduate Stories</span>
-                        <h2 className="font-serif text-3xl sm:text-4xl font-normal text-foreground">Real Stories from Graduates</h2>
+                        <h2 className="font-sans font-bold text-3xl sm:text-4xl font-normal text-foreground">Real Stories from Graduates</h2>
                     </div>
                     <AxelStage
                         id="results-stories-robot-anchor"
@@ -135,13 +134,13 @@ export default function ResultsPage() {
                                         ))}
                                     </div>
                                 </div>
-                                <p className="font-serif text-base text-foreground italic mb-6 leading-relaxed">
+                                <p className="font-sans font-bold text-base text-foreground italic mb-6 leading-relaxed">
                                     "{story.quote}"
                                 </p>
                             </div>
 
                             <div className="border-t border-border pt-4">
-                                <div className="font-serif text-lg font-normal text-foreground">{story.name}</div>
+                                <div className="font-sans font-bold text-lg font-normal text-foreground">{story.name}</div>
                                 <div className="text-xs font-mono text-primary font-semibold mt-0.5">{story.role}</div>
                                 <div className="text-[11px] font-mono text-muted-foreground mt-1">Previous: {story.previous}</div>
                             </div>
@@ -158,7 +157,7 @@ export default function ResultsPage() {
             {/* Pre-footer Action */}
             <section className="py-20 px-6 bg-secondary/50 border-t border-border text-center">
                 <div className="max-w-3xl mx-auto space-y-6">
-                    <h2 className="font-serif text-3xl sm:text-4xl font-normal text-foreground">
+                    <h2 className="font-sans font-bold text-3xl sm:text-4xl font-normal text-foreground">
                         Ready to Begin Your Technical Leap?
                     </h2>
                     <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
@@ -166,10 +165,10 @@ export default function ResultsPage() {
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
                         <Link
-                            href="/programs"
+                            href="/courses"
                             className="px-6 py-3.5 rounded-xl bg-primary text-primary-foreground font-mono text-xs uppercase tracking-widest font-semibold hover:bg-primary-active transition-all flex items-center gap-2 shadow-sm"
                         >
-                            View All Programs <ArrowRight className="w-4 h-4" />
+                            View All Curriculum <ArrowRight className="w-4 h-4" />
                         </Link>
                         <Link
                             href="/pricing"

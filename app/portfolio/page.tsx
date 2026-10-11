@@ -97,17 +97,16 @@ export default function PortfolioDirectoryPage() {
   return (
     <main className="min-h-screen bg-background text-foreground flex flex-col font-sans transition-colors duration-200">
       <Navbar />
-      <div className="h-[68px]" />
 
       {/* Hero Header */}
-      <section id="portfolio-dir-hero" className="py-16 lg:py-24 px-6 border-b border-border scroll-mt-24">
-        <div className="mx-auto max-w-7xl">
+      <section id="portfolio-dir-hero" className="py-10 sm:py-14 lg:py-16 border-b border-border scroll-mt-24">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="max-w-3xl text-center lg:text-left space-y-6">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest bg-primary/10 text-primary border border-primary/20">
                 Student Engineering Showcase
               </div>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground tracking-tight">
+              <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground tracking-tight">
                 Real Software Built by ASCI Scholars
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
@@ -141,11 +140,11 @@ export default function PortfolioDirectoryPage() {
       </section>
 
       {/* Featured Projects Bento Grid */}
-      <section className="py-20 px-6 max-w-7xl mx-auto w-full">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6 border-b border-border/50 pb-6">
           <div className="space-y-2">
             <span className="text-xs font-mono uppercase tracking-widest text-primary">Featured Engineering</span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-foreground">Verified Student Capstones</h2>
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl font-normal text-foreground">Verified Student Capstones</h2>
           </div>
           <p className="text-xs text-muted-foreground max-w-md">
             Every project undergoes rigorous mentor review, unit and integration testing, and live cloud deployment.
@@ -170,7 +169,7 @@ export default function PortfolioDirectoryPage() {
                 </div>
 
                 <div>
-                  <h3 className="font-serif text-xl font-normal text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="font-sans font-bold text-xl font-normal text-foreground group-hover:text-primary transition-colors">
                     {proj.title}
                   </h3>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-2 line-clamp-3">
@@ -209,11 +208,11 @@ export default function PortfolioDirectoryPage() {
       </section>
 
       {/* Callout Section */}
-      <section className="px-6 py-16 max-w-7xl mx-auto w-full">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 max-w-[1240px] mx-auto w-full">
         <div className="rounded-3xl border border-hairline bg-card p-8 sm:p-12 relative overflow-hidden">
           <div className="max-w-2xl space-y-4 relative z-10">
             <span className="text-xs font-mono uppercase tracking-widest text-primary">Public Scholar Profiles</span>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-foreground">
+            <h2 className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl font-normal text-foreground">
               Turn Your Code into a Verified Public Portfolio
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">

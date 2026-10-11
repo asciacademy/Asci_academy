@@ -6,7 +6,7 @@ import { Activity, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const COLORS = {
-  o1: "#10b981",
+  o1: "#0073E6",
   ologn: "#3b82f6",
   on: "#6366f1",
   on2: "#ef4444",

@@ -37,9 +37,9 @@ export function OpportunityCard({
 
   if (variant === "row") {
     return (
-      <div className="group flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/50 hover:bg-secondary/20 transition-all">
+      <div className="group flex items-center justify-between gap-4 p-4 rounded-2xl border border-border bg-card hover:border-primary/50 hover:bg-secondary/20 transition-all">
         <div className="flex items-center gap-3.5 min-w-0">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/80">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-secondary/80 border border-border/80">
             <BrandIcon name={companyIcon} size={22} />
           </div>
           <div className="min-w-0">
@@ -55,7 +55,7 @@ export function OpportunityCard({
         <div className="flex items-center gap-4 shrink-0">
           <Link
             href={href}
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary-active text-xs font-semibold transition-all"
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-primary-foreground hover:bg-[var(--primary-hover,#005CB8)] text-xs font-semibold transition-all"
           >
             <span>View Opportunity</span>
             <ArrowRight className="h-3 w-3" />
@@ -66,11 +66,11 @@ export function OpportunityCard({
   }
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-all duration-200 hover:border-primary/50 hover:shadow-xs">
+    <div className="group relative flex flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-primary/50">
       <div>
         {/* Prominent Company Logo Header */}
         <div className="flex items-start justify-between gap-3 mb-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/80">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-secondary/80 border border-border/80">
             <BrandIcon name={companyIcon} size={24} />
           </div>
           <span className="text-[11px] font-mono text-muted-foreground">
@@ -104,7 +104,7 @@ export function OpportunityCard({
               {skills.slice(0, 3).map((skill) => (
                 <span
                   key={skill}
-                  className="text-[10px] font-mono px-2 py-0.5 rounded bg-secondary text-muted-foreground border border-border/60"
+                  className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-secondary text-muted-foreground border border-border/60"
                 >
                   {skill}
                 </span>
@@ -122,7 +122,7 @@ export function OpportunityCard({
 
         <Link
           href={href}
-          className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary hover:bg-primary-active text-primary-foreground transition-all duration-150 shrink-0 shadow-2xs"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-primary hover:bg-[var(--primary-hover,#005CB8)] text-primary-foreground transition-all duration-150 shrink-0"
         >
           <span>View Opportunity</span>
           <ArrowRight className="h-3 w-3" />

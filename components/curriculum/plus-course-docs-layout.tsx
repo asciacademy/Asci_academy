@@ -184,7 +184,7 @@ export function PlusCourseDocsLayout({ subject }: PlusCourseDocsLayoutProps) {
           className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
         >
           <ArrowLeft size={16} />
-          <span className="font-serif text-sm font-semibold tracking-tight text-foreground truncate max-w-[200px]">
+          <span className="font-sans font-bold text-sm font-semibold tracking-tight text-foreground truncate max-w-[200px]">
             {subject.title}
           </span>
         </Link>
@@ -214,7 +214,7 @@ export function PlusCourseDocsLayout({ subject }: PlusCourseDocsLayoutProps) {
             <span>Tracks</span>
           </Link>
 
-          <span className="font-serif text-sm font-semibold tracking-tight text-foreground truncate">
+          <span className="font-sans font-bold text-sm font-semibold tracking-tight text-foreground truncate">
             {subject.title}
           </span>
 
@@ -469,7 +469,7 @@ export function PlusCourseDocsLayout({ subject }: PlusCourseDocsLayoutProps) {
                       <span>•</span>
                       <span>{activeLesson.type} Sequence</span>
                     </div>
-                    <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground leading-tight">
+                    <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground leading-tight">
                       {theory.title}
                     </h1>
                   </div>
@@ -507,7 +507,7 @@ export function PlusCourseDocsLayout({ subject }: PlusCourseDocsLayoutProps) {
               {/* TL;DR Executive Quote Card */}
               <div className="p-5 border border-border bg-card rounded-2xl relative overflow-hidden shadow-xs">
                 <div className="absolute top-0 left-0 w-1.5 h-full bg-primary" />
-                <p className="text-base sm:text-lg font-serif italic text-foreground/90 leading-relaxed pl-2">
+                <p className="text-base sm:text-lg font-sans font-bold italic text-foreground/90 leading-relaxed pl-2">
                   &ldquo;{theory.summary}&rdquo;
                 </p>
               </div>
@@ -555,7 +555,7 @@ export function PlusCourseDocsLayout({ subject }: PlusCourseDocsLayoutProps) {
                         key={idx}
                         className="rounded-2xl border border-border bg-card p-6 space-y-3 shadow-2xs"
                       >
-                        <h4 className="font-serif text-lg sm:text-xl font-medium text-foreground">
+                        <h4 className="font-sans font-bold text-lg sm:text-xl font-medium text-foreground">
                           {section.heading}
                         </h4>
                         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -602,7 +602,7 @@ export function PlusCourseDocsLayout({ subject }: PlusCourseDocsLayoutProps) {
                   <div className="rounded-2xl border border-border/80 bg-black overflow-hidden text-slate-100 font-mono text-xs">
                     <div className="px-4 py-2.5 border-b border-border/80 bg-[#050505] flex items-center gap-2">
                       <div className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/50" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
                       <div className="w-2.5 h-2.5 rounded-full bg-primary/70" />
                       <span className="ml-2 font-mono text-[11px] text-muted-foreground">
                         {theory.codeSnippet.title.toLowerCase().replace(/\s+/g, "_")}.c
@@ -733,7 +733,7 @@ export function PlusCourseDocsLayout({ subject }: PlusCourseDocsLayoutProps) {
                     <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                       Interactive Systems Execution
                     </span>
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground mt-1">
+                    <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground mt-1">
                       Call Stack & Memory Frame Sandbox
                     </h3>
                     <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-lg">

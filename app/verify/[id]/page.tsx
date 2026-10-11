@@ -170,7 +170,7 @@ export default function VerifyCertificatePage({
           Top Navigation Bar
       ────────────────────────────────────────────────────────── */}
       <header className="border-b border-hairline bg-card/80 backdrop-blur-md sticky top-0 z-30 print:hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 group">
             <AsciLogo size={34} showText={false} />
             <div className="flex flex-col">
@@ -185,11 +185,11 @@ export default function VerifyCertificatePage({
 
           <div className="flex items-center gap-3">
             <Link
-              href="/dashboard"
+              href="/"
               className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Dashboard</span>
+              <span>Back to Workspace</span>
             </Link>
           </div>
         </div>
@@ -212,7 +212,7 @@ export default function VerifyCertificatePage({
             </div>
 
             <div className="space-y-2">
-              <h1 className="font-serif text-3xl font-normal text-foreground">
+              <h1 className="font-sans font-bold text-3xl font-normal text-foreground">
                 Certificate Not Found
               </h1>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -247,10 +247,10 @@ export default function VerifyCertificatePage({
 
             <div className="pt-6">
               <Link
-                href="/dashboard"
+                href="/"
                 className="text-xs font-mono text-primary hover:underline inline-flex items-center gap-1"
               >
-                Return to student dashboard <ExternalLink className="w-3 h-3" />
+                Return to student workspace <ExternalLink className="w-3 h-3" />
               </Link>
             </div>
           </div>
@@ -275,7 +275,7 @@ export default function VerifyCertificatePage({
                         Official Academic Record
                       </span>
                     </div>
-                    <h1 className="font-serif text-2xl sm:text-3xl font-normal text-foreground">
+                    <h1 className="font-sans font-bold text-2xl sm:text-3xl font-normal text-foreground">
                       Authentic Credential Confirmed
                     </h1>
                     <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-xl">
@@ -324,7 +324,7 @@ export default function VerifyCertificatePage({
                   <User className="w-3.5 h-3.5 text-primary" />
                   <span>Conferred Upon</span>
                 </div>
-                <div className="font-serif text-lg font-medium text-foreground truncate">
+                <div className="font-sans font-bold text-lg font-medium text-foreground truncate">
                   {certificate.recipient_name}
                 </div>
                 <div className="text-[11px] font-mono text-muted-foreground/70 truncate">
@@ -338,7 +338,7 @@ export default function VerifyCertificatePage({
                   <BookOpen className="w-3.5 h-3.5 text-primary" />
                   <span>Course Track</span>
                 </div>
-                <div className="font-serif text-lg font-medium text-foreground truncate">
+                <div className="font-sans font-bold text-lg font-medium text-foreground truncate">
                   {certificate.course_title}
                 </div>
                 <div className="text-[11px] font-mono text-primary truncate">

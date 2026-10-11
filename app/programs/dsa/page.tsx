@@ -10,11 +10,10 @@ export default function DSALandingPage() {
     return (
         <main className="min-h-screen bg-background text-foreground">
             <Navbar />
-            <div className="h-[72px]" />
 
             {/* ════════ 1. HERO SECTION ════════ */}
-            <section id="dsa-hero" className="relative overflow-hidden border-b border-border py-16 lg:py-24 scroll-mt-24">
-                <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+            <section id="dsa-hero" className="relative overflow-hidden border-b border-border py-10 sm:py-14 lg:py-16 scroll-mt-24">
+                <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
                         {/* Left: Editorial Text */}
@@ -24,9 +23,9 @@ export default function DSALandingPage() {
                                 <span>Free Track • {lessons.length} Lessons</span>
                             </div>
 
-                            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.1]">
+                            <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.1]">
                                 Data Structures & <br className="hidden sm:inline" />
-                                <span className="italic font-serif text-primary">Algorithms</span> for Beginners
+                                <span className="italic font-sans font-bold text-primary">Algorithms</span> for Beginners
                             </h1>
 
                             <p className="mt-6 max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -111,12 +110,12 @@ export default function DSALandingPage() {
             </section>
 
             {/* ════════ 2. CHAPTER OVERVIEW CARDS ════════ */}
-            <section id="dsa-curriculum" className="py-20 lg:py-24 border-b border-border scroll-mt-24">
-                <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <section id="dsa-curriculum" className="py-10 sm:py-14 lg:py-16 border-b border-border scroll-mt-24">
+                <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-6 border-b border-border/50 pb-6">
                         <div className="max-w-2xl">
                             <span className="text-xs font-mono uppercase tracking-widest text-primary block mb-2 font-semibold">Structured Curriculum</span>
-                            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+                            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
                                 {lessons.length} Lessons across {courseCurriculum[0].chapters.length} Modules
                             </h2>
                             <p className="mt-2 text-sm text-muted-foreground">
@@ -166,11 +165,11 @@ export default function DSALandingPage() {
             </section>
 
             {/* ════════ 3. START LEARNING BOTTOM CTA ════════ */}
-            <section id="dsa-cta" className="py-20 bg-card/40 scroll-mt-24">
-                <div className="mx-auto max-w-4xl px-6">
+            <section id="dsa-cta" className="py-10 sm:py-14 lg:py-16 bg-card/40 scroll-mt-24">
+                <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
                     <div className="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
                         <div className="max-w-xl">
-                            <h2 className="font-serif text-3xl lg:text-4xl text-foreground font-normal tracking-tight mb-4">
+                            <h2 className="font-sans font-bold text-3xl lg:text-4xl text-foreground font-normal tracking-tight mb-4">
                                 Ready to begin your algorithmic foundation?
                             </h2>
                             <p className="text-muted-foreground text-sm sm:text-base mb-8 leading-relaxed">

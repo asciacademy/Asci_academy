@@ -101,7 +101,7 @@ export function PlusDashboard() {
             <div className="inline-flex items-center gap-2 rounded-full bg-primary/15 px-3 py-0.5 text-xs font-mono font-semibold text-primary">
               Flagship Algorithmic Curriculum
             </div>
-            <h3 className="font-serif text-2xl font-medium text-foreground">
+            <h3 className="font-sans font-bold text-2xl font-medium text-foreground">
               ASCI A2Z DSA Master Track
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
@@ -124,7 +124,7 @@ export function PlusDashboard() {
             <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-0.5 text-xs font-mono text-muted-foreground">
               Beginner Interactive Program
             </div>
-            <h3 className="font-serif text-2xl font-medium text-foreground">
+            <h3 className="font-sans font-bold text-2xl font-medium text-foreground">
               DSA for Beginners Course
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
@@ -166,7 +166,7 @@ export function PlusDashboard() {
                   <span className="text-[11px] font-mono uppercase tracking-wider text-primary block">
                     {subject.track}
                   </span>
-                  <h3 className="font-serif text-lg font-medium text-foreground group-hover:text-primary transition-colors mt-0.5">
+                  <h3 className="font-sans font-bold text-lg font-medium text-foreground group-hover:text-primary transition-colors mt-0.5">
                     {subject.title}
                   </h3>
                 </div>

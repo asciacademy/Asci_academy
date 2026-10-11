@@ -21,11 +21,10 @@ export default function JavaAdvancedCourseLanding() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <div className="h-[72px]" />
 
       {/* ════════ HERO SECTION ════════ */}
-      <section className="relative overflow-hidden border-b border-border py-16 lg:py-24 bg-card">
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-border py-10 sm:py-14 lg:py-16 bg-card">
+        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
             {/* Left: Editorial Text */}
@@ -35,9 +34,9 @@ export default function JavaAdvancedCourseLanding() {
                 <span>Advanced Track • {allLessons.length} Lessons</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.1]">
+              <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.1]">
                 Java Advanced &amp; <br className="hidden sm:inline" />
-                <span className="italic font-serif text-primary">JVM Internals</span> Architecture
+                <span className="italic font-sans font-bold text-primary">JVM Internals</span> Architecture
               </h1>
 
               <p className="mt-6 max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -110,11 +109,11 @@ export default function JavaAdvancedCourseLanding() {
       </section>
 
       {/* ════════ CHAPTER OVERVIEW CARDS ════════ */}
-      <section className="py-20 lg:py-24 border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="py-10 sm:py-14 lg:py-16 border-b border-border">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center max-w-2xl mx-auto">
             <span className="text-xs font-mono uppercase tracking-widest text-primary block mb-3 font-semibold">Structured Curriculum</span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
+            <h2 className="font-sans font-bold text-3xl sm:text-4xl text-foreground font-normal tracking-tight">
               {allLessons.length} Lessons across {chapters.length} Modules
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -155,9 +154,9 @@ export default function JavaAdvancedCourseLanding() {
       </section>
 
       {/* ════════ BOTTOM CTA ════════ */}
-      <section className="py-20 bg-card/40">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="font-serif text-3xl lg:text-4xl text-foreground font-normal tracking-tight mb-4">
+      <section className="py-10 sm:py-14 lg:py-16 bg-card/40">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="font-sans font-bold text-3xl lg:text-4xl text-foreground font-normal tracking-tight mb-4">
             Operate at the core of Java performance
           </h2>
           <p className="text-muted-foreground text-sm sm:text-base mb-8 max-w-xl mx-auto leading-relaxed">

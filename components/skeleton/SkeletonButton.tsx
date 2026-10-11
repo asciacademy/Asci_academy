@@ -10,7 +10,7 @@ export interface SkeletonButtonProps extends React.HTMLAttributes<HTMLDivElement
 
 export function SkeletonButton({
   size = "md",
-  rounded = "md",
+  rounded = "full",
   width,
   className,
   ...props

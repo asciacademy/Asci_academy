@@ -29,7 +29,7 @@ export async function GET(req: Request) {
       .eq("id", user.id)
       .single()
 
-    if (profile?.role !== "admin") {
+    if (profile?.role !== "admin" && profile?.role !== "super_admin") {
       return new NextResponse("Forbidden", { status: 403 })
     }
 
@@ -69,19 +69,35 @@ export async function POST(req: Request) {
       .eq("id", user.id)
       .single()
 
-    if (profile?.role !== "admin") {
+    if (profile?.role !== "admin" && profile?.role !== "super_admin") {
       return new NextResponse("Forbidden", { status: 403 })
     }
 
-    const { orderId, approved } = await req.json()
+    let body: any
+    try {
+      body = await req.json()
+    } catch {
+      return new NextResponse("Invalid JSON payload", { status: 400 })
+    }
 
-    if (!orderId || approved === undefined) {
-      return new NextResponse("Missing orderId or approved", { status: 400 })
+    const { orderId, approved } = body || {}
+
+    if (!orderId || typeof orderId !== "string" || typeof approved !== "boolean") {
+      return new NextResponse("Missing orderId or invalid approved parameter", { status: 400 })
     }
 
     const order = await getPaymentOrder(orderId)
     if (!order) {
       return new NextResponse("Order not found", { status: 404 })
+    }
+
+    // Idempotency: prevent double-resolution and duplicate duration extension
+    if (order.status === "verified" || order.status === "rejected") {
+      return NextResponse.json({
+        success: true,
+        status: order.status,
+        message: "Order has already been resolved.",
+      })
     }
 
     const newStatus = approved ? "verified" : "rejected"

@@ -1,8 +1,11 @@
 import { defineConfig } from "vitest/config"
 import path from "node:path"
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   test: {
+    env: {
+      SMOKE_TEST_REQUIRED: mode === "live" ? "1" : process.env.SMOKE_TEST_REQUIRED ?? "0",
+    },
     include: ["__tests__/**/*.test.{ts,tsx,js}"],
     exclude: ["**/node_modules/**", "**/.agent/**", "**/.next/**"],
     environment: "node",
@@ -12,4 +15,4 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./"),
     },
   },
-})
+}))

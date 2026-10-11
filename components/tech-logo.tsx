@@ -207,7 +207,7 @@ export function TechLogo({ slug = "", className = "h-6 w-6", size }: TechLogoPro
         <rect x="14" y="16" width="100" height="20" rx="6" fill="#292524" />
         <circle cx="26" cy="26" r="3.5" fill="#EF4444" />
         <circle cx="36" cy="26" r="3.5" fill="#3B82F6" />
-        <circle cx="46" cy="26" r="3.5" fill="#10B981" />
+        <circle cx="46" cy="26" r="3.5" fill="#0073E6" />
         <path
           d="M44 60L28 76l16 16M84 60l16 16-16 16M70 52l-14 50"
           stroke="#2563EB"

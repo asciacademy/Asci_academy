@@ -9,7 +9,7 @@ import {
   isSpeechRecognitionSupported,
 } from "@/components/axel/axel-voice"
 import {
-  Bot,
+  Terminal,
   X,
   Send,
   Mic,
@@ -19,6 +19,7 @@ import {
   RotateCcw,
   ArrowRight,
   Clock,
+  Code2,
 } from "lucide-react"
 import { AxelSkeleton } from "@/components/skeletons"
 
@@ -47,8 +48,11 @@ export function AIAssistantWidget() {
   const inputRef = useRef<HTMLInputElement>(null)
   const recognizerRef = useRef<any>(null)
 
-  // Pages that already have a dedicated Ask AI tutor or where floating buttons would obstruct the UI
+  // Pages that already have a dedicated Ask AI tutor or dashboard workspace
   const isExcludedPage =
+    pathname === "/" ||
+    pathname === "/dashboard" ||
+    pathname?.startsWith("/dashboard") ||
     pathname?.startsWith("/dsa/problems") ||
     pathname?.startsWith("/admin")
 
@@ -148,9 +152,11 @@ export function AIAssistantWidget() {
         onClick={handleToggle}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 group flex items-center justify-center h-12 w-12 sm:h-14 sm:w-14 rounded-full border border-border/80 dark:border-white/15 bg-card/95 dark:bg-black/95 backdrop-blur-2xl hover:border-primary/60 dark:hover:border-primary/60 transition-all duration-300 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-        aria-label={isOpen ? "Close Axel Assistant" : "Ask Axel"}
-        title={isOpen ? "Close Axel Assistant" : "Ask Axel"}
+        className={`fixed bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] md:bottom-6 right-4 md:right-6 z-40 group items-center justify-center h-12 w-12 sm:h-14 sm:w-14 rounded-full border border-border/80 dark:border-white/15 bg-card/95 dark:bg-black/95 backdrop-blur-2xl hover:border-primary/60 dark:hover:border-primary/60 transition-all duration-300 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
+          isOpen ? "hidden md:flex" : "flex"
+        }`}
+        aria-label={isOpen ? "Close Copilot" : "ASCI Developer Copilot"}
+        title={isOpen ? "Close Copilot" : "ASCI Developer Copilot"}
       >
         {/* Ambient Ring Pulse when thinking or speaking */}
         {(isSpeaking || isThinking) && (
@@ -158,9 +164,9 @@ export function AIAssistantWidget() {
         )}
 
         {/* Hover Context Tooltip (Left Side of Circle - Desktop Only) */}
-        <div className="pointer-events-none hidden sm:flex absolute right-full mr-3.5 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-card/95 dark:bg-black/95 backdrop-blur-xl border border-border/80 dark:border-white/15 text-xs font-semibold text-foreground whitespace-nowrap opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 items-center gap-1.5">
-          <Bot className="h-3.5 w-3.5 text-primary shrink-0" />
-          <span>{isOpen ? "Close Axel" : "Ask Axel"}</span>
+        <div className="pointer-events-none hidden sm:flex absolute right-full mr-3.5 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-[9px] bg-card/95 dark:bg-black/95 backdrop-blur-xl border border-border/80 dark:border-white/15 text-xs font-semibold text-foreground whitespace-nowrap opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 items-center gap-1.5">
+          <Terminal className="h-3.5 w-3.5 text-primary shrink-0" />
+          <span>{isOpen ? "Close Copilot" : "Developer Copilot"}</span>
         </div>
 
         {/* Center Icon with Smooth Rotation/Morph */}
@@ -185,7 +191,7 @@ export function AIAssistantWidget() {
                 transition={{ duration: 0.2 }}
                 className="relative"
               >
-                <Bot className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                <Terminal className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
               </motion.div>
             )}
           </AnimatePresence>
@@ -215,7 +221,7 @@ export function AIAssistantWidget() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeFocus}
-              className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs md:hidden cursor-pointer"
+              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs md:hidden cursor-pointer"
               aria-hidden="true"
             />
 
@@ -229,12 +235,12 @@ export function AIAssistantWidget() {
                 bottom-0 left-0 right-0 w-full h-[82vh] rounded-t-3xl rounded-b-none
                 md:bottom-[88px] md:left-auto md:right-6 md:w-[420px] md:max-w-[calc(100vw-32px)] md:h-[590px] md:max-h-[calc(100vh-110px)] md:rounded-3xl"
             >
-            <div className="flex flex-col h-full w-full rounded-3xl bg-card/98 dark:bg-black/98 backdrop-blur-2xl border border-hairline dark:border-white/10 overflow-hidden">
+            <div className="flex flex-col h-full w-full rounded-[14px] bg-card/98 dark:bg-black/98 backdrop-blur-2xl border border-hairline dark:border-white/10 overflow-hidden">
               {/* Header */}
               <div className="flex items-center justify-between px-4 py-3 border-b border-hairline dark:border-white/10 bg-secondary/40 dark:bg-black/50">
                 <div className="flex items-center gap-2.5">
-                  <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/25">
-                    <Bot className="h-4 w-4" />
+                  <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-primary/10 text-primary border border-primary/25">
+                    <Terminal className="h-4 w-4" />
                     {isSpeaking && (
                       <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
@@ -245,10 +251,10 @@ export function AIAssistantWidget() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-sans font-semibold text-sm tracking-tight text-foreground">
-                        ASCI AI Assistant
+                        ASCI Copilot
                       </span>
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-primary/10 text-primary border border-primary/25">
-                        AI Mentor
+                        Engineering
                       </span>
                     </div>
                     <p className="text-[11px] text-muted-foreground font-sans leading-tight mt-0.5">
@@ -321,7 +327,7 @@ export function AIAssistantWidget() {
                       {/* Structured Study Plan Bento Box */}
                       {m.plan && (
                         <div className="mt-3 pt-2.5 border-t border-hairline dark:border-[#282828]">
-                          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-primary mb-2 font-serif">
+                          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-primary mb-2 font-sans font-bold">
                             <Clock className="h-3.5 w-3.5" />
                             <span>{m.plan.title}</span>
                           </div>
@@ -415,7 +421,7 @@ export function AIAssistantWidget() {
                   placeholder={
                     isListening
                       ? "Listening to your voice..."
-                      : "Ask Axel anything (code, DSA, roadmap)..."
+                      : "Ask anything (code, DSA, system architecture)..."
                   }
                   className="flex-1 h-9 px-3 text-xs rounded-xl bg-background dark:bg-[#141414] border border-hairline dark:border-[#282828] focus:border-primary focus:ring-1 focus:ring-primary/40 focus:outline-none transition-all text-foreground placeholder:text-muted-foreground/60 font-sans"
                 />

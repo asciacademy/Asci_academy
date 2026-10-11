@@ -20,7 +20,7 @@ export function PracticeSpotlightRail() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-primary" />
-          <h2 className="text-base sm:text-lg font-serif font-bold text-foreground">
+          <h2 className="text-base sm:text-lg font-sans font-bold text-foreground">
             Practice Arena
           </h2>
           <span className="text-xs font-mono text-muted-foreground hidden sm:inline">
@@ -28,7 +28,7 @@ export function PracticeSpotlightRail() {
           </span>
         </div>
         <Link
-          href="/practice"
+          href="/dsa"
           className="text-xs font-mono text-primary hover:underline flex items-center gap-1 font-semibold"
         >
           <span>View All Practice</span>
@@ -48,7 +48,7 @@ export function PracticeSpotlightRail() {
               <span className="text-xs font-mono text-primary font-bold">+{potd.xpReward} XP</span>
             </div>
 
-            <h3 className="font-serif text-lg sm:text-xl font-bold text-foreground">
+            <h3 className="font-sans text-lg sm:text-xl font-bold text-foreground">
               {potd.title}
             </h3>
 
@@ -57,7 +57,7 @@ export function PracticeSpotlightRail() {
             </p>
 
             <div className="flex items-center gap-2 pt-1 text-xs font-mono text-muted-foreground">
-              <span className="text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 rounded font-semibold text-[10px]">
+              <span className="text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2 py-0.5 rounded-full font-semibold text-[10px]">
                 {potd.difficulty}
               </span>
               <span>•</span>
@@ -70,7 +70,7 @@ export function PracticeSpotlightRail() {
           <div className="pt-2 border-t border-primary/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <Link
               href={`/dsa/problem/${potd.slug}`}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] font-semibold text-xs transition-all shadow-xs cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover font-semibold text-xs transition-all shadow-xs cursor-pointer"
             >
               <span>Solve Today&apos;s Challenge</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -112,7 +112,7 @@ export function PracticeSpotlightRail() {
 
           <Link
             href="/dsa/a2z-sheet"
-            className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-secondary hover:bg-secondary/80 border border-border text-xs font-semibold text-foreground transition-all cursor-pointer shadow-2xs"
+            className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-secondary hover:bg-secondary/80 border border-border text-xs font-semibold text-foreground transition-all cursor-pointer shadow-2xs"
           >
             <span>Open A2Z Sheet</span>
             <ArrowRight className="w-3.5 h-3.5" />

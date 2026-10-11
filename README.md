@@ -1,6 +1,20 @@
 # ASCI Academy — Modern Interactive Learning Platform
 
-> A production-ready, editorial-grade engineering and computer science academy platform built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, **Three.js**, and **Supabase**.
+> An engineering learning and career-development platform built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, and **Supabase**. The repository includes production-backed features, bundled educational content, and explicitly labeled previews; deployment readiness must be verified with the checks below.
+
+## Current application entry points
+
+- `/` renders `components/academy/academy-landing.tsx` from `app/page.tsx`, using the shared blue/white Academy navigation and shell.
+- `app/layout.tsx` supplies authentication, settings, admin and Axel contexts, theme support, analytics and mobile navigation. Desktop navigation/footer are composed by individual pages, not the root layout.
+- `/tutorials` provides 14 language/technology tracks with 42 original introductory lessons, examples and self-checks. `/learn` redirects to the library (or preserves selected legacy tab destinations).
+- `/courses` filters the existing curriculum by language, query, experience and access. `/practice` exposes 27 curated exercises with truthful execution/self-check modes; `/dsa` retains the larger existing DSA area.
+- `/dashboard` shows verified account-backed enrollments and lesson activity, with no sample progress fallback. Browser-only lesson markers are explicitly separate.
+- `/career` uses the career-intelligence view; resume analysis and opportunity discovery have separate routes and data flows.
+- Growth/CRM routes live under `/admin/growth` and related admin pages, with shared services in `lib/growth-crm`.
+- Numerous earlier landing/design implementations remain in the repository. Trace imports from the active route before changing UI; do not assume every component folder is active.
+
+See [project hardening and remaining work](docs/PROJECT_HARDENING.md) for data boundaries, validation commands and known gaps.
+See [the learning experience implementation](docs/LEARNING_EXPERIENCE.md) for reference patterns, route coverage, supported execution modes and verification.
 
 ---
 
@@ -27,7 +41,7 @@ asci-academy/
 │   ├── profile/                  # Account profile management
 │   ├── programs/                 # Core programming tracks (C, C++, Python, Java, Web, DSA)
 │   ├── globals.css               # Design system tokens, Tailwind v4 theme, CSS variables
-│   └── layout.tsx                # Root layout with ThemeProvider, Navigation, and Footer
+│   └── layout.tsx                # Root providers, theme, analytics and mobile navigation
 │
 ├── components/                   # Reusable UI & Feature Components
 │   ├── admin/                    # Admin dashboards, editors, tables
@@ -161,6 +175,32 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run lint` | Runs ESLint over the entire project |
 
 ---
+
+## Validation and data modes
+
+Use the repository-local tools (on Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`):
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build:next
+```
+
+The Next build no longer ignores TypeScript errors. ESLint reports existing issues rather than silently disabling rules; a successful build is not a substitute for lint or tests.
+
+For HTTP smoke tests, start the app separately with `npm run dev` (or `npm start` after a build), then run:
+
+```bash
+npm run test:live
+```
+
+`TEST_BASE_URL` defaults to `http://localhost:3000`. `test:live` fails if the server cannot be reached. Ordinary test runs explicitly skip the smoke suite when no server is available. Smoke tests cover public routes, redirects and rejected anonymous/forged-demo-cookie access; they do not prove authenticated RLS, payments or AI integrations.
+
+- **Authentication:** demo cookies do not grant access. Protected pages and privileged actions require verified Supabase authentication and appropriate roles.
+- **Career preview:** `NEXT_PUBLIC_CAREER_DEMO_DATA=true` opts into labeled sample career insights at build time. Leave unset for normal deployments; the default view explains that real personalized insights are not yet connected.
+- **Curriculum:** bundled course content is real educational content and remains available. Enrollment is only confirmed after a successful database save.
+- **Opportunity/CRM data:** database failures must not masquerade as saved writes or seeded operational records. Growth reporting requires numeric `marketing_spend_inr` and positive integer `early_bird_capacity` values in the existing `growth_settings` table, populated from actual business records.
 
 ## 🗄️ Database Migrations & Seeding
 

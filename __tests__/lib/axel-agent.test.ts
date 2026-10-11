@@ -55,7 +55,7 @@ describe("Axel 3D Companion - Mentorship Engine & Fallback Intelligence", () => 
     expect(response.message).toContain("14-day")
     expect(response.emotion).toBe("heart")
     expect(response.state).toBe("celebrating")
-    expect(response.action?.target).toBe("/dashboard")
+    expect(response.action?.target).toBe("/")
   })
 
   it("provides general friendly greeting when prompt is conversational", async () => {

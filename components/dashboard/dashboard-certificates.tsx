@@ -56,21 +56,27 @@ export function DashboardCertificates({
   // Load certificates from server & local storage
   useEffect(() => {
     async function load() {
-      const serverCerts = await getUserCertificatesAction()
-      const localCerts = getLocalCertificates()
+      try {
+        const serverCerts = await getUserCertificatesAction()
+        const localCerts = getLocalCertificates()
 
-      const map = new Map<string, Certificate>()
-      serverCerts.forEach((c) => map.set(c.certificate_id, c))
-      localCerts.forEach((c) => {
-        if (!map.has(c.certificate_id)) {
-          map.set(c.certificate_id, c)
-        }
-      })
+        const map = new Map<string, Certificate>()
+        serverCerts.forEach((c) => map.set(c.certificate_id, c))
+        localCerts.forEach((c) => {
+          if (!map.has(c.certificate_id)) {
+            map.set(c.certificate_id, c)
+          }
+        })
 
-      const combined = Array.from(map.values()).sort(
-        (a, b) => new Date(b.issued_at).getTime() - new Date(a.issued_at).getTime()
-      )
-      setCertificates(combined)
+        const combined = Array.from(map.values()).sort(
+          (a, b) => new Date(b.issued_at).getTime() - new Date(a.issued_at).getTime()
+        )
+        setCertificates(combined)
+      } catch (err) {
+        console.warn("Failed to load server certificates, falling back to local certificates:", err)
+        const localCerts = getLocalCertificates()
+        setCertificates(localCerts)
+      }
     }
     load()
   }, [enrollments])
@@ -237,7 +243,7 @@ export function DashboardCertificates({
         </div>
 
         {generationSuccessMsg && (
-          <div className="mt-4 p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-mono flex items-center gap-2 animate-fadeIn">
+          <div className="mt-4 p-3.5 rounded-lg bg-primary/10 border border-primary/30 text-primary text-xs font-mono flex items-center gap-2 animate-fadeIn">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{generationSuccessMsg}</span>
           </div>
@@ -350,8 +356,8 @@ export function DashboardCertificates({
       ══════════════════════════════════════════════ */}
       <section className="space-y-4 pt-4 border-t border-hairline">
         <div>
-          <h2 className="font-sans text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <h2 className="font-sans text-sm sm:text-base font-bold text-foreground flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-primary" />
             <span>Completed Courses — Ready to Claim ({completedCourses.length})</span>
           </h2>
           <p className="text-xs text-muted-foreground mt-1">
@@ -368,7 +374,7 @@ export function DashboardCertificates({
             </p>
             {coursesList.length === 0 && (
               <Link
-                href="/programs"
+                href="/courses"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold shadow-xs hover:bg-primary-active transition-colors"
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -387,14 +393,14 @@ export function DashboardCertificates({
               return (
                 <div
                   key={courseKey}
-                  className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-shadow"
+                  className="rounded-xl border border-primary/30 bg-primary/5 p-5 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-shadow"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2.5">
                       <span className="text-[10px] font-mono text-muted-foreground uppercase">
                         {course.category || "Course"}
                       </span>
-                      <span className="text-[10px] font-mono font-bold text-emerald-600 bg-emerald-500/15 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="text-[10px] font-mono font-bold text-primary bg-primary/15 px-2 py-0.5 rounded-full flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         100% Completed
                       </span>
@@ -408,9 +414,9 @@ export function DashboardCertificates({
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3.5 border-t border-emerald-500/20 flex items-center justify-between">
+                  <div className="mt-5 pt-3.5 border-t border-primary/20 flex items-center justify-between">
                     {alreadyClaimed ? (
-                      <span className="text-xs font-mono text-emerald-600 font-medium flex items-center gap-1.5">
+                      <span className="text-xs font-mono text-primary font-medium flex items-center gap-1.5">
                         <ShieldCheck className="w-4 h-4" />
                         Certificate Issued
                       </span>
@@ -420,7 +426,7 @@ export function DashboardCertificates({
                         disabled={isGenerating}
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary hover:bg-primary-active disabled:opacity-50 text-primary-foreground text-xs font-semibold shadow-xs transition-colors cursor-pointer w-full justify-center"
                       >
-                        <Award className="w-3.5 h-3.5 text-[#D4B872]" />
+                        <Award className="w-3.5 h-3.5 text-[#F2B705]" />
                         <span>{isGenerating ? "Generating..." : "Claim Certificate"}</span>
                       </button>
                     )}
@@ -483,7 +489,7 @@ export function DashboardCertificates({
                       </div>
                       <div className="w-full h-1.5 bg-secondary rounded-full overflow-hidden border border-hairline">
                         <div
-                          className="h-full bg-gradient-to-r from-primary to-emerald-500 rounded-full transition-all duration-500"
+                          className="h-full bg-primary rounded-full transition-all duration-500"
                           style={{ width: `${percent}%` }}
                         />
                       </div>

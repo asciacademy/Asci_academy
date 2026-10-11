@@ -114,7 +114,7 @@ const CORAL = "#2563eb"
 const TERRACOTTA = "#3b82f6"
 const PURPLE = "#6366f1"
 const GOLD = "#D4B872"
-const EMERALD = "#10b981"
+const EMERALD = "#0073E6"
 
 /* ═══════════════════════════════════════════════════════════════════════════
    CURATED REFERENCE BOOKS & OFFICIAL PDF SPECIFICATIONS

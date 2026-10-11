@@ -90,7 +90,7 @@ export const ICON_TONE_CLASSES: Record<IconTone, string> = {
   default: "text-foreground",
   muted: "text-muted-foreground",
   accent: "text-primary",
-  gold: "text-[#D4B872]",
+  gold: "text-amber-500",
   contrast: "text-primary-foreground",
   inherit: "text-inherit",
 }

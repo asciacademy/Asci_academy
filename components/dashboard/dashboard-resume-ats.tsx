@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import {
   FileText, CheckCircle2, AlertCircle, Download,
   Printer, ArrowRight, RefreshCw, Layers, Zap, ShieldCheck,
@@ -10,6 +10,7 @@ import {
 import { useAdmin } from "@/context/admin-context"
 import { useUnstopEcosystem } from "@/lib/unstop-store"
 import { AxelStage } from "@/components/axel/axel-stage"
+import { ATSScannerSkeleton } from "@/components/skeletons"
 
 const HIGH_IMPACT_SAMPLE_PROFILE = {
   fullName: "Arjun Sundaram",
@@ -91,8 +92,6 @@ const HIGH_IMPACT_SAMPLE_PROFILE = {
   ]
 }
 
-import { ATSScannerSkeleton } from "@/components/skeletons"
-
 export function DashboardResumeAts() {
   const { isAdmin } = useAdmin()
   const { atsResume, saveAtsResume, jobs, isLoaded } = useUnstopEcosystem()
@@ -102,10 +101,6 @@ export function DashboardResumeAts() {
   const [activeTab, setActiveTab] = useState<"builder" | "preview">("builder")
   const [selectedTemplate, setSelectedTemplate] = useState<"stanford" | "modern" | "harvard">("stanford")
   const [newSkill, setNewSkill] = useState("")
-
-  if (!isLoaded) {
-    return <ATSScannerSkeleton />
-  }
 
   // Dynamic Section Configuration (Editable by Admin)
   const [sectionConfig, setSectionConfig] = useState(() => {
@@ -125,6 +120,20 @@ export function DashboardResumeAts() {
   const [showSectionModal, setShowSectionModal] = useState(false)
   const [tempSectionConfig, setTempSectionConfig] = useState(sectionConfig)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
+
+  // Keep resumeData synced when atsResume loads or updates
+  useEffect(() => {
+    if (atsResume) {
+      setResumeData(atsResume)
+    }
+  }, [atsResume])
+
+  // Sync selectedJobId once jobs are loaded
+  useEffect(() => {
+    if (!selectedJobId && jobs.length > 0) {
+      setSelectedJobId(jobs[0].id)
+    }
+  }, [jobs, selectedJobId])
 
   const showToast = (msg: string) => {
     setToastMessage(msg)
@@ -220,6 +229,10 @@ export function DashboardResumeAts() {
     }
   }
 
+  if (!isLoaded) {
+    return <ATSScannerSkeleton />
+  }
+
   return (
     <div className="space-y-8 animate-fadeIn" id="dashboard-ats-resume-section">
       {/* Toast Notification */}
@@ -268,17 +281,17 @@ export function DashboardResumeAts() {
 
       {/* Admin Controls Ribbon (When Signed In as Admin) */}
       {isAdmin && (
-        <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-emerald-900/20 to-teal-950/40 backdrop-blur-md p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 shadow-inner">
+            <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 shadow-inner">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                   Admin Mode Active
                 </span>
-                <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
+                <span className="inline-flex items-center rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-mono text-primary">
                   ATS Standard &amp; Templates
                 </span>
               </div>
@@ -294,7 +307,7 @@ export function DashboardResumeAts() {
                 setTempSectionConfig(sectionConfig)
                 setShowSectionModal(true)
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-900/30 hover:bg-emerald-800/40 text-emerald-200 text-xs font-medium transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-secondary hover:bg-secondary/80 text-foreground text-xs font-medium transition-all cursor-pointer"
             >
               <Sliders className="h-3.5 w-3.5" />
               <span>Customize Section</span>
@@ -361,7 +374,7 @@ export function DashboardResumeAts() {
           <div className="mt-4 pt-3 border-t border-hairline">
             <div className="w-full h-1.5 bg-secondary rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-primary via-emerald-600 to-teal-500 rounded-full transition-all duration-700"
+                className="h-full bg-gradient-to-r from-primary via-primary/80 to-amber-500 rounded-full transition-all duration-700"
                 style={{ width: `${resumeData.actionVerbsScore}%` }}
               />
             </div>
@@ -650,7 +663,7 @@ export function DashboardResumeAts() {
               </span>
               <span className="text-xs font-semibold text-foreground">
                 {selectedTemplate === "stanford" && "Stanford SDE Standard (99.4% ATS Match)"}
-                {selectedTemplate === "modern" && "Tech Executive Modern (Emerald Editorial)"}
+                {selectedTemplate === "modern" && "Tech Executive Modern (Editorial)"}
                 {selectedTemplate === "harvard" && "Harvard Clean Minimalist (Single-Column)"}
               </span>
             </div>
@@ -680,10 +693,10 @@ export function DashboardResumeAts() {
             id="printable-resume"
             className={`max-w-4xl mx-auto rounded-2xl border border-hairline bg-card p-8 sm:p-12 shadow-sm transition-all print:border-none print:shadow-none print:p-0 ${
               selectedTemplate === "stanford"
-                ? "font-serif text-foreground leading-relaxed"
+                ? "font-sans font-bold text-foreground leading-relaxed"
                 : selectedTemplate === "modern"
                 ? "font-sans text-foreground"
-                : "font-serif text-foreground/95"
+                : "font-sans font-bold text-foreground/95"
             }`}
           >
             {/* ══════════════════════════════════════════════
@@ -693,7 +706,7 @@ export function DashboardResumeAts() {
               <div className="space-y-5 text-xs text-foreground/90">
                 {/* Centered Stanford Header */}
                 <div className="text-center pb-4 border-b-2 border-foreground/20 space-y-1">
-                  <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-foreground uppercase">
+                  <h1 className="font-sans font-bold text-2xl sm:text-3xl font-bold tracking-tight text-foreground uppercase">
                     {resumeData.fullName}
                   </h1>
                   <p className="font-mono text-xs font-semibold text-primary">
@@ -706,7 +719,7 @@ export function DashboardResumeAts() {
 
                 {/* Summary */}
                 <div className="space-y-1">
-                  <h2 className="font-serif text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
+                  <h2 className="font-sans font-bold text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
                     Professional Summary
                   </h2>
                   <p className="text-[11px] leading-relaxed text-foreground/90 pt-1">
@@ -716,7 +729,7 @@ export function DashboardResumeAts() {
 
                 {/* Technical Skills */}
                 <div className="space-y-1">
-                  <h2 className="font-serif text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
+                  <h2 className="font-sans font-bold text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
                     Technical Skills
                   </h2>
                   <p className="text-[11px] font-mono leading-relaxed text-foreground/90 pt-1">
@@ -726,7 +739,7 @@ export function DashboardResumeAts() {
 
                 {/* Work Experience */}
                 <div className="space-y-3">
-                  <h2 className="font-serif text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
+                  <h2 className="font-sans font-bold text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
                     Work Experience &amp; Engineering Fellowships
                   </h2>
                   {resumeData.workExperience.map((w, i) => (
@@ -746,7 +759,7 @@ export function DashboardResumeAts() {
 
                 {/* Engineering Projects */}
                 <div className="space-y-3">
-                  <h2 className="font-serif text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
+                  <h2 className="font-sans font-bold text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
                     Featured Systems &amp; Capstone Projects
                   </h2>
                   {resumeData.projects.map((p, i) => (
@@ -770,7 +783,7 @@ export function DashboardResumeAts() {
 
                 {/* Education */}
                 <div className="space-y-1">
-                  <h2 className="font-serif text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
+                  <h2 className="font-sans font-bold text-xs uppercase font-bold tracking-wider text-foreground border-b border-foreground/15 pb-0.5">
                     Education &amp; Credentials
                   </h2>
                   <div className="flex items-center justify-between text-xs pt-1">
@@ -794,10 +807,10 @@ export function DashboardResumeAts() {
                 {/* Modern Executive Accent Strip & Header */}
                 <div className="relative pb-5 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] uppercase tracking-wider font-semibold">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-primary/10 text-primary font-mono text-[10px] uppercase tracking-wider font-semibold">
                       Verified ASCI Senior Fellow
                     </div>
-                    <h1 className="font-serif text-3xl font-medium tracking-tight text-foreground">
+                    <h1 className="font-sans font-bold text-3xl font-medium tracking-tight text-foreground">
                       {resumeData.fullName}
                     </h1>
                     <p className="text-xs font-medium text-primary">
@@ -907,7 +920,7 @@ export function DashboardResumeAts() {
                 TEMPLATE 3: HARVARD CLEAN MINIMAL
             ══════════════════════════════════════════════ */}
             {selectedTemplate === "harvard" && (
-              <div className="space-y-5 text-xs font-serif text-foreground/95">
+              <div className="space-y-5 text-xs font-sans font-bold text-foreground/95">
                 {/* Harvard Header */}
                 <div className="pb-4 border-b border-foreground/30 space-y-1">
                   <div className="flex items-baseline justify-between">

@@ -73,7 +73,7 @@ function StatMetric({ value, label }: { value: string; label: string }) {
 
   return (
     <div ref={ref} className="text-right shrink-0">
-      <p className="font-serif text-2xl sm:text-3xl lg:text-4xl text-foreground font-normal tracking-tight">
+      <p className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl text-foreground font-normal tracking-tight">
         {display}
       </p>
       <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-muted-foreground font-mono font-medium mt-0.5">
@@ -205,7 +205,7 @@ export function Features({ stats }: { stats?: PlatformStats }) {
               <ShieldCheck className="h-3.5 w-3.5" />
               <span className="tracking-widest uppercase font-mono text-[11px]">Why Learn With ASCI</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight text-foreground leading-[1.15]">
+            <h2 className="font-sans font-bold text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight text-foreground leading-[1.15]">
               Built to Help You Learn, Build, and Get Hired
             </h2>
             <p className="mt-2.5 sm:mt-4 text-xs sm:text-base text-muted-foreground leading-relaxed">
@@ -285,7 +285,7 @@ export function Features({ stats }: { stats?: PlatformStats }) {
 
                     {/* Title & Description */}
                     <div className="mt-4">
-                      <h3 className="font-serif text-lg font-medium text-foreground leading-snug">
+                      <h3 className="font-sans font-bold text-lg font-medium text-foreground leading-snug">
                         {feature.title}
                       </h3>
                       <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
@@ -378,7 +378,7 @@ export function Features({ stats }: { stats?: PlatformStats }) {
 
                   {/* Middle Content: Title & Description */}
                   <div className="mt-6">
-                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-foreground tracking-tight leading-snug">
+                    <h3 className="font-sans font-bold text-xl sm:text-2xl font-medium text-foreground tracking-tight leading-snug">
                       {feature.title}
                     </h3>
                     <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">

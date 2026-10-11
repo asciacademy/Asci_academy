@@ -1,7 +1,7 @@
 "use client"
 
 import React, { createContext, useContext, useState, useEffect } from "react"
-import { createClient } from "@/utils/supabase/client"
+import { useAuth } from "@/context/auth-context"
 
 type AdminContextType = {
     isAdmin: boolean
@@ -13,76 +13,25 @@ type AdminContextType = {
 const AdminContext = createContext<AdminContextType | undefined>(undefined)
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
+    const auth = useAuth()
     const [isAdmin, setIsAdmin] = useState(false)
     const [isEditMode, setIsEditMode] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
-    const supabase = createClient()
 
     useEffect(() => {
-        async function checkAdminStatus() {
-            try {
-                const { data: { session }, error: sessionError } = await supabase.auth.getSession()
-                const user = session?.user
-
-                if (sessionError || !user) {
-                    setIsAdmin(false)
-                    setIsLoading(false)
-                    return
-                }
-
-                // Check cache first for zero-latency page transitions
-                const cacheKey = `asci_admin_${user.id}`
-                if (typeof window !== "undefined") {
-                    const cached = sessionStorage.getItem(cacheKey)
-                    if (cached !== null) {
-                        setIsAdmin(cached === "true")
-                        setIsLoading(false)
-                    }
-                }
-
-                const { data: profile } = await supabase
-                    .from("profiles")
-                    .select("role")
-                    .eq("id", user.id)
-                    .single()
-
-                const adminVal = Boolean(profile && (profile.role === "admin" || profile.role === "super_admin"))
-                setIsAdmin(adminVal)
-                if (typeof window !== "undefined") {
-                    try {
-                        sessionStorage.setItem(cacheKey, String(adminVal))
-                    } catch {}
-                }
-            } catch {
-                setIsAdmin(false)
-            } finally {
-                setIsLoading(false)
-            }
-        }
-
-        checkAdminStatus()
-
-        // Listen for auth changes to update admin status
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((event: any, session: any) => {
-            if (event === 'SIGNED_IN' || event === 'USER_UPDATED') {
-                checkAdminStatus()
-            } else if (event === 'SIGNED_OUT') {
+        if (!auth.isLoading) {
+            if (!auth.user) {
                 setIsAdmin(false)
                 setIsLoading(false)
-                if (typeof window !== "undefined") {
-                    try {
-                        Object.keys(sessionStorage)
-                            .filter(k => k.startsWith("asci_admin_"))
-                            .forEach(k => sessionStorage.removeItem(k))
-                    } catch {}
-                }
+                return
             }
-        })
 
-        return () => {
-            subscription.unsubscribe()
+            const role = auth.profile?.role
+            const adminVal = Boolean(role === "admin" || role === "super_admin")
+            setIsAdmin(adminVal)
+            setIsLoading(false)
         }
-    }, [supabase])
+    }, [auth.user, auth.profile, auth.isLoading])
 
     const toggleEditMode = () => {
         if (isAdmin) {

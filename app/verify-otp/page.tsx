@@ -124,7 +124,9 @@ function VerifyOtpForm() {
           } else if (msg.includes("expired") || msg.includes("invalid") || msg.includes("otp")) {
             setError("Passcode is invalid or expired. Check your latest email or click 'Resend Code'.")
           } else if (msg.includes("already confirmed")) {
-            window.location.href = "/dashboard"
+            const rawNext = searchParams.get("next") || searchParams.get("redirect") || "/dashboard"
+            const safeNext = (rawNext.startsWith("/") && !rawNext.startsWith("//")) ? rawNext : "/dashboard"
+            window.location.href = safeNext
             return
           } else {
             setError(error.message)
@@ -136,21 +138,32 @@ function VerifyOtpForm() {
 
         const user = data?.user
         setSuccess(true)
-        if (user) {
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("role")
-            .eq("id", user.id)
-            .single()
+        const rawNext = searchParams.get("next") || searchParams.get("redirect") || "/dashboard"
+        const safeNext = (rawNext.startsWith("/") && !rawNext.startsWith("//")) ? rawNext : "/dashboard"
 
-          const dest = profile?.role === "admin" || profile?.role === "super_admin" ? "/admin" : "/dashboard"
-          setTimeout(() => {
-            window.location.href = dest
-          }, 1000)
+        if (user) {
+          try {
+            const { data: profile } = await supabase
+              .from("profiles")
+              .select("role")
+              .eq("id", user.id)
+              .maybeSingle()
+
+            const dest = (profile?.role === "admin" || profile?.role === "super_admin") && safeNext === "/dashboard" 
+              ? "/admin" 
+              : safeNext
+            setTimeout(() => {
+              window.location.href = dest
+            }, 800)
+          } catch {
+            setTimeout(() => {
+              window.location.href = safeNext
+            }, 800)
+          }
         } else {
           setTimeout(() => {
-            window.location.href = "/dashboard"
-          }, 1000)
+            window.location.href = safeNext
+          }, 800)
         }
       } catch (err: any) {
         setError(err?.message || "An unexpected error occurred during verification.")
@@ -210,7 +223,10 @@ function VerifyOtpForm() {
   }
 
   const isComplete = otp.every((d) => d !== "")
-  const backHref = otpType === "email" ? "/login" : "/signup"
+  const rawTarget = searchParams.get("next") || searchParams.get("redirect") || "/dashboard"
+  const safeTarget = (rawTarget.startsWith("/") && !rawTarget.startsWith("//")) ? rawTarget : "/dashboard"
+  const nextQuery = safeTarget !== "/dashboard" ? `?next=${encodeURIComponent(safeTarget)}` : ""
+  const backHref = otpType === "email" ? `/login${nextQuery}` : `/signup${nextQuery}`
   const backLabel = otpType === "email" ? "Back to Sign In" : "Back to Sign Up"
   const pageTitle = otpType === "email" ? "Email Login Passcode" : "Confirm Your Email"
   const pageDesc =
@@ -240,11 +256,11 @@ function VerifyOtpForm() {
           <Link href="/" className="inline-flex items-center gap-2.5 mb-3 group">
             <AsciLogo size={40} showText={false} />
             <div className="flex items-center gap-2">
-              <span className="font-serif text-3xl tracking-tight text-foreground">ASCI</span>
+              <span className="font-sans font-bold text-3xl tracking-tight text-foreground">ASCI</span>
               <span className="badge-coral text-[10px] font-mono tracking-wider font-semibold uppercase px-2 py-0.5 rounded-full">Academy</span>
             </div>
           </Link>
-          <h1 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-foreground" style={{ letterSpacing: "-0.5px" }}>
+          <h1 className="font-sans font-bold text-2xl sm:text-3xl font-normal tracking-tight text-foreground" style={{ letterSpacing: "-0.5px" }}>
             {pageTitle}
           </h1>
           <p className="text-xs text-muted-foreground mt-1">{pageDesc}</p>
@@ -258,7 +274,7 @@ function VerifyOtpForm() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/30">
                 <CheckCircle2 className="h-6 w-6 text-primary" />
               </div>
-              <h2 className="font-serif text-xl font-normal text-foreground">Verification Successful</h2>
+              <h2 className="font-sans font-bold text-xl font-normal text-foreground">Verification Successful</h2>
               <p className="text-xs text-muted-foreground">Access confirmed. Routing to dashboard...</p>
               <Loader2 className="h-4 w-4 animate-spin text-primary mt-2" />
             </div>

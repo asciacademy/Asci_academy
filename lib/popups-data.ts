@@ -58,7 +58,7 @@ export const SEED_POPUP: SitePopup = {
   title: "Live Zoom Masterclass: Distributed Systems & Redis",
   content: "Join Principal Architect Arjun Mehta for an interactive Zoom workshop on high-throughput streaming and fault-tolerant microservices. Live coding, architecture breakdowns, and direct Q&A.",
   type: "promo",
-  is_active: true,
+  is_active: false,
   is_popup: true,
   image_url: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1200&auto=format&fit=crop",
   badge_text: "EXCLUSIVE LIVE ZOOM EVENT",

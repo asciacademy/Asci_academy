@@ -214,7 +214,7 @@ export function AchievementsHub() {
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6 pt-6 border-t border-border/60">
             <button
               onClick={() => setSelectedCategory("courses")}
-              className={`p-3.5 rounded-xl border transition-all text-left cursor-pointer ${
+              className={`p-3.5 rounded-2xl border transition-all text-left cursor-pointer ${
                 selectedCategory === "courses"
                   ? "border-primary bg-primary/5"
                   : "border-border/80 bg-secondary/30 hover:bg-secondary/50"
@@ -232,7 +232,7 @@ export function AchievementsHub() {
 
             <button
               onClick={() => setSelectedCategory("projects")}
-              className={`p-3.5 rounded-xl border transition-all text-left cursor-pointer ${
+              className={`p-3.5 rounded-2xl border transition-all text-left cursor-pointer ${
                 selectedCategory === "projects"
                   ? "border-primary bg-primary/5"
                   : "border-border/80 bg-secondary/30 hover:bg-secondary/50"
@@ -250,7 +250,7 @@ export function AchievementsHub() {
 
             <button
               onClick={() => setSelectedCategory("challenges")}
-              className={`p-3.5 rounded-xl border transition-all text-left cursor-pointer ${
+              className={`p-3.5 rounded-2xl border transition-all text-left cursor-pointer ${
                 selectedCategory === "challenges"
                   ? "border-primary bg-primary/5"
                   : "border-border/80 bg-secondary/30 hover:bg-secondary/50"
@@ -268,7 +268,7 @@ export function AchievementsHub() {
 
             <button
               onClick={() => setSelectedCategory("competitions")}
-              className={`p-3.5 rounded-xl border transition-all text-left cursor-pointer ${
+              className={`p-3.5 rounded-2xl border transition-all text-left cursor-pointer ${
                 selectedCategory === "competitions"
                   ? "border-primary bg-primary/5"
                   : "border-border/80 bg-secondary/30 hover:bg-secondary/50"
@@ -286,7 +286,7 @@ export function AchievementsHub() {
 
             <button
               onClick={() => setSelectedCategory("certificates")}
-              className={`p-3.5 rounded-xl border transition-all text-left cursor-pointer ${
+              className={`p-3.5 rounded-2xl border transition-all text-left cursor-pointer ${
                 selectedCategory === "certificates"
                   ? "border-primary bg-primary/5"
                   : "border-border/80 bg-secondary/30 hover:bg-secondary/50"
@@ -322,7 +322,7 @@ export function AchievementsHub() {
               <button
                 key={tab.id}
                 onClick={() => setSelectedCategory(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === tab.id
                     ? "bg-primary text-primary-foreground shadow-2xs"
                     : "bg-secondary/60 text-muted-foreground hover:text-foreground"
@@ -368,7 +368,7 @@ export function AchievementsHub() {
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-1 text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                  <span className="inline-flex items-center gap-1 text-xs font-mono text-primary font-bold bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>{item.status}</span>
                   </span>

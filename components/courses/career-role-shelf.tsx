@@ -19,7 +19,7 @@ import {
 import { CareerRoleTrack, CareerRoleCourse } from "@/lib/career-roles-data"
 import { WishlistButton } from "@/components/courses/wishlist-button"
 import { useEnrollments } from "@/lib/user-learning-store"
-import { enrollInCourse } from "@/app/actions/courses"
+import { useSavedEnrollment } from "@/components/enroll-modal"
 
 interface CareerRoleShelfProps {
   track: CareerRoleTrack
@@ -147,7 +147,7 @@ export function CareerRoleShelf({
           </div>
 
           {/* Main Title & Headline */}
-          <h3 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
+          <h3 className="font-sans font-bold text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
             In-demand skills for <span className="text-primary">{track.title}</span> roles
           </h3>
 
@@ -281,30 +281,32 @@ function CareerCourseCard({
   isAdmin?: boolean
 }) {
   const { isEnrolled, getEnrollment, enroll } = useEnrollments()
+  const { enrolling, enrollmentError, saveEnrollment } = useSavedEnrollment()
   const courseSlug = course.slug || course.id
   const href = `/courses/${courseSlug}`
   const enrolled = isEnrolled(courseSlug) || isEnrolled(course.id)
   const enrolledData = getEnrollment(courseSlug) || getEnrollment(course.id)
   const lessonHref = `/courses/${courseSlug}/learn`
 
-  const handleEnrollClick = (e: React.MouseEvent) => {
+  const handleEnrollClick = async (e: React.MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
-    enroll({
-      id: course.id,
-      slug: courseSlug,
-      title: course.title,
-      category: course.category,
-      difficulty: course.level,
-      modules: 4,
-      duration: course.duration,
-      thumbnail: course.thumbnail,
-      progressPercent: 0,
-      lessonsCompleted: 0,
-      totalLessons: 12,
+    await saveEnrollment(courseSlug, () => {
+      enroll({
+        id: course.id,
+        slug: courseSlug,
+        title: course.title,
+        category: course.category,
+        difficulty: course.level,
+        modules: 4,
+        duration: course.duration,
+        thumbnail: course.thumbnail,
+        progressPercent: 0,
+        lessonsCompleted: 0,
+        totalLessons: 12,
+      })
+      onQuickEnroll()
     })
-    enrollInCourse(courseSlug).catch(() => {})
-    onQuickEnroll()
   }
 
   // Format comma-separated skills list like Coursera
@@ -329,6 +331,7 @@ function CareerCourseCard({
       )}
 
       <div>
+        {enrollmentError && <p role="alert" className="px-4 py-2 text-xs text-destructive">{enrollmentError}</p>}
         {/* 2:1 Widescreen Cover Image with Category & Wishlist */}
         <div className="relative aspect-[2/1] w-full overflow-hidden bg-secondary group/thumb">
           <Link
@@ -395,7 +398,7 @@ function CareerCourseCard({
             onClick={() => onSelect?.()}
             className="block group-hover:text-primary transition-colors"
           >
-            <h4 className="font-serif text-base sm:text-[17px] font-medium tracking-tight text-foreground line-clamp-2 leading-snug">
+            <h4 className="font-sans font-bold text-base sm:text-[17px] font-medium tracking-tight text-foreground line-clamp-2 leading-snug">
               {course.title}
             </h4>
           </Link>
@@ -486,7 +489,7 @@ function CareerCourseCard({
             {isAdmin && (
               <Link
                 href={`/admin/courses/${course.id}/edit`}
-                className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-2 rounded-xl border border-border bg-card hover:bg-secondary text-foreground text-xs font-semibold transition-colors shrink-0"
                 title="Edit Course in Admin Portal"
               >
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -498,10 +501,12 @@ function CareerCourseCard({
           <div className="w-full flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={handleEnrollClick}
+              disabled={enrolling}
+              aria-busy={enrolling}
               className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all text-xs font-semibold cursor-pointer shadow-xs active:scale-[0.98]"
             >
               <Plus className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">Enroll</span>
+              <span className="truncate">{enrolling ? "Saving..." : enrollmentError ? "Retry enrollment" : "Enroll"}</span>
             </button>
             <Link
               href={href}
@@ -514,7 +519,7 @@ function CareerCourseCard({
             {isAdmin && (
               <Link
                 href={`/admin/courses/${course.id}/edit`}
-                className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-2 rounded-xl border border-border bg-card hover:bg-secondary text-foreground text-xs font-semibold transition-colors shrink-0"
                 title="Edit Course in Admin Portal"
               >
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />

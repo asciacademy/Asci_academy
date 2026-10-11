@@ -120,7 +120,7 @@ export function CompanyLogo({
   dockSize = "md",
   ...props
 }: CompanyLogoProps) {
-  const companyName = company || name || "asci"
+  const companyName = company || name || "company"
   return (
     <BrandLogo
       name={companyName}
@@ -149,7 +149,7 @@ export function OrganizationLogo({
   dockSize = "md",
   ...props
 }: OrganizationLogoProps) {
-  const orgName = organization || name || "asci"
+  const orgName = organization || name || "organization"
   return (
     <BrandLogo
       name={orgName}
@@ -198,8 +198,8 @@ const CATEGORY_MAP: Record<
   jobs: { icon: Briefcase, color: "#0284C7", bg: "#E0F2FE" },
   internships: { icon: Briefcase, color: "#0284C7", bg: "#E0F2FE" },
   career: { icon: Briefcase, color: "#0284C7", bg: "#E0F2FE" },
-  courses: { icon: BookOpen, color: "#10B981", bg: "#D1FAE5" },
-  learning: { icon: BookOpen, color: "#10B981", bg: "#D1FAE5" },
+  courses: { icon: BookOpen, color: "#0073E6", bg: "#DEEDFC" },
+  learning: { icon: BookOpen, color: "#0073E6", bg: "#DEEDFC" },
   practice: { icon: Code2, color: "#8B5CF6", bg: "#EDE9FE" },
   dsa: { icon: Code2, color: "#8B5CF6", bg: "#EDE9FE" },
   projects: { icon: Hammer, color: "#F59E0B", bg: "#FEF3C7" },

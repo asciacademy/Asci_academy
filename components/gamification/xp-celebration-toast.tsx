@@ -32,7 +32,7 @@ export function XpCelebrationToast() {
     if (!toastData) return
     const timer = setTimeout(() => {
       setToastData(null)
-    }, 4000)
+    }, 3500)
     return () => clearTimeout(timer)
   }, [toastData])
 
@@ -40,32 +40,37 @@ export function XpCelebrationToast() {
     <AnimatePresence>
       {toastData && (
         <motion.div
-          initial={{ opacity: 0, y: -40, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -20, scale: 0.95 }}
-          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed top-18 right-6 z-50 pointer-events-auto"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 10 }}
+          transition={{ duration: 0.15, ease: "easeOut" }}
+          className="fixed bottom-6 right-6 z-50 pointer-events-auto"
+          role="status"
+          aria-live="polite"
         >
-          <div className="relative overflow-hidden rounded-2xl border border-[#D4B872]/40 bg-[#0e0e11]/98 dark:bg-[#070709]/98 p-4 text-white shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-2xl max-w-sm flex items-center gap-3.5">
-            {/* Icon Medallion */}
-            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#D4B872]/15 text-[#D4B872] border border-[#D4B872]/30 shadow-inner">
+          <div className="relative overflow-hidden rounded-xl border border-[#E6E6E3] bg-white p-3.5 text-[#171717] shadow-lg dark:border-[#232D3F] dark:bg-[#111722] dark:text-white max-w-sm flex items-center gap-3">
+            {/* Clean Icon Medallion */}
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF2EB] text-[#F05A00] dark:bg-[#F05A00]/10 dark:text-[#FF9B6A]">
               {toastData.badgeTitle ? (
-                <Trophy className="h-5 w-5 text-[#D4B872]" />
+                <Trophy className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <Award className="h-5 w-5 text-blue-500" />
+                <Award className="h-4 w-4" aria-hidden="true" />
               )}
             </div>
 
             {/* Message Body */}
-            <div className="flex-1 min-w-0">
+            <div className="flex-1 min-w-0 pr-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-mono text-xs font-bold text-[#D4B872]">
-                  +{toastData.amount} XP AWARDED
+                <span className="font-mono text-xs font-bold text-[#F05A00]">
+                  +{toastData.amount} XP
+                </span>
+                <span className="text-[10px] font-mono text-[#667085] dark:text-[#A7B0BF] uppercase tracking-wider">
+                  Awarded
                 </span>
               </div>
-              <p className="text-xs font-serif text-white/90 truncate mt-0.5">
+              <p className="text-xs font-medium text-[#667085] dark:text-[#A7B0BF] truncate mt-0.5">
                 {toastData.badgeTitle
-                  ? `Badge Unlocked: ${toastData.badgeTitle}`
+                  ? `Badge: ${toastData.badgeTitle}`
                   : toastData.reason}
               </p>
             </div>
@@ -74,7 +79,8 @@ export function XpCelebrationToast() {
             <button
               type="button"
               onClick={() => setToastData(null)}
-              className="p-1 text-white/50 hover:text-white transition-colors cursor-pointer"
+              aria-label="Dismiss XP notification"
+              className="p-1 text-[#667085] hover:text-[#171717] dark:hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>

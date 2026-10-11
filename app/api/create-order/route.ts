@@ -96,9 +96,17 @@ export async function POST(req: Request) {
     const keyId =
       process.env.RAZORPAY_KEY_ID ||
       process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ||
-      "rzp_test_Tf3IKHOePFdxFC"
+      ""
     const keySecret =
-      process.env.RAZORPAY_KEY_SECRET || "0GKs6LlMkaFp7UStuiDmpMIX"
+      process.env.RAZORPAY_KEY_SECRET || ""
+
+    if (!keyId || !keySecret) {
+      console.error("[RAZORPAY_CREATE_ORDER] RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET not configured")
+      return new NextResponse(
+        JSON.stringify({ error: "Payment gateway not configured. Please contact support." }),
+        { status: 503, headers: { "Content-Type": "application/json" } }
+      )
+    }
 
     // Initialize Razorpay SDK
     const razorpay = new Razorpay({

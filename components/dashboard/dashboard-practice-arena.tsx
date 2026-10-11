@@ -2,15 +2,18 @@
 
 import React, { useState } from "react"
 import {
-  Code, Play, CheckCircle2, XCircle, Flame, Trophy,
+  Code, Code2, Play, CheckCircle2, XCircle, Flame, Trophy,
   HelpCircle, ChevronRight, ArrowRight, Clock,
   Terminal, ShieldCheck, Check, RefreshCw,
-  Layers, Cpu, Database, BrainCircuit, Sparkles, TrendingUp, GitBranch, Zap
+  Layers, Cpu, Database, BrainCircuit, Sparkles, TrendingUp, GitBranch, Zap,
+  FolderGit2
 } from "lucide-react"
 import { useUnstopEcosystem } from "@/lib/unstop-store"
 import { awardUserXpServer } from "@/app/actions/gamification"
 import { AxelStage } from "@/components/axel/axel-stage"
 import { DashboardVisualizers } from "@/components/dashboard/dashboard-visualizers"
+import { RatingBucketArena } from "@/components/dsa/rating-bucket-arena"
+import { PracticeHubView } from "@/components/practice/practice-hub-view"
 
 export function DashboardPracticeArena() {
   const { potd, solvePOTD, speedQuizzes } = useUnstopEcosystem()
@@ -18,7 +21,7 @@ export function DashboardPracticeArena() {
   const [userCode, setUserCode] = useState(potd.userCode || potd.starterCode.javascript)
   const [testResults, setTestResults] = useState<{ passed: boolean; output: string }[] | null>(null)
   const [isRunning, setIsRunning] = useState(false)
-  const [activeTab, setActiveTab] = useState<"graph" | "potd" | "quizzes" | "visualizers" | "streak">("graph")
+  const [activeTab, setActiveTab] = useState<"catalog" | "graph" | "potd" | "quizzes" | "visualizers" | "streak" | "rating">("catalog")
 
   // Skill Graph Competency Data
   const competencies = [
@@ -174,6 +177,18 @@ export function DashboardPracticeArena() {
       <div className="flex flex-wrap items-center justify-between border-b border-hairline pb-3 gap-3">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
+            onClick={() => setActiveTab("catalog")}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+              activeTab === "catalog"
+                ? "bg-[#F05A00] text-white font-semibold"
+                : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80 border border-transparent"
+            }`}
+          >
+            <FolderGit2 className="w-3.5 h-3.5 shrink-0" />
+            <span>Practice Catalog &amp; Languages</span>
+            <span className="px-1.5 py-0.2 rounded-full text-[9px] bg-white/20 font-mono font-bold">11 Langs</span>
+          </button>
+          <button
             onClick={() => setActiveTab("graph")}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
               activeTab === "graph"
@@ -195,7 +210,7 @@ export function DashboardPracticeArena() {
             <Terminal className="w-3.5 h-3.5 shrink-0" />
             <span>Daily Problem</span>
             {potd.solved && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
             )}
           </button>
           <button
@@ -222,6 +237,18 @@ export function DashboardPracticeArena() {
             <span className="px-1.5 py-0.2 rounded-full text-[9px] bg-primary/20 text-primary font-mono font-bold">8</span>
           </button>
           <button
+            onClick={() => setActiveTab("rating")}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
+              activeTab === "rating"
+                ? "bg-primary text-primary-foreground font-semibold shadow-xs"
+                : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80 border border-transparent"
+            }`}
+          >
+            <Code2 className="w-3.5 h-3.5 shrink-0" />
+            <span>Rating Practice</span>
+            <span className="px-1.5 py-0.2 rounded-full text-[9px] bg-primary/20 text-primary font-mono font-bold">New</span>
+          </button>
+          <button
             onClick={() => setActiveTab("streak")}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
               activeTab === "streak"
@@ -229,7 +256,7 @@ export function DashboardPracticeArena() {
                 : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80 border border-transparent"
             }`}
           >
-            <Flame className="w-3.5 h-3.5 text-[#D4B872] shrink-0" />
+            <Flame className="w-3.5 h-3.5 text-[#F2B705] shrink-0" />
             <span>Daily Streak</span>
           </button>
         </div>
@@ -239,6 +266,13 @@ export function DashboardPracticeArena() {
           <span className="text-primary font-semibold">+150 XP</span>
         </div>
       </div>
+
+      {/* TAB: CODECHEF PRACTICE CATALOG & PROGRAMMING LANGUAGES */}
+      {activeTab === "catalog" && (
+        <div className="space-y-6">
+          <PracticeHubView />
+        </div>
+      )}
 
       {/* TAB 0: SKILL GRAPH COMPETENCY MATRIX */}
       {activeTab === "graph" && (
@@ -301,7 +335,7 @@ export function DashboardPracticeArena() {
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden mt-1.5 border border-hairline/40">
                         <div
-                          className="h-full bg-gradient-to-r from-primary to-emerald-500 rounded-full transition-all duration-500"
+                          className="h-full bg-primary rounded-full transition-all duration-500"
                           style={{ width: `${comp.mastery}%` }}
                         />
                       </div>
@@ -336,14 +370,14 @@ export function DashboardPracticeArena() {
             })}
 
             {/* Target Role Readiness Card */}
-            <div className="rounded-2xl border border-[#D4B872]/40 bg-card p-5 flex flex-col justify-between shadow-2xs space-y-4 relative overflow-hidden">
-              <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#D4B872] via-amber-400 to-[#D4B872]" />
+            <div className="rounded-2xl border border-[#0073E6]/40 bg-card p-5 flex flex-col justify-between shadow-2xs space-y-4 relative overflow-hidden">
+              <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#0073E6] via-amber-400 to-[#0073E6]" />
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#D4B872] font-bold shrink-0">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#0073E6] font-bold shrink-0">
                     Goal Benchmark
                   </span>
-                  <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 shrink-0 leading-none">
+                  <span className="text-xs font-mono font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20 shrink-0 leading-none">
                     82% Match
                   </span>
                 </div>
@@ -360,7 +394,7 @@ export function DashboardPracticeArena() {
                     <span className="text-foreground font-bold">82 / 100</span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-primary to-[#D4B872] rounded-full" style={{ width: "82%" }} />
+                    <div className="h-full bg-gradient-to-r from-primary to-[#0073E6] rounded-full" style={{ width: "82%" }} />
                   </div>
                 </div>
               </div>
@@ -426,10 +460,10 @@ export function DashboardPracticeArena() {
             </div>
 
             {potd.solved && (
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-3 mt-4">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <div className="p-4 rounded-xl bg-primary/10 border border-primary/30 flex items-center gap-3 mt-4">
+                <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
                 <div className="text-xs min-w-0">
-                  <div className="font-semibold text-emerald-600 dark:text-emerald-400">Challenge Completed!</div>
+                  <div className="font-semibold text-primary">Challenge Completed!</div>
                   <div className="text-muted-foreground text-[11px]">You earned +150 XP and maintained your streak.</div>
                 </div>
               </div>
@@ -482,13 +516,13 @@ export function DashboardPracticeArena() {
                 <div className="mt-4 p-4 rounded-xl bg-secondary/60 border border-hairline space-y-2.5">
                   <div className="text-xs font-mono font-medium text-foreground flex flex-wrap items-center justify-between gap-1">
                     <span>Test Execution Results</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">4 / 4 Test Cases Passed</span>
+                    <span className="text-primary font-semibold">4 / 4 Test Cases Passed</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono">
                     {potd.testCases.map((tc, idx) => (
                       <div key={idx} className="p-2.5 rounded-lg bg-card border border-hairline flex items-center justify-between gap-2">
                         <span className="text-muted-foreground truncate">{tc.input}</span>
-                        <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 shrink-0 font-semibold">
+                        <span className="text-primary flex items-center gap-1 shrink-0 font-semibold">
                           <Check className="w-3 h-3" />
                           <span>{tc.expected}</span>
                         </span>
@@ -553,7 +587,7 @@ export function DashboardPracticeArena() {
               let btnClass = "border-hairline bg-secondary/60 text-muted-foreground hover:text-foreground hover:border-primary/40"
               if (isAnswerSubmitted) {
                 if (isCorrect) {
-                  btnClass = "border-emerald-500 bg-emerald-500/15 text-foreground font-medium"
+                  btnClass = "border-primary bg-primary/15 text-foreground font-medium"
                 } else if (isSelected) {
                   btnClass = "border-destructive bg-destructive/15 text-foreground font-medium"
                 }
@@ -568,7 +602,7 @@ export function DashboardPracticeArena() {
                 >
                   <span className="leading-relaxed flex-1">{option}</span>
                   {isAnswerSubmitted && isCorrect && (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
                   )}
                   {isAnswerSubmitted && isSelected && !isCorrect && (
                     <XCircle className="w-4 h-4 text-destructive shrink-0" />
@@ -611,7 +645,7 @@ export function DashboardPracticeArena() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-hairline pb-4">
             <div>
               <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
-                <Flame className="w-5 h-5 text-[#D4B872] shrink-0" />
+                <Flame className="w-5 h-5 text-[#F2B705] shrink-0" />
                 <span>Daily Practice Streak</span>
               </h2>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -638,7 +672,7 @@ export function DashboardPracticeArena() {
                     key={i}
                     className={`w-3.5 h-3.5 rounded-xs transition-colors ${
                       isActive
-                        ? "bg-gradient-to-tr from-primary to-emerald-500 shadow-2xs"
+                        ? "bg-primary shadow-2xs"
                         : "bg-secondary border border-hairline/60"
                     }`}
                     title={`Day ${i + 1}: ${isActive ? "Solved POTD (+150 XP)" : "Rest day"}`}
@@ -647,6 +681,13 @@ export function DashboardPracticeArena() {
               })}
             </div>
           </div>
+        </div>
+      )}
+
+      {/* TAB 5: RATING BUCKET PRACTICE ARENA (CodeChef Style) */}
+      {activeTab === "rating" && (
+        <div className="space-y-6 animate-fadeIn">
+          <RatingBucketArena />
         </div>
       )}
     </div>

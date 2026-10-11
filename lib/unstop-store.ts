@@ -279,8 +279,8 @@ export const INITIAL_HACKATHONS: HackathonItem[] = [
   {
     id: "hack-algo-forge-2026",
     title: "ASCI National Algorithm Grand Prix 2026",
-    host: "ASCI Institute & Zerodha Tech",
-    hostLogo: "/images/asci-logo.png",
+    host: "Zerodha Tech & ASCI Academy",
+    hostLogo: "zerodha",
     bannerImage: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
     bannerTag: "Flagship Competition",
     prizePool: "₹5,00,000",
@@ -325,7 +325,7 @@ export const INITIAL_HACKATHONS: HackathonItem[] = [
     id: "hack-nextgen-ai-2026",
     title: "NextGen Agentic AI & Systems Hackathon",
     host: "ASCI AI Labs & Google Cloud",
-    hostLogo: "/images/asci-logo.png",
+    hostLogo: "google",
     bannerImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
     bannerTag: "Generative AI & Tool Agents",
     prizePool: "₹3,50,000",
@@ -362,7 +362,7 @@ export const INITIAL_HACKATHONS: HackathonItem[] = [
     id: "hack-fintech-vault-2026",
     title: "Razorpay Core Fintech & Payments Challenge",
     host: "Razorpay Engineering",
-    hostLogo: "/images/asci-logo.png",
+    hostLogo: "razorpay",
     bannerImage: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80",
     bannerTag: "Hiring Hackathon",
     prizePool: "₹2,50,000",
@@ -497,7 +497,7 @@ export const INITIAL_JOBS: JobOpportunity[] = [
     closingInDays: 14,
     featured: true,
     description:
-      "Develop next-generation interactive code visualizers, autonomous tutoring companions (like Axel), and automated curriculum synthesis engines for millions of engineers.",
+      "Develop next-generation interactive code visualizers, invariant diagnostic engines, and automated curriculum synthesis engines for millions of engineers.",
     requirements: [
       "Strong theoretical grounding in linear algebra, gradient descent, and transformer architectures",
       "Demonstrated open-source contributions or portfolio projects",
@@ -1042,14 +1042,16 @@ let cachedEcosystemPromise: Promise<any> | null = null
 let lastEcosystemFetch = 0
 const ECOSYSTEM_CACHE_TTL = 30000 // 30 seconds
 
-function fetchEcosystemOnce() {
+function fetchEcosystemOnce(): Promise<any> {
   const now = Date.now()
   if (!cachedEcosystemPromise || now - lastEcosystemFetch > ECOSYSTEM_CACHE_TTL) {
     lastEcosystemFetch = now
-    cachedEcosystemPromise = getEcosystemData().catch(err => {
-      cachedEcosystemPromise = null
-      throw err
-    })
+    cachedEcosystemPromise = getEcosystemData()
+      .catch((err) => {
+        cachedEcosystemPromise = null
+        console.warn("Could not sync live ecosystem data (offline or network error):", err)
+        return null
+      })
   }
   return cachedEcosystemPromise
 }
@@ -1091,6 +1093,7 @@ export function useUnstopEcosystem() {
     // Hydrate real live data directly from Supabase (de-duplicated across components)
     fetchEcosystemOnce()
       .then((real) => {
+        if (!real) return
         if (real.hackathons && real.hackathons.length > 0) {
           setHackathons(real.hackathons)
           setStoredData(STORAGE_KEYS.HACKATHONS, real.hackathons)
@@ -1288,7 +1291,7 @@ export function useUnstopEcosystem() {
       id: `hack-${Date.now()}`,
       title: hackathonData.title || "ASCI Open Innovation Sprint",
       host: hackathonData.host || "ASCI Research Labs",
-      hostLogo: hackathonData.hostLogo || "/images/asci-logo.png",
+      hostLogo: hackathonData.hostLogo || (hackathonData.host?.toLowerCase().includes("asci") ? "asci" : ""),
       bannerTag: hackathonData.bannerTag || "Open Cup",
       prizePool: hackathonData.prizePool || "₹2,50,000",
       firstPrize: hackathonData.firstPrize || "₹1,00,000",

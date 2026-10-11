@@ -1,22 +1,22 @@
 import type { Metadata } from "next"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { CertificatesHub } from "@/components/certificates/certificates-hub"
+import { AsciNavbar } from "@/components/landing/asci-navbar"
+import { AsciFooter } from "@/components/landing/asci-footer"
+import { StitchAxelCredentials } from "@/components/axel/stitch-axel-credentials"
 
 export const metadata: Metadata = {
-  title: "Certificates & Diplomas — Verified Credentials | ASCI Academy",
+  title: "Verifiable Credentials & Diplomas | ASCI Academy",
   description:
-    "View, verify, and share your ASCI Academy engineering certificates, diplomas, and proof of asymptotic code mastery.",
+    "Official institutional engineering diplomas and on-chain verifiable credentials issued jointly by Gravit Systems and ASCI Academy.",
 }
 
 export default function CertificatesPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <Navbar />
-      <main className="flex-1">
-        <CertificatesHub />
+    <div className="min-h-screen bg-[#FDFDFC] dark:bg-[#0B0E14] text-[#151515] dark:text-[#EDEDED] flex flex-col justify-between selection:bg-primary/20 selection:text-primary">
+      <AsciNavbar />
+      <main className="flex-1 w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+        <StitchAxelCredentials />
       </main>
-      <Footer />
+      <AsciFooter />
     </div>
   )
 }

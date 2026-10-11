@@ -3,7 +3,7 @@ import { ListSkeleton } from "@/components/skeleton/common"
 
 export default function CommunityLoading() {
   return (
-    <main className="min-h-screen bg-background text-foreground select-none py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
+    <main className="min-h-screen bg-background text-foreground select-none py-16 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto space-y-10">
       <div className="max-w-2xl space-y-3">
         <Skeleton className="h-6 w-32" rounded="full" />
         <Skeleton className="h-10 sm:h-12 w-3/4" rounded="md" />

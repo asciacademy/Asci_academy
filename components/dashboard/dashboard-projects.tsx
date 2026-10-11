@@ -97,27 +97,27 @@ const SAMPLE_PROJECTS: CapstoneProject[] = [
     xpReward: 500,
   },
   {
-    id: "agentic-neural-orchestrator",
-    title: "Autonomous Multi-Agent Swarm Orchestrator",
-    category: "AI & Neural",
+    id: "distributed-stream-broker",
+    title: "Distributed Message Broker & Stream Engine",
+    category: "Distributed Systems",
     difficulty: "Advanced",
     estimatedHours: 40,
-    summary: "Architect a fault-tolerant multi-agent planning and execution loop with hierarchical memory graphs, tool sandboxing, and self-correction.",
-    brief: "Build an autonomous engineering squad of AI agents that can read an issue ticket, execute bash commands, run regression tests, and submit git PRs.",
+    summary: "Build a persistent, partition-aware distributed message broker with write-ahead segmented logs, consumer group offsets, and zero-copy streaming.",
+    brief: "Construct a fault-tolerant message streaming engine sustaining 50,000+ msg/sec with sub-5ms commit latency, supporting partitioned topics and consumer group rebalancing.",
     architecture: [
-      "Task Graph DAG Planner with topological cycle resolution",
-      "Sandboxed Docker execution environment for tool commands",
-      "Vector + Graph Hybrid Persistent Memory Store (SQLite-VSS)",
-      "Self-reflective Critique & Verification Gating loop",
+      "Segmented append-only commit log with binary index files",
+      "TCP binary protocol handler with zero-copy socket transfers",
+      "Consumer group offset coordinator with heartbeats",
+      "Partition replica synchronizer with watermark replication",
     ],
     milestones: [
-      { id: "m1", title: "Agent ReAct Loop & JSON Schema Parser", description: "Type-safe tool execution with strict grammar constraints", completed: false },
-      { id: "m2", title: "Hierarchical Context Pruning Engine", description: "Token-lean context manager with vector memory retrieval", completed: false },
-      { id: "m3", title: "Docker Execution Container Isolation", description: "Ephemeral rootless microVM sandboxes for untrusted code", completed: false },
-      { id: "m4", title: "End-to-End Autonomous Bug Fix Pipeline", description: "Demonstrate agent resolving real GitHub issues on benchmark repo", completed: false },
+      { id: "m1", title: "Segmented Commit Log & Binary Index", description: "Design time-indexed log segments with memory-mapped files", completed: false },
+      { id: "m2", title: "Binary Wire Protocol & Serialization", description: "Build framed TCP protocol parser with batching support", completed: false },
+      { id: "m3", title: "Consumer Group Coordinator & Offsets", description: "Implement partition rebalancing and committed offset tracking", completed: false },
+      { id: "m4", title: "High-Throughput Streaming Benchmark", description: "Profile sustained 50k msg/sec throughput under consumer lag", completed: false },
     ],
-    skillsDemonstrated: ["LLM Reasoning Loops", "Vector & Graph Memory", "Docker Container APIs", "Tool Calling Sandboxes", "DAG Orchestration"],
-    repoStarterUrl: "https://github.com/asciacademy/agent-orchestrator-starter",
+    skillsDemonstrated: ["Distributed Systems", "Segmented Log Architecture", "TCP Protocol Design", "Zero-Copy I/O", "Fault Tolerance"],
+    repoStarterUrl: "https://github.com/asciacademy/stream-broker-starter",
     reviewStatus: "Not Started",
     xpReward: 600,
   },
@@ -248,12 +248,12 @@ export function DashboardProjects() {
                 ~{selectedProject.estimatedHours} Hours
               </span>
               <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#D4B872]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#F2B705]" />
                 +{selectedProject.xpReward} XP
               </span>
               <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded ml-auto ${
                 selectedProject.reviewStatus === "Passed"
-                  ? "bg-emerald-500/10 text-emerald-600 border border-emerald-500/20"
+                  ? "bg-primary/15 text-primary border border-primary/30"
                   : selectedProject.reviewStatus === "Submitted"
                   ? "bg-primary/10 text-primary border border-primary/20"
                   : "bg-secondary text-muted-foreground"
@@ -303,7 +303,7 @@ export function DashboardProjects() {
                   onClick={() => handleMilestoneToggle(m.id)}
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
                     m.completed
-                      ? "border-emerald-500/30 bg-emerald-500/5 text-foreground"
+                      ? "border-primary/30 bg-primary/5 text-foreground"
                       : "border-hairline bg-background hover:border-foreground/20 text-muted-foreground"
                   }`}
                 >
@@ -382,7 +382,7 @@ export function DashboardProjects() {
                 </button>
               </div>
               {submissionSuccess && (
-                <p className="text-xs text-emerald-600 font-mono mt-1">
+                <p className="text-xs text-primary font-mono mt-1">
                   ✓ Repository submitted! Automated unit assertions and mentor rubric review are running.
                 </p>
               )}

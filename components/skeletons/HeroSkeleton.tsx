@@ -54,23 +54,37 @@ export function HeroSkeleton() {
             </div>
           </div>
 
-          {/* Right: Axel Robot Stage / Interactive Lab Preview Box */}
-          <div className="lg:col-span-5 xl:col-span-4 hidden lg:flex justify-center items-center">
-            <div className="w-full max-w-[420px] aspect-[4/5] rounded-3xl border border-hairline/80 bg-card/60 p-6 flex flex-col justify-between shadow-lg relative overflow-hidden">
-              <div className="flex items-center justify-between">
-                <Skeleton className="h-6 w-24 rounded-full" />
-                <Skeleton className="h-6 w-16 rounded-full" />
+          {/* Right: In-Browser Code Runner / IDE Preview */}
+          <div className="lg:col-span-5 xl:col-span-5 hidden lg:flex justify-center items-center">
+            <div className="w-full rounded-[14px] border border-border dark:border-white/10 bg-[#0B0E14] p-4 flex flex-col justify-between shadow-xl space-y-3">
+              {/* IDE Top Window Bar */}
+              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                </div>
+                <Skeleton className="h-5 w-32 rounded-[6px] bg-white/10" />
+                <Skeleton className="h-6 w-20 rounded-[6px] bg-white/10" />
               </div>
 
-              {/* Central Axel Robotic Canvas Placeholder */}
-              <div className="flex-1 flex flex-col items-center justify-center my-6">
-                <Skeleton className="h-36 w-36 rounded-full mb-4" />
-                <Skeleton className="h-4 w-32 rounded" />
+              {/* Code lines */}
+              <div className="space-y-2 py-3 font-mono">
+                <Skeleton className="h-4 w-3/4 rounded bg-white/10" />
+                <Skeleton className="h-4 w-1/2 rounded bg-white/10" />
+                <Skeleton className="h-4 w-5/6 rounded bg-white/10" />
+                <Skeleton className="h-4 w-2/3 rounded bg-white/10" />
+                <Skeleton className="h-4 w-4/5 rounded bg-white/10" />
+                <Skeleton className="h-4 w-1/3 rounded bg-white/10" />
               </div>
 
-              <div className="space-y-2">
-                <Skeleton className="h-3.5 w-full rounded" />
-                <Skeleton className="h-3.5 w-3/4 rounded" />
+              {/* Terminal Output */}
+              <div className="p-3 rounded-[9px] bg-black/50 border border-white/5 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <Skeleton className="h-3.5 w-24 rounded bg-emerald-500/20" />
+                  <Skeleton className="h-3.5 w-16 rounded bg-white/10" />
+                </div>
+                <Skeleton className="h-3.5 w-full rounded bg-white/5" />
               </div>
             </div>
           </div>

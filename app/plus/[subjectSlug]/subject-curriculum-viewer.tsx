@@ -154,7 +154,7 @@ export function SubjectCurriculumViewer({ subject }: Props) {
               <BookOpen className="h-3 w-3" />
               <span>Syllabus Mastery & Progress</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-foreground">
+            <h2 className="font-sans font-bold text-2xl sm:text-3xl font-normal text-foreground">
               {subject.title}
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -294,7 +294,7 @@ export function SubjectCurriculumViewer({ subject }: Props) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-serif text-base sm:text-lg font-medium text-foreground truncate">
+                        <h3 className="font-sans font-bold text-base sm:text-lg font-medium text-foreground truncate">
                           {mod.title}
                         </h3>
                         {masterTheory && (

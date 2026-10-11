@@ -60,7 +60,7 @@ export default function ResetPasswordPage() {
         }).catch(() => {})
       }
       setSuccess(true)
-      setTimeout(() => router.push("/dashboard"), 2000)
+      setTimeout(() => router.push("/"), 2000)
     }
   }
 
@@ -77,7 +77,7 @@ export default function ResetPasswordPage() {
       <main className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground p-4 text-center">
         <div className="w-full max-w-md rounded-2xl border border-hairline bg-card p-8 shadow-sm">
           <AlertCircle className="h-10 w-10 text-destructive mx-auto mb-4" />
-          <h1 className="font-serif text-2xl font-normal mb-2">Invalid or Expired Link</h1>
+          <h1 className="font-sans font-bold text-2xl font-normal mb-2">Invalid or Expired Link</h1>
           <p className="text-xs text-muted-foreground mb-6">
             This password reset link has expired or has already been used.
           </p>
@@ -96,10 +96,10 @@ export default function ResetPasswordPage() {
         {/* Brand Header */}
         <div className="flex flex-col items-center mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-2 mb-3">
-            <span className="font-serif text-3xl tracking-tight text-foreground">ASCI</span>
+            <span className="font-sans font-bold text-3xl tracking-tight text-foreground">ASCI</span>
             <span className="badge-coral text-[10px]">LMS</span>
           </Link>
-          <h1 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-foreground" style={{ letterSpacing: "-0.5px" }}>
+          <h1 className="font-sans font-bold text-2xl sm:text-3xl font-normal tracking-tight text-foreground" style={{ letterSpacing: "-0.5px" }}>
             Set new password
           </h1>
           <p className="text-xs text-body mt-1">
@@ -114,7 +114,7 @@ export default function ResetPasswordPage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/30">
                 <CheckCircle2 className="h-6 w-6 text-primary" />
               </div>
-              <h2 className="font-serif text-xl font-normal text-foreground">Password Updated</h2>
+              <h2 className="font-sans font-bold text-xl font-normal text-foreground">Password Updated</h2>
               <p className="text-xs text-muted-foreground">Redirecting to your dashboard...</p>
               <Loader2 className="h-4 w-4 animate-spin text-primary mt-2" />
             </div>

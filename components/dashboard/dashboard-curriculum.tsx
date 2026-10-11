@@ -12,7 +12,7 @@ import {
 import { AxelStage } from "@/components/axel/axel-stage"
 import { useEnrollments, useWishlist } from "@/lib/user-learning-store"
 import { getCurriculumCourseBySlug } from "@/lib/curriculum-data"
-import { enrollInCourse } from "@/app/actions/courses"
+import { useSavedEnrollment } from "@/components/enroll-modal"
 import { useAdmin } from "@/context/admin-context"
 import { useCoursesStore, UnifiedCourse } from "@/lib/courses-store"
 import { getCourseraDataForCourse } from "@/lib/coursera-metadata"
@@ -35,6 +35,7 @@ export function DashboardCurriculum({
   onEnrollTrack
 }: DashboardCurriculumProps) {
   const { isAdmin } = useAdmin()
+  const { enrolling, enrollmentError, saveEnrollment } = useSavedEnrollment()
   const { courses: storeCourses, isLoaded, addCourse, updateCourse, deleteCourse } = useCoursesStore()
   const [filter, setFilter] = useState<"all" | "in-progress" | "completed" | "catalog">("all")
   const [search, setSearch] = useState("")
@@ -144,7 +145,7 @@ export function DashboardCurriculum({
     ]
   }
 
-  const handleEnroll = (track: any) => {
+  const handleEnroll = async (track: any) => {
     const trackSlug = (track.slug || track.id || "").toLowerCase()
     const isAlreadyEnrolled = checkIsEnrolled(trackSlug) || enrolledList.some((e: any) => {
       const eSlug = (e.slug || "").toLowerCase()
@@ -158,23 +159,24 @@ export function DashboardCurriculum({
       return
     }
 
-    storeEnroll({
-      id: track.id,
-      title: track.title,
-      slug: trackSlug,
-      category: track.category,
-      difficulty: track.level || track.difficulty,
-      modules: track.modules || 4,
-      duration: track.weeks || track.duration || "40h",
-      thumbnail: track.thumbnail_url || track.courseraData?.thumbnail || track.image || getCourseImage(trackSlug),
-      progressPercent: 0,
-      lessonsCompleted: 0,
-      totalLessons: (track.modules || 4) * 3,
-    })
+    await saveEnrollment(trackSlug, () => {
+      storeEnroll({
+        id: track.id,
+        title: track.title,
+        slug: trackSlug,
+        category: track.category,
+        difficulty: track.level || track.difficulty,
+        modules: track.modules || 4,
+        duration: track.weeks || track.duration || "40h",
+        thumbnail: track.thumbnail_url || track.courseraData?.thumbnail || track.image || getCourseImage(trackSlug),
+        progressPercent: 0,
+        lessonsCompleted: 0,
+        totalLessons: (track.modules || 4) * 3,
+      })
 
-    enrollInCourse(trackSlug).catch(() => {})
-    showToast(`Successfully enrolled in "${track.title}"!`)
-    if (onEnrollTrack) onEnrollTrack(track)
+      showToast(`Successfully enrolled in "${track.title}"!`)
+      if (onEnrollTrack) onEnrollTrack(track)
+    })
   }
 
   const handleUnenroll = (courseIdOrSlug: string, title: string) => {
@@ -364,6 +366,7 @@ export function DashboardCurriculum({
   return (
     <div className="space-y-8 animate-fadeIn">
       {/* Toast Notification */}
+      {enrollmentError && <p role="alert" className="rounded-xl border border-destructive/30 p-3 text-sm text-destructive">{enrollmentError} Retry with the course enrollment button.</p>}
       {toastMessage && (
         <div className="fixed top-20 right-8 z-50 rounded-2xl border border-primary/30 bg-card p-4 shadow-xl flex items-center gap-3 text-xs font-mono text-foreground animate-fadeIn">
           <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -590,7 +593,7 @@ export function DashboardCurriculum({
                                 {course.difficulty || "Intermediate"}
                               </span>
                               {course.progressPercent >= 100 ? (
-                                <span className="text-xs px-2.5 py-0.5 font-mono flex items-center gap-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+                                <span className="text-xs px-2.5 py-0.5 font-mono flex items-center gap-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold">
                                   <Award className="w-3 h-3" /> Graduate (+500 XP)
                                 </span>
                               ) : (
@@ -631,7 +634,7 @@ export function DashboardCurriculum({
                             </div>
                             <div className="w-full h-2 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
                               <div
-                                className="h-full bg-gradient-to-r from-primary via-emerald-600 to-teal-500 rounded-full transition-all duration-700 ease-out"
+                                className="h-full bg-primary rounded-full transition-all duration-700 ease-out"
                                 style={{ width: `${course.progressPercent ?? 0}%` }}
                               />
                             </div>
@@ -701,7 +704,7 @@ export function DashboardCurriculum({
                                     <div key={li} className="py-2.5 flex items-center justify-between gap-4 text-xs">
                                       <div className="flex items-center gap-3 min-w-0">
                                         {lesson.completed ? (
-                                          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                                          <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
                                         ) : (
                                           <div className="w-4 h-4 rounded-full border border-hairline bg-secondary shrink-0" />
                                         )}
@@ -769,7 +772,7 @@ export function DashboardCurriculum({
                 </button>
               )}
               <Link
-                href="/programs"
+                href="/courses"
                 className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1"
               >
                 <span>View Full Catalog</span>
@@ -993,10 +996,12 @@ export function DashboardCurriculum({
                         <div className="w-full flex items-center gap-2">
                           <button
                             onClick={() => handleEnroll(track)}
+                            disabled={enrolling}
+                            aria-busy={enrolling}
                             className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground transition-all text-xs font-semibold cursor-pointer shadow-xs active:scale-[0.98]"
                           >
                             <Plus className="w-3.5 h-3.5" />
-                            <span>Enroll Track</span>
+                            <span>{enrolling ? "Saving enrollment..." : enrollmentError ? "Retry enrollment" : "Enroll Track"}</span>
                           </button>
                           <Link
                             href={`/courses/${trackSlug}`}
@@ -1102,7 +1107,7 @@ export function DashboardCurriculum({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2">
-              <Award className="w-4 h-4 text-[#D4B872]" />
+              <Award className="w-4 h-4 text-[#F2B705]" />
               <span className="text-xs font-mono uppercase tracking-widest text-primary font-semibold">
                 Certification Track
               </span>

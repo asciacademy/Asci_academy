@@ -151,14 +151,14 @@ export function DashboardMentorship() {
     },
     {
       id: "msg-2",
-      sender: "Axel AI",
-      role: "Academic Strategic Co-Pilot",
-      avatar: "/avatars/robot.png",
+      sender: "Academic Support",
+      role: "Daily Learning Desk",
+      avatar: "/avatars/ninja.png",
       time: "45m ago",
-      subject: "POTD Alert: 100-Day Streak at Risk",
-      body: "Your 100-Day Algorithmic Streak is at 42 days! Solve today's POTD before midnight to earn +150 XP and retain your Division I standing.",
+      subject: "Daily Challenge: Maintain Your Active Streak",
+      body: "Your daily problem-solving streak is active! Solve today's challenge before midnight to earn +150 XP and climb the academy leaderboard.",
       unread: true,
-      badge: "AI Co-Pilot",
+      badge: "Academic Desk",
     },
     {
       id: "msg-3",
@@ -418,17 +418,17 @@ export function DashboardMentorship() {
           Admin Controls Ribbon (When Signed In as Admin)
       ══════════════════════════════════════════════ */}
       {isAdmin && (
-        <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 via-emerald-900/20 to-teal-950/40 backdrop-blur-md p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 shadow-inner">
+            <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 shadow-inner">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                   Admin Mode Active
                 </span>
-                <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
+                <span className="inline-flex items-center rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-mono text-primary">
                   Mentorship Roster
                 </span>
               </div>
@@ -441,7 +441,7 @@ export function DashboardMentorship() {
           <div className="flex items-center gap-2 flex-wrap shrink-0">
             <button
               onClick={openCreateMentor}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-primary-active text-primary-foreground text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Mentor</span>
@@ -451,7 +451,7 @@ export function DashboardMentorship() {
                 setTempSectionConfig(sectionConfig)
                 setShowSectionModal(true)
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-900/30 hover:bg-emerald-800/40 text-emerald-200 text-xs font-medium transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border bg-secondary hover:bg-secondary/80 text-foreground text-xs font-medium transition-all cursor-pointer"
             >
               <Sliders className="h-3.5 w-3.5" />
               <span>Customize Section</span>
@@ -475,7 +475,7 @@ export function DashboardMentorship() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5 shadow-2xs">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#D4B872]" />
+            <Calendar className="w-3.5 h-3.5 text-[#0073E6]" />
             My Booked Sessions
           </span>
           <p className="text-xl font-sans font-bold text-foreground mt-1">{confirmedBookings.length}</p>
@@ -782,8 +782,8 @@ export function DashboardMentorship() {
 
                 {/* Bottom Actions */}
                 <div className="pt-4 border-t border-hairline flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[10px] font-mono text-primary font-semibold flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                     Slots Open This Week
                   </span>
 
@@ -821,7 +821,7 @@ export function DashboardMentorship() {
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-3">
-                        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-semibold flex items-center gap-1">
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           Confirmed Slot
                         </span>

@@ -40,7 +40,7 @@ export default function AboutPage() {
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
             ACADEMY OF SOFTWARE CRAFT &amp; INTELLIGENCE
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-normal text-foreground tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold font-normal text-foreground tracking-tight leading-tight">
             Developer education built on clarity, rigor, and simplicity.
           </h1>
           <p className="text-base text-muted-foreground leading-relaxed max-w-2xl font-normal">
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
         {/* 3 Core Principles */}
         <section className="space-y-6 pt-4 border-t border-border/60">
-          <h2 className="text-xl sm:text-2xl font-bold font-serif text-foreground tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold font-sans font-bold text-foreground tracking-tight">
             Core Principles
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -75,7 +75,7 @@ export default function AboutPage() {
 
         {/* What We Offer */}
         <section className="space-y-4 pt-4 border-t border-border/60">
-          <h2 className="text-xl sm:text-2xl font-bold font-serif text-foreground tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold font-sans font-bold text-foreground tracking-tight">
             The 5 Ecosystems
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">

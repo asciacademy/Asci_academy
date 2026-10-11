@@ -9,27 +9,27 @@ const footerSections = [
     title: "Learn",
     links: [
       { label: "Courses", href: "/courses" },
-      { label: "Learning Paths", href: "/paths" },
+      { label: "Curriculum", href: "/courses" },
     ],
   },
   {
     title: "Practice",
     links: [
-      { label: "DSA", href: "/practice" },
-      { label: "Challenges", href: "/practice" },
+      { label: "DSA Arena", href: "/dsa" },
+      { label: "Code Challenges", href: "/dsa" },
     ],
   },
   {
     title: "Build",
     links: [
       { label: "Projects", href: "/projects" },
-      { label: "Simulators", href: "/practice" },
+      { label: "System Simulators", href: "/dsa" },
     ],
   },
   {
     title: "Career",
     links: [
-      { label: "Jobs", href: "/jobs" },
+      { label: "Career Radar", href: "/career" },
       { label: "Internships", href: "/internships" },
       { label: "Competitions", href: "/competitions" },
     ],
@@ -55,7 +55,7 @@ const socialLinks = [
 export function Footer({ showCTA = false }: { showCTA?: boolean }) {
   return (
     <footer className="border-t border-border/60 bg-card text-foreground">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8 pb-10 border-b border-border/60">
           {/* Brand info */}
           <div className="col-span-2 space-y-3">

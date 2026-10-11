@@ -437,7 +437,7 @@ export default function AdminCoursesPage() {
                 <div className="bg-card border border-border/80 rounded-2xl p-4 relative overflow-hidden shadow-2xs">
                     <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground block">Live Catalog</span>
                     <div className="text-2xl font-sans text-primary mt-1 font-bold">{counts.published}</div>
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">Accessible by Students</span>
+                    <span className="text-[10px] text-primary font-mono">Accessible by Students</span>
                 </div>
 
                 <div className="bg-card border border-border/80 rounded-2xl p-4 relative overflow-hidden shadow-2xs">
@@ -722,7 +722,7 @@ export default function AdminCoursesPage() {
                                             title="Open Image Studio for this cover"
                                         >
                                             <div className="px-3 py-1.5 rounded-xl bg-black/75 hover:bg-black/95 border border-white/20 text-white flex items-center gap-1.5 text-[11px] font-mono font-semibold shadow-lg transition-transform hover:scale-105">
-                                                <ImageIcon className="w-3.5 h-3.5 text-[#D4B872]" />
+                                                <ImageIcon className="w-3.5 h-3.5 text-[#0073E6]" />
                                                 <span>Edit Cover</span>
                                             </div>
                                         </button>
@@ -747,7 +747,7 @@ export default function AdminCoursesPage() {
                                                 onClick={() => handleTogglePublish(course.id, course.is_published)}
                                                 className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase tracking-wider font-bold transition-colors cursor-pointer shadow-xs ${
                                                     course.is_published
-                                                        ? "border-emerald-500/40 text-emerald-400 bg-emerald-950/80"
+                                                        ? "border-primary/40 text-primary bg-primary/20"
                                                         : "border-stone-500/40 text-stone-300 bg-stone-900/80"
                                                 }`}
                                             >
@@ -759,7 +759,7 @@ export default function AdminCoursesPage() {
                                                 onClick={() => handleTogglePremium(course.id, course.is_premium)}
                                                 className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase tracking-wider font-bold transition-colors cursor-pointer shadow-xs ${
                                                     course.is_premium
-                                                        ? "border-[#D4B872]/40 text-[#D4B872] bg-amber-950/80"
+                                                        ? "border-[#0073E6]/40 text-[#0073E6] bg-amber-950/80"
                                                         : "border-white/20 text-white/80 bg-black/60"
                                                 }`}
                                             >
@@ -770,7 +770,7 @@ export default function AdminCoursesPage() {
                                         {/* Bottom Overlay Label */}
                                         <div className="absolute bottom-2.5 left-3 right-3 text-white flex items-center justify-between text-[11px] font-mono pointer-events-none">
                                             <span className="truncate opacity-90">{extra.partner}</span>
-                                            <span className="text-[#D4B872] flex items-center gap-1 shrink-0">
+                                            <span className="text-[#0073E6] flex items-center gap-1 shrink-0">
                                                 <Star className="w-3 h-3 fill-current" /> {extra.rating || 4.9}
                                             </span>
                                         </div>
@@ -941,7 +941,7 @@ export default function AdminCoursesPage() {
                                                     >
                                                         <img src={coverImg} alt={course.title} className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform" />
                                                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center transition-opacity">
-                                                            <ImageIcon className="w-3 h-3 text-[#D4B872]" />
+                                                            <ImageIcon className="w-3 h-3 text-[#0073E6]" />
                                                         </div>
                                                     </div>
                                                     <div className="min-w-0">
@@ -989,7 +989,7 @@ export default function AdminCoursesPage() {
                                                     onClick={() => handleTogglePremium(course.id, course.is_premium)}
                                                     className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold cursor-pointer border transition-colors ${
                                                         course.is_premium
-                                                            ? "bg-[#D4B872]/15 border-[#D4B872]/30 text-[#D4B872]"
+                                                            ? "bg-[#0073E6]/15 border-[#0073E6]/30 text-[#0073E6]"
                                                             : "bg-secondary border-hairline text-muted-foreground"
                                                     }`}
                                                 >
@@ -1001,7 +1001,7 @@ export default function AdminCoursesPage() {
                                                 <div className="inline-flex items-center gap-1.5">
                                                     <button
                                                         onClick={() => handleOpenQuickEdit(course, "media")}
-                                                        className="p-1.5 rounded-lg border border-hairline bg-card hover:bg-secondary text-[#D4B872] cursor-pointer"
+                                                        className="p-1.5 rounded-lg border border-hairline bg-card hover:bg-secondary text-[#0073E6] cursor-pointer"
                                                         title="Edit Cover Image & Studio"
                                                     >
                                                         <ImageIcon className="h-3.5 w-3.5" />

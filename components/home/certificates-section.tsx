@@ -18,7 +18,7 @@ export function CertificatesSection() {
 
             <h2
               id="certificates-heading"
-              className="font-serif text-2xl sm:text-[28px] font-normal tracking-tight text-foreground"
+              className="font-sans text-2xl sm:text-[28px] font-bold tracking-tight text-foreground"
             >
               Prove what you know.
             </h2>
@@ -30,7 +30,7 @@ export function CertificatesSection() {
             <div className="pt-1">
               <Link
                 href="/certificates"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-foreground text-background hover:bg-foreground/90 text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
               >
                 <span>Explore Certificates</span>
                 <ArrowRight className="w-4 h-4" />
@@ -39,18 +39,18 @@ export function CertificatesSection() {
           </div>
 
           {/* Right: Certificate Preview Card */}
-          <div className="w-full md:w-[360px] p-4 rounded-xl border border-amber-500/30 bg-[#FFFDF9] dark:bg-[#141413] shadow-md space-y-3 shrink-0">
+          <div className="w-full md:w-[360px] p-4 rounded-2xl border border-amber-500/30 bg-[#FFFDF9] dark:bg-[#141413] shadow-md space-y-3 shrink-0">
             <div className="flex items-center justify-between border-b border-border/70 pb-2.5">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
                   <Award className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-serif font-bold text-foreground">ASCI ACADEMY</div>
+                  <div className="text-xs font-sans font-bold text-foreground">ASCI ACADEMY</div>
                   <div className="text-[9px] font-mono text-muted-foreground">Certificate of Mastery</div>
                 </div>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1 font-bold">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 flex items-center gap-1 font-bold">
                 <CheckCircle2 className="w-3 h-3" /> Verified
               </span>
             </div>

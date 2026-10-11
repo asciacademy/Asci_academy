@@ -137,7 +137,7 @@ export const HTML_COURSE_PARTS: CoursePart[] = [
     <a href="#" style="color: #38bdf8; font-weight: 600; text-decoration: none; padding: 6px 12px; background: #1e293b; border-radius: 6px;">
       Documentation &rarr;
     </a>
-    <a href="#" style="color: #10b981; font-weight: 600; text-decoration: none; padding: 6px 12px; background: #1e293b; border-radius: 6px;">
+    <a href="#" style="color: #0073E6; font-weight: 600; text-decoration: none; padding: 6px 12px; background: #1e293b; border-radius: 6px;">
       Sign In
     </a>
   </div>
@@ -204,7 +204,7 @@ export const HTML_COURSE_PARTS: CoursePart[] = [
     <span style="font-size: 13px; color: #94a3b8;">&lt;header&gt; &amp; &lt;nav&gt;</span>
   </header>
   <main style="padding: 16px; background: #0f172a; color: #f8fafc;">
-    <article style="background: #1e293b; padding: 12px 16px; border-radius: 6px; border-left: 4px solid #10b981;">
+    <article style="background: #1e293b; padding: 12px 16px; border-radius: 6px; border-left: 4px solid #0073E6;">
       <h4 style="margin: 0 0 6px 0; color: #f1f5f9;">&lt;article&gt;: Modern Web Standards</h4>
       <p style="margin: 0; font-size: 13px; color: #94a3b8;">Self-contained syndicateable content block.</p>
     </article>
@@ -344,7 +344,7 @@ export const HTML_COURSE_PARTS: CoursePart[] = [
       <h4 style="margin: 0; color: #f8fafc;">Server Health Status</h4>
       <span style="font-size: 12px; color: #94a3b8;" role="status">Operational (99.99% Uptime)</span>
     </div>
-    <span style="padding: 4px 8px; background: #065f46; color: #34d399; font-size: 12px; border-radius: 4px; font-weight: bold;">
+    <span style="padding: 4px 8px; background: #1C49C2; color: #38bdf8; font-size: 12px; border-radius: 4px; font-weight: bold;">
       WCAG AAA
     </span>
   </div>

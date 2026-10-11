@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import {
   X, CheckCircle2, Award, BookOpen, Code2, ArrowRight,
@@ -8,6 +8,33 @@ import {
 } from "lucide-react"
 import { enrollCourse } from "@/lib/user-learning-store"
 import { enrollInCourse } from "@/app/actions/courses"
+
+// Commit local enrollment state only after confirmed server persistence.
+export function useSavedEnrollment() {
+  const inFlight = useRef(false)
+  const [enrolling, setEnrolling] = useState(false)
+  const [enrollmentError, setEnrollmentError] = useState<string | null>(null)
+  const saveEnrollment = async (slug: string, onSaved: () => void) => {
+    if (inFlight.current) return
+    inFlight.current = true
+    setEnrolling(true)
+    setEnrollmentError(null)
+    try {
+      const result = await enrollInCourse(slug)
+      if (!result.success || !result.dbSynced || result.error) {
+        setEnrollmentError(result.error || "Your enrollment could not be saved. Please try again.")
+        return
+      }
+      onSaved()
+    } catch {
+      setEnrollmentError("Unable to complete enrollment. Check your connection and try again.")
+    } finally {
+      inFlight.current = false
+      setEnrolling(false)
+    }
+  }
+  return { enrolling, enrollmentError, saveEnrollment }
+}
 
 interface EnrollModalProps {
   isOpen: boolean
@@ -30,22 +57,21 @@ export function EnrollModal({
   const [selectedPlan, setSelectedPlan] = useState<"audit" | "certificate">("audit")
   const [showFinancialAid, setShowFinancialAid] = useState(false)
   const [aidSubmitted, setAidSubmitted] = useState(false)
+  const { enrolling, enrollmentError, saveEnrollment } = useSavedEnrollment()
 
   if (!isOpen) return null
 
-  const handleStartLearning = () => {
+  const handleStartLearning = async () => {
+    if (enrolling) return
     if (selectedPlan === "audit") {
-      try {
+      await saveEnrollment(courseSlug, () => {
         enrollCourse({
           slug: courseSlug,
           title: courseTitle,
         })
-        enrollInCourse(courseSlug).catch((err) => console.warn("Background enrollment sync:", err))
-      } catch (e) {
-        console.warn("Client enrollment registration error:", e)
-      }
-      router.push(firstLessonHref)
-      onClose()
+        router.push(firstLessonHref)
+        onClose()
+      })
     } else {
       router.push(`/pricing?course=${courseSlug}`)
       onClose()
@@ -70,6 +96,7 @@ export function EnrollModal({
           </div>
           <button
             onClick={onClose}
+            disabled={enrolling}
             className="rounded-lg p-1.5 text-muted-foreground hover:bg-card hover:text-foreground transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
@@ -78,9 +105,10 @@ export function EnrollModal({
 
         {/* Modal Body */}
         <div className="p-6 sm:p-8">
+          {enrollmentError && <p role="alert" className="mb-4 text-sm text-destructive">{enrollmentError} You can retry using the enrollment button below.</p>}
           {!showFinancialAid ? (
             <>
-              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-foreground leading-snug">
+              <h2 className="font-sans font-bold text-2xl sm:text-3xl font-normal text-foreground leading-snug">
                 Enroll in {courseTitle}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -91,7 +119,7 @@ export function EnrollModal({
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 {/* Option 1: Free Course Audit */}
                 <div
-                  onClick={() => setSelectedPlan("audit")}
+                  onClick={() => { if (!enrolling) setSelectedPlan("audit") }}
                   className={`relative flex flex-col justify-between rounded-xl border p-5 cursor-pointer transition-all ${
                     selectedPlan === "audit"
                       ? "border-primary bg-primary/5 ring-2 ring-primary/20 shadow-xs"
@@ -144,7 +172,7 @@ export function EnrollModal({
 
                 {/* Option 2: Verified Professional Certificate */}
                 <div
-                  onClick={() => setSelectedPlan("certificate")}
+                  onClick={() => { if (!enrolling) setSelectedPlan("certificate") }}
                   className={`relative flex flex-col justify-between rounded-xl border p-5 cursor-pointer transition-all ${
                     selectedPlan === "certificate"
                       ? "border-blue-500 bg-gradient-to-br from-blue-500/5 via-indigo-500/5 to-transparent ring-2 ring-blue-500/20 shadow-xs"
@@ -201,6 +229,7 @@ export function EnrollModal({
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <button
                   onClick={() => setShowFinancialAid(true)}
+                  disabled={enrolling}
                   className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-4 cursor-pointer"
                 >
                   Financial Aid available?
@@ -209,16 +238,19 @@ export function EnrollModal({
                 <div className="flex items-center gap-3 w-full sm:w-auto">
                   <button
                     onClick={onClose}
+                    disabled={enrolling}
                     className="flex-1 sm:flex-none rounded-xl border border-hairline px-4 py-2.5 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleStartLearning}
+                    disabled={enrolling}
+                    aria-busy={enrolling}
                     className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primary-active px-6 py-2.5 text-xs font-semibold text-primary-foreground transition-all cursor-pointer"
                   >
                     <span>
-                      {selectedPlan === "audit" ? "Start Free (Launch Lesson 1.1)" : "Proceed to Certificate"}
+                      {enrolling ? "Saving enrollment..." : enrollmentError ? "Retry enrollment" : selectedPlan === "audit" ? "Start Free (Launch Lesson 1.1)" : "Proceed to Certificate"}
                     </span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
@@ -228,7 +260,7 @@ export function EnrollModal({
           ) : (
             /* Financial Aid Form */
             <div className="py-2">
-              <h3 className="font-serif text-xl font-normal text-foreground">
+              <h3 className="font-sans font-bold text-xl font-normal text-foreground">
                 ASCI Financial Aid Application
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -246,9 +278,11 @@ export function EnrollModal({
                   </p>
                   <button
                     onClick={handleStartLearning}
+                    disabled={enrolling}
+                    aria-busy={enrolling}
                     className="mt-5 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-xs font-medium text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer"
                   >
-                    <span>Launch Lesson 1.1 Now</span>
+                    <span>{enrolling ? "Saving enrollment..." : enrollmentError ? "Retry enrollment" : "Launch Lesson 1.1 Now"}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>

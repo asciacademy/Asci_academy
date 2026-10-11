@@ -27,19 +27,18 @@ export default function SQLLandingPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <div className="h-[72px]" />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-16 lg:py-24 border-b border-border/80 bg-card">
-        <div className="mx-auto max-w-5xl px-6 lg:px-8 text-center">
+      <section className="relative overflow-hidden py-10 sm:py-14 lg:py-16 border-b border-border/80 bg-card">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-6 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-mono font-medium shadow-2xs">
             <TechLogo slug="sql" className="h-4 w-4" />
             <span>Database Systems • {totalLessons} Lessons</span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.15]">
+          <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-foreground leading-[1.15]">
             Learn Relational SQL,{" "}
-            <span className="italic font-serif text-primary">the simple way</span>.
+            <span className="italic font-sans font-bold text-primary">the simple way</span>.
           </h1>
 
           <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -57,7 +56,7 @@ export default function SQLLandingPage() {
             </Link>
 
             <Link
-              href="/programs"
+              href="/courses"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card/50 hover:bg-card px-6 py-3 text-sm font-medium transition-all text-muted-foreground hover:text-foreground cursor-pointer"
             >
               <BookOpen className="w-4 h-4" />
@@ -68,9 +67,10 @@ export default function SQLLandingPage() {
       </section>
 
       {/* Curriculum Breakdown */}
-      <section className="py-16 lg:py-20 max-w-5xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="font-serif text-2xl sm:text-3xl text-foreground font-medium">
+      <section className="py-10 sm:py-14 lg:py-16 border-b border-border">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+          <h2 className="font-sans font-bold text-2xl sm:text-3xl text-foreground font-medium">
             Course Curriculum
           </h2>
           <p className="text-muted-foreground text-sm mt-2">
@@ -111,6 +111,7 @@ export default function SQLLandingPage() {
               </div>
             </div>
           ))}
+          </div>
         </div>
       </section>
 

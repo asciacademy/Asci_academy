@@ -24,7 +24,7 @@ const KNOWN_POSTER_COLORS: Record<string, string> = {
 }
 
 /**
- * Infer a vibrant non-green accent color from image URL or contextual keywords
+ * Infer a vibrant primary accent color from image URL or contextual keywords
  */
 export function inferColorFromContext(text: string): string {
   const lower = (text || "").toLowerCase()
@@ -43,7 +43,7 @@ export function inferColorFromContext(text: string): string {
   if (lower.includes("orange") || lower.includes("bootcamp") || lower.includes("python")) {
     return "#0073E6" // Unstop Action Blue
   }
-  // Default to sleek Tech Blue - NEVER Green
+  // Default to sleek Tech Blue
   return "#2563eb"
 }
 
@@ -70,8 +70,8 @@ export function extractVibrantColor(
     }
   }
 
-  // Safe fallback color that is NEVER green
-  const safeFallback = fallback && fallback !== "auto" && !fallback.includes("#10b981") && !fallback.includes("#059669")
+  // Safe fallback color
+  const safeFallback = fallback && fallback !== "auto" && !fallback.includes("#0073E6") && !fallback.includes("#0073E6")
     ? fallback
     : inferColorFromContext(imgSrc + " " + contextHint)
 
@@ -120,9 +120,9 @@ export function extractVibrantColor(
         // Discard near-monochrome, very dark, or washed-out pixels
         if (saturation < 35 || brightness < 45 || brightness > 225) continue
 
-        // Downweight greenish/olive pixels if they are low saturation muddy tones
-        const isMuddyGreen = g > r && g > b && saturation < 60
-        if (isMuddyGreen) continue
+        // Downweight olive/muddy pixels if they are low saturation
+        const isExcludedTone = g > r && g > b && saturation < 60
+        if (isExcludedTone) continue
 
         // Score based on high saturation and balanced mid-luminance
         const score = saturation * (1 - Math.abs(brightness - 135) / 135)
@@ -187,7 +187,8 @@ export function SitePopupModal() {
 
   // Load active popup on mount
   useEffect(() => {
-    if (pathname?.startsWith("/admin")) return
+    // Keep the root landing page and admin routes clean and unblocked
+    if (!pathname || pathname === "/" || pathname?.startsWith("/admin")) return
 
     let isMounted = true
     const checkAndShow = async () => {
@@ -200,7 +201,7 @@ export function SitePopupModal() {
         // Check placement filter
         if (activeItem.display_placement && activeItem.display_placement !== "all") {
           if (activeItem.display_placement === "home" && pathname !== "/") return
-          if (activeItem.display_placement === "dashboard" && !pathname.startsWith("/dashboard")) return
+          if (activeItem.display_placement === "dashboard" && pathname !== "/" && !pathname.startsWith("/dashboard")) return
           if (activeItem.display_placement === "courses" && !pathname.startsWith("/courses")) return
         }
 
@@ -402,7 +403,7 @@ export function SitePopupModal() {
             )}
 
             <div className="space-y-2">
-              <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#FDFBF7] tracking-tight leading-snug">
+              <h2 className="font-sans font-bold text-2xl sm:text-3xl font-normal text-[#FDFBF7] tracking-tight leading-snug">
                 {popup.title}
               </h2>
               <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">

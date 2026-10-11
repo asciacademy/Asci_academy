@@ -25,7 +25,8 @@ export async function getAllCourses() {
         console.error("Error fetching courses from DB, falling back to curriculum data:", err)
     }
 
-    // Merge database courses with curriculum courses (avoiding duplicates by slug/id)
+    // Bundled curriculum contains real lesson content, not demo user activity.
+    // Keep it available alongside database courses (avoiding duplicates by slug/id).
     const existingSlugs = new Set(dbCourses.map((c: any) => c.slug || c.id))
     const mappedCurriculum = CURRICULUM_COURSES.filter(c => !existingSlugs.has(c.slug) && !existingSlugs.has(c.id)).map(c => ({
         id: c.id,
@@ -192,9 +193,10 @@ export async function enrollInCourse(courseIdOrSlug: string) {
 
         if (error && error.code !== '23505') { // 23505 is unique violation (already enrolled)
             console.error("Enrollment error:", error)
-            // Still return success for seamless UI since client store tracks it
-            return { success: true, dbSynced: false }
+            return { success: false, dbSynced: false, error: 'Unable to save your enrollment. Please try again.' }
         }
+    } else {
+        return { success: false, dbSynced: false, error: 'This course is not yet available for enrollment.' }
     }
 
     return { success: true, dbSynced: true }

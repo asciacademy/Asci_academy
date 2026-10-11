@@ -1,6 +1,6 @@
 import { Metadata } from "next"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import { AsciNavbar } from "@/components/landing/asci-navbar"
+import { AsciFooter } from "@/components/landing/asci-footer"
 import { getLiveClasses } from "@/app/actions/live-classes"
 import { LiveClassesClient } from "./live-classes-client"
 
@@ -17,12 +17,12 @@ export default async function LiveClassesPage() {
   const classes = res.classes || []
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20 selection:text-primary">
-      <Navbar />
+    <div className="min-h-screen bg-[#FDFDFC] dark:bg-[#0B0E14] text-[#151515] dark:text-[#EDEDED] flex flex-col justify-between selection:bg-[#0073E6]/20 selection:text-[#0073E6]">
+      <AsciNavbar />
       <main className="flex-1">
         <LiveClassesClient initialClasses={classes} />
       </main>
-      <Footer />
+      <AsciFooter />
     </div>
   )
 }

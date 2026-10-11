@@ -54,7 +54,7 @@ export function LearningHistorySection({
           <Clock className="h-6 w-6 stroke-[1.5]" />
         </div>
         <div>
-          <h4 className="font-serif text-base font-medium text-foreground">
+          <h4 className="font-sans font-bold text-base font-medium text-foreground">
             No Study History Yet
           </h4>
           <p className="text-xs text-muted-foreground max-w-sm mx-auto mt-1 leading-relaxed">
@@ -62,7 +62,7 @@ export function LearningHistorySection({
           </p>
         </div>
         <Link
-          href="/programs"
+          href="/courses"
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-semibold shadow-xs hover:bg-primary-active transition-colors"
         >
           <BookOpen className="h-3.5 w-3.5" />
@@ -81,7 +81,7 @@ export function LearningHistorySection({
             <Clock className="h-3.5 w-3.5" />
           </div>
           <div>
-            <h3 className="font-serif text-lg font-normal text-foreground leading-none">
+            <h3 className="font-sans font-bold text-lg font-normal text-foreground leading-none">
               Recent Study History
             </h3>
             <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -130,7 +130,7 @@ export function LearningHistorySection({
                 </div>
 
                 {/* Course & Lesson Title */}
-                <h4 className="font-serif text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug">
+                <h4 className="font-sans font-bold text-sm font-medium text-foreground group-hover:text-primary transition-colors leading-snug">
                   {item.courseTitle}
                 </h4>
                 {item.lessonTitle && (

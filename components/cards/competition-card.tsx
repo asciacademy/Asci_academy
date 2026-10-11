@@ -22,21 +22,58 @@ export interface CompetitionCardProps {
   featured?: boolean
 }
 
-export function detectOrganizerIcon(organizer: string): string {
-  const o = (organizer || "").toLowerCase()
-  if (o.includes("google")) return "google"
-  if (o.includes("microsoft")) return "microsoft"
+export function detectOrganizerIcon(organizer: string, fallbackType: "company" | "competition" | "tech" = "company"): string {
+  const o = (organizer || "").trim().toLowerCase()
+  if (!o) return fallbackType === "competition" ? "algorithm" : "code"
+
+  // Tech Giants
+  if (o.includes("google") || o.includes("alphabet")) return "google"
+  if (o.includes("microsoft") || o.includes("azure")) return "microsoft"
   if (o.includes("amazon") || o.includes("aws")) return "aws"
-  if (o.includes("meta")) return "meta"
+  if (o.includes("meta") || o.includes("facebook")) return "meta"
   if (o.includes("apple")) return "apple"
   if (o.includes("adobe")) return "adobe"
-  if (o.includes("tcs")) return "tcs"
-  if (o.includes("infosys")) return "infosys"
+  if (o.includes("nvidia")) return "nvidia"
+  if (o.includes("oracle")) return "oracle"
+  if (o.includes("stripe")) return "stripe"
+  if (o.includes("atlassian")) return "atlassian"
+
+  // Indian Tech Unicorns & IT Services
   if (o.includes("zerodha")) return "zerodha"
   if (o.includes("razorpay")) return "razorpay"
-  if (o.includes("openai")) return "openai"
-  if (o.includes("asci")) return "asci"
-  return "asci"
+  if (o.includes("flipkart")) return "flipkart"
+  if (o.includes("swiggy")) return "swiggy"
+  if (o.includes("zomato")) return "zomato"
+  if (o.includes("tcs") || o.includes("tata consultancy")) return "tcs"
+  if (o.includes("infosys")) return "infosys"
+  if (o.includes("wipro")) return "wipro"
+
+  // AI & Research
+  if (o.includes("openai") || o.includes("chatgpt")) return "openai"
+  if (o.includes("anthropic") || o.includes("claude")) return "anthropic"
+  if (o.includes("deepseek")) return "deepseek"
+  if (o.includes("deeplearning")) return "deeplearning"
+
+  // Developer & Competition Platforms
+  if (o.includes("hackerrank")) return "hackerrank"
+  if (o.includes("leetcode")) return "leetcode"
+  if (o.includes("codeforces")) return "codeforces"
+  if (o.includes("kaggle")) return "kaggle"
+  if (o.includes("unstop")) return "unstop"
+  if (o.includes("devfolio")) return "devfolio"
+  if (o.includes("github")) return "github"
+
+  // Universities
+  if (o.includes("stanford")) return "stanford"
+  if (o.includes("harvard")) return "harvard"
+  if (o.includes("mit ") || o === "mit" || o.includes("massachusetts institute")) return "mit"
+
+  // Only explicit ASCI Academy internal events
+  if (o.includes("asci academy") || o.includes("asci-academy")) return "asci"
+
+  // For all other organizers, return the clean organizer string.
+  // BrandIcon dynamically renders a premium themed monogram badge for that organization.
+  return organizer.trim()
 }
 
 /**
@@ -72,7 +109,7 @@ export function CompetitionCard({
 
   if (variant === "row") {
     return (
-      <div className="group flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/50 hover:bg-secondary/20 transition-all shadow-2xs">
+      <div className="group flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/50 hover:bg-secondary/20 transition-all">
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary/80 border border-border/80">
             <BrandIcon name={orgIcon} size={24} />
@@ -105,7 +142,7 @@ export function CompetitionCard({
           </div>
           <Link
             href={href}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all cursor-pointer"
           >
             <span>View Details</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -117,7 +154,7 @@ export function CompetitionCard({
 
   return (
     <div
-      className={`group relative flex flex-col justify-between rounded-2xl border bg-card p-5 transition-all duration-200 hover:border-primary/50 shadow-2xs ${
+      className={`group relative flex flex-col justify-between rounded-2xl border bg-card p-5 transition-all duration-200 hover:border-primary/50 ${
         featured ? "border-primary/40 ring-1 ring-primary/20" : "border-border"
       }`}
     >
@@ -181,7 +218,7 @@ export function CompetitionCard({
       <div className="mt-4 pt-3 border-t border-border/60">
         <Link
           href={href}
-          className="inline-flex items-center justify-center w-full gap-1.5 py-2.5 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all shadow-2xs cursor-pointer"
+          className="inline-flex items-center justify-center w-full gap-1.5 py-2.5 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all cursor-pointer"
         >
           <span>View Details</span>
           <ArrowRight className="h-3.5 w-3.5" />

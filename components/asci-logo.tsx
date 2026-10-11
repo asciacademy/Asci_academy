@@ -1,5 +1,3 @@
-"use client"
-
 import React from "react"
 import Image from "next/image"
 
@@ -53,7 +51,7 @@ export function AsciLogo({
             ASCI<span className="text-primary">.</span>
           </span>
           {showBadge && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-sans font-semibold tracking-wide uppercase bg-secondary text-muted-foreground border border-border">
+            <span className="hidden min-[400px]:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-sans font-semibold tracking-wide uppercase bg-secondary text-muted-foreground border border-border">
               {badgeText}
             </span>
           )}

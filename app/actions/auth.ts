@@ -10,32 +10,47 @@ import { getSiteUrl } from "@/lib/utils"
 export async function login(formData: FormData) {
     const supabase = await createClient()
 
-    const data = {
-        email: formData.get("email") as string,
-        password: formData.get("password") as string,
+    const email = (formData.get("email") as string)?.trim().toLowerCase()
+    const password = formData.get("password") as string
+    const rawRedirect =
+        (formData.get("next") as string) ||
+        (formData.get("redirectTo") as string) ||
+        (formData.get("redirect") as string) ||
+        "/dashboard"
+    const safeRedirect = (rawRedirect.startsWith("/") && !rawRedirect.startsWith("//")) ? rawRedirect : "/dashboard"
+
+    if (!email || !password) {
+        return { error: "Email and password are required." }
     }
 
-    const { error } = await supabase.auth.signInWithPassword(data)
+    const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+    })
 
     if (error) {
         return { error: error.message }
     }
 
     // Fire-and-forget login alert email
-    const headersList = await headers()
-    const ip = headersList.get("x-forwarded-for") || headersList.get("x-real-ip") || "Unknown"
-    const userAgent = headersList.get("user-agent") || "Unknown"
-    const time = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+    try {
+        const headersList = await headers()
+        const ip = headersList.get("x-forwarded-for") || headersList.get("x-real-ip") || "Unknown"
+        const userAgent = headersList.get("user-agent") || "Unknown"
+        const time = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
 
-    sendMail(loginAlertEmail({
-        email: data.email,
-        time: `${time} IST`,
-        ip,
-        device: userAgent.substring(0, 80),
-    })).catch(() => { })
+        sendMail(loginAlertEmail({
+            email,
+            time: `${time} IST`,
+            ip,
+            device: userAgent.substring(0, 80),
+        })).catch(() => { })
+    } catch {
+        // Non-blocking telemetry
+    }
 
     revalidatePath("/", "layout")
-    redirect("/dashboard")
+    return { success: true, redirectUrl: safeRedirect }
 }
 
 export async function signup(formData: FormData) {
@@ -44,6 +59,12 @@ export async function signup(formData: FormData) {
     const email = (formData.get("email") as string)?.trim().toLowerCase()
     const password = formData.get("password") as string
     const name = (formData.get("name") as string)?.trim()
+    const rawRedirect =
+        (formData.get("next") as string) ||
+        (formData.get("redirectTo") as string) ||
+        (formData.get("redirect") as string) ||
+        "/dashboard"
+    const safeRedirect = (rawRedirect.startsWith("/") && !rawRedirect.startsWith("//")) ? rawRedirect : "/dashboard"
 
     if (!email || !password || !name) {
         return { error: "All fields are required." }
@@ -93,16 +114,18 @@ export async function signup(formData: FormData) {
 
     console.log("SIGNUP SUCCESS:", authData?.user?.id, "confirmed:", authData?.user?.confirmed_at)
 
-    // If session exists — email confirmation is disabled, user is auto-logged in
-    if (authData?.session) {
-        // Send welcome email
-        sendMail(signupWelcomeEmail({ email, name })).catch(() => { })
+    // If session exists or user is already confirmed (e.g. email confirmation disabled), auto-log in to target
+    if (authData?.session || authData?.user?.confirmed_at) {
+        // Send welcome email safely
+        try {
+            sendMail(signupWelcomeEmail({ email, name })).catch(() => { })
+        } catch {}
         revalidatePath("/", "layout")
-        return { redirectUrl: "/dashboard" }
+        return { redirectUrl: safeRedirect }
     }
 
     // email_confirmed_at is null → user must confirm via OTP
-    return { redirectUrl: `/verify-otp?email=${encodeURIComponent(email)}&type=signup` }
+    return { redirectUrl: `/verify-otp?email=${encodeURIComponent(email)}&type=signup&next=${encodeURIComponent(safeRedirect)}` }
 }
 
 export async function signout() {
@@ -116,11 +139,12 @@ export async function signout() {
 export async function signInWithGoogle(redirectToPath: string = "/dashboard") {
     const supabase = await createClient()
     const siteUrl = getSiteUrl()
+    const safeRedirect = (redirectToPath.startsWith("/") && !redirectToPath.startsWith("//")) ? redirectToPath : "/dashboard"
 
     const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-            redirectTo: `${siteUrl}/auth/callback?next=${encodeURIComponent(redirectToPath)}`,
+            redirectTo: `${siteUrl}/auth/callback?next=${encodeURIComponent(safeRedirect)}`,
             queryParams: {
                 prompt: 'select_account',
                 access_type: 'offline',

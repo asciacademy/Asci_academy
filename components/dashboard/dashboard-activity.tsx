@@ -109,7 +109,7 @@ export function DashboardActivity({ totalXP, streak, userName, events = [] }: Da
             onClick={handleExport}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-hairline bg-card hover:bg-secondary text-xs font-medium text-foreground transition-all cursor-pointer shadow-xs"
           >
-            {downloadSuccess ? <Check className="w-4 h-4 text-emerald-500" /> : <Download className="w-4 h-4 text-primary" />}
+            {downloadSuccess ? <Check className="w-4 h-4 text-primary" /> : <Download className="w-4 h-4 text-primary" />}
             <span>{downloadSuccess ? "Activity Exported" : "Export Activity"}</span>
           </button>
         </div>
@@ -270,7 +270,7 @@ export function DashboardActivity({ totalXP, streak, userName, events = [] }: Da
                         <span
                           className={`inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full border uppercase tracking-wider ${
                             event.status === "Verified Pass" || event.status === "Completed"
-                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+                              ? "bg-primary/10 text-primary border-primary/20"
                               : "bg-primary/10 text-primary border-primary/20"
                           }`}
                         >

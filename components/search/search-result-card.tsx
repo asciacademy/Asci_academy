@@ -35,7 +35,7 @@ export function SearchResultCard({ item, onClick, compact = false }: SearchResul
       return (
         <div className="relative w-9 h-9 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary font-bold text-xs shrink-0 shadow-2xs font-mono">
           {item.iconValue}
-          <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-background" />
+          <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-primary border border-background" />
         </div>
       )
     }
@@ -52,7 +52,7 @@ export function SearchResultCard({ item, onClick, compact = false }: SearchResul
       case "Course":
         return "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
       case "Project":
-        return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+        return "bg-primary/10 text-primary border-primary/20"
       case "Internship":
         return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
       case "Job":
@@ -62,7 +62,7 @@ export function SearchResultCard({ item, onClick, compact = false }: SearchResul
       case "Competition":
         return "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20"
       case "Lesson":
-        return "bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20"
+        return "bg-primary/10 text-primary border-primary/20"
       case "Skill":
         return "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20"
       case "User":

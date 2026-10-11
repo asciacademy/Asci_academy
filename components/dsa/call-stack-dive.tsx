@@ -313,7 +313,7 @@ export default function CallStackDive() {
                     return (
                         <div key={i} className={cn(
                             "leading-relaxed transition-colors duration-200",
-                            isLatest ? "text-emerald-400 font-semibold" : (isHighlight ? "text-blue-400" : (isReturn ? "text-indigo-400" : "text-zinc-300 font-normal"))
+                            isLatest ? "text-primary font-semibold" : (isHighlight ? "text-blue-400" : (isReturn ? "text-indigo-400" : "text-zinc-300 font-normal"))
                         )}>
                             › {log.logMsg}
                         </div>

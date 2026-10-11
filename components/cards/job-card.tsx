@@ -62,7 +62,7 @@ export function JobCard({
 
   if (variant === "row") {
     return (
-      <div className="group flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/50 hover:bg-secondary/20 transition-all shadow-2xs">
+      <div className="group flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary/50 hover:bg-secondary/20 transition-all">
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="w-11 h-11 rounded-xl bg-secondary/80 border border-border flex items-center justify-center shrink-0">
             <CompanyLogo company={displayLogo} size={24} />
@@ -94,7 +94,7 @@ export function JobCard({
           <Link
             href={href}
             onClick={onView}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all cursor-pointer"
           >
             <span>{applied ? "Applied" : "View Opportunity"}</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -105,7 +105,7 @@ export function JobCard({
   }
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-primary/50 shadow-2xs">
+    <div className="group relative flex flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-primary/50">
       <div className="space-y-3">
         {/* 1. [COMPANY LOGO] + Work Mode Tag */}
         <div className="flex items-center justify-between gap-2">
@@ -161,7 +161,7 @@ export function JobCard({
         <Link
           href={href}
           onClick={onView}
-          className="inline-flex items-center justify-center w-full gap-1.5 py-2.5 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all shadow-2xs cursor-pointer"
+          className="inline-flex items-center justify-center w-full gap-1.5 py-2.5 rounded-xl bg-secondary hover:bg-primary hover:text-primary-foreground text-foreground text-xs font-semibold transition-all cursor-pointer"
         >
           <span>{applied ? "Applied" : "View Opportunity"}</span>
           <ArrowRight className="h-3.5 w-3.5" />

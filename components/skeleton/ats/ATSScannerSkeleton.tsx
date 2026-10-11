@@ -11,7 +11,7 @@ export function ATSScannerSkeleton({ className, ...props }: ATSScannerSkeletonPr
   return (
     <div
       aria-busy="true"
-      className={cn("max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 select-none", className)}
+      className={cn("max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 select-none", className)}
       {...props}
     >
       {/* 1. Header with Title & Action CTAs */}

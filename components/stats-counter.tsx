@@ -20,7 +20,7 @@ const stats = [
     sublabel: "Promotions, raises, or offers",
     icon: TrendingUp,
     badge: "Verified Outcomes",
-    accent: "from-emerald-600/10 to-teal-600/5",
+    accent: "from-primary/15 to-primary/5",
   },
   {
     value: 47,
@@ -91,10 +91,10 @@ function StatCard({ stat }: { stat: typeof stats[0] }) {
         </div>
 
         <div className="flex items-baseline gap-1">
-          <span className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-foreground tracking-tight">
+          <span className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl font-normal text-foreground tracking-tight">
             {count}
           </span>
-          <span className="font-serif text-2xl sm:text-3xl text-primary font-normal">
+          <span className="font-sans font-bold text-2xl sm:text-3xl text-primary font-normal">
             {stat.suffix}
           </span>
         </div>
@@ -118,7 +118,7 @@ export function StatsCounter() {
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-[11px] font-mono font-medium text-primary uppercase tracking-widest mb-3 backdrop-blur-xs shadow-xs">
             <span>Demonstrated Impact</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-foreground font-normal tracking-tight leading-tight">
+          <h2 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground font-normal tracking-tight leading-tight">
             Education engineered for real career transformation
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">

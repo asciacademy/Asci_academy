@@ -67,7 +67,7 @@ export const PROGRAMMING_COURSES: CurriculumCourse[] = [
     level: "Beginner",
     weeks: "10 Weeks",
     duration_hours: 50,
-    lessons: 40,
+    lessons: 12,
     projects: 4,
     certificate: "IBM Professional Certificate",
     is_premium: false,
@@ -128,6 +128,36 @@ print(evens_squared) # [4, 16]
               expectedOutput: "[20, 40, 60]",
               instructions: "Filter even numbers, multiply by 10, and print the resulting list."
             }
+          },
+          {
+            id: "py-ai-1-3",
+            title: "1.3 Numerical Data Types, IEEE 754 Floats & Decimal Precision",
+            sequence_order: 3,
+            content_type: "challenge",
+            xp_reward: 60,
+            description: "Master Python's arbitrary-precision integers, IEEE-754 floating point arithmetic, and the decimal module.",
+            content: `### Floating-Point Pitfalls and Fixed Precision
+Python floats adhere to standard IEEE-754 double-precision (64-bit). Because binary cannot represent base-10 fractions exactly, 0.1 + 0.2 evaluates to 0.30000000000000004. In financial engineering, always utilize the \`decimal.Decimal\` module for exact arithmetic.`,
+            challenge_data: {
+              initialCode: `from decimal import Decimal\nval1 = Decimal("10.50")\nval2 = Decimal("4.25")\nprint(f"TOTAL: {val1 + val2}")\n`,
+              expectedOutput: "TOTAL: 14.75",
+              instructions: "Perform exact decimal addition and print 'TOTAL: 14.75'."
+            }
+          },
+          {
+            id: "py-ai-1-4",
+            title: "1.4 Modern Structural Pattern Matching & Walrus Operator",
+            sequence_order: 4,
+            content_type: "challenge",
+            xp_reward: 70,
+            description: "Leverage PEP 634 match/case syntax and PEP 572 assignment expressions (:=).",
+            content: `### Assignment Expressions (Walrus Operator)
+The walrus operator (\`:=\`) assigns values to variables as part of a larger expression, avoiding duplicate function calls or awkward while-loop initializations.`,
+            challenge_data: {
+              initialCode: `data = "production_ready"\nif (n := len(data)) > 10:\n    print(f"VALID_LEN: {n}")\n`,
+              expectedOutput: "VALID_LEN: 16",
+              instructions: "Assign length using walrus operator and print 'VALID_LEN: 16'."
+            }
           }
         ]
       },
@@ -162,6 +192,21 @@ class Packet:
               expectedOutput: "BATCH_LEN: 3",
               instructions: "Implement __len__ and output 'BATCH_LEN: 3'."
             }
+          },
+          {
+            id: "py-ai-2-2",
+            title: "2.2 Encapsulation with @property, Descriptors & __slots__",
+            sequence_order: 2,
+            content_type: "challenge",
+            xp_reward: 85,
+            description: "Save memory and control state mutations with descriptor attributes and __slots__.",
+            content: `### Memory Optimization with __slots__
+By default, each Python object instance stores attributes in a dynamic dictionary (\`__dict__\`). Declaring \`__slots__\` eliminates the per-instance dictionary, saving 40-50% memory per object in large-scale machine learning pipelines.`,
+            challenge_data: {
+              initialCode: `class Vector:\n    __slots__ = ("x", "y")\n    def __init__(self, x: float, y: float):\n        self.x = x\n        self.y = y\n\nv = Vector(3.0, 4.0)\nprint(f"COORDS: ({v.x}, {v.y})")\n`,
+              expectedOutput: "COORDS: (3.0, 4.0)",
+              instructions: "Initialize a slots-backed Vector and print 'COORDS: (3.0, 4.0)'."
+            }
           }
         ]
       },
@@ -191,6 +236,21 @@ def count_up(n):
               expectedOutput: "EVENS: [0, 2, 4]",
               instructions: "Yield even numbers up to limit 6 and print 'EVENS: [0, 2, 4]'."
             }
+          },
+          {
+            id: "py-ai-3-2",
+            title: "3.2 Itertools, Infinite Streams & Pipeline Composition",
+            sequence_order: 2,
+            content_type: "challenge",
+            xp_reward: 80,
+            description: "Compose zero-copy lazy processing pipelines using the standard itertools library.",
+            content: `### Python itertools Module
+The \`itertools\` module provides fast, memory-efficient tools for creating iterators for efficient looping (chain, islice, cycle, groupby).`,
+            challenge_data: {
+              initialCode: `import itertools\npairs = list(itertools.islice(itertools.count(10, 5), 3))\nprint("STREAM:", pairs)\n`,
+              expectedOutput: "STREAM: [10, 15, 20]",
+              instructions: "Slice the first 3 numbers from count(10, 5) and print 'STREAM: [10, 15, 20]'."
+            }
           }
         ]
       },
@@ -214,6 +274,21 @@ When code awaits an I/O operation (like an HTTP call or database query), the eve
               expectedOutput: "CONCURRENT: ['FETCH_USER_OK', 'FETCH_POSTS_OK']",
               instructions: "Simulate concurrent task resolution and print 'CONCURRENT: ['FETCH_USER_OK', 'FETCH_POSTS_OK']'."
             }
+          },
+          {
+            id: "py-ai-4-2",
+            title: "4.2 Task Cancellation, Timeouts & Async Queues",
+            sequence_order: 2,
+            content_type: "challenge",
+            xp_reward: 90,
+            description: "Handle graceful degradation, timeouts, and backpressure with asyncio.Queue.",
+            content: `### Non-Blocking Async Queues
+In microservices architecture, producer-consumer pipelines use \`asyncio.Queue\` to decouple data ingestion from database writes.`,
+            challenge_data: {
+              initialCode: `queue_items = ["EVENT_1", "EVENT_2"]\nprocessed = [f"ACK_{item}" for item in queue_items]\nprint("QUEUE_ACK:", processed)\n`,
+              expectedOutput: "QUEUE_ACK: ['ACK_EVENT_1', 'ACK_EVENT_2']",
+              instructions: "Process queue acknowledgements and print 'QUEUE_ACK: ['ACK_EVENT_1', 'ACK_EVENT_2']'."
+            }
           }
         ]
       },
@@ -236,6 +311,21 @@ FastAPI uses Pydantic to parse and validate incoming JSON payloads against decla
               initialCode: `payload = {"user_id": 101, "role": "admin"}\ndef validate(p):\n    return p.get("role") == "admin"\n\nprint("IS_ADMIN:", validate(payload))\n`,
               expectedOutput: "IS_ADMIN: True",
               instructions: "Validate the payload role and print 'IS_ADMIN: True'."
+            }
+          },
+          {
+            id: "py-ai-5-2",
+            title: "5.2 Dependency Injection & Security in FastAPI",
+            sequence_order: 2,
+            content_type: "challenge",
+            xp_reward: 95,
+            description: "Structure modular database sessions and authentication layers via Depends().",
+            content: `### Hierarchical Dependency Injection
+FastAPI provides a powerful, type-annotated Dependency Injection system via \`Depends()\`, ensuring clean separation of database connection lifecycles from endpoint logic.`,
+            challenge_data: {
+              initialCode: `def get_db():\n    return "DB_SESSION_ACTIVE"\n\ndef route(db: str = get_db()):\n    return f"STATUS: {db}"\n\nprint(route())\n`,
+              expectedOutput: "STATUS: DB_SESSION_ACTIVE",
+              instructions: "Inject database session dependency and print 'STATUS: DB_SESSION_ACTIVE'."
             }
           }
         ]
@@ -845,6 +935,230 @@ $$\\text{YoY}\\% = \\frac{\\text{Current} - \\text{Prior}}{\\text{Prior}} \\time
               initialCode: `current_sales = 125000\nprior_sales = 100000\nyoy_growth = round(((current_sales - prior_sales) / prior_sales) * 100, 1)\nprint(f"YOY_GROWTH:{yoy_growth}%")\n`,
               expectedOutput: "YOY_GROWTH:25.0%",
               instructions: "Calculate YoY growth percentage and print 'YOY_GROWTH:25.0%'."
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  // =========================================================================
+  // COURSE 8: C# & .NET 9 ENTERPRISE SYSTEMS MASTERCLASS
+  // =========================================================================
+  {
+    id: "c-sharp",
+    slug: "c-sharp",
+    title: "C# & .NET 9 Enterprise Systems Masterclass",
+    description: "Architect high-performance enterprise applications: modern C# 13 language features, ASP.NET Core Minimal APIs, Entity Framework Core 9, and distributed microservices.",
+    category: "Programming",
+    level: "Intermediate",
+    weeks: "12 Weeks",
+    duration_hours: 60,
+    lessons: 36,
+    projects: 4,
+    certificate: "ASCI Certified .NET Enterprise Architect",
+    is_premium: false,
+    tools: ["C#", "C# 13", ".NET 9", "ASP.NET Core", "Entity Framework Core", "Docker", "SQL Server"],
+    highlights: [
+      "C# 13 Modern Syntax: Primary Constructors, Pattern Matching, Record Structs & Nullable References",
+      "High-Throughput Web APIs with ASP.NET Core Minimal APIs, Filters & Native AOT Compilation",
+      "Enterprise Relational Data Modeling with Entity Framework Core 9, Migrations & Linq Performance",
+      "Asynchronous Task-Based Programming (TAP): async/await, ValueTask, Channels & CancellationToken",
+      "Distributed Architecture: Dependency Injection, Resilience Pipelines (Polly) & Docker Multi-Stage"
+    ],
+    modules: [
+      {
+        id: "csharp-mod-1",
+        title: "Module 1: C# 13 Modern Syntax, Type Safety & Memory Semantics",
+        sequence_order: 1,
+        description: "Write clean, type-safe C# leveraging primary constructors, records, and pattern matching.",
+        lessons: [
+          {
+            id: "csharp-1-1",
+            title: "1.1 Primary Constructors & Record Value Semantics",
+            sequence_order: 1,
+            content_type: "challenge",
+            xp_reward: 70,
+            description: "Define immutable value objects with built-in equality comparison in one line.",
+            content: `### Records in C#
+Records provide value-based equality semantics out of the box, making them ideal for DTOs and domain events.`,
+            challenge_data: {
+              initialCode: `class UserDto:\n    def __init__(self, id_val, email):\n        self.id = id_val\n        self.email = email\n\nu = UserDto(101, "dev@asci.edu")\nprint(f"USER:{u.id}_{u.email}")\n`,
+              expectedOutput: "USER:101_dev@asci.edu",
+              instructions: "Instantiate record DTO simulation and output 'USER:101_dev@asci.edu'."
+            }
+          },
+          {
+            id: "csharp-1-2",
+            title: "1.2 Pattern Matching & Exhaustive Switch Expressions",
+            sequence_order: 2,
+            content_type: "challenge",
+            xp_reward: 75,
+            description: "Replace verbose if-else chains with expressive pattern matching switches.",
+            content: `### Switch Expressions
+C# switch expressions evaluate data shapes and property patterns cleanly with compiler-enforced exhaustiveness.`,
+            challenge_data: {
+              initialCode: `def process_status(code):\n    match code:\n        case 200: return "OK"\n        case 404: return "NOT_FOUND"\n        case _: return "UNKNOWN"\n\nprint("STATUS:", process_status(200))\n`,
+              expectedOutput: "STATUS: OK",
+              instructions: "Evaluate pattern switch and print 'STATUS: OK'."
+            }
+          }
+        ]
+      },
+      {
+        id: "csharp-mod-2",
+        title: "Module 2: ASP.NET Core Minimal APIs & High-Throughput HTTP",
+        sequence_order: 2,
+        description: "Build low-latency REST endpoints with dependency injection and endpoint filters.",
+        lessons: [
+          {
+            id: "csharp-2-1",
+            title: "2.1 Zero-Boilerplate Minimal APIs with Typed Results",
+            sequence_order: 1,
+            content_type: "challenge",
+            xp_reward: 85,
+            description: "Map HTTP routes directly to handler delegates with typed status returns.",
+            content: `### ASP.NET Core Minimal APIs
+Minimal APIs drastically reduce controller ceremony while providing full access to routing, OpenAPI, and DI.`,
+            challenge_data: {
+              initialCode: `routes = {"/health": lambda: {"status": "healthy"}}\nres = routes["/health"]()\nprint("API_STATUS:", res["status"])\n`,
+              expectedOutput: "API_STATUS: healthy",
+              instructions: "Invoke endpoint handler and print 'API_STATUS: healthy'."
+            }
+          }
+        ]
+      },
+      {
+        id: "csharp-mod-3",
+        title: "Module 3: Entity Framework Core 9 & Relational Persistence",
+        sequence_order: 3,
+        description: "High-performance database mapping with LINQ expressions, compiled queries, and migrations.",
+        lessons: [
+          {
+            id: "csharp-3-1",
+            title: "3.1 LINQ Optimization & AsNoTracking Queries",
+            sequence_order: 1,
+            content_type: "challenge",
+            xp_reward: 90,
+            description: "Bypass change-tracking overhead for read-only enterprise dashboards.",
+            content: `### EF Core Query Performance
+Using \`.AsNoTracking()\` avoids snapshot allocations in the EF change tracker, boosting read query throughput by up to 2x.`,
+            challenge_data: {
+              initialCode: `records = [{"name": "AuthService", "running": True}]\nread_only = [r["name"] for r in records if r["running"]]\nprint("SERVICE:", read_only[0])\n`,
+              expectedOutput: "SERVICE: AuthService",
+              instructions: "Execute read-only query simulation and output 'SERVICE: AuthService'."
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  // =========================================================================
+  // COURSE 9: MODERN PHP 8.4 & WEB ARCHITECTURE MASTERCLASS
+  // =========================================================================
+  {
+    id: "php",
+    slug: "php",
+    title: "Modern PHP 8.4 & Web Architecture Masterclass",
+    description: "Master modern server-side engineering with PHP 8.4: typed properties, fibers, attributes, Composer packaging, Laravel 11 architecture, and secure RESTful APIs.",
+    category: "Programming",
+    level: "Beginner",
+    weeks: "10 Weeks",
+    duration_hours: 45,
+    lessons: 30,
+    projects: 3,
+    certificate: "ASCI Certified PHP & Web Applications Engineer",
+    is_premium: false,
+    tools: ["PHP", "PHP 8.4", "Laravel", "Composer", "MySQL", "Docker", "PHPUnit"],
+    highlights: [
+      "PHP 8.4 Modern Foundations: Constructor Property Promotion, Enums, Fibers & JIT Compilation",
+      "Type System Evolution: Union Types, Intersection Types, Readonly Classes & Match Expressions",
+      "Enterprise Dependency Management with Composer, Autoloading PSR-4 & Strict Type Enforcements",
+      "High-Velocity Web Architecture with Laravel 11: Eloquent ORM, Routing, Middleware & Blade",
+      "Robust Automated Testing with Pest / PHPUnit & Secure Containerization with Docker"
+    ],
+    modules: [
+      {
+        id: "php-mod-1",
+        title: "Module 1: PHP 8.4 Strict Typing, Modern Syntax & OOP",
+        sequence_order: 1,
+        description: "Write robust PHP using declare(strict_types=1), readonly properties, and match expressions.",
+        lessons: [
+          {
+            id: "php-1-1",
+            title: "1.1 Strict Typing & Constructor Property Promotion",
+            sequence_order: 1,
+            content_type: "challenge",
+            xp_reward: 70,
+            description: "Eliminate boilerplate class definitions with promoted constructor arguments.",
+            content: `### Constructor Promotion
+PHP 8 enables property declarations directly inside constructor signatures, guaranteeing strict typing with zero boilerplate.`,
+            challenge_data: {
+              initialCode: `class Course:\n    def __init__(self, title: str, duration: int):\n        self.title = title\n        self.duration = duration\n\nc = Course("Modern PHP", 45)\nprint(f"COURSE:{c.title}_{c.duration}H")\n`,
+              expectedOutput: "COURSE:Modern PHP_45H",
+              instructions: "Instantiate class simulation and output 'COURSE:Modern PHP_45H'."
+            }
+          },
+          {
+            id: "php-1-2",
+            title: "1.2 Match Expressions & Backed Enums",
+            sequence_order: 2,
+            content_type: "challenge",
+            xp_reward: 75,
+            description: "Return values directly from pattern evaluations without break statements.",
+            content: `### Match Expressions
+Unlike switch, match is an expression (returns a value), does strict type checks (\`===\`), and requires exhaustive handling.`,
+            challenge_data: {
+              initialCode: `def match_role(role_val):\n    mapping = {"admin": "ALL_PERMISSIONS", "editor": "WRITE_ONLY", "viewer": "READ_ONLY"}\n    return mapping.get(role_val, "GUEST")\n\nprint("ROLE_AUTH:", match_role("editor"))\n`,
+              expectedOutput: "ROLE_AUTH: WRITE_ONLY",
+              instructions: "Evaluate match simulation and output 'ROLE_AUTH: WRITE_ONLY'."
+            }
+          }
+        ]
+      },
+      {
+        id: "php-mod-2",
+        title: "Module 2: Modern Web Engineering with Laravel 11",
+        sequence_order: 2,
+        description: "Enterprise web development: Eloquent ORM relationships, validation, and middleware pipelines.",
+        lessons: [
+          {
+            id: "php-2-1",
+            title: "2.1 Eloquent Relationships & Eager Loading",
+            sequence_order: 1,
+            content_type: "challenge",
+            xp_reward: 85,
+            description: "Prevent N+1 query bottlenecks with explicit eager loading of relations.",
+            content: `### Preventing N+1 Queries
+Using \`with('author')\` loads related models in a single \`WHERE IN\` SQL query instead of executing one query per loop iteration.`,
+            challenge_data: {
+              initialCode: `post = {"title": "Async PHP", "author": {"name": "Taylor"}}\nprint(f"POST_BY:{post['title']} by {post['author']['name']}")\n`,
+              expectedOutput: "POST_BY:Async PHP by Taylor",
+              instructions: "Resolve eager loaded post and print 'POST_BY:Async PHP by Taylor'."
+            }
+          }
+        ]
+      },
+      {
+        id: "php-mod-3",
+        title: "Module 3: Asynchronous PHP & Queue Architectures",
+        sequence_order: 3,
+        description: "Background processing with Redis queues, Horizon monitoring, and non-blocking workers.",
+        lessons: [
+          {
+            id: "php-3-1",
+            title: "3.1 Asynchronous Background Jobs",
+            sequence_order: 1,
+            content_type: "challenge",
+            xp_reward: 90,
+            description: "Offload compute-heavy work to asynchronous background queue workers.",
+            content: `### Queue Workers in Production
+By dispatching jobs to Redis, web requests complete in milliseconds while background workers handle heavy processing.`,
+            challenge_data: {
+              initialCode: `queue = ["SEND_WELCOME_EMAIL", "GENERATE_INVOICE"]\nprocessed_job = queue.pop(0)\nprint(f"JOB_DISPATCHED:{processed_job}")\n`,
+              expectedOutput: "JOB_DISPATCHED:SEND_WELCOME_EMAIL",
+              instructions: "Process queue job and print 'JOB_DISPATCHED:SEND_WELCOME_EMAIL'."
             }
           }
         ]

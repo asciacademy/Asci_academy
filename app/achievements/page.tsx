@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AchievementsPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-white lg:bg-[#DEEDFC] dark:bg-background text-foreground">
       <Navbar />
       <main className="flex-1">
         <AchievementsHub />

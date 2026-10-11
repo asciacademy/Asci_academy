@@ -107,14 +107,14 @@ export default function AdminAnalyticsPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs uppercase font-mono tracking-widest text-[#D4B872]">
+            <span className="text-xs uppercase font-mono tracking-widest text-[#0073E6]">
               Executive Telemetry
             </span>
-            <span className="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-1.5 py-0.5 rounded font-mono">
+            <span className="text-[10px] bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded font-mono">
               Live Feed
             </span>
           </div>
-          <h1 className="text-2xl font-serif font-bold text-[#FDFBF7] mt-1">
+          <h1 className="text-2xl font-sans font-bold text-[#FDFBF7] mt-1">
             Platform Analytics & Financial Health
           </h1>
           <p className="text-xs text-zinc-400 font-mono mt-0.5">
@@ -131,7 +131,7 @@ export default function AdminAnalyticsPage() {
                 onClick={() => setTimeRange(range)}
                 className={`px-3 py-1 rounded-md transition-colors ${
                   timeRange === range
-                    ? "bg-[#D4B872]/20 text-[#D4B872] font-semibold"
+                    ? "bg-[#0073E6]/20 text-[#0073E6] font-semibold"
                     : "hover:text-[#FDFBF7]"
                 }`}
               >
@@ -166,7 +166,7 @@ export default function AdminAnalyticsPage() {
             <Users className="h-3.5 w-3.5 text-blue-400" />
           </div>
           <div className="text-xl font-bold font-mono text-[#FDFBF7] mt-1.5">142,800</div>
-          <div className="text-[10px] font-mono text-emerald-400 mt-1 flex items-center gap-1">
+          <div className="text-[10px] font-mono text-primary mt-1 flex items-center gap-1">
             <TrendingUp className="h-3 w-3" /> +14.2% MoM
           </div>
         </div>
@@ -174,10 +174,10 @@ export default function AdminAnalyticsPage() {
         <div className="bg-[#141413] border border-white/10 rounded-xl p-3.5">
           <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider flex items-center justify-between">
             Completion Rate
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
           </div>
           <div className="text-xl font-bold font-mono text-[#FDFBF7] mt-1.5">71.4%</div>
-          <div className="text-[10px] font-mono text-emerald-400 mt-1 flex items-center gap-1">
+          <div className="text-[10px] font-mono text-primary mt-1 flex items-center gap-1">
             <TrendingUp className="h-3 w-3" /> +4.8% vs benchmark
           </div>
         </div>
@@ -185,7 +185,7 @@ export default function AdminAnalyticsPage() {
         <div className="bg-[#141413] border border-white/10 rounded-xl p-3.5">
           <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider flex items-center justify-between">
             Hiring Yield
-            <Zap className="h-3.5 w-3.5 text-[#D4B872]" />
+            <Zap className="h-3.5 w-3.5 text-[#0073E6]" />
           </div>
           <div className="text-xl font-bold font-mono text-[#FDFBF7] mt-1.5">28.6%</div>
           <div className="text-[10px] font-mono text-zinc-400 mt-1 flex items-center gap-1">
@@ -196,12 +196,12 @@ export default function AdminAnalyticsPage() {
         <div className="bg-[#141413] border border-white/10 rounded-xl p-3.5">
           <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider flex items-center justify-between">
             Gross Revenue
-            <DollarSign className="h-3.5 w-3.5 text-emerald-400" />
+            <DollarSign className="h-3.5 w-3.5 text-primary" />
           </div>
           <div className="text-xl font-bold font-mono text-[#FDFBF7] mt-1.5">
             ₹{(totalGrossRevenue / 100000).toFixed(2)}L
           </div>
-          <div className="text-[10px] font-mono text-emerald-400 mt-1 flex items-center gap-1">
+          <div className="text-[10px] font-mono text-primary mt-1 flex items-center gap-1">
             <TrendingUp className="h-3 w-3" /> +22.4% MoM
           </div>
         </div>
@@ -212,7 +212,7 @@ export default function AdminAnalyticsPage() {
             <Activity className="h-3.5 w-3.5 text-amber-400" />
           </div>
           <div className="text-xl font-bold font-mono text-[#FDFBF7] mt-1.5">48ms</div>
-          <div className="text-[10px] font-mono text-emerald-400 mt-1 flex items-center gap-1">
+          <div className="text-[10px] font-mono text-primary mt-1 flex items-center gap-1">
             p95 Wasm execute
           </div>
         </div>
@@ -220,11 +220,11 @@ export default function AdminAnalyticsPage() {
         <div className="bg-[#141413] border border-white/10 rounded-xl p-3.5">
           <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider flex items-center justify-between">
             System Uptime
-            <Server className="h-3.5 w-3.5 text-emerald-400" />
+            <Server className="h-3.5 w-3.5 text-primary" />
           </div>
           <div className="text-xl font-bold font-mono text-[#FDFBF7] mt-1.5">99.98%</div>
-          <div className="text-[10px] font-mono text-emerald-400 mt-1 flex items-center gap-1">
-            All 6 clusters green
+          <div className="text-[10px] font-mono text-primary mt-1 flex items-center gap-1">
+            All 6 clusters operational
           </div>
         </div>
       </div>
@@ -233,7 +233,7 @@ export default function AdminAnalyticsPage() {
       <div className="bg-[#141413] border border-white/10 rounded-xl overflow-hidden">
         <div className="p-4 border-b border-white/10 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-semibold font-serif text-[#FDFBF7]">
+            <h2 className="text-sm font-semibold font-sans font-bold text-[#FDFBF7]">
               Ecosystem Conversion Funnel
             </h2>
             <p className="text-[11px] text-zinc-400 font-mono mt-0.5">
@@ -261,16 +261,16 @@ export default function AdminAnalyticsPage() {
               {FUNNEL_DATA.map((stage) => (
                 <tr key={stage.id} className="hover:bg-white/[0.02] transition-colors">
                   <td className="py-3 px-4 font-medium text-[#FDFBF7] flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#D4B872]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0073E6]" />
                     {stage.stage}
                   </td>
                   <td className="py-3 px-4 text-right font-semibold">
                     {stage.volume.toLocaleString()}
                   </td>
-                  <td className="py-3 px-4 text-right text-[#D4B872]">
+                  <td className="py-3 px-4 text-right text-[#0073E6]">
                     {stage.conversionRate}
                   </td>
-                  <td className={`py-3 px-4 text-right ${stage.wowChange.startsWith("+") ? "text-emerald-400" : "text-rose-400"}`}>
+                  <td className={`py-3 px-4 text-right ${stage.wowChange.startsWith("+") ? "text-primary" : "text-rose-400"}`}>
                     {stage.wowChange}
                   </td>
                   <td className="py-3 px-4 text-right text-zinc-400">
@@ -280,7 +280,7 @@ export default function AdminAnalyticsPage() {
                     <span
                       className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider ${
                         stage.status === "Exceeding"
-                          ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                          ? "bg-primary/10 text-primary border border-primary/20"
                           : stage.status === "On Track"
                           ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
                           : "bg-amber-500/10 text-amber-400 border border-amber-500/20"
@@ -300,14 +300,14 @@ export default function AdminAnalyticsPage() {
       <div className="bg-[#141413] border border-white/10 rounded-xl overflow-hidden">
         <div className="p-4 border-b border-white/10 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-semibold font-serif text-[#FDFBF7]">
+            <h2 className="text-sm font-semibold font-sans font-bold text-[#FDFBF7]">
               Revenue Breakdown by Product Line
             </h2>
             <p className="text-[11px] text-zinc-400 font-mono mt-0.5">
               Aggregated income streams across subscriptions, credential verification, cohorts, and corporate hiring
             </p>
           </div>
-          <div className="text-xs font-mono text-emerald-400 font-semibold">
+          <div className="text-xs font-mono text-primary font-semibold">
             Total: ₹{totalGrossRevenue.toLocaleString()}
           </div>
         </div>
@@ -339,17 +339,17 @@ export default function AdminAnalyticsPage() {
                   <td className="py-3 px-4 text-right">
                     {rev.volume.toLocaleString()}
                   </td>
-                  <td className="py-3 px-4 text-right font-semibold text-emerald-400">
+                  <td className="py-3 px-4 text-right font-semibold text-primary">
                     ₹{rev.grossRevenue.toLocaleString()}
                   </td>
                   <td className="py-3 px-4 text-right text-zinc-400">
                     ₹{rev.aov.toLocaleString()}
                   </td>
-                  <td className="py-3 px-4 text-right text-emerald-400">
+                  <td className="py-3 px-4 text-right text-primary">
                     {rev.growth}
                   </td>
                   <td className="py-3 px-4 text-center">
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-primary/10 text-primary border border-primary/20">
                       {rev.status}
                     </span>
                   </td>
@@ -364,7 +364,7 @@ export default function AdminAnalyticsPage() {
       <div className="bg-[#141413] border border-white/10 rounded-xl overflow-hidden">
         <div className="p-4 border-b border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold font-serif text-[#FDFBF7]">
+            <h2 className="text-sm font-semibold font-sans font-bold text-[#FDFBF7]">
               Subsystem Performance & Service Reliability
             </h2>
             <p className="text-[11px] text-zinc-400 font-mono mt-0.5">
@@ -381,7 +381,7 @@ export default function AdminAnalyticsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter services..."
-                className="w-full bg-[#1e1e1d] border border-white/10 rounded-lg pl-8 pr-3 py-1 text-xs text-[#FDFBF7] placeholder-zinc-500 focus:outline-none focus:border-[#D4B872]"
+                className="w-full bg-[#1e1e1d] border border-white/10 rounded-lg pl-8 pr-3 py-1 text-xs text-[#FDFBF7] placeholder-zinc-500 focus:outline-none focus:border-[#0073E6]"
               />
             </div>
 
@@ -389,7 +389,7 @@ export default function AdminAnalyticsPage() {
             <select
               value={telemetryFilter}
               onChange={(e) => setTelemetryFilter(e.target.value)}
-              className="bg-[#1e1e1d] border border-white/10 rounded-lg px-2 py-1 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#D4B872]"
+              className="bg-[#1e1e1d] border border-white/10 rounded-lg px-2 py-1 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#0073E6]"
             >
               <option value="all">All Layers</option>
               <option value="Execution">Execution</option>
@@ -425,20 +425,20 @@ export default function AdminAnalyticsPage() {
                       {sub.category}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-right text-[#D4B872]">
+                  <td className="py-3 px-4 text-right text-[#0073E6]">
                     {sub.p95Latency}
                   </td>
-                  <td className="py-3 px-4 text-right text-emerald-400">
+                  <td className="py-3 px-4 text-right text-primary">
                     {sub.errorRate}
                   </td>
                   <td className="py-3 px-4 text-right text-zinc-400">
                     {sub.throughput}
                   </td>
-                  <td className="py-3 px-4 text-right font-semibold text-emerald-400">
+                  <td className="py-3 px-4 text-right font-semibold text-primary">
                     {sub.uptime}
                   </td>
                   <td className="py-3 px-4 text-center">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] bg-primary/10 text-primary border border-primary/20">
                       <CheckCircle2 className="h-3 w-3" />
                       {sub.status}
                     </span>

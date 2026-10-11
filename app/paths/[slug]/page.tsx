@@ -66,7 +66,7 @@ export default async function LearningPathDetailPage({ params }: PathPageProps) 
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />
 
-      <main className="flex-1 max-w-[960px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-16 space-y-8">
+      <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 space-y-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
           <Link href="/" className="hover:text-foreground transition-colors">
@@ -94,7 +94,7 @@ export default async function LearningPathDetailPage({ params }: PathPageProps) 
                   </span>
                   <span className="text-xs text-muted-foreground">• {path.duration}</span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal text-foreground tracking-tight">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-sans font-bold font-normal text-foreground tracking-tight">
                   {path.title}
                 </h1>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-xl">
@@ -105,7 +105,7 @@ export default async function LearningPathDetailPage({ params }: PathPageProps) 
 
             <Link
               href="/courses"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground hover:bg-[#EA5300] text-xs sm:text-sm font-semibold transition-all shadow-xs shrink-0 cursor-pointer self-start sm:self-auto"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover text-xs sm:text-sm font-semibold transition-all shadow-xs shrink-0 cursor-pointer self-start sm:self-auto"
             >
               <Play className="w-4 h-4 fill-current" />
               <span>Continue Path</span>
@@ -205,7 +205,7 @@ export default async function LearningPathDetailPage({ params }: PathPageProps) 
         {/* ROADMAP: Python ↓ Machine Learning ↓ Deep Learning ↓ LLMs ↓ AI Agents ↓ Projects */}
         <section className="space-y-4">
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-serif font-normal text-foreground tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-sans font-bold font-normal text-foreground tracking-tight">
               Roadmap Progression
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground">
@@ -235,7 +235,7 @@ export default async function LearningPathDetailPage({ params }: PathPageProps) 
                       {/* Status / Step badge */}
                       <div className="w-10 h-10 rounded-xl bg-secondary border border-border/80 flex items-center justify-center shrink-0">
                         {isCompleted ? (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                          <CheckCircle2 className="w-5 h-5 text-primary" />
                         ) : (
                           <TechnologyIcon name={techKey} size={22} />
                         )}
@@ -251,7 +251,7 @@ export default async function LearningPathDetailPage({ params }: PathPageProps) 
                             {milestone.title}
                           </span>
                           {isCompleted && (
-                            <span className="text-[10px] font-mono font-semibold px-2 py-0.2 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                            <span className="text-[10px] font-mono font-semibold px-2 py-0.2 rounded-full bg-primary/10 text-primary border border-primary/20">
                               Completed
                             </span>
                           )}
@@ -270,9 +270,9 @@ export default async function LearningPathDetailPage({ params }: PathPageProps) 
                     {/* Step Action */}
                     <Link
                       href="/courses"
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+                      className={`px-4 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
                         isCurrent
-                          ? "bg-primary text-primary-foreground hover:bg-[#EA5300]"
+                          ? "bg-primary text-primary-foreground hover:bg-primary-hover shadow-xs"
                           : "border border-border bg-secondary hover:bg-secondary/80 text-foreground"
                       }`}
                     >

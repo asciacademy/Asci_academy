@@ -194,7 +194,7 @@ export default function JavaCourseDocsLayout() {
           className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
         >
           <ArrowLeft size={16} />
-          <span className="font-serif text-sm font-semibold tracking-tight text-foreground truncate max-w-[200px]">
+          <span className="font-sans font-bold text-sm font-semibold tracking-tight text-foreground truncate max-w-[200px]">
             Java Track
           </span>
         </Link>
@@ -505,7 +505,7 @@ export default function JavaCourseDocsLayout() {
                       <span>•</span>
                       <span>{activeLesson.type}</span>
                     </div>
-                    <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground leading-tight">
+                    <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground leading-tight">
                       {activeLesson.title}
                     </h1>
                   </div>
@@ -528,7 +528,7 @@ export default function JavaCourseDocsLayout() {
               {activeLesson.tldr && (
                 <div className="p-5 border border-border bg-card rounded-2xl relative overflow-hidden shadow-xs">
                   <div className="absolute top-0 left-0 w-1.5 h-full bg-primary" />
-                  <p className="text-base sm:text-lg font-serif italic text-foreground/90 leading-relaxed pl-2">
+                  <p className="text-base sm:text-lg font-sans font-bold italic text-foreground/90 leading-relaxed pl-2">
                     &ldquo;{activeLesson.tldr}&rdquo;
                   </p>
                 </div>
@@ -625,8 +625,8 @@ export default function JavaCourseDocsLayout() {
                     >
                       {copiedCode ? (
                         <>
-                          <Check size={13} className="text-[#d4b872]" />
-                          <span className="text-[#d4b872]">Copied!</span>
+                          <Check size={13} className="text-[#0073E6]" />
+                          <span className="text-[#0073E6]">Copied!</span>
                         </>
                       ) : (
                         <>
@@ -640,7 +640,7 @@ export default function JavaCourseDocsLayout() {
                     <div className="px-4 py-2.5 border-b border-border bg-[#050505] flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className="w-2.5 h-2.5 rounded-full bg-rose-500/60" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/50" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-primary/50" />
                         <div className="w-2.5 h-2.5 rounded-full bg-primary/60" />
                         <span className="ml-2 font-mono text-[11px] text-muted-foreground">
                           {activeLesson.id}.java
@@ -799,7 +799,7 @@ export default function JavaCourseDocsLayout() {
                     <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                       Interactive JVM Sandbox
                     </span>
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal text-foreground mt-1">
+                    <h3 className="font-sans font-bold text-xl sm:text-2xl font-normal text-foreground mt-1">
                       Visual Execution Environment
                     </h3>
                     <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-lg">
@@ -810,7 +810,7 @@ export default function JavaCourseDocsLayout() {
                     onClick={() =>
                       setSimulationLesson({
                         lesson: activeLesson,
-                        color: activeLesson.color || "#D4B872",
+                        color: activeLesson.color || "#0073E6",
                       })
                     }
                     className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-active text-primary-foreground px-6 py-3 text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"

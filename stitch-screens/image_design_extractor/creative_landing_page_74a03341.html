@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ASCII Academy - Master Modern Engineering</title>
+<!-- Tailwind CSS CDN with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            canvas: {
+              purple: '#7F7096',
+              deep: '#695880',
+            },
+            brand: {
+              purple: '#715E8D',
+              lightPurple: '#8E7DA7',
+              dark: '#1E1B24',
+              amber: '#FFAE34',
+              amberHover: '#f59e0b',
+              softPink: '#FF97B7',
+              softLilac: '#A8ACFC',
+              softTeal: '#65D5E8',
+              softOrange: '#FFAE64',
+              softCardBg: '#FBFBFE',
+            }
+          },
+          boxShadow: {
+            'main': '0 25px 60px -15px rgba(45, 34, 60, 0.25)',
+            'pill': '0 4px 12px rgba(255, 174, 52, 0.35)',
+            'soft': '0 10px 25px -5px rgba(113, 94, 141, 0.1)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom CSS for specific decorative elements & sparkles -->
+<style data-purpose="custom-elements">
+    .sparkle-icon {
+      display: inline-block;
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#7F7096] min-h-screen py-6 md:py-12 px-3 sm:px-6 flex justify-center items-start text-brand-dark font-sans antialiased selection:bg-brand-amber selection:text-white">
+<!-- BEGIN: Outer Canvas Wrapper -->
+<main class="w-full max-w-[820px] bg-white rounded-[36px] sm:rounded-[44px] shadow-main overflow-hidden border border-white/40 p-6 sm:p-10 md:p-12 relative" data-purpose="academy-landing-card">
+<!-- Floating Sparkles around hero -->
+<span class="sparkle-icon w-4 h-4 bg-brand-lightPurple/40 absolute top-28 left-8 hidden sm:block"></span>
+<span class="sparkle-icon w-5 h-5 bg-brand-lightPurple/60 absolute top-40 right-10 hidden sm:block"></span>
+<span class="sparkle-icon w-3.5 h-3.5 bg-brand-lightPurple/50 absolute top-[430px] right-14 hidden sm:block"></span>
+<span class="sparkle-icon w-4 h-4 bg-brand-lightPurple/40 absolute bottom-[420px] left-6 hidden sm:block"></span>
+<!-- BEGIN: MainHeader -->
+<header class="flex items-center justify-between gap-4 pb-8 border-b border-gray-100/60" data-purpose="site-navigation">
+<!-- Left Nav Links -->
+<nav aria-label="Main Navigation" class="flex items-center gap-5 sm:gap-7 text-[13px] font-semibold text-gray-700 tracking-tight">
+<a class="hover:text-brand-purple transition-colors" href="#home">Home</a>
+<a class="hover:text-brand-purple transition-colors" href="#tracks">Tracks</a>
+<a class="hover:text-brand-purple transition-colors" href="#platform">Platform</a>
+</nav>
+<!-- Center Brand Logo -->
+<a aria-label="ASCII Academy Home" class="flex items-center gap-2 group" href="#">
+<div class="w-6 h-6 rounded-md bg-gradient-to-tr from-brand-amber to-brand-purple flex items-center justify-center shadow-sm">
+<svg class="w-3.5 h-3.5 text-white transform -rotate-12" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2L2 19.5h20L12 2zm0 4.5l6.5 11.5H5.5L12 6.5z"></path>
+</svg>
+</div>
+<span class="font-display font-bold text-base sm:text-lg tracking-tight text-gray-900 group-hover:text-brand-purple transition-colors">
+          ASCII Academy
+        </span>
+</a>
+<!-- Right Action & Links -->
+<div class="flex items-center gap-4 sm:gap-6">
+<a class="hidden sm:inline-block text-[13px] font-semibold text-gray-700 hover:text-brand-purple transition-colors" href="#cohorts">
+          Cohorts
+        </a>
+<a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-gray-800 bg-gray-50 border border-gray-200/90 rounded-full hover:bg-brand-amber/10 hover:border-brand-amber transition-all shadow-sm" href="#enroll">
+<span>Contacts us</span>
+<svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</a>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<section class="pt-10 pb-6 relative text-center" data-purpose="hero-banner">
+<!-- Cohort Badge Right Top -->
+<div class="flex justify-end mb-2 pr-2">
+<div class="inline-flex flex-col items-center bg-[#8B7A9F]/20 text-brand-purple px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase border border-brand-purple/20">
+<span>RE Production</span>
+<span class="text-[9px] font-semibold opacity-80">2025.09</span>
+</div>
+</div>
+<!-- Large Center Headline -->
+<div class="max-w-2xl mx-auto mt-2">
+<h1 class="font-display text-4xl sm:text-5xl md:text-[58px] font-extrabold text-gray-900 tracking-tight leading-[1.12]">
+          Level Up Your
+          <div class="inline-flex items-center justify-center my-1 sm:my-0 align-middle">
+<span class="inline-block mx-1">Design</span>
+<!-- Amber Pill Container with Sparkle Icon matching reference -->
+<span class="inline-flex items-center justify-center w-20 h-9 sm:w-24 sm:h-11 bg-brand-amber rounded-full shadow-inner mx-1 relative">
+<span class="sparkle-icon w-4 h-4 bg-white animate-pulse"></span>
+</span>
+<span class="inline-block ml-1">with Our</span>
+</div>
+<!-- Line with loop/swoop graphic indicator -->
+<div class="flex items-center justify-center gap-3 mt-1 sm:mt-2">
+<span class="relative inline-flex items-center">
+<svg class="w-16 h-7 sm:w-20 sm:h-8 text-brand-purple inline -mt-2 -mr-1" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 100 45">
+<path d="M10,35 C50,45 90,30 75,15 C60,2 15,10 40,25 C65,40 95,20 95,20" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Design Class</span>
+</span>
+</div>
+</h1>
+</div>
+<!-- Hero Sub-Row: Stats on left, CTA on right -->
+<div class="flex items-end justify-between mt-10 pt-4 px-2 sm:px-6">
+<!-- Sub-stats Pill -->
+<div class="text-left text-[11px] sm:text-xs text-gray-600 font-medium tracking-tight">
+<p class="text-gray-400 font-normal">With more than</p>
+<p class="font-bold text-gray-900 tracking-wide text-xs sm:text-[13px]">5K+ ALUMNI</p>
+<p class="font-bold text-gray-900 tracking-wide text-xs sm:text-[13px]">200+ TUTORIALS</p>
+</div>
+<!-- Join Pill Button -->
+<a class="inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 bg-brand-amber hover:bg-brand-amberHover text-gray-950 font-bold text-xs sm:text-sm rounded-full shadow-pill transition-all transform hover:-translate-y-0.5" data-purpose="hero-cta-button" href="#tracks">
+<span>Join us</span>
+<span class="w-6 h-6 rounded-full bg-white/40 flex items-center justify-center">
+<svg class="w-3.5 h-3.5 text-gray-900" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</span>
+</a>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: QuickCategoryCarousel -->
+<section class="py-6 px-1" data-purpose="category-pills">
+<div class="flex items-center justify-between gap-2 sm:gap-4">
+<!-- Carousel Nav Left Arrow Button -->
+<button aria-label="Previous Category" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-lightPurple/40 hover:bg-brand-lightPurple/60 flex items-center justify-center text-white transition-colors flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<!-- 4 Pastel Squircle Category Badges -->
+<div class="grid grid-cols-4 gap-2.5 sm:gap-5 w-full max-w-xl mx-auto">
+<!-- Category 1: Pink Squircle (UI/Frontend) -->
+<div class="aspect-square bg-[#FF8AA8] rounded-2xl sm:rounded-[26px] p-3 flex flex-col items-center justify-center shadow-sm relative group cursor-pointer hover:scale-105 transition-transform" data-purpose="category-item-pink">
+<div class="w-10 h-10 sm:w-14 sm:h-14 bg-white/30 backdrop-blur-xs rounded-xl flex items-center justify-center p-2 shadow-inner">
+<!-- Isometric Box with Pencil/Lightbulb illustration -->
+<svg class="w-8 h-8 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="12" cy="7" fill="#FFE58F" r="2.5" stroke="none"></circle>
+</svg>
+</div>
+</div>
+<!-- Category 2: Soft Lilac/Blue Squircle (Systems & Design) -->
+<div class="aspect-square bg-[#A8B2FE] rounded-2xl sm:rounded-[26px] p-3 flex flex-col items-center justify-center shadow-sm relative group cursor-pointer hover:scale-105 transition-transform" data-purpose="category-item-lilac">
+<div class="w-10 h-10 sm:w-14 sm:h-14 bg-white/30 backdrop-blur-xs rounded-xl flex items-center justify-center p-2 shadow-inner">
+<!-- Window with Pen & Note illustration -->
+<svg class="w-8 h-8 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="18" rx="3" stroke-linecap="round" width="18" x="3" y="3"></rect>
+<line stroke-linecap="round" x1="7" x2="13" y1="8" y2="8"></line>
+<line stroke-linecap="round" x1="7" x2="17" y1="12" y2="12"></line>
+<path d="M17 7l3 3-5 5H12v-3l5-5z" fill="#FF85A1" stroke="none"></path>
+</svg>
+</div>
+</div>
+<!-- Category 3: Teal/Cyan Squircle (Vector & AI Architecture) -->
+<div class="aspect-square bg-[#77DFF2] rounded-2xl sm:rounded-[26px] p-3 flex flex-col items-center justify-center shadow-sm relative group cursor-pointer hover:scale-105 transition-transform" data-purpose="category-item-teal">
+<div class="w-10 h-10 sm:w-14 sm:h-14 bg-white/30 backdrop-blur-xs rounded-xl flex items-center justify-center p-2 shadow-inner">
+<!-- Canvas Nodes & Vector Torus -->
+<svg class="w-8 h-8 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="14" rx="2" stroke-dasharray="3 3" width="14" x="5" y="4"></rect>
+<circle cx="5" cy="4" fill="#FFE58F" r="2.5"></circle>
+<circle cx="19" cy="4" fill="#FFE58F" r="2.5"></circle>
+<circle cx="12" cy="18" fill="#FFA500" r="4"></circle>
+</svg>
+</div>
+</div>
+<!-- Category 4: Orange/Amber Squircle (Cloud & Graphics) -->
+<div class="aspect-square bg-[#FFAA6B] rounded-2xl sm:rounded-[26px] p-3 flex flex-col items-center justify-center shadow-sm relative group cursor-pointer hover:scale-105 transition-transform" data-purpose="category-item-orange">
+<div class="w-10 h-10 sm:w-14 sm:h-14 bg-white/30 backdrop-blur-xs rounded-xl flex items-center justify-center p-2 shadow-inner">
+<!-- Tablet drawing surface with stylus -->
+<svg class="w-8 h-8 text-white drop-shadow" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="14" rx="2" width="18" x="3" y="5"></rect>
+<path d="M7 15c2-3 4-1 6-4s4-1 4-1" stroke="#FF5376" stroke-width="2"></path>
+<line stroke-width="2.5" x1="16" x2="20" y1="3" y2="7"></line>
+</svg>
+</div>
+</div>
+</div>
+<!-- Carousel Nav Right Arrow Button -->
+<button aria-label="Next Category" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-lightPurple/40 hover:bg-brand-lightPurple/60 flex items-center justify-center text-white transition-colors flex-shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- END: QuickCategoryCarousel -->
+<!-- BEGIN: FeaturedCurriculumSection -->
+<section class="mt-6 p-6 sm:p-8 rounded-[32px] border border-gray-200/80 bg-white" data-purpose="our-tracks-section">
+<!-- Section Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-7">
+<h2 class="font-display text-2xl font-bold text-gray-900 tracking-tight">Our Class</h2>
+<p class="text-[11px] sm:text-xs text-gray-500 max-w-[210px] text-left sm:text-right leading-relaxed">
+          This is some of the material that will be taught in the Ruang Edit design class
+        </p>
+</div>
+<!-- Tracks 3 Column Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Card 1: UI/UX Design (Outlined White Card) -->
+<div class="border border-gray-300 rounded-[24px] p-5 flex flex-col justify-between h-[360px] bg-white hover:border-gray-400 transition-all group" data-purpose="track-card-uiux">
+<!-- Card Header Info -->
+<div>
+<div class="flex items-start justify-between">
+<h3 class="font-display font-bold text-base text-gray-900 leading-tight">
+                UI/UX<br/>Design
+              </h3>
+<!-- Arrow Circle Button -->
+<span class="w-7 h-7 rounded-full bg-brand-lightPurple text-white flex items-center justify-center group-hover:bg-brand-purple transition-colors">
+<svg class="w-3.5 h-3.5 transform -rotate-45" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</span>
+</div>
+<p class="text-xs text-gray-500 mt-3 font-medium leading-relaxed">
+              Learn to design the appearance of websites
+            </p>
+</div>
+<!-- Bottom Visual Mockup -->
+<div class="w-full h-36 bg-gradient-to-b from-[#FFF5F8] to-[#F1F4FF] rounded-xl p-2.5 flex flex-col justify-between overflow-hidden border border-gray-100 relative">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-rose-400"></span>
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+</div>
+<!-- Cute UI Mockup Elements -->
+<div class="flex items-center justify-center my-auto">
+<div class="bg-white rounded-lg shadow-sm border border-gray-200/80 p-2.5 w-full flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-brand-purple/20 flex items-center justify-center text-brand-purple font-bold text-xs">
+                  UI
+                </div>
+<div class="flex-1 space-y-1">
+<div class="h-2 bg-gray-200 rounded w-4/5"></div>
+<div class="h-1.5 bg-gray-100 rounded w-1/2"></div>
+</div>
+<span class="w-3 h-3 rounded-full bg-brand-amber"></span>
+</div>
+</div>
+<!-- Bottom floating toolbar -->
+<div class="flex justify-center gap-1">
+<span class="px-2 py-0.5 bg-white text-[9px] font-semibold text-gray-600 rounded-md border border-gray-200">Figma</span>
+<span class="px-2 py-0.5 bg-white text-[9px] font-semibold text-gray-600 rounded-md border border-gray-200">Design System</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Motion Graphics (PURPLE Highlight Card Matching Reference Center) -->
+<div class="bg-brand-purple text-white rounded-[24px] p-5 flex flex-col justify-between h-[360px] shadow-lg transform md:-translate-y-1 transition-all" data-purpose="track-card-motion">
+<!-- Card Header Info -->
+<div>
+<div class="flex items-start justify-between">
+<h3 class="font-display font-bold text-base text-white leading-tight">
+                Motion<br/>Graphics
+              </h3>
+<!-- Yellow/Amber Arrow Circle Button -->
+<span class="w-7 h-7 rounded-full bg-brand-amber text-gray-900 flex items-center justify-center shadow-sm">
+<svg class="w-3.5 h-3.5 transform -rotate-45" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</span>
+</div>
+<p class="text-xs text-white/80 mt-3 font-normal leading-relaxed">
+              Learn how to animate simple objects
+            </p>
+</div>
+<!-- Bottom Visual Mockup (Dark Motion Editor) -->
+<div class="w-full h-36 bg-[#251E33] rounded-xl p-2.5 flex flex-col justify-between overflow-hidden border border-white/10 relative">
+<div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+<span class="text-[9px] text-brand-amber font-mono font-bold tracking-wider">AFTER EFFECTS // 60 FPS</span>
+<div class="flex gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+</div>
+</div>
+<!-- Canvas Grid with 3D Keyframe Icon -->
+<div class="relative flex items-center justify-center my-auto">
+<div class="w-12 h-12 rounded-lg bg-gradient-to-tr from-brand-amber to-pink-500 flex items-center justify-center shadow-md">
+<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Timeline track graphic -->
+<div class="space-y-1">
+<div class="h-1.5 bg-white/10 rounded-full w-full overflow-hidden">
+<div class="h-full bg-brand-amber w-3/5 rounded-full"></div>
+</div>
+<div class="flex justify-between text-[8px] text-white/40 font-mono">
+<span>00:00:02</span>
+<span class="text-brand-amber">KEYFRAME #04</span>
+<span>00:00:10</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Visual Identity (Outlined White Card) -->
+<div class="border border-gray-300 rounded-[24px] p-5 flex flex-col justify-between h-[360px] bg-white hover:border-gray-400 transition-all group" data-purpose="track-card-visual-identity">
+<!-- Card Header Info -->
+<div>
+<div class="flex items-start justify-between">
+<h3 class="font-display font-bold text-base text-gray-900 leading-tight">
+                Visual<br/>Identity
+              </h3>
+<!-- Arrow Circle Button -->
+<span class="w-7 h-7 rounded-full bg-brand-lightPurple text-white flex items-center justify-center group-hover:bg-brand-purple transition-colors">
+<svg class="w-3.5 h-3.5 transform -rotate-45" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</span>
+</div>
+<p class="text-xs text-gray-500 mt-3 font-medium leading-relaxed">
+              Study the components of building brand identity
+            </p>
+</div>
+<!-- Bottom Visual Mockup (Brand Board) -->
+<div class="w-full h-36 bg-gradient-to-tr from-gray-50 to-amber-50/50 rounded-xl p-2.5 flex flex-col justify-between overflow-hidden border border-gray-100 relative">
+<div class="flex items-center justify-between text-[9px] font-semibold text-gray-400 border-b border-gray-200/50 pb-1">
+<span>BRAND GUIDELINE</span>
+<span>v1.2</span>
+</div>
+<!-- Color Palettes & Typo Swatches -->
+<div class="flex items-center justify-center gap-2 my-auto">
+<div class="w-8 h-8 rounded-full bg-brand-purple shadow-sm"></div>
+<div class="w-8 h-8 rounded-full bg-brand-amber shadow-sm"></div>
+<div class="w-8 h-8 rounded-full bg-[#FF8AA8] shadow-sm"></div>
+<div class="w-8 h-8 rounded-full bg-[#77DFF2] shadow-sm"></div>
+</div>
+<div class="bg-white rounded px-2 py-1 border border-gray-200 flex justify-between items-center text-[9px]">
+<span class="font-bold text-gray-700 font-display">Aa Typography</span>
+<span class="text-gray-400">Geometry 100%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Small Pagination Dots matching reference below cards -->
+<div class="flex items-center justify-center gap-1.5 mt-6">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-purple"></span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+<span class="w-1 h-1 rounded-full bg-gray-300"></span>
+</div>
+</section>
+<!-- END: FeaturedCurriculumSection -->
+<!-- Micro Navigation arrows on separator -->
+<div class="flex justify-end gap-2 my-4 px-2 text-gray-600">
+<button aria-label="Previous section" class="text-xs font-mono hover:text-brand-purple">←</button>
+<button aria-label="Next section" class="text-xs font-mono hover:text-brand-purple">→</button>
+</div>
+<!-- BEGIN: BottomCommunityCard -->
+<section class="mt-2 rounded-[32px] border border-gray-200/90 bg-white p-6 sm:p-10 relative overflow-hidden" data-purpose="community-showcase-card">
+<!-- Decorative sparkle within card -->
+<span class="sparkle-icon w-5 h-5 bg-brand-lightPurple/40 absolute top-8 left-8"></span>
+<span class="sparkle-icon w-3.5 h-3.5 bg-brand-lightPurple/40 absolute bottom-12 right-12"></span>
+<!-- Inner Tagline Header -->
+<div class="text-center max-w-xl mx-auto">
+<p class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">
+          - Ruang Edit Class -
+        </p>
+<!-- Main Community Heading with Amber Highlight Pill -->
+<h3 class="font-display text-2xl sm:text-3xl font-extrabold text-gray-900 leading-snug tracking-tight">
+          Helps you learn and hone your skills through a trusted
+          <span class="inline-block bg-brand-amber/80 text-gray-950 px-3.5 py-0.5 rounded-full font-bold mx-1 shadow-sm">
+            Ruang Edit
+          </span>
+          community
+        </h3>
+<!-- Description Note -->
+<p class="text-xs text-gray-500 mt-4 max-w-md mx-auto leading-relaxed">
+          Come join us and not only increase your knowledge but also your family because we are solid team
+        </p>
+</div>
+<!-- Card Sub-Footer Bar -->
+<footer class="mt-10 pt-5 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-[11px] text-gray-400 gap-3" data-purpose="card-footer">
+<div class="font-medium text-gray-500">
+          Part of Ruang Edit
+        </div>
+<!-- Social Icons / Links -->
+<div class="flex items-center gap-3 text-gray-400">
+<a aria-label="Email" class="hover:text-gray-700 transition-colors" href="#">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<a aria-label="Website" class="hover:text-gray-700 transition-colors" href="#">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10" stroke-width="2"></circle>
+<line stroke-width="2" x1="2" x2="22" y1="12" y2="12"></line>
+<path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+<a aria-label="Instagram" class="hover:text-gray-700 transition-colors" href="#">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<rect height="20" rx="5" stroke-width="2" width="20" x="2" y="2"></rect>
+<circle cx="12" cy="12" r="4" stroke-width="2"></circle>
+<circle cx="17.5" cy="6.5" fill="currentColor" r="1.5"></circle>
+</svg>
+</a>
+</div>
+<!-- Attribution / Archive -->
+<div class="font-mono text-[10px] text-gray-400">
+          Archived by ashzahh • 2025
+        </div>
+</footer>
+</section>
+<!-- END: BottomCommunityCard -->
+</main>
+<!-- END: Outer Canvas Wrapper -->
+</body></html>

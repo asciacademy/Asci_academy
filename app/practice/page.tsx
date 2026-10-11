@@ -1,22 +1,17 @@
 import type { Metadata } from "next"
-import { Navbar } from "@/components/navbar"
-import { PracticeHub } from "@/components/practice/practice-hub"
-import { Footer } from "@/components/footer"
+import { AcademyPageShell } from "@/components/academy/academy-shell"
+import { PracticeCatalog } from "@/components/academy/practice-catalog"
 
 export const metadata: Metadata = {
-  title: "Engineering Practice & Problem Arena | ASCI Academy",
-  description:
-    "Practice coding challenges across DSA, Python, SQL, Java, React, and System Design with in-browser multi-language compilation, test runners, and visual proofs.",
+  title: "Programming Practice | ASCI Academy",
+  description: "Build confidence with beginner JavaScript challenges, real browser tests, and explained language self-checks.",
 }
 
-export default function PracticePage() {
-  return (
-    <main className="min-h-screen bg-background text-foreground flex flex-col justify-between">
-      <Navbar />
-      <div className="pt-16 sm:pt-20">
-        <PracticeHub />
-      </div>
-      <Footer />
-    </main>
-  )
+export default async function PracticePage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const params = await searchParams
+  const value = (key: string) => typeof params[key] === "string" ? params[key] as string : ""
+  const filters = { query: value("query"), language: value("language"), difficulty: value("difficulty"), topic: value("topic"), status: value("status") }
+  return <AcademyPageShell><PracticeCatalog key={JSON.stringify(filters)} filters={filters} /></AcademyPageShell>
 }

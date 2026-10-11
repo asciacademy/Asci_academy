@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next"
 import { ALL_PROBLEMS } from "@/lib/dsa/problem-catalog"
+import { LEARNING_LANGUAGES } from "@/lib/academy/catalog"
+import { getTutorialTrack, getTutorialLessonHref } from "@/lib/academy/tutorials"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://asci-academy.pages.dev"
   const now = new Date()
 
-  // 1. Core high-priority pages
+  // 1. Core high-priority canonical pages
   const coreRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
@@ -14,9 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/programs`,
+      url: `${baseUrl}/courses`,
       lastModified: now,
-      changeFrequency: "weekly",
+      changeFrequency: "daily",
       priority: 0.95,
     },
     {
@@ -26,19 +28,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
-      url: `${baseUrl}/dsa/a2z-sheet`,
+      url: `${baseUrl}/projects`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/dsa/strivers-a2z-sheet-learn-dsa-a-to-z`,
+      url: `${baseUrl}/career`,
       lastModified: now,
-      changeFrequency: "weekly",
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/community`,
+      lastModified: now,
+      changeFrequency: "daily",
       priority: 0.85,
     },
     {
-      url: `${baseUrl}/degrees`,
+      url: `${baseUrl}/competitions`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.85,
@@ -47,31 +55,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/pricing`,
       lastModified: now,
       changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/courses`,
-      lastModified: now,
-      changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/community`,
+      url: `${baseUrl}/dsa/a2z-sheet`,
       lastModified: now,
       changeFrequency: "weekly",
-      priority: 0.75,
-    },
-    {
-      url: `${baseUrl}/portfolio`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.75,
-    },
-    {
-      url: `${baseUrl}/experience`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/sandbox/call-stack`,
@@ -136,5 +126,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...coreRoutes, ...programRoutes, ...problemRoutes]
+  const tutorialPaths = ["/tutorials", "/practice", ...LEARNING_LANGUAGES.flatMap(language => [
+    language.tutorialHref,
+    ...(getTutorialTrack(language.slug)?.lessons ?? []).map(lesson => getTutorialLessonHref(language.slug, lesson.slug)),
+  ])]
+  const tutorialRoutes: MetadataRoute.Sitemap = tutorialPaths.map(path => ({ url: `${baseUrl}${path}`, changeFrequency: "weekly", priority: 0.8 }))
+  return [...coreRoutes, ...tutorialRoutes, ...programRoutes, ...problemRoutes]
 }
