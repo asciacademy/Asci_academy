@@ -27,7 +27,7 @@ import { useAuth } from "@/context/auth-context"
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Plan = "pro" | "mentorship"
 type BillingCycle = "monthly" | "annual"
-type ModalStep = "checkout" | "verifying" | "verified"
+type ModalStep = "checkout" | "verifying" | "pending_verification" | "verified"
 type PaymentTab = "razorpay" | "direct_qr"
 
 interface RazorpayOrderData {
@@ -77,6 +77,7 @@ function PaymentGatewayModal({
   const router = useRouter()
   const { refreshProfile } = useAuth()
   const [step, setStep] = useState<ModalStep>("checkout")
+  const [utrInput, setUtrInput] = useState("")
   const [activeTab, setActiveTab] = useState<PaymentTab>("razorpay")
   const [qrDataUrl, setQrDataUrl] = useState<string>("")
   const [qrLoading, setQrLoading] = useState(true)
@@ -116,34 +117,8 @@ function PaymentGatewayModal({
   const handleLaunchRazorpay = async () => {
     setErrorMsg(null)
 
-    if (order.isDemo) {
-      // In demo mode when API keys are pending, run simulated verification
-      setStep("verifying")
-      try {
-        const res = await fetch("/api/payment/razorpay/verify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            orderId: order.orderId,
-            razorpayOrderId: order.razorpayOrderId,
-            razorpayPaymentId: `pay_demo_${Date.now()}`,
-            isDemo: true,
-            plan: order.plan,
-            billingCycle: order.billingCycle,
-          }),
-        })
-        const data = await res.json()
-        if (res.ok && data.success) {
-          await refreshProfile()
-          setVerifiedPaymentId(data.paymentId || "PAY_DEMO_OK")
-          setStep("verified")
-        } else {
-          throw new Error(data.message || "Verification failed")
-        }
-      } catch (err: any) {
-        setErrorMsg(err.message || "Failed to verify payment")
-        setStep("checkout")
-      }
+    if (!order.keyId || !order.razorpayOrderId) {
+      setErrorMsg("Razorpay checkout is not configured yet. Please submit a Direct UPI UTR instead.")
       return
     }
 
@@ -166,20 +141,18 @@ function PaymentGatewayModal({
         email: order.user?.email || "",
       },
       theme: {
-        color: "#0073E6",
+        color: "#0D6EFD",
       },
       handler: async function (response: any) {
         setStep("verifying")
         try {
-          const res = await fetch("/api/verify-payment", {
+          const res = await fetch("/api/payments/verify", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
-              plan: order.plan,
-              billing_cycle: order.billingCycle,
             }),
           })
           const data = await res.json()
@@ -213,29 +186,34 @@ function PaymentGatewayModal({
     }
   }
 
-  // Handle direct QR verification — submit UTR for admin review
+  // Handle direct QR verification — submit real UTR for pending admin review
   const handleVerifyDirectPayment = async () => {
+    const cleanedUtr = utrInput.trim()
+    if (cleanedUtr.length < 8) {
+      setErrorMsg("Please enter your 12-digit UPI UTR reference number before submitting.")
+      return
+    }
+
     setVerifying(true)
     setErrorMsg(null)
     try {
-      const res = await fetch("/api/payment/submit-utr", {
+      const res = await fetch("/api/payments/utr", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          orderId: order.razorpayOrderId || order.orderId,
-          utrNumber: `upi_direct_${Date.now()}`,
+          orderId: order.orderId || order.razorpayOrderId,
+          utrNumber: cleanedUtr,
         }),
       })
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
       if (res.ok && data.success) {
-        await refreshProfile()
-        setVerifiedPaymentId("UTR_SUBMITTED")
-        setStep("verified")
+        setVerifiedPaymentId(data.utrNumber || cleanedUtr)
+        setStep("pending_verification")
       } else {
         throw new Error(data.error || data.message || "Could not submit payment for verification")
       }
     } catch (err: any) {
-      setErrorMsg(err.message || "Payment verification check failed. Please try again.")
+      setErrorMsg(err.message || "Payment submission failed. Please try again.")
     } finally {
       setVerifying(false)
     }
@@ -460,6 +438,15 @@ function PaymentGatewayModal({
                     Open in Mobile UPI App
                   </a>
 
+                  {/* UTR Reference Input */}
+                  <input
+                    type="text"
+                    value={utrInput}
+                    onChange={(e) => setUtrInput(e.target.value)}
+                    placeholder="Enter 12-digit UPI UTR number"
+                    className="w-full rounded-xl border border-border bg-secondary px-3 py-2.5 text-xs font-mono text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+                  />
+
                   {/* Instant Verification Trigger */}
                   <button
                     onClick={handleVerifyDirectPayment}
@@ -469,12 +456,12 @@ function PaymentGatewayModal({
                     {verifying ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Verifying Payment…
+                        Submitting UTR…
                       </>
                     ) : (
                       <>
                         <CheckCircle2 className="h-4 w-4" />
-                        I Have Paid — Verify &amp; Unlock Premium
+                        Submit UTR for Verification
                       </>
                     )}
                   </button>
@@ -497,6 +484,39 @@ function PaymentGatewayModal({
                   Checking payment confirmation and activating your premium courses subscription in real time.
                 </p>
               </div>
+            </div>
+          )}
+
+          {/* Step: Pending Admin Review */}
+          {step === "pending_verification" && (
+            <div className="flex flex-col items-center text-center py-6 gap-5">
+              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-500">
+                <Loader2 className="h-10 w-10" />
+              </div>
+
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest bg-amber-500/10 text-amber-500 border border-amber-500/20 mb-2">
+                  Pending Admin Review
+                </div>
+                <h4 className="text-xl font-sans font-bold font-normal text-foreground">
+                  UTR Reference Submitted
+                </h4>
+                <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed max-w-xs mx-auto">
+                  Your order remains pending until an administrator verifies your transfer and activates {order.planTitle}.
+                </p>
+                {verifiedPaymentId && (
+                  <p className="text-[10px] text-muted-foreground/80 font-mono mt-2">
+                    UTR Ref: {verifiedPaymentId}
+                  </p>
+                )}
+              </div>
+
+              <button
+                onClick={onClose}
+                className="w-full rounded-xl border border-border bg-secondary text-foreground font-mono text-xs uppercase tracking-widest py-3 hover:bg-secondary/80 transition-all cursor-pointer"
+              >
+                Close
+              </button>
             </div>
           )}
 
@@ -585,11 +605,11 @@ export default function PricingPage() {
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest bg-primary/10 text-primary border border-primary/20">
                 Pricing &amp; Plans
               </div>
-              <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground tracking-tight">
+              <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight">
                 Simple, Clear Pricing for Everyone
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-                Honest, transparent pricing. Pay via UPI — no card required. Verification within 24 hours.
+                All reading and video lessons are free. Unlock graded quizzes, coding labs, and certificates per course with an optional one-time Course Pass, or upgrade to an all-access Pro or Mentorship plan.
               </p>
 
               {/* Cycle Toggle */}
@@ -640,7 +660,7 @@ export default function PricingPage() {
               <span className="text-xs font-mono uppercase tracking-widest text-primary">
                 Choose Your Plan
               </span>
-              <h2 className="font-sans font-bold text-2xl sm:text-3xl font-normal text-foreground mt-1">
+              <h2 className="font-sans text-2xl sm:text-3xl font-bold text-foreground mt-1">
                 Pick the Plan That Fits Your Goals
               </h2>
             </div>

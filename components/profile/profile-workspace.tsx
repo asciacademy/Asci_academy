@@ -612,7 +612,7 @@ export function ProfileWorkspace({
                     {profile?.subscription_tier === "architect" ? (
                       <button
                         onClick={async () => {
-                          const res = await fetch("/api/subscription/cancel", { method: "POST" })
+                          const res = await fetch("/api/payments/cancel", { method: "POST" })
                           if (res.ok) window.location.reload()
                           else alert("Failed to cancel subscription")
                         }}

@@ -38,7 +38,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 // ─── TYPES ────────────────────────────────────────────────────────────────────
 type Plan = "pro" | "mentorship"
 type BillingCycle = "monthly" | "annual"
-type ModalStep = "checkout" | "verifying" | "verified"
+type ModalStep = "checkout" | "verifying" | "pending_verification" | "verified"
 type PaymentTab = "razorpay" | "direct_qr"
 
 interface RazorpayOrderData {
@@ -207,25 +207,25 @@ function CheckoutContent() {
     }
   }, [selectedPlan, selectedCycle, meta, appliedPromo])
 
-  // Initialize or fetch order
+  // Initialize or fetch order (all pricing is computed on the server)
   const initOrder = useCallback(
-    async (p: Plan, c: BillingCycle, overrideAmount?: number) => {
+    async (p: Plan, c: BillingCycle, coupon?: string, method: PaymentTab = "razorpay") => {
       if (!isAuthenticated) return
       setOrderLoading(true)
       setErrorMsg(null)
 
       try {
-        const payload: any = {
+        const payload: Record<string, string | undefined> = {
           plan: p,
           billing_cycle: c,
-          existingOrderId: orderIdParam || undefined,
+          paymentMethod: method === "direct_qr" ? "upi_qr" : "razorpay",
         }
 
-        if (overrideAmount) {
-          payload.amount = overrideAmount * 100 // in paise
+        if (coupon) {
+          payload.couponCode = coupon
         }
 
-        const res = await fetch("/api/create-order", {
+        const res = await fetch("/api/payments/create-order", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
@@ -240,21 +240,20 @@ function CheckoutContent() {
         setOrder(data)
       } catch (err: any) {
         console.warn("Order initialization notice:", err)
-        // Non-blocking notice; the user can still proceed or retry
         setErrorMsg(err.message || "Could not initialize live gateway. You can still scan UPI QR directly.")
       } finally {
         setOrderLoading(false)
       }
     },
-    [isAuthenticated, orderIdParam]
+    [isAuthenticated]
   )
 
   // Trigger order creation when authenticated or selection changes
   useEffect(() => {
     if (isAuthenticated) {
-      initOrder(selectedPlan, selectedCycle, pricing.finalAmount)
+      initOrder(selectedPlan, selectedCycle, appliedPromo?.code, activeTab)
     }
-  }, [isAuthenticated, selectedPlan, selectedCycle, pricing.finalAmount, initOrder])
+  }, [isAuthenticated, selectedPlan, selectedCycle, appliedPromo?.code, activeTab, initOrder])
 
   // Generate UPI QR Code dynamically
   useEffect(() => {
@@ -339,39 +338,20 @@ function CheckoutContent() {
       return
     }
 
-    if (!order) {
-      await initOrder(selectedPlan, selectedCycle, pricing.finalAmount)
+    let activeOrder = order
+    if (!activeOrder) {
+      await initOrder(selectedPlan, selectedCycle, appliedPromo?.code, "razorpay")
     }
 
     setErrorMsg(null)
 
-    // Demo/Test bypass if order is demo
-    if (order?.isDemo) {
-      setStep("verifying")
-      setVerificationStage("Connecting to test gateway...")
-      try {
-        const res = await fetch("/api/payment/razorpay/verify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            orderId: order.razorpayOrderId || `order_demo_${Date.now()}`,
-            razorpayPaymentId: `pay_demo_${Date.now()}`,
-            isDemo: true,
-            billingCycle: selectedCycle,
-          }),
-        })
-        const data = await res.json()
-        if (res.ok && data.success) {
-          await refreshProfile()
-          setVerifiedPaymentId(data.paymentId || "PAY_DEMO_OK")
-          setStep("verified")
-        } else {
-          throw new Error(data.error || "Simulation failed")
-        }
-      } catch (err: any) {
-        setErrorMsg(err.message || "Failed to verify payment")
-        setStep("checkout")
-      }
+    const currentKey =
+      activeOrder?.keyId ||
+      process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ||
+      ""
+
+    if (!currentKey || !activeOrder?.razorpayOrderId) {
+      setErrorMsg("Razorpay checkout is not configured yet. Please switch to Direct UPI QR or contact support.")
       return
     }
 
@@ -381,19 +361,14 @@ function CheckoutContent() {
       return
     }
 
-    const currentKey =
-      order?.keyId ||
-      process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ||
-      ""
-
     const options = {
       key: currentKey,
-      amount: (order?.amountInPaise) || pricing.finalAmount * 100,
+      amount: activeOrder.amountInPaise,
       currency: "INR",
       name: "ASCI Academy",
       description: `${meta.title} (${selectedCycle === "annual" ? "Annual" : "Monthly"}) — Full Access`,
       image: "/icon.png",
-      order_id: order?.razorpayOrderId,
+      order_id: activeOrder.razorpayOrderId,
       prefill: {
         name: user?.user_metadata?.full_name || user?.user_metadata?.name || "Student",
         email: user?.email || "",
@@ -409,15 +384,13 @@ function CheckoutContent() {
         const timeoutId = setTimeout(() => controller.abort(), 14000)
 
         try {
-          const res = await fetch("/api/verify-payment", {
+          const res = await fetch("/api/payments/verify", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
-              plan: selectedPlan,
-              billing_cycle: selectedCycle,
             }),
             signal: controller.signal,
           })
@@ -462,14 +435,27 @@ function CheckoutContent() {
     }
   }
 
-  // Direct QR verification
-  const handleVerifyDirectPayment = async () => {
+  // Direct QR UTR submission — remains pending until an administrator approves it
+  const submitDirectUtr = async (rawUtr: string) => {
     if (!isAuthenticated) {
       router.push(
         `/login?redirect=${encodeURIComponent(
           `/checkout?plan=${selectedPlan}&billing=${selectedCycle}`
         )}`
       )
+      return
+    }
+
+    const cleanedUtr = rawUtr.trim()
+    if (cleanedUtr.length < 8) {
+      setShowUtrInput(true)
+      setErrorMsg("Please enter your valid UPI UTR / transaction reference number (at least 8 characters).")
+      return
+    }
+
+    const targetOrderId = order?.orderId || order?.razorpayOrderId
+    if (!targetOrderId) {
+      setErrorMsg("Order is still initializing. Please try again in a moment.")
       return
     }
 
@@ -480,58 +466,45 @@ function CheckoutContent() {
     const timeoutId = setTimeout(() => controller.abort(), 12000)
 
     try {
-      const res = await fetch("/api/payment/submit-utr", {
+      const res = await fetch("/api/payments/utr", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          orderId: order?.razorpayOrderId || order?.orderId || `upi_ord_${Date.now()}`,
-          utrNumber: utrNumber.trim() || `upi_direct_${Date.now()}`,
+          orderId: targetOrderId,
+          utrNumber: cleanedUtr,
         }),
         signal: controller.signal,
       })
       clearTimeout(timeoutId)
 
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
       if (res.ok && data.success) {
-        await refreshProfile()
-        setVerifiedPaymentId(data.payment_id || `UPI-${Date.now().toString().slice(-6)}`)
-        setStep("verified")
+        setVerifiedPaymentId(data.utrNumber || cleanedUtr)
+        setStep("pending_verification")
       } else {
-        throw new Error(data.error || data.message || "Could not verify payment")
+        throw new Error(data.error || data.message || "Could not submit UTR reference")
       }
     } catch (err: any) {
       clearTimeout(timeoutId)
       if (err.name === "AbortError") {
-        setErrorMsg("Verification check timed out. Please enter your 12-digit UTR reference number.")
+        setErrorMsg("Request timed out while submitting your UTR reference. Please try again.")
       } else {
-        setErrorMsg(err.message || "Payment check could not confirm immediately. Please submit your UTR reference.")
+        setErrorMsg(err.message || "Could not submit UTR reference. Please verify the number and try again.")
       }
     } finally {
       setVerifying(false)
     }
   }
 
+  const handleVerifyDirectPayment = async () => {
+    await submitDirectUtr(utrNumber)
+  }
+
   const handleSubmitUtr = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!utrNumber.trim() || utrNumber.trim().length < 6) {
-      setErrorMsg("Please enter a valid 12-digit UPI UTR reference number.")
-      return
-    }
     setUtrSubmitting(true)
-    setErrorMsg(null)
-
     try {
-      await fetch("/api/payment/submit-utr", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          orderId: order?.orderId,
-          utrNumber: utrNumber.trim(),
-        }),
-      })
-      await handleVerifyDirectPayment()
-    } catch (err: any) {
-      await handleVerifyDirectPayment()
+      await submitDirectUtr(utrNumber)
     } finally {
       setUtrSubmitting(false)
     }
@@ -638,6 +611,51 @@ function CheckoutContent() {
             <p className="text-[11px] text-muted-foreground leading-relaxed">
               Please do not refresh or close this tab. Your ASCI membership and IDE sandbox will unlock automatically the moment funds are verified.
             </p>
+          </div>
+        )}
+
+        {/* ─── STATE B0: UTR SUBMITTED — PENDING ADMIN VERIFICATION ─── */}
+        {step === "pending_verification" && (
+          <div className="my-16 max-w-lg mx-auto rounded-3xl border border-amber-500/30 bg-card p-8 sm:p-12 text-center shadow-2xl space-y-6 animate-in zoom-in-95 duration-200">
+            <div className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-amber-500/10 border border-amber-500/30 text-amber-500">
+              <Loader2 className="h-12 w-12 stroke-[1.5]" />
+            </div>
+
+            <div className="space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-widest px-3.5 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 font-semibold">
+                Pending Admin Verification
+              </span>
+              <h2 className="text-3xl font-sans font-bold font-normal text-foreground pt-1">
+                UTR Reference Submitted
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+                Your payment reference for <strong className="text-foreground">₹{pricing.finalAmount.toLocaleString("en-IN")}</strong> is marked{" "}
+                <strong className="text-foreground">pending</strong> until our team confirms the transfer and unlocks {meta.title}.
+              </p>
+            </div>
+
+            {verifiedPaymentId && (
+              <div className="p-3 rounded-xl bg-secondary border border-border/80 text-[11px] font-mono text-muted-foreground flex items-center justify-center gap-2">
+                <span>UTR Reference:</span>
+                <span className="text-foreground font-semibold">{verifiedPaymentId}</span>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button
+                onClick={() => router.push("/dashboard")}
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground font-mono text-xs uppercase tracking-wider py-4 font-semibold hover:bg-primary/90 transition-all cursor-pointer shadow-md"
+              >
+                <ArrowRight className="h-4 w-4" />
+                Go to Dashboard
+              </button>
+              <button
+                onClick={() => setStep("checkout")}
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-border bg-secondary text-foreground font-mono text-xs uppercase tracking-wider py-4 font-semibold hover:bg-secondary/80 transition-all cursor-pointer"
+              >
+                Back to Checkout
+              </button>
+            </div>
           </div>
         )}
 

@@ -1,4 +1,6 @@
 import { createClient } from "@/utils/supabase/server"
+import { createServiceRoleClient, isServiceRoleConfigured } from "@/lib/supabase/service"
+import type { SupabaseClient } from "@supabase/supabase-js"
 
 // ──────────────────────────────────────────────
 //  Types
@@ -10,7 +12,7 @@ export type PaymentStatus =
   | "rejected"
 
 export interface PaymentOrder {
-  orderId: string            // uuid
+  orderId: string            // Razorpay order_id or UUID
   userId: string             // Supabase user id
   userEmail: string
   plan: "pro" | "mentorship"
@@ -22,6 +24,8 @@ export interface PaymentOrder {
   createdAt: string          // ISO-8601
   updatedAt: string
   verifiedBy?: string        // admin email
+  verifiedByUserId?: string  // admin UUID
+  verifiedAt?: string        // ISO-8601
 }
 
 // ──────────────────────────────────────────────
@@ -39,6 +43,8 @@ interface PaymentOrderRow {
   upi_id: string
   utr_number: string | null
   verified_by: string | null
+  verified_by_user_id?: string | null
+  verified_at?: string | null
   created_at: string
   updated_at: string
 }
@@ -55,9 +61,22 @@ function rowToDomain(row: PaymentOrderRow): PaymentOrder {
     upiId: row.upi_id,
     utrNumber: row.utr_number ?? undefined,
     verifiedBy: row.verified_by ?? undefined,
+    verifiedByUserId: row.verified_by_user_id ?? undefined,
+    verifiedAt: row.verified_at ?? undefined,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   }
+}
+
+async function getDbClient(preferServiceRole = true): Promise<SupabaseClient> {
+  if (preferServiceRole && isServiceRoleConfigured()) {
+    return createServiceRoleClient()
+  }
+  return await createClient()
+}
+
+export function normalizeUtrNumber(raw: string): string {
+  return raw.trim().toUpperCase()
 }
 
 // ──────────────────────────────────────────────
@@ -67,7 +86,7 @@ function rowToDomain(row: PaymentOrderRow): PaymentOrder {
 export async function createPaymentOrder(
   order: Omit<PaymentOrder, "updatedAt">
 ): Promise<void> {
-  const supabase = await createClient()
+  const supabase = await getDbClient(true)
 
   const { error } = await supabase.from("payment_orders").insert({
     order_id: order.orderId,
@@ -78,7 +97,7 @@ export async function createPaymentOrder(
     amount_inr: order.amountINR,
     status: order.status,
     upi_id: order.upiId,
-    utr_number: order.utrNumber ?? null,
+    utr_number: order.utrNumber ? normalizeUtrNumber(order.utrNumber) : null,
     created_at: order.createdAt,
   })
 
@@ -91,7 +110,7 @@ export async function createPaymentOrder(
 export async function getPaymentOrder(
   orderId: string
 ): Promise<PaymentOrder | null> {
-  const supabase = await createClient()
+  const supabase = await getDbClient(true)
 
   const { data, error } = await supabase
     .from("payment_orders")
@@ -107,19 +126,97 @@ export async function getPaymentOrder(
   return data ? rowToDomain(data as PaymentOrderRow) : null
 }
 
+export async function findPaymentOrderByUtr(
+  utrNumber: string
+): Promise<PaymentOrder | null> {
+  const supabase = await getDbClient(true)
+  const normalized = normalizeUtrNumber(utrNumber)
+
+  const { data, error } = await supabase
+    .from("payment_orders")
+    .select("*")
+    .eq("utr_number", normalized)
+    .maybeSingle()
+
+  if (error) {
+    console.error("[PAYMENT_STORE] findPaymentOrderByUtr error:", error)
+    throw new Error(`Failed to query UTR: ${error.message}`)
+  }
+
+  return data ? rowToDomain(data as PaymentOrderRow) : null
+}
+
+/**
+ * Records a user's UTR on a pending order without advancing status beyond "pending".
+ * Rejects duplicate UTRs across all orders and rejects orders already submitted/resolved.
+ */
+export async function submitOrderUtr(params: {
+  orderId: string
+  userId: string
+  utrNumber: string
+}): Promise<{ ok: true; order: PaymentOrder } | { ok: false; code: "NOT_FOUND" | "FORBIDDEN" | "DUPLICATE_UTR" | "ALREADY_SUBMITTED"; message: string }> {
+  const supabase = await getDbClient(true)
+  const normalized = normalizeUtrNumber(params.utrNumber)
+
+  const existingOrder = await getPaymentOrder(params.orderId)
+  if (!existingOrder) {
+    return { ok: false, code: "NOT_FOUND", message: "Order not found." }
+  }
+  if (existingOrder.userId !== params.userId) {
+    return { ok: false, code: "FORBIDDEN", message: "Forbidden." }
+  }
+  if (existingOrder.status !== "pending") {
+    return { ok: false, code: "ALREADY_SUBMITTED", message: "Order has already been resolved." }
+  }
+  if (existingOrder.utrNumber) {
+    return { ok: false, code: "ALREADY_SUBMITTED", message: "A UTR reference has already been submitted for this order." }
+  }
+
+  const reused = await findPaymentOrderByUtr(normalized)
+  if (reused) {
+    return { ok: false, code: "DUPLICATE_UTR", message: "This UTR reference number has already been used." }
+  }
+
+  const { data, error } = await supabase
+    .from("payment_orders")
+    .update({
+      utr_number: normalized,
+      status: "pending",
+    })
+    .eq("order_id", params.orderId)
+    .eq("user_id", params.userId)
+    .eq("status", "pending")
+    .is("utr_number", null)
+    .select("*")
+    .maybeSingle()
+
+  if (error) {
+    if (error.code === "23505") {
+      return { ok: false, code: "DUPLICATE_UTR", message: "This UTR reference number has already been used." }
+    }
+    throw new Error(`Failed to submit UTR: ${error.message}`)
+  }
+
+  if (!data) {
+    return { ok: false, code: "ALREADY_SUBMITTED", message: "UTR was already submitted or order state changed." }
+  }
+
+  return { ok: true, order: rowToDomain(data as PaymentOrderRow) }
+}
+
 export async function updatePaymentOrder(
   orderId: string,
   updates: Partial<PaymentOrder>
 ): Promise<void> {
-  const supabase = await createClient()
+  const supabase = await getDbClient(true)
 
-  // Map domain fields to DB columns
-  const dbUpdates: Record<string, any> = {}
+  const dbUpdates: Record<string, unknown> = {}
   if (updates.status !== undefined) dbUpdates.status = updates.status
-  if (updates.utrNumber !== undefined) dbUpdates.utr_number = updates.utrNumber
+  if (updates.utrNumber !== undefined) dbUpdates.utr_number = normalizeUtrNumber(updates.utrNumber)
   if (updates.verifiedBy !== undefined) dbUpdates.verified_by = updates.verifiedBy
+  if (updates.verifiedByUserId !== undefined) dbUpdates.verified_by_user_id = updates.verifiedByUserId
+  if (updates.verifiedAt !== undefined) dbUpdates.verified_at = updates.verifiedAt
   if (updates.upiId !== undefined) dbUpdates.upi_id = updates.upiId
-  // updated_at is handled by the DB trigger
 
   const { error } = await supabase
     .from("payment_orders")
@@ -135,7 +232,7 @@ export async function updatePaymentOrder(
 export async function listPaymentOrders(
   status?: PaymentStatus
 ): Promise<PaymentOrder[]> {
-  const supabase = await createClient()
+  const supabase = await getDbClient(true)
 
   let query = supabase.from("payment_orders").select("*")
 

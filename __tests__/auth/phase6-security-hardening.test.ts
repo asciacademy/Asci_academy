@@ -23,7 +23,7 @@ vi.mock("@/lib/resume-analyzer", () => ({
   generateResumeRecommendations: vi.fn(),
 }))
 
-import { GET, POST } from "@/app/api/payment/verify/route"
+import { GET, POST } from "@/app/api/payments/verify/route"
 import { analyzeResumeFileAction } from "@/app/actions/resume-analyzer"
 import { recordLessonCompletion } from "@/app/actions/gamification"
 
