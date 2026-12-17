@@ -160,24 +160,80 @@ export function validateResumeUploadSafety(file: {
   type: string
 }): { isValid: boolean; error?: string } {
   const MAX_SIZE = 10 * 1024 * 1024 // 10MB
+  if (typeof file.size !== "number" || !Number.isFinite(file.size) || file.size <= 0) {
+    return { isValid: false, error: "File is empty or corrupted." }
+  }
   if (file.size > MAX_SIZE) {
     return { isValid: false, error: "File exceeds 10MB limit." }
   }
 
+  const lastDot = file.name.lastIndexOf(".")
+  const ext = lastDot >= 0 ? file.name.substring(lastDot).toLowerCase() : ""
   const allowedExtensions = [".pdf", ".docx", ".txt"]
-  const ext = file.name.substring(file.name.lastIndexOf(".")).toLowerCase()
   if (!allowedExtensions.includes(ext)) {
     return { isValid: false, error: "Only PDF, DOCX, and TXT files are permitted." }
   }
 
-  const allowedMimeTypes = [
-    "application/pdf",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "text/plain",
-  ]
-  if (file.type && !allowedMimeTypes.includes(file.type)) {
+  const mimeByExt: Record<string, string[]> = {
+    ".pdf": ["application/pdf"],
+    ".docx": ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
+    ".txt": ["text/plain"],
+  }
+  const normalizedMime = (file.type || "").split(";")[0].trim().toLowerCase()
+  if (normalizedMime && !mimeByExt[ext].includes(normalizedMime)) {
     return { isValid: false, error: `Unapproved MIME type: ${file.type}` }
   }
 
   return { isValid: true }
+}
+
+/**
+ * Verifies actual file header / magic bytes against the claimed resume extension
+ * so renamed executables or HTML/script payloads are rejected before parsing.
+ */
+export function validateResumeBufferSignature(
+  buffer: Buffer,
+  extension: string
+): { isValid: boolean; error?: string } {
+  if (!buffer || buffer.length === 0) {
+    return { isValid: false, error: "The provided resume file is empty." }
+  }
+
+  const ext = extension.toLowerCase().replace(/^\./, "")
+  if (ext === "pdf") {
+    // Allow leading whitespace / BOM up to 16 bytes before %PDF-
+    const head = buffer.subarray(0, 16).toString("latin1")
+    if (!head.includes("%PDF-")) {
+      return { isValid: false, error: "Invalid PDF signature: file content does not match a PDF document." }
+    }
+    return { isValid: true }
+  }
+
+  if (ext === "docx") {
+    // DOCX is an OpenXML ZIP container (PK\x03\x04)
+    if (
+      buffer.length < 4 ||
+      buffer[0] !== 0x50 ||
+      buffer[1] !== 0x4b ||
+      buffer[2] !== 0x03 ||
+      buffer[3] !== 0x04
+    ) {
+      return { isValid: false, error: "Invalid DOCX signature: file content is not a valid ZIP/DOCX archive." }
+    }
+    return { isValid: true }
+  }
+
+  if (ext === "txt") {
+    // Reject binary files (null bytes) or disguised executables/PDFs/HTML
+    if (buffer.includes(0x00)) {
+      return { isValid: false, error: "Invalid TXT file: binary content detected." }
+    }
+    const prefix = buffer.subarray(0, 16).toString("latin1")
+    if (prefix.startsWith("MZ") || prefix.startsWith("\x7fELF") || prefix.startsWith("%PDF-")) {
+      return { isValid: false, error: "Invalid TXT file: disguised binary header detected." }
+    }
+    return { isValid: true }
+  }
+
+  return { isValid: false, error: `Unsupported file format (.${ext}).` }
 }

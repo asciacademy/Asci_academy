@@ -1,6 +1,8 @@
 "use server"
 
 import { createClient } from "@/utils/supabase/server"
+import { createServiceRoleClient, isServiceRoleConfigured } from "@/lib/supabase/service"
+import { z } from "zod"
 import {
   BADGES_REGISTRY,
   Badge,
@@ -238,8 +240,9 @@ export async function recordLessonCompletion(
 
     const newTotalXp = currentXp + xpToAward
 
-    // 4. Update profile with new XP and streak
-    await supabase
+    // 4. Update profile with new XP and streak via service role when configured (trigger locks client writes to xp/streak)
+    const profileDb = isServiceRoleConfigured() ? createServiceRoleClient() : supabase
+    await profileDb
       .from("profiles")
       .update({
         xp: newTotalXp,
@@ -335,7 +338,8 @@ export async function claimDailyTaskServer(
 
     const newXp = (profile?.xp || 0) + xpAmount
 
-    await supabase
+    const profileDb = isServiceRoleConfigured() ? createServiceRoleClient() : supabase
+    await profileDb
       .from("profiles")
       .update({
         xp: newXp,
@@ -424,7 +428,8 @@ export async function recordDailyCheckinServer(): Promise<{
 
     const newTotalXp = (profile?.xp || 0) + totalAward
 
-    await supabase
+    const profileDb = isServiceRoleConfigured() ? createServiceRoleClient() : supabase
+    await profileDb
       .from("profiles")
       .update({
         xp: newTotalXp,
@@ -566,24 +571,25 @@ export async function awardUserXpServer(
   levelUp: boolean
   message: string
 }> {
-  if (!amount || amount <= 0) {
+  const parsedAmount = z.number().int().min(1).max(200).safeParse(amount)
+  if (!parsedAmount.success) {
     return { success: false, newTotalXp: 0, newLevel: 1, newRank: "Initiate", newStreak: 0, levelUp: false, message: "Invalid XP amount" }
   }
+  const safeAmount = parsedAmount.data
+  const safeReason = z.string().trim().min(1).max(160).catch("Platform Activity").parse(reason)
 
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
   if (!user) {
-    const levelInfo = calculateLevel(amount)
-    const rankInfo = calculateRank(amount)
     return {
-      success: true,
-      newTotalXp: amount,
-      newLevel: levelInfo.level,
-      newRank: rankInfo.title,
-      newStreak: 1,
+      success: false,
+      newTotalXp: 0,
+      newLevel: 1,
+      newRank: "Initiate",
+      newStreak: 0,
       levelUp: false,
-      message: `Earned +${amount} XP (${reason})`,
+      message: "Sign in to record persistent XP rewards.",
     }
   }
 
@@ -595,7 +601,7 @@ export async function awardUserXpServer(
       .maybeSingle()
 
     const oldXp = profile?.xp ?? 0
-    const newXp = oldXp + amount
+    const newXp = oldXp + safeAmount
     const oldLevel = calculateLevel(oldXp).level
     const newLevelInfo = calculateLevel(newXp)
     const rankInfo = calculateRank(newXp)
@@ -616,7 +622,8 @@ export async function awardUserXpServer(
       }
     }
 
-    const { error: updateErr } = await supabase
+    const profileDb = isServiceRoleConfigured() ? createServiceRoleClient() : supabase
+    const { error: updateErr } = await profileDb
       .from("profiles")
       .update({
         xp: newXp,
@@ -638,7 +645,7 @@ export async function awardUserXpServer(
       newRank: rankInfo.title,
       newStreak: currentStreak,
       levelUp,
-      message: `Earned +${amount} XP: ${reason}`,
+      message: `Earned +${safeAmount} XP: ${safeReason}`,
     }
   } catch (err: any) {
     console.warn("Exception in awardUserXpServer:", err)
@@ -680,7 +687,8 @@ export async function purchaseStreakShieldServer(
     }
 
     const newXp = Math.max(0, currentXp - cost)
-    await supabase
+    const profileDb = isServiceRoleConfigured() ? createServiceRoleClient() : supabase
+    await profileDb
       .from("profiles")
       .update({
         xp: newXp,

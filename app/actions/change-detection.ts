@@ -1,7 +1,8 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/utils/supabase/server"
+import { z } from "zod"
+import { requireRole, requireUser } from "@/lib/auth"
 import {
   OpportunityChangeDetector,
   OpportunityContinuousUpdater,
@@ -15,10 +16,10 @@ import type {
 import type { Opportunity, OpportunityVersion } from "@/types/opportunities"
 import { getOpportunityVersions } from "@/lib/intelligence/db"
 
+const IdSchema = z.string().trim().min(1).max(200)
+
 /**
- * Server Action: Detect and apply verified changes to an existing opportunity.
- * Follows the mandatory pipeline:
- * Detect ──> Validate ──> Update Opportunity ──> Create Version ──> Record Change
+ * Server Action: Detect and apply verified changes to an existing opportunity (Admin only).
  */
 export async function detectAndApplyOpportunityUpdateAction(
   opportunityId: string,
@@ -26,27 +27,27 @@ export async function detectAndApplyOpportunityUpdateAction(
   options: { changeSource?: string; changedBy?: string } = {}
 ): Promise<{ success: boolean; result?: UpdatePipelineResult; error?: string }> {
   try {
-    const supabase = await createClient()
+    const auth = await requireRole("admin", { mode: "throw" })
+    const validId = IdSchema.parse(opportunityId)
+    const supabase = auth.supabase
 
-    // 1. Fetch current published opportunity
     const { data: currentOpp, error } = await supabase
       .from("opportunities")
       .select("*")
-      .eq("id", opportunityId)
+      .eq("id", validId)
       .single()
 
     if (error || !currentOpp) {
       return { success: false, error: error?.message || "Opportunity not found" }
     }
 
-    // 2. Execute update pipeline
     const pipelineResult = await OpportunityContinuousUpdater.processIncomingUpdate(
       currentOpp as Opportunity,
       incomingData,
       {
         supabase,
         changeSource: options.changeSource || "verified_source_crawler",
-        changedBy: options.changedBy || null,
+        changedBy: options.changedBy || auth.email || auth.userId,
       }
     )
 
@@ -57,7 +58,6 @@ export async function detectAndApplyOpportunityUpdateAction(
       }
     }
 
-    // Revalidate paths for instant frontend reflection
     revalidatePath("/opportunities")
     if (currentOpp.slug) {
       revalidatePath(`/opportunities/${currentOpp.slug}`)
@@ -66,24 +66,25 @@ export async function detectAndApplyOpportunityUpdateAction(
     return { success: true, result: pipelineResult }
   } catch (err: any) {
     console.error(`[Action:detectAndApplyOpportunityUpdateAction] Error for ${opportunityId}:`, err)
-    return { success: false, error: err.message || "Failed to process opportunity update" }
+    return { success: false, error: err?.message || "Unauthorized" }
   }
 }
 
 /**
- * Server Action: Compare two opportunities or candidate updates without persisting.
+ * Server Action: Compare two opportunities or candidate updates without persisting (Admin only).
  */
 export async function previewOpportunityDiffAction(
   opportunityId: string,
   incomingData: Partial<Opportunity>
 ): Promise<{ success: boolean; diff?: OpportunityDiffResult; error?: string }> {
   try {
-    const supabase = await createClient()
+    const auth = await requireRole("admin", { mode: "throw" })
+    const validId = IdSchema.parse(opportunityId)
 
-    const { data: currentOpp, error } = await supabase
+    const { data: currentOpp, error } = await auth.supabase
       .from("opportunities")
       .select("*")
-      .eq("id", opportunityId)
+      .eq("id", validId)
       .single()
 
     if (error || !currentOpp) {
@@ -93,13 +94,12 @@ export async function previewOpportunityDiffAction(
     const diff = OpportunityChangeDetector.detectDiff(currentOpp as Opportunity, incomingData)
     return { success: true, diff }
   } catch (err: any) {
-    return { success: false, error: err.message || "Failed to preview diff" }
+    return { success: false, error: err?.message || "Unauthorized" }
   }
 }
 
 /**
- * Server Action: Sweep and expire opportunities whose deadlines have passed.
- * Non-destructive: sets status = 'expired' and is_expired = true while retaining records.
+ * Server Action: Sweep and expire opportunities whose deadlines have passed (Admin only).
  */
 export async function sweepOpportunityExpirationsAction(): Promise<{
   success: boolean
@@ -107,9 +107,9 @@ export async function sweepOpportunityExpirationsAction(): Promise<{
   error?: string
 }> {
   try {
-    const supabase = await createClient()
+    const auth = await requireRole("admin", { mode: "throw" })
+    const supabase = auth.supabase
 
-    // Query active non-expired opportunities
     const { data: opportunities, error } = await supabase
       .from("opportunities")
       .select("*")
@@ -131,20 +131,22 @@ export async function sweepOpportunityExpirationsAction(): Promise<{
     return { success: true, result: sweepResult }
   } catch (err: any) {
     console.error("[Action:sweepOpportunityExpirationsAction] Error:", err)
-    return { success: false, error: err.message || "Failed to sweep expired opportunities" }
+    return { success: false, error: err?.message || "Unauthorized" }
   }
 }
 
 /**
- * Server Action: Fetch version history for an opportunity.
+ * Server Action: Fetch version history for an opportunity (Authenticated users).
  */
 export async function getOpportunityVersionHistoryAction(
   opportunityId: string
 ): Promise<{ success: boolean; versions: OpportunityVersion[]; error?: string }> {
   try {
-    const versions = await getOpportunityVersions(opportunityId)
+    await requireUser({ mode: "throw", fetchProfile: false })
+    const validId = IdSchema.parse(opportunityId)
+    const versions = await getOpportunityVersions(validId)
     return { success: true, versions }
   } catch (err: any) {
-    return { success: false, versions: [], error: err.message }
+    return { success: false, versions: [], error: err?.message || "Unauthorized" }
   }
 }

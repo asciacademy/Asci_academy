@@ -1,16 +1,23 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
+import { z } from "zod"
+import { requireRole } from "@/lib/auth"
 import { createClient } from "@/utils/supabase/server"
 import {
   runDiscoveryCycle,
   triggerDiscoveryAsync,
   getQueueTelemetry,
   getFailedQueueItems,
-  markQueueItemProcessing,
 } from "@/lib/intelligence/discovery"
 import { verifyAdminAccess } from "./admin-opportunities"
 import type { DiscoveryCycleResult, DiscoveryQueueItem } from "@/types/opportunities"
+
+const DiscoveryTriggerSchema = z.object({
+  forceAll: z.boolean().optional(),
+  sourceIds: z.array(z.string().trim().min(1).max(120)).max(50).optional(),
+  runAsync: z.boolean().optional(),
+})
 
 /**
  * Trigger an on-demand Opportunity Discovery Cycle from the Admin portal or automation script.
@@ -34,10 +41,11 @@ export async function triggerManualDiscoveryAction(options: {
         message: "Unauthorized: Administrator privileges required to trigger discovery cycles.",
       }
     }
-    if (options.runAsync) {
+    const parsedOptions = DiscoveryTriggerSchema.parse(options ?? {})
+    if (parsedOptions.runAsync) {
       const asyncHandle = triggerDiscoveryAsync({
-        forceAll: options.forceAll,
-        sourceIds: options.sourceIds,
+        forceAll: parsedOptions.forceAll,
+        sourceIds: parsedOptions.sourceIds,
         triggerType: "manual",
       })
 
@@ -81,6 +89,7 @@ export async function getDiscoveryQueueTelemetryAction(): Promise<{
   total: number
 }> {
   try {
+    await requireRole("admin", { mode: "throw" })
     return await getQueueTelemetry()
   } catch (err: any) {
     console.error("[Action:getDiscoveryQueueTelemetry] Error:", err)
@@ -89,13 +98,15 @@ export async function getDiscoveryQueueTelemetryAction(): Promise<{
 }
 
 /**
- * Retrieve failed queue items to surface to administrative users for inspection and triage.
+ * Retrieve failed queue items to surface to administrative users for inspection and triage (Admin only).
  */
 export async function getFailedQueueJobsAction(
   limit: number = 20
 ): Promise<DiscoveryQueueItem[]> {
   try {
-    return await getFailedQueueItems(limit)
+    await requireRole("admin", { mode: "throw" })
+    const safeLimit = z.number().int().min(1).max(200).parse(limit)
+    return await getFailedQueueItems(safeLimit)
   } catch (err: any) {
     console.error("[Action:getFailedQueueJobs] Error:", err)
     return []
@@ -103,16 +114,17 @@ export async function getFailedQueueJobsAction(
 }
 
 /**
- * Fetch recent synchronization runs with observability metrics.
+ * Fetch recent synchronization runs with observability metrics (Admin only).
  */
 export async function getRecentSyncRunsAction(limit: number = 10): Promise<any[]> {
   try {
-    const supabase = await createClient()
-    const { data, error } = await supabase
+    const auth = await requireRole("admin", { mode: "throw" })
+    const safeLimit = z.number().int().min(1).max(200).parse(limit)
+    const { data, error } = await auth.supabase
       .from("opportunity_sync_runs")
       .select("*")
       .order("started_at", { ascending: false })
-      .limit(limit)
+      .limit(safeLimit)
 
     if (error) {
       console.warn("[Action:getRecentSyncRuns] Supabase error:", error.message)
@@ -121,22 +133,23 @@ export async function getRecentSyncRunsAction(limit: number = 10): Promise<any[]
 
     return data || []
   } catch (err: any) {
-    console.warn("[Action:getRecentSyncRuns] Error:", err.message)
+    console.warn("[Action:getRecentSyncRuns] Error:", err?.message || err)
     return []
   }
 }
 
 /**
- * Manually reset a failed queue item back to 'pending' to retry processing immediately.
+ * Manually reset a failed queue item back to 'pending' to retry processing immediately (Admin only).
  */
 export async function retryFailedQueueItemAction(
   queueItemId: string
 ): Promise<{ success: boolean; message: string }> {
   try {
-    const supabase = await createClient()
+    const auth = await requireRole("admin", { mode: "throw" })
+    const validId = z.string().trim().min(1).max(120).parse(queueItemId)
     const now = new Date().toISOString()
 
-    const { error } = await supabase
+    const { error } = await auth.supabase
       .from("opportunity_discovery_queue")
       .update({
         status: "pending",
@@ -144,7 +157,7 @@ export async function retryFailedQueueItemAction(
         last_error: null,
         updated_at: now,
       })
-      .eq("id", queueItemId)
+      .eq("id", validId)
 
     if (error) {
       return { success: false, message: error.message }
@@ -153,7 +166,7 @@ export async function retryFailedQueueItemAction(
     revalidatePath("/admin/intelligence")
     return { success: true, message: "Queue item scheduled for immediate retry." }
   } catch (err: any) {
-    return { success: false, message: err.message }
+    return { success: false, message: err?.message || "Unauthorized" }
   }
 }
 

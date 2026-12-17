@@ -1,81 +1,67 @@
 import { NextRequest, NextResponse } from "next/server"
-import { createClient } from "@/utils/supabase/server"
+import { z } from "zod"
+import { requireUser } from "@/lib/auth"
 import {
   getNotificationPreferences,
   updateNotificationPreferences,
 } from "@/lib/intelligence/db"
-import { OpportunityNotificationEngine } from "@/lib/intelligence/notifications/notification-engine"
 
-export async function GET(request: NextRequest) {
+const PreferencesUpdateSchema = z.object({
+  preferences: z
+    .object({
+      emailEnabled: z.boolean().optional(),
+      inAppEnabled: z.boolean().optional(),
+      digestFrequency: z.enum(["instant", "daily", "weekly", "never"]).optional(),
+      opportunityTypes: z.array(z.string().trim().min(1).max(60)).max(20).optional(),
+      roles: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
+      locations: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
+      minRelevanceScore: z.number().min(0).max(100).optional(),
+    })
+    .passthrough(),
+})
+
+export async function GET() {
+  const auth = await requireUser({ mode: "api" })
+  if (!auth.ok) return auth.response
+
   try {
-    let userId: string | null = null
-    try {
-      const supabase = await createClient()
-      const { data: { user } } = await supabase.auth.getUser()
-      userId = user?.id || null
-    } catch {
-      userId = null
-    }
-
-    if (!userId) {
-      const defaultPrefs = OpportunityNotificationEngine.getDefaultPreferences("guest_user")
-      return NextResponse.json({
-        success: true,
-        preferences: defaultPrefs,
-        isGuest: true,
-      })
-    }
-
-    const preferences = await getNotificationPreferences(userId)
+    const preferences = await getNotificationPreferences(auth.userId)
     return NextResponse.json({
       success: true,
       preferences,
-      isGuest: false,
     })
-  } catch (error: any) {
+  } catch (error) {
     console.error("[API:opportunities/notifications/preferences] GET error:", error)
     return NextResponse.json(
-      { success: false, error: error.message || "Failed to fetch preferences" },
+      { success: false, error: error instanceof Error ? error.message : "Failed to fetch preferences" },
       { status: 500 }
     )
   }
 }
 
 export async function PUT(request: NextRequest) {
+  const auth = await requireUser({ mode: "api" })
+  if (!auth.ok) return auth.response
+
   try {
-    const body = await request.json()
-    const { preferences } = body
-
-    let userId: string | null = null
-    try {
-      const supabase = await createClient()
-      const { data: { user } } = await supabase.auth.getUser()
-      userId = user?.id || null
-    } catch {
-      userId = null
+    const rawBody = await request.json().catch(() => null)
+    const parsed = PreferencesUpdateSchema.safeParse(rawBody)
+    if (!parsed.success) {
+      return NextResponse.json(
+        { success: false, error: parsed.error.issues[0]?.message || "Invalid preferences payload" },
+        { status: 400 }
+      )
     }
 
-    if (!userId) {
-      return NextResponse.json({
-        success: true,
-        preferences: {
-          ...OpportunityNotificationEngine.getDefaultPreferences("guest_user"),
-          ...preferences,
-        },
-        isGuest: true,
-      })
-    }
-
-    const updated = await updateNotificationPreferences(userId, preferences || {})
+    const updated = await updateNotificationPreferences(auth.userId, parsed.data.preferences as any)
     return NextResponse.json({
       success: true,
       preferences: updated,
-      isGuest: false,
     })
-  } catch (error: any) {
+  } catch (error) {
     console.error("[API:opportunities/notifications/preferences] PUT error:", error)
     return NextResponse.json(
-      { success: false, error: error.message || "Failed to update preferences" },
+      { success: false, error: error instanceof Error ? error.message : "Failed to update preferences" },
       { status: 500 }
     )
   }

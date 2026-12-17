@@ -2,6 +2,14 @@
 
 import { createClient } from "@/utils/supabase/server"
 import { revalidatePath } from "next/cache"
+import { z } from "zod"
+import { AuthError, requireRole, requireUser } from "@/lib/auth"
+
+const TestimonialCreateSchema = z.object({
+  content: z.string().trim().min(10, "Review must be at least 10 characters long.").max(2000),
+  rating: z.coerce.number().int().min(1).max(5).default(5),
+  cohort: z.string().trim().max(120).optional().default(""),
+})
 
 export async function getTestimonials() {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -59,28 +67,30 @@ export async function getTestimonials() {
 }
 
 export async function createTestimonial(formData: FormData) {
-    const supabase = await createClient()
+    let auth
+    try {
+        auth = await requireUser({ mode: "throw", fetchProfile: false })
+    } catch {
+        return { error: 'You must be logged in to post a review.' }
+    }
 
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return { error: 'You must be logged in to post a review.' }
+    const parsed = TestimonialCreateSchema.safeParse({
+        content: formData.get('content'),
+        rating: formData.get('rating') || 5,
+        cohort: formData.get('cohort') || '',
+    })
+    if (!parsed.success) {
+        return { error: parsed.error.issues[0]?.message || 'Invalid review submission.' }
+    }
 
-    const content = formData.get('content') as string
-    const ratingStr = formData.get('rating') as string
-    const cohort = formData.get('cohort') as string
-
-    if (!content || content.length < 10) return { error: 'Review must be at least 10 characters long.' }
-
-    const rating = ratingStr ? parseInt(ratingStr) : 5
-    if (rating < 1 || rating > 5) return { error: 'Rating must be between 1 and 5.' }
-
-    const { error } = await supabase
+    const { error } = await auth.supabase
         .from('testimonials')
         .insert({
-            user_id: user.id,
-            content,
-            rating,
-            cohort,
-            is_approved: true // Default true for this MVP, could be false if moderation is needed
+            user_id: auth.userId,
+            content: parsed.data.content,
+            rating: parsed.data.rating,
+            cohort: parsed.data.cohort,
+            is_approved: false,
         })
 
     if (error) {
@@ -95,16 +105,15 @@ export async function createTestimonial(formData: FormData) {
 // ── Admin-only actions ────────────────────────────────────────
 
 export async function getAllTestimonialsAdmin() {
-    const supabase = await createClient()
+    let auth
+    try {
+        auth = await requireRole('admin', { mode: 'throw' })
+    } catch (err) {
+        const message = err instanceof AuthError && err.status === 401 ? 'Unauthorized' : 'Forbidden'
+        return { error: message }
+    }
 
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return { error: 'Unauthorized' }
-
-    const { data: profile } = await supabase
-        .from('profiles').select('role').eq('id', user.id).maybeSingle()
-    if (!profile || (profile.role !== 'admin' && profile.role !== 'super_admin')) return { error: 'Forbidden' }
-
-    const { data, error } = await supabase
+    const { data, error } = await auth.supabase
         .from('testimonials')
         .select(`
             id, cohort, content, rating, is_approved, created_at,
@@ -117,19 +126,23 @@ export async function getAllTestimonialsAdmin() {
 }
 
 export async function approveTestimonial(id: string, approved: boolean) {
-    const supabase = await createClient()
+    const validId = z.string().trim().min(1).max(120).safeParse(id)
+    if (!validId.success || typeof approved !== 'boolean') {
+        return { error: 'Invalid testimonial moderation request.' }
+    }
 
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return { error: 'Unauthorized' }
+    let auth
+    try {
+        auth = await requireRole('admin', { mode: 'throw' })
+    } catch (err) {
+        const message = err instanceof AuthError && err.status === 401 ? 'Unauthorized' : 'Forbidden'
+        return { error: message }
+    }
 
-    const { data: profile } = await supabase
-        .from('profiles').select('role').eq('id', user.id).maybeSingle()
-    if (!profile || (profile.role !== 'admin' && profile.role !== 'super_admin')) return { error: 'Forbidden' }
-
-    const { error } = await supabase
+    const { error } = await auth.supabase
         .from('testimonials')
         .update({ is_approved: approved })
-        .eq('id', id)
+        .eq('id', validId.data)
 
     if (error) return { error: error.message }
 
@@ -139,19 +152,23 @@ export async function approveTestimonial(id: string, approved: boolean) {
 }
 
 export async function deleteTestimonial(id: string) {
-    const supabase = await createClient()
+    const validId = z.string().trim().min(1).max(120).safeParse(id)
+    if (!validId.success) {
+        return { error: 'Invalid testimonial id.' }
+    }
 
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return { error: 'Unauthorized' }
+    let auth
+    try {
+        auth = await requireRole('admin', { mode: 'throw' })
+    } catch (err) {
+        const message = err instanceof AuthError && err.status === 401 ? 'Unauthorized' : 'Forbidden'
+        return { error: message }
+    }
 
-    const { data: profile } = await supabase
-        .from('profiles').select('role').eq('id', user.id).maybeSingle()
-    if (!profile || (profile.role !== 'admin' && profile.role !== 'super_admin')) return { error: 'Forbidden' }
-
-    const { error } = await supabase
+    const { error } = await auth.supabase
         .from('testimonials')
         .delete()
-        .eq('id', id)
+        .eq('id', validId.data)
 
     if (error) return { error: error.message }
 

@@ -1,31 +1,21 @@
 "use server"
 
-import { createClient } from "@/utils/supabase/server"
 import { revalidatePath } from "next/cache"
+import { z } from "zod"
+import { requireRole } from "@/lib/auth"
+import { createServiceRoleClient, isServiceRoleConfigured } from "@/lib/supabase/service"
+import { createClient } from "@/utils/supabase/server"
 import { createModule, createLesson, validateCurriculumBeforePublish } from "./curriculum"
 import { normalizeImageUrl } from "@/lib/popups-data"
 
+const UserIdSchema = z.string().uuid("Invalid user ID")
+const UserRoleSchema = z.enum(["user", "student", "instructor", "employer", "admin", "super_admin"])
+const UserXpSchema = z.number().int().min(0).max(10_000_000)
+
 // ─── Admin Authorization Guard ────────────────────────────────
-/**
- * Server-side admin guard. Must be called at the top of every admin mutation.
- * Returns the Supabase client if the caller is an admin/super_admin, throws otherwise.
- */
 async function requireAdmin() {
-    const supabase = await createClient()
-    const { data: { user }, error: authError } = await supabase.auth.getUser()
-    if (authError || !user) throw new Error("Unauthorized: Not authenticated")
-
-    const { data: profile, error: profileErr } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", user.id)
-        .maybeSingle()
-
-    if (profileErr || !profile) throw new Error("Unauthorized: Profile not found")
-    if (profile.role !== "admin" && profile.role !== "super_admin") {
-        throw new Error("Unauthorized: Insufficient permissions")
-    }
-    return supabase
+    const auth = await requireRole("admin", { mode: "throw" })
+    return isServiceRoleConfigured() ? createServiceRoleClient() : auth.supabase
 }
 
 // ─── Users ───────────────────────────────────────────────────
@@ -33,7 +23,7 @@ export async function getAllUsers() {
     const supabase = await requireAdmin()
     const { data, error } = await supabase
         .from("profiles")
-        .select("id, name, email, role, rank, xp, created_at, bio, avatar_url, is_banned")
+        .select("*")
         .order("created_at", { ascending: false })
     if (error) return { success: false, error: error.message }
 
@@ -41,20 +31,23 @@ export async function getAllUsers() {
     try {
         const { data: authData } = await supabase.auth.admin.listUsers({ perPage: 1000 })
         const authMap = new Map(authData?.users?.map(u => [u.id, u.last_sign_in_at]) ?? [])
-        const users = (data || []).map(p => ({
+        const users = (data || []).map((p: any) => ({
+            name: p.full_name || p.name || p.email || "User",
             ...p,
             last_sign_in_at: authMap.get(p.id) ?? null,
         }))
         return { success: true, users }
     } catch {
-        return { success: true, users: data || [] }
+        return { success: true, users: (data || []).map((p: any) => ({ ...p, name: p.full_name || p.name || p.email || "User" })) }
     }
 }
 
 export async function updateUserRole(userId: string, role: "user" | "admin" | "super_admin") {
     try {
+        const validUserId = UserIdSchema.parse(userId)
+        const validRole = UserRoleSchema.parse(role)
         const supabase = await requireAdmin()
-        const { error } = await supabase.from("profiles").update({ role }).eq("id", userId)
+        const { error } = await supabase.from("profiles").update({ role: validRole }).eq("id", validUserId)
         if (error) return { success: false, error: error.message }
         revalidatePath("/admin/users")
         return { success: true }
@@ -65,8 +58,10 @@ export async function updateUserRole(userId: string, role: "user" | "admin" | "s
 
 export async function updateUserXP(userId: string, xp: number) {
     try {
+        const validUserId = UserIdSchema.parse(userId)
+        const validXp = UserXpSchema.parse(xp)
         const supabase = await requireAdmin()
-        const { error } = await supabase.from("profiles").update({ xp }).eq("id", userId)
+        const { error } = await supabase.from("profiles").update({ xp: validXp }).eq("id", validUserId)
         if (error) return { success: false, error: error.message }
         revalidatePath("/admin/users")
         return { success: true }
@@ -77,8 +72,9 @@ export async function updateUserXP(userId: string, xp: number) {
 
 export async function deleteUser(userId: string) {
     try {
+        const validUserId = UserIdSchema.parse(userId)
         const supabase = await requireAdmin()
-        const { error } = await supabase.from("profiles").delete().eq("id", userId)
+        const { error } = await supabase.from("profiles").delete().eq("id", validUserId)
         if (error) return { success: false, error: error.message }
         revalidatePath("/admin/users")
         return { success: true }
@@ -89,8 +85,10 @@ export async function deleteUser(userId: string) {
 
 export async function banUser(userId: string, banned: boolean) {
     try {
+        const validUserId = UserIdSchema.parse(userId)
+        const validBanned = z.boolean().parse(banned)
         const supabase = await requireAdmin()
-        const { error } = await supabase.from("profiles").update({ is_banned: banned }).eq("id", userId)
+        const { error } = await supabase.from("profiles").update({ is_banned: validBanned }).eq("id", validUserId)
         if (error) return { success: false, error: error.message }
         revalidatePath("/admin/users")
         return { success: true }
@@ -99,7 +97,6 @@ export async function banUser(userId: string, banned: boolean) {
     }
 }
 
-// ─── Courses ─────────────────────────────────────────────────
 export async function getAdminCourses() {
     const supabase = await requireAdmin()
     
@@ -402,7 +399,7 @@ export async function getAllTestimonialsAdmin() {
     const supabase = await requireAdmin()
     const { data, error } = await supabase
         .from("testimonials")
-        .select("*, profiles(name, email)")
+        .select("*, profiles(full_name, email)")
         .order("created_at", { ascending: false })
     if (error) return { success: false, error: error.message }
     return { success: true, testimonials: data }
@@ -472,10 +469,11 @@ export async function getRecentActivity() {
     const supabase = await requireAdmin()
     const { data } = await supabase
         .from("profiles")
-        .select("id, name, email, role, created_at")
+        .select("*")
         .order("created_at", { ascending: false })
         .limit(8)
-    return { success: true, users: data ?? [] }
+    const users = (data ?? []).map((p: any) => ({ ...p, name: p.full_name || p.name || p.email || "User" }))
+    return { success: true, users }
 }
 
 // ─── Announcements ────────────────────────────────────────────

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { createClient } from "@/utils/supabase/server"
+import { requireRole } from "@/lib/auth"
 import { sourceRegistry } from "@/lib/intelligence/source-registry"
 import { runDiscoveryCycle, getQueueTelemetry } from "@/lib/intelligence/discovery"
 import { OpportunityVerificationEngine } from "@/lib/intelligence/verification/engine"
@@ -140,25 +141,8 @@ const idSchema = z.string().trim().min(1).max(200)
 
 export async function verifyAdminAccess(): Promise<{ isAdmin: boolean; email?: string }> {
   try {
-    const supabase = await createClient()
-    const { data: { user }, error: authError } = await supabase.auth.getUser()
-
-    if (authError || !user) {
-      return { isAdmin: false }
-    }
-
-    if (user) {
-      const { data: profile, error: profileError } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", user.id)
-        .maybeSingle()
-
-      const isAdmin = !profileError && (profile?.role === "admin" || profile?.role === "super_admin")
-      return { isAdmin, email: user.email }
-    }
-
-    return { isAdmin: false }
+    const auth = await requireRole("admin", { mode: "throw" })
+    return { isAdmin: true, email: auth.email ?? undefined }
   } catch {
     return { isAdmin: false }
   }

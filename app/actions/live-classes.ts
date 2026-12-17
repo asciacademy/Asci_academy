@@ -2,6 +2,8 @@
 
 import { createClient } from "@/utils/supabase/server"
 import { revalidatePath } from "next/cache"
+import { z } from "zod"
+import { requireRole, requireUser } from "@/lib/auth"
 import { LiveClass, LiveClassFormData, LiveClassStatus } from "@/lib/live-classes-types"
 import { SEED_LIVE_CLASSES } from "@/lib/live-classes-data"
 
@@ -9,21 +11,8 @@ import { SEED_LIVE_CLASSES } from "@/lib/live-classes-data"
  * Server-side admin guard. Must be called at the top of every admin mutation.
  */
 async function requireAdmin() {
-  const supabase = await createClient()
-  const { data: { user }, error: authError } = await supabase.auth.getUser()
-  if (authError || !user) throw new Error("Unauthorized: Not authenticated")
-
-  const { data: profile, error: profileErr } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .maybeSingle()
-
-  if (profileErr || !profile) throw new Error("Unauthorized: Profile not found")
-  if (profile.role !== "admin" && profile.role !== "super_admin") {
-    throw new Error("Unauthorized: Insufficient permissions")
-  }
-  return supabase
+  const auth = await requireRole("admin", { mode: "throw" })
+  return auth.supabase
 }
 
 /**
@@ -218,21 +207,22 @@ export async function deleteAdminLiveClass(id: string) {
  */
 export async function registerForLiveClass(classId: string) {
   try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
+    const validClassId = z.string().trim().min(1).max(120).parse(classId)
+    const auth = await requireUser({ mode: "throw", fetchProfile: false })
+    const supabase = auth.supabase
 
     // Increment attendee count in live_classes table
     const { data, error } = await supabase
       .from("live_classes")
       .select("attendees_count")
-      .eq("id", classId)
+      .eq("id", validClassId)
       .maybeSingle()
 
     if (!error && data) {
       await supabase
         .from("live_classes")
         .update({ attendees_count: (data.attendees_count || 0) + 1 })
-        .eq("id", classId)
+        .eq("id", validClassId)
     }
 
     revalidatePath("/live-classes")
@@ -240,6 +230,6 @@ export async function registerForLiveClass(classId: string) {
     revalidatePath("/")
     return { success: true }
   } catch (err: any) {
-    return { success: false, error: err.message || "Failed to register" }
+    return { success: false, error: err.message || "Unauthorized" }
   }
 }

@@ -1,4 +1,5 @@
 import { getGrowthAmbassadors, getGrowthLeads, getGrowthCampaigns } from "@/lib/growth-crm/db-service";
+import { requireUser } from "@/lib/auth";
 import { AmbassadorPortalClient } from "./ambassador-portal-client";
 
 export const metadata = {
@@ -7,6 +8,12 @@ export const metadata = {
 };
 
 export default async function CampusAmbassadorPortalPage() {
+  await requireUser({
+    mode: "redirect",
+    loginPath: "/auth/login",
+    next: "/campus/ambassador",
+  });
+
   const [ambassadors, leads, campaigns] = await Promise.all([
     getGrowthAmbassadors(),
     getGrowthLeads(),

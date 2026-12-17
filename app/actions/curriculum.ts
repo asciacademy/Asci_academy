@@ -1,30 +1,21 @@
 "use server"
 
-import { createClient } from "@/utils/supabase/server"
+import { AuthError, requireRole } from "@/lib/auth"
 
 // ==========================================
 // ADMIN AUTHORIZATION GUARD
 // ==========================================
 
 export async function requireCurriculumAdmin() {
-    const supabase = await createClient()
-
-    const { data: { user }, error: authError } = await supabase.auth.getUser()
-    if (authError || !user) {
-        return { error: "Unauthorized: Not authenticated", user: null, supabase: null }
+    try {
+        const auth = await requireRole("admin", { mode: "throw" })
+        return { error: null, user: auth.user, supabase: auth.supabase }
+    } catch (err) {
+        if (err instanceof AuthError && err.status === 401) {
+            return { error: "Unauthorized: Not authenticated", user: null, supabase: null }
+        }
+        return { error: "Unauthorized: Insufficient administrative privileges", user: null, supabase: null }
     }
-
-    const { data: profile, error: profileErr } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", user.id)
-        .maybeSingle()
-
-    if (profileErr || !profile || (profile.role !== "admin" && profile.role !== "super_admin")) {
-        return { error: "Unauthorized: Insufficient administrative privileges", user, supabase: null }
-    }
-
-    return { error: null, user, supabase }
 }
 
 // ==========================================

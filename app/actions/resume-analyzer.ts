@@ -1,9 +1,11 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { createClient } from "@/utils/supabase/server"
+import { z } from "zod"
+import { AuthError, requireUser } from "@/lib/auth"
 import { analyzeResumeDocument, generateResumeRecommendations } from "@/lib/resume-analyzer"
 import type { ResumeAnalysisResult, StructuredResumeData } from "@/lib/resume-analyzer/types"
+import { validateResumeBufferSignature, validateResumeUploadSafety } from "@/lib/security/ai-data-minimizer"
 import { upsertCareerProfileAction } from "./career-profile"
 
 /**
@@ -19,12 +21,12 @@ export async function analyzeResumeFileAction(
     }
 
     const filename = file.name || "resume.pdf"
-    const extension = filename.split(".").pop()?.toLowerCase() || "pdf"
+    const extension = filename.includes(".") ? filename.split(".").pop()?.toLowerCase() || "" : ""
 
     if (!["pdf", "docx", "txt"].includes(extension)) {
       return {
         success: false,
-        error: `Unsupported file format (.${extension}). Please upload a PDF, DOCX, or TXT resume.`,
+        error: `Unsupported file format (.${extension || "unknown"}). Please upload a PDF, DOCX, or TXT resume.`,
       }
     }
 
@@ -43,40 +45,56 @@ export async function analyzeResumeFileAction(
       }
     }
 
-    // Convert file to Node Buffer
+    const metadataCheck = validateResumeUploadSafety({
+      name: filename,
+      size: file.size,
+      type: file.type,
+    })
+    if (!metadataCheck.isValid) {
+      return { success: false, error: metadataCheck.error || "Invalid resume file." }
+    }
+
+    // Require authenticated user before reading binary content or running parsing
+    let auth
+    try {
+      auth = await requireUser({ mode: "throw", fetchProfile: false })
+    } catch (err) {
+      return {
+        success: false,
+        error: err instanceof AuthError ? err.message : "Unauthorized: Please sign in to upload and analyze a resume.",
+      }
+    }
+
+    // Read bytes and verify file magic-byte signature matches declared extension
     const arrayBuffer = await file.arrayBuffer()
     const buffer = Buffer.from(arrayBuffer)
+    const signatureCheck = validateResumeBufferSignature(buffer, extension)
+    if (!signatureCheck.isValid) {
+      return { success: false, error: signatureCheck.error || "Invalid resume file contents." }
+    }
 
     // Execute the complete resume intelligence pipeline
     const result = await analyzeResumeDocument(buffer, filename, extension)
 
-    // Check authentication for private storage
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
+    const { data: savedRecord, error: dbError } = await auth.supabase
+      .from("resume_analyses")
+      .insert({
+        user_id: auth.userId,
+        filename,
+        file_type: extension,
+        file_size_bytes: buffer.length,
+        extracted_profile: result.extractedProfile,
+        quality_analysis: result.qualityReport,
+        is_applied_to_career_profile: false,
+      })
+      .select("id")
+      .maybeSingle()
 
-    if (user) {
-      const { data: savedRecord, error: dbError } = await supabase
-        .from("resume_analyses")
-        .insert({
-          user_id: user.id,
-          filename,
-          file_type: extension,
-          file_size_bytes: buffer.length,
-          extracted_profile: result.extractedProfile,
-          quality_analysis: result.qualityReport,
-          is_applied_to_career_profile: false,
-        })
-        .select("id")
-        .maybeSingle()
-
-      if (savedRecord) {
-        result.id = savedRecord.id
-      }
-      if (dbError) {
-        console.warn("[analyzeResumeFileAction] Could not store private analysis row:", dbError)
-      }
+    if (savedRecord) {
+      result.id = savedRecord.id
+    }
+    if (dbError) {
+      console.warn("[analyzeResumeFileAction] Could not store private analysis row:", dbError)
     }
 
     return { success: true, result }
@@ -95,14 +113,9 @@ export async function applyResumeToCareerProfileAction(
   filename?: string
 ): Promise<{ success: boolean; message?: string; error?: string }> {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-
-    if (!user) {
-      return { success: false, error: "Please sign in to save data to your career profile." }
-    }
+    const auth = await requireUser({ mode: "throw", fetchProfile: false })
+    const supabase = auth.supabase
+    const user = auth.user
 
     // Flatten categorized skills into list
     const combinedSkills = Array.from(
@@ -176,14 +189,14 @@ export async function deleteResumeDataAction(
   analysisId?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-
-    if (!user) {
-      return { success: true }
+    const parsedId = analysisId ? z.string().uuid().safeParse(analysisId) : null
+    if (parsedId && !parsedId.success) {
+      return { success: false, error: "Invalid analysis identifier." }
     }
+
+    const auth = await requireUser({ mode: "throw", fetchProfile: false })
+    const supabase = auth.supabase
+    const user = auth.user
 
     if (analysisId) {
       await supabase
@@ -225,14 +238,9 @@ export async function getLatestResumeAnalysisAction(): Promise<{
   error?: string
 }> {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-
-    if (!user) {
-      return { success: true }
-    }
+    const auth = await requireUser({ mode: "throw", fetchProfile: false })
+    const supabase = auth.supabase
+    const user = auth.user
 
     const { data: record } = await supabase
       .from("resume_analyses")

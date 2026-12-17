@@ -1,45 +1,90 @@
+import { timingSafeEqual } from "node:crypto"
 import { NextRequest, NextResponse } from "next/server"
+import { z } from "zod"
 import {
   runDiscoveryCycle,
   triggerDiscoveryAsync,
   getQueueTelemetry,
 } from "@/lib/intelligence/discovery"
 
+const CronPostSchema = z
+  .object({
+    async: z.boolean().optional(),
+    forceAll: z.boolean().optional(),
+    sourceIds: z.array(z.string().trim().min(1).max(100)).max(50).optional(),
+  })
+  .optional()
+
+const CronGetSchema = z.object({
+  stats: z.enum(["true", "false"]).optional(),
+  force: z.enum(["true", "false"]).optional(),
+})
+
+function constantTimeEquals(a: string, b: string): boolean {
+  const bufA = Buffer.from(a)
+  const bufB = Buffer.from(b)
+  if (bufA.length !== bufB.length) return false
+  return timingSafeEqual(bufA, bufB)
+}
+
+function verifyCronSecret(req: NextRequest): NextResponse | null {
+  const cronSecret = (process.env.CRON_SECRET || "").trim()
+  // Always fail closed if CRON_SECRET is unset (never skip check in any environment)
+  if (!cronSecret) {
+    return NextResponse.json(
+      { error: "CRON_SECRET is not configured on server" },
+      { status: 503 }
+    )
+  }
+
+  const authHeader = req.headers.get("authorization") ?? ""
+  const bearerToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : ""
+  const customSecretHeader = (req.headers.get("x-cron-secret") ?? "").trim()
+
+  const bearerOk = bearerToken.length > 0 && constantTimeEquals(bearerToken, cronSecret)
+  const customOk = customSecretHeader.length > 0 && constantTimeEquals(customSecretHeader, cronSecret)
+
+  if (!bearerOk && !customOk) {
+    return NextResponse.json(
+      { error: "Unauthorized cron request: Invalid secret token" },
+      { status: 401 }
+    )
+  }
+  return null
+}
+
 /**
  * Opportunity Discovery Engine - Scheduled Sync Endpoint
- *
- * Can be triggered via external schedulers (e.g. Vercel Cron, Supabase pg_cron, GitHub Actions).
- * Supports both asynchronous (non-blocking) and synchronous execution modes.
  */
 export async function POST(req: NextRequest) {
   try {
-    const authHeader = req.headers.get("authorization")
-    const cronSecret = process.env.CRON_SECRET
+    const authError = verifyCronSecret(req)
+    if (authError) return authError
 
-    // Optional secret verification if CRON_SECRET is configured
-    if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-      const customSecretHeader = req.headers.get("x-cron-secret")
-      if (customSecretHeader !== cronSecret) {
+    let parsedBody: { async?: boolean; forceAll?: boolean; sourceIds?: string[] } = {}
+    const rawText = await req.text()
+    if (rawText.trim()) {
+      let jsonBody: unknown
+      try {
+        jsonBody = JSON.parse(rawText)
+      } catch {
+        return NextResponse.json({ error: "Invalid JSON request body" }, { status: 400 })
+      }
+      const parsed = CronPostSchema.safeParse(jsonBody)
+      if (!parsed.success) {
         return NextResponse.json(
-          { error: "Unauthorized cron request: Invalid secret token" },
-          { status: 401 }
+          { error: parsed.error.issues[0]?.message || "Invalid cron payload" },
+          { status: 400 }
         )
       }
+      parsedBody = parsed.data ?? {}
     }
 
-    let body: any = {}
-    try {
-      body = await req.json()
-    } catch {
-      // Body is optional
-    }
-
-    const isAsync = body.async === true
-    const forceAll = body.forceAll === true
-    const sourceIds = Array.isArray(body.sourceIds) ? body.sourceIds : undefined
+    const isAsync = parsedBody.async === true
+    const forceAll = parsedBody.forceAll === true
+    const sourceIds = parsedBody.sourceIds
 
     if (isAsync) {
-      // Asynchronous non-blocking mode: return immediately
       const handle = triggerDiscoveryAsync({
         forceAll,
         sourceIds,
@@ -55,7 +100,6 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Synchronous execution mode (for monitoring / immediate reporting)
     const result = await runDiscoveryCycle({
       forceAll,
       sourceIds,
@@ -69,11 +113,11 @@ export async function POST(req: NextRequest) {
       },
       { status: 200 }
     )
-  } catch (err: any) {
+  } catch (err: unknown) {
     return NextResponse.json(
       {
         error: "Discovery execution encountered an unexpected error",
-        details: err.message,
+        details: err instanceof Error ? err.message : String(err),
       },
       { status: 500 }
     )
@@ -81,10 +125,19 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url)
-  const statsOnly = searchParams.get("stats") === "true"
+  const authError = verifyCronSecret(req)
+  if (authError) return authError
 
-  if (statsOnly) {
+  const { searchParams } = new URL(req.url)
+  const parsed = CronGetSchema.safeParse({
+    stats: searchParams.get("stats") ?? undefined,
+    force: searchParams.get("force") ?? undefined,
+  })
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid query parameters" }, { status: 400 })
+  }
+
+  if (parsed.data.stats === "true") {
     const stats = await getQueueTelemetry()
     return NextResponse.json({
       message: "Discovery queue statistics",
@@ -92,21 +145,7 @@ export async function GET(req: NextRequest) {
     })
   }
 
-  // Fast trigger or status query - require CRON_SECRET if configured
-  const authHeader = req.headers.get("authorization")
-  const cronSecret = process.env.CRON_SECRET
-
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
-    const customSecretHeader = req.headers.get("x-cron-secret")
-    if (customSecretHeader !== cronSecret) {
-      return NextResponse.json(
-        { error: "Unauthorized cron request: Invalid secret token" },
-        { status: 401 }
-      )
-    }
-  }
-
-  const forceAll = searchParams.get("force") === "true"
+  const forceAll = parsed.data.force === "true"
   const result = await runDiscoveryCycle({
     forceAll,
     triggerType: "cron",
