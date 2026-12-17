@@ -32,7 +32,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 
 import { CommunityContent } from "@/components/community/community-content"
-import { ApplicationsContent } from "@/app/applications/page"
+import { ApplicationsContent } from "@/components/applications/applications-page-client"
 
 /* ═══════════════════════════════════════════
    Core Workspace Tabs

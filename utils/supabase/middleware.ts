@@ -3,7 +3,42 @@ import { NextResponse, type NextRequest } from "next/server"
 
 export async function updateSession(request: NextRequest) {
     const pathname = request.nextUrl.pathname
-    const isProtected = pathname.startsWith('/dashboard') || pathname.startsWith('/admin') || pathname.startsWith('/profile')
+    const isCourseLearn = /^\/courses\/[^/]+\/learn(?:\/|$)/.test(pathname)
+    const isProtected =
+        pathname === '/dashboard' ||
+        pathname.startsWith('/dashboard/') ||
+        pathname === '/admin' ||
+        pathname.startsWith('/admin/') ||
+        pathname === '/profile' ||
+        pathname.startsWith('/profile/') ||
+        pathname === '/onboarding' ||
+        pathname.startsWith('/onboarding/') ||
+        pathname.startsWith('/learn/') ||
+        isCourseLearn ||
+        pathname.startsWith('/career/') ||
+        pathname === '/resume' ||
+        pathname.startsWith('/resume/') ||
+        pathname === '/applications' ||
+        pathname.startsWith('/applications/') ||
+        pathname === '/notifications' ||
+        pathname.startsWith('/notifications/') ||
+        pathname === '/saved' ||
+        pathname.startsWith('/saved/') ||
+        pathname === '/auth/update-password' ||
+        pathname.startsWith('/auth/update-password/')
+
+    const isGuestOnly =
+        pathname === '/' ||
+        pathname === '/login' ||
+        pathname === '/signup' ||
+        pathname === '/auth/login' ||
+        pathname.startsWith('/auth/login/') ||
+        pathname === '/auth/signup' ||
+        pathname.startsWith('/auth/signup/') ||
+        pathname === '/auth/forgot' ||
+        pathname.startsWith('/auth/forgot/') ||
+        pathname === '/auth/verify' ||
+        pathname.startsWith('/auth/verify/')
 
     let supabaseResponse = NextResponse.next({
         request,
@@ -24,9 +59,9 @@ export async function updateSession(request: NextRequest) {
     const isConfigured = supabaseUrl && supabaseKey && !supabaseUrl.includes("placeholder")
 
     const buildLoginRedirect = (req: NextRequest) => {
-        const url = new URL('/login', req.url)
+        const url = new URL('/auth/login', req.url)
         const target = `${req.nextUrl.pathname}${req.nextUrl.search}`
-        if (target !== '/login' && target !== '/') {
+        if (target !== '/auth/login' && target !== '/login' && target !== '/') {
             url.searchParams.set('next', target)
         }
         return url
@@ -49,10 +84,11 @@ export async function updateSession(request: NextRequest) {
         return NextResponse.redirect(buildLoginRedirect(request))
     }
 
-    // If route is NOT protected, do not make remote Supabase auth calls in middleware.
-    // This protects public pages (like /) from token rotation collisions, transient network drops,
-    // and accidental cookie wipeouts, while letting client-side Supabase maintain persistent session.
-    if (!isProtected) {
+    // If route is neither protected nor guest-only, skip remote Supabase auth calls in middleware.
+    if (!isProtected && !isGuestOnly) {
+        return supabaseResponse
+    }
+    if (isGuestOnly && !hasAuthCookie) {
         return supabaseResponse
     }
 
@@ -96,6 +132,10 @@ export async function updateSession(request: NextRequest) {
             redirectResponse.cookies.set(cookie.name, cookie.value, cookie)
         })
         return redirectResponse
+    }
+
+    if (isGuestOnly && user) {
+        return NextResponse.redirect(new URL('/dashboard', request.url))
     }
 
     return supabaseResponse

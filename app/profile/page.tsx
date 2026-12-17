@@ -1,5 +1,4 @@
-import { redirect } from "next/navigation"
-import { createClient } from "@/utils/supabase/server"
+import { requireUser } from "@/lib/auth"
 import { getUserGamificationStats } from "@/app/actions/gamification"
 import { getUserEnrollmentsWithProgress } from "@/app/actions/user"
 import { getUserCertificatesAction } from "@/app/actions/certificates"
@@ -32,15 +31,12 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
   else if (tabParam === "activity") initialTab = "activity"
   else if (tabParam === "career" || tabParam === "resume") initialTab = "career"
 
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    const dest = tabParam ? `/profile?tab=${encodeURIComponent(tabParam)}` : "/profile"
-    redirect(`/login?next=${encodeURIComponent(dest)}`)
-  }
+  const dest = tabParam ? `/profile?tab=${encodeURIComponent(tabParam)}` : "/profile"
+  const { supabase, user } = await requireUser({
+    mode: "redirect",
+    loginPath: "/login",
+    next: dest,
+  })
 
   // Fetch profile, career profile, gamification stats, enrollments, certificates, and external links concurrently
   const [profileRes, careerProfileRes, gamificationStats, enrollments, userCertificates, atsResumeRes] = await Promise.all([
@@ -73,25 +69,20 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
     const usernameSlug = user.email?.split("@")[0]?.toLowerCase().replace(/[^a-z0-9_]/g, "") || "scholar"
 
     try {
-      const { data: createdProfile } = await supabase
+        const { data: createdProfile, error: insertError } = await supabase
         .from("profiles")
         .insert({
           id: user.id,
           email: user.email,
-          name: defaultName,
-          avatar_url: avatarUrl,
-          role: "user",
-          xp: 0,
-          streak_count: 0,
-          rank: "Recruit",
-          bio: "",
-          username: usernameSlug,
-          is_public: true,
+          full_name: defaultName,
+          role: "student",
         })
         .select()
         .maybeSingle()
 
-      profileData = createdProfile
+      if (!insertError && createdProfile) {
+        profileData = { ...createdProfile, name: createdProfile.full_name || defaultName }
+      }
     } catch (e) {
       console.warn("Could not insert profile row, using fallback profile object:", e)
     }
@@ -115,6 +106,10 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
 
   const careerData = careerProfileRes?.data
   const atsData = atsResumeRes?.data
+
+  if (profileData && !profileData.name && profileData.full_name) {
+    profileData.name = profileData.full_name
+  }
 
   const resolvedProfile = {
     ...profileData,

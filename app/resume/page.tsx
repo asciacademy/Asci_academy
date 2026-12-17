@@ -4,6 +4,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ResumeDashboard } from "@/components/career/resume-dashboard"
 import { Sparkles, ArrowRight, ShieldCheck } from "lucide-react"
+import { requireUser } from "@/lib/auth"
 
 export const metadata: Metadata = {
   title: "Resume & ATS Intelligence — ASCI Academy",
@@ -11,11 +12,12 @@ export const metadata: Metadata = {
     "Manage your verified resumes, track ATS compatibility scores, and calibrate tailored versions for target engineering roles.",
 }
 
-export default function ResumePage() {
+export default async function ResumePage() {
+  await requireUser({ mode: "redirect", loginPath: "/auth/login", next: "/resume" })
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-white text-[#0F172A]">
       <Navbar />
-      <main className="flex-1 max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+      <main id="main-content" className="mx-auto w-full max-w-[1240px] flex-1 space-y-8 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         {/* Header with Navigation and Quick Actions */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border/70">
           <div className="space-y-1.5">

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ResumeAnalyzerView } from "@/components/career/resume-analyzer-view"
+import { requireUser } from "@/lib/auth"
 
 export const metadata: Metadata = {
   title: "ASCI Resume Analyzer — Deep Career Intelligence & ATS Diagnostics",
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
   ],
 }
 
-export default function ResumeAnalyzerPage() {
+export default async function ResumeAnalyzerPage() {
+  await requireUser({ mode: "redirect", loginPath: "/auth/login", next: "/career/resume-analyzer" })
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />

@@ -3,6 +3,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ApplicationWorkspace } from "@/components/application-assistant/application-workspace"
 import { getOpportunityById } from "@/lib/application-assistant/assistant-engine"
+import { requireUser } from "@/lib/auth"
 
 interface PageProps {
   params: Promise<{
@@ -21,6 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function OpportunityWorkspacePage({ params }: PageProps) {
   const { opportunityId } = await params
+  await requireUser({ mode: "redirect", loginPath: "/auth/login", next: `/career/workspace/${opportunityId}` })
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">

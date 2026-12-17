@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { PersonalizationPreferencesView } from "@/components/personalization"
+import { requireUser } from "@/lib/auth"
 
 export const metadata: Metadata = {
   title: "Continuous Personalization & Preferences | ASCI Academy",
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
     "Manage your career goals, target roles, adaptive learning signals, transparent recommendation explanations, and personalization reset.",
 }
 
-export default function CareerPreferencesPage() {
+export default async function CareerPreferencesPage() {
+  await requireUser({ mode: "redirect", loginPath: "/auth/login", next: "/career/preferences" })
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar />

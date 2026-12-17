@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ApplicationWorkspace } from "@/components/application-assistant/application-workspace"
+import { requireUser } from "@/lib/auth"
 
 export const metadata: Metadata = {
   title: "Application Preparation Assistant — ASCI Career Intelligence",
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
     "Prepare tailored application packages for engineering opportunities. Recommended resume versions, strictly verified cover letters, screening answers, and explicit review gates.",
 }
 
-export default function ApplicationWorkspaceIndexPage() {
+export default async function ApplicationWorkspaceIndexPage() {
+  await requireUser({ mode: "redirect", loginPath: "/auth/login", next: "/career/workspace" })
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />

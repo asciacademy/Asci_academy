@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ResumeOptimizerHub } from "@/components/resume-optimizer/resume-optimizer-hub"
+import { requireUser } from "@/lib/auth"
 
 export const metadata: Metadata = {
   title: "AI Resume Optimizer — ASCI Career Intelligence",
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
   ],
 }
 
-export default function ResumeOptimizerPage() {
+export default async function ResumeOptimizerPage() {
+  await requireUser({ mode: "redirect", loginPath: "/auth/login", next: "/resume/optimizer" })
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />

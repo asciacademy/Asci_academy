@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { AuthorizedAssistantHub } from "@/components/authorized-assistant/authorized-assistant-hub"
+import { requireUser } from "@/lib/auth"
 
 export const metadata: Metadata = {
   title: "Authorized Application Assistant — ASCI Career Intelligence",
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
     "Automate repetitive application steps while staying in full control. Strict authorization barriers: never submits without user consent, never fabricates answers, and halts at CAPTCHA/security controls.",
 }
 
-export default function AuthorizedAssistantPage() {
+export default async function AuthorizedAssistantPage() {
+  await requireUser({ mode: "redirect", loginPath: "/auth/login", next: "/career/auto-apply" })
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar />

@@ -1,33 +1,16 @@
-import { redirect } from "next/navigation"
-import { createClient } from "@/utils/supabase/server"
+import { requireRole } from "@/lib/auth"
 import { AdminSidebar } from "@/components/admin/admin-sidebar"
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-    const supabase = await createClient()
-    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    const auth = await requireRole("admin", {
+        mode: "redirect",
+        loginPath: "/login",
+        next: "/admin",
+        forbiddenRedirect: "/",
+    })
 
-    if (authError || !user) {
-        redirect("/login?next=/admin")
-    }
-
-    let profile: any = null
-    if (user) {
-        const { data, error } = await supabase
-            .from("profiles")
-            .select("role, name, email")
-            .eq("id", user.id)
-            .maybeSingle()
-        profile = error ? null : data
-    }
-
-    const isAdmin = profile?.role === "admin" || profile?.role === "super_admin"
-
-    if (!isAdmin) {
-        redirect("/")
-    }
-
-    const userName = profile?.name || user.email || "Admin"
-    const userRole = profile.role
+    const userName = auth.profile?.full_name || auth.email || "Admin"
+    const userRole = auth.rawRole || auth.role
 
     return (
         <div className="flex min-h-screen bg-background text-foreground font-sans">

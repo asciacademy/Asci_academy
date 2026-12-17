@@ -3,6 +3,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { CareerGoalEngineView } from "@/components/career/career-goal-engine-view"
 import { getGoalGapAnalysisAction } from "@/app/actions/career-goal-engine"
+import { requireUser } from "@/lib/auth"
 
 export const metadata: Metadata = {
   title: "ASCI Skills & Career Goal Engine — Autonomous Role Alignment",
@@ -24,6 +25,7 @@ interface PageProps {
 }
 
 export default async function CareerGoalEnginePage({ searchParams }: PageProps) {
+  await requireUser({ mode: "redirect", loginPath: "/auth/login", next: "/career/goal-engine" })
   const resolvedParams = searchParams ? await searchParams : {}
   const roleSlug = resolvedParams?.role || "ai-engineer"
 
