@@ -23,11 +23,11 @@ interface EditorStatusBarProps {
 }
 
 const RUNTIME_BADGES: Record<string, { label: string; runtime: string; color: string }> = {
-  javascript: { label: "JS", runtime: "Node v20.12", color: "text-amber-400 bg-amber-500/10 border-amber-500/20" },
-  typescript: { label: "TS", runtime: "TSC v5.7", color: "text-blue-400 bg-blue-500/10 border-blue-500/20" },
-  python: { label: "PY", runtime: "Pyodide v0.26", color: "text-primary bg-primary/10 border-primary/20" },
-  java: { label: "JAVA", runtime: "OpenJDK 21", color: "text-orange-400 bg-orange-500/10 border-orange-500/20" },
-  cpp: { label: "C++", runtime: "GCC 14.1", color: "text-purple-400 bg-purple-500/10 border-purple-500/20" },
+  javascript: { label: "JS", runtime: "Web Worker", color: "text-amber-400 bg-amber-500/10 border-amber-500/20" },
+  typescript: { label: "TS", runtime: "Unavailable", color: "text-slate-300 bg-slate-500/10 border-slate-500/20" },
+  python: { label: "PY", runtime: "Unavailable here", color: "text-slate-300 bg-slate-500/10 border-slate-500/20" },
+  java: { label: "JAVA", runtime: "Read & Predict", color: "text-amber-300 bg-amber-500/10 border-amber-500/20" },
+  cpp: { label: "C++", runtime: "Unavailable", color: "text-slate-300 bg-slate-500/10 border-slate-500/20" },
 }
 
 export function EditorStatusBar({

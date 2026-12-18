@@ -13,6 +13,10 @@ export type VerdictStatus =
   | "RUNTIME_ERROR"
   | "UNSUPPORTED_LANGUAGE"
   | "EXECUTION_UNAVAILABLE"
+  | "PASSED"
+  | "FAILED"
+  | "TIMEOUT"
+  | "UNAVAILABLE"
   | "AC"
   | "WA"
   | "TLE"
@@ -42,17 +46,17 @@ export function VerdictBadge({
   let colorClass = "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900/60"
   let Icon = XCircle
 
-  if (norm === "UNSUPPORTED_LANGUAGE" || norm === "EXECUTION_UNAVAILABLE") {
+  if (norm === "UNSUPPORTED_LANGUAGE" || norm === "EXECUTION_UNAVAILABLE" || norm === "UNAVAILABLE") {
     code = "N/A"
-    label = norm === "UNSUPPORTED_LANGUAGE" ? "Execution unavailable" : "Not executed"
+    label = norm === "UNSUPPORTED_LANGUAGE" ? "Execution unavailable" : "Unavailable"
     colorClass = "bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600"
     Icon = AlertCircle
-  } else if (norm === "ACCEPTED" || norm === "AC") {
+  } else if (norm === "ACCEPTED" || norm === "AC" || norm === "PASSED") {
     code = "AC"
     label = "Accepted"
     colorClass = "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-900/60"
     Icon = CheckCircle2
-  } else if (norm === "TIME_LIMIT_EXCEEDED" || norm === "TLE") {
+  } else if (norm === "TIME_LIMIT_EXCEEDED" || norm === "TLE" || norm === "TIMEOUT") {
     code = "TLE"
     label = "Time Limit Exceeded"
     colorClass = "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/60"

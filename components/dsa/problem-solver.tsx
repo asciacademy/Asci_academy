@@ -104,6 +104,8 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
   // Console Tabs & Testcase state
   const [consoleTab, setConsoleTab] = useState<"testcase" | "testresult">("testcase")
   const [selectedCaseIdx, setSelectedCaseIdx] = useState<number>(0)
+  const [javaPrediction, setJavaPrediction] = useState<string>("")
+  const [javaPredictionChecked, setJavaPredictionChecked] = useState<boolean | null>(null)
   const [editableInputs, setEditableInputs] = useState<unknown[][]>(() => {
     return problem.testCases.map(tc => structuredClone(tc.input))
   })
@@ -513,8 +515,8 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
             className={cn(
               "flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] border text-xs font-semibold transition-all cursor-pointer",
               axelHintOpen
-                ? "bg-[#0073E6] text-white border-[#0073E6] shadow-xs"
-                : "border-[#0073E6]/30 bg-[#0073E6]/10 text-[#0073E6] hover:bg-[#0073E6]/20"
+                ? "bg-[#0D6EFD] text-white border-[#0D6EFD] shadow-xs"
+                : "border-[#0D6EFD]/30 bg-[#0D6EFD]/10 text-[#0D6EFD] hover:bg-[#0D6EFD]/20"
             )}
             title="Algorithmic Diagnostic Hint"
             aria-label="Algorithmic Diagnostic Hint"
@@ -626,7 +628,7 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setAxelHintOpen(prev => !prev)}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-[9px] border border-[#0073E6]/30 bg-[#0073E6]/10 hover:bg-[#0073E6]/20 text-[#0073E6] font-semibold text-xs transition-all shadow-xs cursor-pointer mr-1"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-[9px] border border-[#0D6EFD]/30 bg-[#0D6EFD]/10 hover:bg-[#0D6EFD]/20 text-[#0D6EFD] font-semibold text-xs transition-all shadow-xs cursor-pointer mr-1"
                   title="Algorithmic Diagnostic Hint"
                   aria-label="Algorithmic Diagnostic Hint"
                 >
@@ -1041,6 +1043,8 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
                         const newLang = e.target.value as SupportedLanguage
                         setLanguage(newLang)
                         setRunResult(null)
+                        setJavaPrediction("")
+                        setJavaPredictionChecked(null)
                         const saved = localStorage.getItem(`asci_dsa_code_${problem.id}_${newLang}`)
                         setCode(saved || problem.starterCode[newLang] || problem.starterCode.javascript)
                       }}
@@ -1095,7 +1099,15 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
                   </div>
                 </div>
 
-                {language !== "javascript" && <p role="status" className="bg-slate-800 px-4 py-3 text-sm text-slate-100">Execution for this language is unavailable. You can edit and copy your draft to a local toolchain. Only JavaScript runs here; unsupported attempts are not graded and earn no credit.</p>}
+                {language === "java" ? (
+                  <p role="status" className="bg-amber-950/80 border-b border-amber-500/30 px-4 py-2.5 text-xs sm:text-sm text-amber-100">
+                    <strong>Read-and-predict mode:</strong> Java execution is disabled while a server-side sandbox provider is selected. Trace the code below and check your predicted output in the console panel. Predictions are compared locally and do not run Java or award submission credit.
+                  </p>
+                ) : language !== "javascript" ? (
+                  <p role="status" className="bg-slate-800 px-4 py-3 text-sm text-slate-100">
+                    Execution for this language is unavailable here. You can edit and copy your draft to a local toolchain. Only JavaScript runs in this DSA workspace; unsupported attempts are not graded and earn no credit.
+                  </p>
+                ) : null}
                 {/* CodeMirror Workspace */}
                 <div className="flex-1 overflow-auto bg-[#1e1e1e] relative">
                   <CodeMirror
@@ -1279,7 +1291,63 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
                   {/* TRAY 2: TEST RESULT */}
                   {consoleTab === "testresult" && (
                     <div className="space-y-4">
-                      {!runResult ? (
+                      {language === "java" ? (
+                        <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-3 text-xs">
+                          <div>
+                            <h4 className="font-semibold text-foreground">Java Read-and-Predict Check</h4>
+                            <p className="mt-1 text-muted-foreground">
+                              Live Java execution is unavailable right now. Trace sample case{" "}
+                              <span className="font-mono text-foreground">{selectedCaseIdx + 1}</span> and enter the exact JSON output you expect.
+                            </p>
+                          </div>
+                          {problem.testCases[selectedCaseIdx] && (
+                            <div className="rounded-lg border border-border bg-background/80 p-2.5 font-mono text-[11px] space-y-1">
+                              <div>
+                                <span className="text-muted-foreground">Input: </span>
+                                <span className="text-foreground">{JSON.stringify(problem.testCases[selectedCaseIdx].input)}</span>
+                              </div>
+                            </div>
+                          )}
+                          <form
+                            onSubmit={(e) => {
+                              e.preventDefault()
+                              const tc = problem.testCases[selectedCaseIdx]
+                              if (!tc) return
+                              const expected = JSON.stringify(tc.expected)
+                              setJavaPredictionChecked(javaPrediction.trim() === expected)
+                            }}
+                            className="space-y-2"
+                          >
+                            <label htmlFor="java-prediction-input" className="block text-[11px] font-medium text-foreground">
+                              Predicted return value (JSON)
+                            </label>
+                            <input
+                              id="java-prediction-input"
+                              type="text"
+                              value={javaPrediction}
+                              onChange={(e) => {
+                                setJavaPrediction(e.target.value)
+                                setJavaPredictionChecked(null)
+                              }}
+                              placeholder="e.g. [0,1]"
+                              className="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-xs text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
+                            />
+                            <button
+                              type="submit"
+                              className="inline-flex items-center rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90 cursor-pointer"
+                            >
+                              Check prediction
+                            </button>
+                          </form>
+                          {javaPredictionChecked !== null && problem.testCases[selectedCaseIdx] && (
+                            <p role="status" className={cn("font-medium", javaPredictionChecked ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400")}>
+                              {javaPredictionChecked
+                                ? "Prediction matches the expected output (read-and-predict self-check only; no credit awarded)."
+                                : `Does not match yet. Expected: ${JSON.stringify(problem.testCases[selectedCaseIdx].expected)} (self-check only; no credit awarded).`}
+                            </p>
+                          )}
+                        </div>
+                      ) : !runResult ? (
                         <div className="p-8 text-center text-muted-foreground text-xs font-sans">
                           Click <strong>Run</strong> or <strong>Submit</strong> above to compile and test your solution.
                         </div>
