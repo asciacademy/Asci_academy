@@ -3,18 +3,23 @@ import { NextResponse, type NextRequest } from "next/server"
 
 export async function updateSession(request: NextRequest) {
     const pathname = request.nextUrl.pathname
-    const isCourseLearn = /^\/courses\/[^/]+\/learn(?:\/|$)/.test(pathname)
+    const isCourseLearn = /^\/courses\/[^/]+\/(?:learn|lessons)(?:\/|$)/.test(pathname)
     const isProtected =
         pathname === '/dashboard' ||
         pathname.startsWith('/dashboard/') ||
         pathname === '/admin' ||
         pathname.startsWith('/admin/') ||
+        pathname === '/studio' ||
+        pathname.startsWith('/studio/') ||
+        pathname === '/employer' ||
+        pathname.startsWith('/employer/') ||
         pathname === '/profile' ||
         pathname.startsWith('/profile/') ||
         pathname === '/onboarding' ||
         pathname.startsWith('/onboarding/') ||
         pathname.startsWith('/learn/') ||
         isCourseLearn ||
+        pathname === '/career' ||
         pathname.startsWith('/career/') ||
         pathname === '/resume' ||
         pathname.startsWith('/resume/') ||

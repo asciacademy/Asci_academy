@@ -4,132 +4,48 @@ import { LEARNING_LANGUAGES } from "@/lib/academy/catalog"
 import { getTutorialTrack, getTutorialLessonHref } from "@/lib/academy/tutorials"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://asci-academy.pages.dev"
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://asci-academy.vercel.app"
   const now = new Date()
 
-  // 1. Core high-priority canonical pages
   const coreRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/courses`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/dsa`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/projects`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/career`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/community`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/competitions`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/dsa/a2z-sheet`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/sandbox/call-stack`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+    { url: `${baseUrl}`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: `${baseUrl}/courses`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${baseUrl}/paths`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/tutorials`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/practice`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
+    { url: `${baseUrl}/practice/dsa`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/projects`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/opportunities`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/pricing`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/verify`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${baseUrl}/legal/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/legal/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/legal/refunds`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/legal/cookies`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/legal/conduct`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${baseUrl}/sandbox/call-stack`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
   ]
 
-  // 2. Curated Curriculum Tracks and Courses
-  const programTracks = [
-    "python",
-    "python/course",
-    "java",
-    "java/course",
-    "java-intermediate",
-    "java-intermediate/course",
-    "java-advanced",
-    "java-advanced/course",
-    "cpp",
-    "cpp/course",
-    "c",
-    "c/course",
-    "react",
-    "react/course",
-    "typescript",
-    "typescript/course",
-    "javascript",
-    "javascript/course",
-    "html",
-    "html/course",
-    "css",
-    "css/course",
-    "webdev",
-    "webdev/course",
-    "backend",
-    "system-design",
-    "sql",
-    "sql/course",
-    "git",
-    "git/course",
-    "dsa",
-    "dsa/course",
-    "dsa-intermediate",
-    "dsa-intermediate/course",
-    "dsa-advanced",
-    "dsa-advanced/course",
-  ]
-
-  const programRoutes: MetadataRoute.Sitemap = programTracks.map((path) => ({
-    url: `${baseUrl}/programs/${path}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }))
-
-  // 3. Algorithmic Practice Arena Problems (474 problems)
   const problemRoutes: MetadataRoute.Sitemap = ALL_PROBLEMS.map((problem) => ({
-    url: `${baseUrl}/dsa/problems/${problem.id}`,
+    url: `${baseUrl}/practice/dsa/${problem.slug || problem.id}`,
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.7,
   }))
 
-  const tutorialPaths = ["/tutorials", "/practice", ...LEARNING_LANGUAGES.flatMap(language => [
+  const tutorialPaths = LEARNING_LANGUAGES.flatMap((language) => [
     language.tutorialHref,
-    ...(getTutorialTrack(language.slug)?.lessons ?? []).map(lesson => getTutorialLessonHref(language.slug, lesson.slug)),
-  ])]
-  const tutorialRoutes: MetadataRoute.Sitemap = tutorialPaths.map(path => ({ url: `${baseUrl}${path}`, changeFrequency: "weekly", priority: 0.8 }))
-  return [...coreRoutes, ...tutorialRoutes, ...programRoutes, ...problemRoutes]
+    ...(getTutorialTrack(language.slug)?.lessons ?? []).map((lesson) =>
+      getTutorialLessonHref(language.slug, lesson.slug)
+    ),
+  ])
+  const tutorialRoutes: MetadataRoute.Sitemap = tutorialPaths.map((path) => ({
+    url: `${baseUrl}${path}`,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }))
+
+  return [...coreRoutes, ...tutorialRoutes, ...problemRoutes]
 }

@@ -47,81 +47,63 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: '/courseraplus',
-        destination: '/pricing',
-        permanent: true,
-      },
-      {
-        source: '/plus',
-        destination: '/pricing',
-        permanent: true,
-      },
-      {
-        source: '/degrees',
-        destination: '/courses',
-        permanent: true,
-      },
-      {
-        source: '/programs',
-        destination: '/courses',
-        permanent: true,
-      },
-      {
-        source: '/learning',
-        destination: '/courses',
-        permanent: true,
-      },
-      {
-        source: '/build',
-        destination: '/projects',
-        permanent: true,
-      },
-      {
-        source: '/experience',
-        destination: '/courses',
-        permanent: true,
-      },
-      {
-        source: '/tracks',
-        destination: '/courses',
-        permanent: true,
-      },
-      {
-        source: '/curriculum',
-        destination: '/courses',
-        permanent: true,
-      },
-      {
-        source: '/cohorts',
-        destination: '/courses',
-        permanent: true,
-      },
-      {
-        source: '/enroll',
-        destination: '/auth/signup',
-        permanent: true,
-      },
-      {
-        source: '/contests',
-        destination: '/competitions',
-        permanent: true,
-      },
-      {
-        source: '/hackathons',
-        destination: '/competitions',
-        permanent: true,
-      },
-      {
-        source: '/platform',
-        destination: '/dsa',
-        permanent: true,
-      },
-      {
-        source: '/practice-arena',
-        destination: '/dsa',
-        permanent: true,
-      },
+      // Auth (temporary 307 during Phase 4 verification)
+      { source: '/login', destination: '/auth/login', permanent: false },
+      { source: '/signup', destination: '/auth/signup', permanent: false },
+      { source: '/forgot-password', destination: '/auth/forgot', permanent: false },
+      { source: '/reset-password', destination: '/auth/update-password', permanent: false },
+      { source: '/enroll', destination: '/auth/signup', permanent: true },
+
+      // Pricing & Courses (existing permanent aliases)
+      { source: '/courseraplus', destination: '/pricing', permanent: true },
+      { source: '/plus', destination: '/pricing', permanent: true },
+      { source: '/degrees', destination: '/courses', permanent: true },
+      { source: '/programs', destination: '/courses', permanent: true },
+      { source: '/learning', destination: '/courses', permanent: true },
+      { source: '/experience', destination: '/courses', permanent: true },
+      { source: '/tracks', destination: '/courses', permanent: true },
+      { source: '/curriculum', destination: '/courses', permanent: true },
+      { source: '/cohorts', destination: '/courses', permanent: true },
+      { source: '/build', destination: '/projects', permanent: true },
+
+      // Practice & DSA (straight to final destination, no chains)
+      { source: '/dsa', destination: '/practice/dsa', permanent: false },
+      { source: '/dsa/a2z-sheet', destination: '/practice/dsa', permanent: false },
+      { source: '/dsa/strivers-a2z-sheet-learn-dsa-a-to-z', destination: '/practice/dsa', permanent: false },
+      { source: '/platform', destination: '/practice/dsa', permanent: false },
+      { source: '/practice-arena', destination: '/practice/dsa', permanent: false },
+      { source: '/dsa/problem/:slug', destination: '/practice/dsa/:slug', permanent: false },
+      { source: '/dsa/problems/:problemId', destination: '/practice/dsa/:problemId', permanent: false },
+
+      // Opportunities (straight to final destination with type filters, no chains)
+      { source: '/jobs', destination: '/opportunities?type=job', permanent: false },
+      { source: '/internships', destination: '/opportunities?type=internship', permanent: false },
+      { source: '/compete', destination: '/opportunities?type=competition', permanent: false },
+      { source: '/competitions', destination: '/opportunities?type=competition', permanent: false },
+      { source: '/contests', destination: '/opportunities?type=competition', permanent: false },
+      { source: '/hackathons', destination: '/opportunities?type=hackathon', permanent: false },
+      { source: '/discover', destination: '/opportunities', permanent: false },
+      { source: '/explore', destination: '/opportunities', permanent: false },
+      { source: '/competitions/:slug', destination: '/opportunities/:slug', permanent: false },
+      { source: '/jobs/:id', destination: '/opportunities/:id', permanent: false },
+      { source: '/internships/:id', destination: '/opportunities/:id', permanent: false },
+
+      // Career & Resume
+      { source: '/resume', destination: '/career/resume', permanent: false },
+      { source: '/resume/optimizer', destination: '/career/resume', permanent: false },
+      { source: '/career/resume-analyzer', destination: '/career/resume', permanent: false },
+      { source: '/career/resume-optimizer', destination: '/career/resume', permanent: false },
+      { source: '/applications', destination: '/career/applications', permanent: false },
+      { source: '/career/goal-engine', destination: '/career/goals', permanent: false },
+
+      // Verification
+      { source: '/certificates/:code', destination: '/verify/:code', permanent: false },
+
+      // Legal
+      { source: '/terms', destination: '/legal/terms', permanent: false },
+      { source: '/privacy', destination: '/legal/privacy', permanent: false },
+      { source: '/cookies', destination: '/legal/cookies', permanent: false },
+      { source: '/code-of-conduct', destination: '/legal/conduct', permanent: false },
     ]
   },
 }
