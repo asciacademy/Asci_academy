@@ -78,8 +78,9 @@ export class LeverCareerConnector extends BaseOpportunityConnector {
 
       return postings.map((posting: any) => this.mapLeverPostingToRaw(posting))
     } catch (err: any) {
-      console.error(`[Lever:${this.siteToken}] Discovery failed:`, err.message || err)
-      return []
+      const message = err?.message || String(err)
+      console.error(`[Lever:${this.siteToken}] Discovery failed:`, message)
+      throw new Error(`[Lever:${this.siteToken}] ${message}`)
     }
   }
 

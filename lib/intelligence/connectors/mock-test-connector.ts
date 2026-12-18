@@ -37,11 +37,18 @@ export class MockTestConnector extends BaseOpportunityConnector {
     this.mockItems = options.customItems || this.getDefaultMockItems()
   }
 
+  public static assertNotProduction(context: string): void {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error(`[MockTestConnector] Refused to ${context} in production environment.`)
+    }
+  }
+
   public setSimulateError(fail: boolean): void {
     this.shouldFail = fail
   }
 
   protected async executeDiscover(): Promise<RawOpportunity[]> {
+    MockTestConnector.assertNotProduction("run discover()")
     if (this.latencyMs > 0) {
       await new Promise((r) => setTimeout(r, this.latencyMs))
     }
@@ -54,6 +61,7 @@ export class MockTestConnector extends BaseOpportunityConnector {
   }
 
   protected async executeFetchDetails(url: string): Promise<RawOpportunity | null> {
+    MockTestConnector.assertNotProduction("run fetchDetails()")
     if (this.latencyMs > 0) {
       await new Promise((r) => setTimeout(r, this.latencyMs))
     }
@@ -63,6 +71,7 @@ export class MockTestConnector extends BaseOpportunityConnector {
   }
 
   protected async executeHealthCheck(): Promise<SourceHealth> {
+    MockTestConnector.assertNotProduction("run healthCheck()")
     if (this.latencyMs > 0) {
       await new Promise((r) => setTimeout(r, this.latencyMs))
     }

@@ -48,6 +48,12 @@ export class SourceRegistry {
    * Register a new or custom connector.
    */
   public register(connector: OpportunitySourceConnector): void {
+    if (
+      process.env.NODE_ENV === "production" &&
+      (connector instanceof MockTestConnector || connector.id === "test-mock-source")
+    ) {
+      throw new Error(`[SourceRegistry] MockTestConnector (${connector.id}) cannot be registered in production.`)
+    }
     this.connectors.set(connector.id, connector)
   }
 
@@ -302,7 +308,9 @@ export class SourceRegistry {
    * Register default built-in connectors.
    */
   private registerDefaults(): void {
-    this.register(new MockTestConnector())
+    if (process.env.NODE_ENV !== "production") {
+      this.register(new MockTestConnector())
+    }
     this.register(new UnstopConnector())
     this.register(new DevpostConnector())
     this.register(new GreenhouseCareerConnector({ boardToken: "figma", companyName: "Figma" }))

@@ -1,5 +1,5 @@
 import { BaseOpportunityConnector } from "./base-connector"
-import type { RawOpportunity, SourceHealth } from "@/types/opportunities"
+import type { OpportunityMode, OpportunityType, RawOpportunity, SourceHealth } from "@/types/opportunities"
 
 export interface UnstopConnectorOptions {
   id?: string
@@ -9,109 +9,128 @@ export interface UnstopConnectorOptions {
   enabled?: boolean
 }
 
+interface UnstopRawItem {
+  id?: number | string
+  title?: string
+  public_url?: string
+  seo_url?: string
+  organisation?: { name?: string }
+  logoUrl2?: string
+  thumb?: string
+  region?: string
+  type?: string
+  end_date?: string
+  regnRequirements?: { end_regn_dt?: string }
+  details?: string
+  short_desc?: string
+  filters?: Array<{ name?: string }>
+  prizes?: Array<{ cash?: number | string; currency?: string }>
+}
+
 /**
  * Unstop Source Connector.
  *
- * Discovers and formats public engineering competitions, hackathons,
- * and talent assessments from Unstop's ecosystem.
- * Conforms to robots.txt and strictly parses publicly accessible listings.
+ * Fetches live public listings from Unstop's public opportunity search endpoint.
+ * Never returns fabricated/hardcoded opportunities on failure.
  */
 export class UnstopConnector extends BaseOpportunityConnector {
+  private readonly feedUrl: string
+
   constructor(options: UnstopConnectorOptions = {}) {
+    const baseUrl = options.baseUrl || "https://unstop.com"
     super({
       id: options.id || "unstop",
       name: options.name || "Unstop Talent Ecosystem",
       type: "WEB_PAGE",
-      baseUrl: options.baseUrl || "https://unstop.com",
+      baseUrl,
       priority: 1,
       rateLimitPerMinute: options.rateLimitPerMinute ?? 20,
       enabled: options.enabled ?? true,
       termsUrl: "https://unstop.com/terms-and-conditions",
       robotsUrl: "https://unstop.com/robots.txt",
     })
+    this.feedUrl = `${baseUrl.replace(/\/+$/, "")}/api/public/opportunity/search-result?opportunity=competitions&per_page=20&open=true`
   }
 
   protected async executeDiscover(): Promise<RawOpportunity[]> {
-    // In production, queries the public sitemap / public feed endpoint
-    // Here we provide structured extraction with real Unstop schema attributes
-    const now = new Date().toISOString()
-    const deadline = new Date(Date.now() + 18 * 86400000).toISOString()
+    try {
+      const response = await this.fetchSafe(this.feedUrl, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+      })
 
-    const sampleFeed: RawOpportunity[] = [
-      {
-        source: this.id,
-        sourceUrl: "https://unstop.com/hackathons/national-algorithm-grand-prix-2026",
-        title: "ASCI National Algorithm Grand Prix 2026",
-        description:
-          "Design an ultra-low-latency in-memory order book matcher capable of processing 1,000,000 operations per second with sub-millisecond p99 latency.",
-        url: "https://unstop.com/competitions/algo-grand-prix-2026",
-        image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
-        organization: "Zerodha Tech & ASCI Academy",
-        rawContent: `
-# ASCI National Algorithm Grand Prix 2026
-Host: Zerodha Tech & ASCI Academy
-Category: Flagship Competition
-Prize Pool: ₹5,00,000
-First Prize: ₹2,50,000 + SDE Fast-track
-Registered Count: 3840
-Team Size: 1-4 Members
-Deadline: ${deadline}
-Mode: Online
-Difficulty: Advanced
-Tags: Distributed Systems, High Frequency DSA, Rust, Go
-Problem Statement: Design an ultra-low-latency in-memory order book matcher capable of processing 1,000,000 operations per second with sub-millisecond p99 latency.
-Stages:
-1. Asymptotic Speed Challenge (Quiz & Algorithms)
-2. Prototype & Benchmarking (In-memory engine submission)
-3. Architecture Defense & Final Pitch
-        `,
-        discoveredAt: now,
-        typeHint: "competition",
-        deadline,
-        location: "Online",
-        mode: "online",
-        reward: "₹5,00,000",
-        tags: ["Distributed Systems", "High Frequency DSA", "Rust", "Go"],
-        metadata: {
-          platform: "unstop",
-          roundsCount: 3,
-          firstPrize: "₹2,50,000",
-        },
-      },
-      {
-        source: this.id,
-        sourceUrl: "https://unstop.com/competitions/google-summer-algorithm-sprint-2026",
-        title: "Google Summer Algorithm Sprint 2026",
-        description:
-          "48-hour global sprint on distributed graph traversal, shortest path heuristics, and concurrent lock-free trees.",
-        url: "https://unstop.com/competitions/google-summer-algorithm-sprint-2026",
-        image: "/partners/google.svg",
-        organization: "Google Cloud",
-        rawContent: `
-# Google Summer Algorithm Sprint 2026
-Host: Google Cloud
-Prize Pool: ₹3,50,000
-Mode: Online
-Team Size: Solo or Pairs (1-2)
-Skills: C++, Java, Python, Graph Theory, DP
-Registration Deadline: ${deadline}
-Eligibility: Students enrolled in higher education worldwide.
-        `,
-        discoveredAt: now,
-        typeHint: "competition",
-        deadline,
-        location: "Online",
-        mode: "online",
-        reward: "₹3,50,000",
-        tags: ["Graph Theory", "Algorithms", "C++", "Java"],
-        metadata: {
-          platform: "unstop",
-          roundsCount: 2,
-        },
-      },
-    ]
+      if (!response.ok) {
+        throw new Error(`Unstop API responded with HTTP ${response.status}: ${response.statusText}`)
+      }
 
-    return sampleFeed
+      const payload = (await response.json()) as {
+        data?: { data?: UnstopRawItem[] } | UnstopRawItem[]
+      }
+
+      const rows = Array.isArray(payload?.data)
+        ? payload.data
+        : Array.isArray(payload?.data?.data)
+        ? payload.data.data
+        : null
+
+      if (!rows) {
+        throw new Error("Unstop API returned an unexpected payload shape.")
+      }
+
+      return rows
+        .filter((item): item is UnstopRawItem & { title: string } => Boolean(item?.title))
+        .map((item) => this.mapUnstopItemToRaw(item))
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      console.error(`[Unstop:${this.id}] Discovery failed:`, message)
+      throw new Error(`[Unstop:${this.id}] ${message}`)
+    }
+  }
+
+  public mapUnstopItemToRaw(item: UnstopRawItem & { title: string }): RawOpportunity {
+    const rawPath = item.public_url || item.seo_url || (item.id ? `competitions/${item.id}` : "")
+    const fullUrl = rawPath.startsWith("http")
+      ? rawPath
+      : `${this.baseUrl.replace(/\/+$/, "")}/${rawPath.replace(/^\/+/, "")}`
+
+    const rawRegion = (item.region || "online").toLowerCase()
+    const mode: OpportunityMode = rawRegion.includes("offline")
+      ? "in-person"
+      : rawRegion.includes("hybrid")
+      ? "hybrid"
+      : "online"
+
+    const rawType = (item.type || "").toLowerCase()
+    const typeHint: OpportunityType = rawType.includes("hackathon")
+      ? "hackathon"
+      : rawType.includes("internship")
+      ? "internship"
+      : rawType.includes("job")
+      ? "job"
+      : "competition"
+
+    const firstPrize = item.prizes?.[0]
+    const reward = firstPrize?.cash ? `${firstPrize.currency || "INR"} ${firstPrize.cash}` : null
+
+    return this.formatRawOpportunity({
+      sourceUrl: fullUrl,
+      url: fullUrl,
+      title: item.title,
+      description: item.short_desc || item.details || item.title,
+      rawContent: item.details || item.short_desc || item.title,
+      image: item.thumb || item.logoUrl2 || null,
+      organization: item.organisation?.name || "Unstop",
+      typeHint,
+      deadline: item.regnRequirements?.end_regn_dt || item.end_date || null,
+      location: mode === "online" ? "Online" : item.region || "See listing",
+      mode,
+      reward,
+      tags: (item.filters || []).map((f) => f.name).filter((n): n is string => Boolean(n)),
+      metadata: {
+        platform: "unstop",
+        unstopId: item.id,
+      },
+    })
   }
 
   protected async executeFetchDetails(url: string): Promise<RawOpportunity | null> {
@@ -120,12 +139,30 @@ Eligibility: Students enrolled in higher education worldwide.
   }
 
   protected async executeHealthCheck(): Promise<SourceHealth> {
-    return {
-      ok: true,
-      status: "HEALTHY",
-      latencyMs: 45,
-      lastCheckedAt: new Date().toISOString(),
-      message: "Unstop public feed reachable",
+    const start = Date.now()
+    try {
+      const res = await this.fetchSafe(this.feedUrl, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+      })
+      const latencyMs = Date.now() - start
+      return {
+        ok: res.ok,
+        status: res.ok ? "HEALTHY" : "DEGRADED",
+        latencyMs,
+        lastCheckedAt: new Date().toISOString(),
+        message: res.ok ? "Unstop public feed reachable" : `HTTP ${res.status}`,
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Failed health probe"
+      console.error(`[Unstop:${this.id}] Health check failed:`, message)
+      return {
+        ok: false,
+        status: "DOWN",
+        latencyMs: Date.now() - start,
+        lastCheckedAt: new Date().toISOString(),
+        message,
+      }
     }
   }
 }

@@ -71,8 +71,9 @@ export class GreenhouseCareerConnector extends BaseOpportunityConnector {
 
       return jobs.map((job: any) => this.mapGreenhouseJobToRaw(job))
     } catch (err: any) {
-      console.error(`[Greenhouse:${this.boardToken}] Discovery failed:`, err.message || err)
-      return []
+      const message = err?.message || String(err)
+      console.error(`[Greenhouse:${this.boardToken}] Discovery failed:`, message)
+      throw new Error(`[Greenhouse:${this.boardToken}] ${message}`)
     }
   }
 
