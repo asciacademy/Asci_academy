@@ -206,7 +206,7 @@ describe("Phase 1 Security, Payments & Authorization Suite", () => {
   })
 
   describe("1. Canonical Payment & Webhook Surface", () => {
-    it("reduces payment APIs to the 6 canonical endpoints and removes legacy duplicates", () => {
+    it("reduces payment APIs to the 6 canonical endpoints and removes legacy duplicates", async () => {
       const canonical = [
         "app/api/payments/create-order/route.ts",
         "app/api/payments/create-subscription/route.ts",
