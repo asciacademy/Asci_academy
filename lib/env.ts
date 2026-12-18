@@ -41,11 +41,6 @@ const ServerEnvSchema = PublicEnvSchema.extend({
   JUDGE0_API_KEY: z.string().min(1).optional(),
   JUDGE0_API_HOST: z.string().min(1).optional(),
   ALLOW_DEMO_OPERATIONAL_DATA: z.enum(["true", "false"]).optional(),
-  // Legacy DynamoDB vars retained until user confirms migration/removal
-  AWS_REGION: z.string().min(1).optional(),
-  AWS_ACCESS_KEY_ID: z.string().min(1).optional(),
-  AWS_SECRET_ACCESS_KEY: z.string().min(1).optional(),
-  AWS_DYNAMODB_TABLE: z.string().min(1).optional(),
 })
 
 export type PublicEnv = z.infer<typeof PublicEnvSchema>
@@ -108,10 +103,6 @@ export function getServerEnv(): ServerEnv {
     JUDGE0_API_KEY: emptyToUndefined(process.env.JUDGE0_API_KEY),
     JUDGE0_API_HOST: emptyToUndefined(process.env.JUDGE0_API_HOST),
     ALLOW_DEMO_OPERATIONAL_DATA: emptyToUndefined(process.env.ALLOW_DEMO_OPERATIONAL_DATA),
-    AWS_REGION: emptyToUndefined(process.env.AWS_REGION),
-    AWS_ACCESS_KEY_ID: emptyToUndefined(process.env.AWS_ACCESS_KEY_ID),
-    AWS_SECRET_ACCESS_KEY: emptyToUndefined(process.env.AWS_SECRET_ACCESS_KEY),
-    AWS_DYNAMODB_TABLE: emptyToUndefined(process.env.AWS_DYNAMODB_TABLE),
   })
 }
 
