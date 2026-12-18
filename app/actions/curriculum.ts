@@ -1,6 +1,7 @@
 "use server"
 
 import { AuthError, requireRole } from "@/lib/auth"
+import { createClient } from "@/utils/supabase/server"
 
 // ==========================================
 // ADMIN AUTHORIZATION GUARD

@@ -79,9 +79,9 @@ export async function POST(request: NextRequest) {
     const { action, opportunityId, opportunity, postData } = parsed.data
 
     if (action === "generate") {
-      let targetOpp: any = opportunity
+      let targetOpp = opportunity as Parameters<typeof OpportunityPostGenerator.generatePostForOpportunity>[0] | undefined
       if (!targetOpp && opportunityId) {
-        targetOpp = await getOpportunityBySlug(opportunityId)
+        targetOpp = (await getOpportunityBySlug(opportunityId)) ?? undefined
       }
 
       if (!targetOpp) {
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "create" && postData) {
-      const created = await createOpportunityPost(postData as any)
+      const created = await createOpportunityPost(postData as Parameters<typeof createOpportunityPost>[0])
       return NextResponse.json({
         success: true,
         post: created.post,

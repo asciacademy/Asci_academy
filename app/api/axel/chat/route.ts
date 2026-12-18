@@ -20,8 +20,16 @@ const AxelContextSchema = z
     realWorldAnalogy: z.string().max(1000).optional(),
     starterCode: z.string().max(12000).optional(),
     userCode: z.string().max(12000).optional(),
-    mode: z.enum(["hint", "explain", "debug", "quiz", "general", "socratic"]).optional(),
-    failingTest: z.string().max(2000).optional(),
+    mode: z
+      .enum(["eli10", "socratic-hint", "diagnose-error", "visual-walkthrough", "complexity", "general"])
+      .optional(),
+    failingTest: z
+      .object({
+        input: z.string().max(1000),
+        expected: z.string().max(1000),
+        actual: z.string().max(1000),
+      })
+      .optional(),
   })
   .passthrough()
   .optional()
@@ -101,11 +109,15 @@ export async function POST(req: Request) {
       realWorldAnalogy: context.realWorldAnalogy,
       starterCode: context.starterCode,
       userCode: context.userCode,
-      mode: context.mode as StudentContext["mode"],
+      mode: context.mode,
       failingTest: context.failingTest,
     }
 
-    const response = await generateAxelResponse(userPrompt, studentContext, history as any)
+    const response = await generateAxelResponse(
+      userPrompt,
+      studentContext,
+      history as Parameters<typeof generateAxelResponse>[2]
+    )
     return NextResponse.json(response)
   } catch (error) {
     console.error("Error in /api/axel/chat route:", error)

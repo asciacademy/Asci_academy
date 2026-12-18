@@ -65,6 +65,10 @@ const CreateCouponSchema = z.object({
   expiryDate: z.string().trim().max(80).optional(),
 });
 
+function getErrorMessage(err: unknown, fallback = "Unauthorized"): string {
+  return err instanceof Error ? err.message : fallback;
+}
+
 async function requireAdminDb() {
   const auth = await requireRole("admin", { mode: "throw" });
   const db = isServiceRoleConfigured() ? createServiceRoleClient() : auth.supabase;
@@ -110,8 +114,8 @@ export async function updateLeadStatus(leadId: string, newStatus: LeadStatus, no
     revalidatePath("/admin/leads");
     revalidatePath("/admin/growth");
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err?.message || "Unauthorized" };
+  } catch (err: unknown) {
+    return { success: false, error: getErrorMessage(err) };
   }
 }
 
@@ -140,8 +144,8 @@ export async function addLeadNote(leadId: string, authorName: string, content: s
 
     revalidatePath("/admin/leads");
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err?.message || "Unauthorized" };
+  } catch (err: unknown) {
+    return { success: false, error: getErrorMessage(err) };
   }
 }
 
@@ -181,8 +185,8 @@ export async function createGrowthTask(params: {
     revalidatePath("/admin/growth");
     revalidatePath("/admin/growth/tasks");
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err?.message || "Unauthorized" };
+  } catch (err: unknown) {
+    return { success: false, error: getErrorMessage(err) };
   }
 }
 
@@ -208,8 +212,8 @@ export async function updateGrowthTaskStatus(taskId: string, status: TaskStatus)
     revalidatePath("/admin/growth/tasks");
     revalidatePath("/admin/growth");
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err?.message || "Unauthorized" };
+  } catch (err: unknown) {
+    return { success: false, error: getErrorMessage(err) };
   }
 }
 
@@ -259,8 +263,8 @@ export async function submitAmbassadorApplication(formData: {
     if (error) throw error;
     revalidatePath("/admin/ambassadors");
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err?.message || "Failed to submit application." };
+  } catch (err: unknown) {
+    return { success: false, error: getErrorMessage(err, "Failed to submit application.") };
   }
 }
 
@@ -299,8 +303,8 @@ export async function approveCommissionPayout(commissionId: string) {
     revalidatePath("/admin/rewards");
     revalidatePath("/admin/ambassadors");
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err?.message || "Unauthorized" };
+  } catch (err: unknown) {
+    return { success: false, error: getErrorMessage(err) };
   }
 }
 
@@ -339,7 +343,7 @@ export async function createGrowthCoupon(payload: {
     if (error) throw error;
     revalidatePath("/admin/payments");
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err?.message || "Unauthorized" };
+  } catch (err: unknown) {
+    return { success: false, error: getErrorMessage(err) };
   }
 }

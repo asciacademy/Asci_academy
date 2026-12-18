@@ -53,7 +53,10 @@ export async function PUT(request: NextRequest) {
       )
     }
 
-    const updated = await updateNotificationPreferences(auth.userId, parsed.data.preferences as any)
+    const updated = await updateNotificationPreferences(
+      auth.userId,
+      parsed.data.preferences as Parameters<typeof updateNotificationPreferences>[1]
+    )
     return NextResponse.json({
       success: true,
       preferences: updated,
