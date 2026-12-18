@@ -5,9 +5,10 @@ const nextConfig = {
   reactStrictMode: true,
   images: {
     formats: ['image/avif', 'image/webp'],
-    unoptimized: process.env.CF_PAGES === '1' || process.env.CLOUDFLARE === '1',
   },
   experimental: {
+    cpus: 4,
+    memoryBasedWorkersCount: true,
     optimizePackageImports: [
       'lucide-react',
       'framer-motion',
@@ -98,7 +99,7 @@ const nextConfig = {
       },
       {
         source: '/enroll',
-        destination: '/signup',
+        destination: '/auth/signup',
         permanent: true,
       },
       {
