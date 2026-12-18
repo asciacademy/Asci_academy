@@ -99,6 +99,23 @@ const nextConfig = {
       // Verification
       { source: '/certificates/:code', destination: '/verify/:code', permanent: false },
 
+      // Role Workspaces & Duplicate Admin CRM (temporary 307)
+      { source: '/dashboard/studio', destination: '/studio', permanent: false },
+      { source: '/dashboard/studio/:path*', destination: '/studio/:path*', permanent: false },
+      { source: '/dashboard/employer', destination: '/employer', permanent: false },
+      { source: '/dashboard/employer/:path*', destination: '/employer/:path*', permanent: false },
+      { source: '/dashboard/admin/analytics', destination: '/admin/analytics', permanent: false },
+      { source: '/dashboard/admin/courses', destination: '/admin/courses', permanent: false },
+      { source: '/dashboard/admin/listings', destination: '/admin/opportunities', permanent: false },
+      { source: '/dashboard/admin/settings', destination: '/admin/settings', permanent: false },
+      { source: '/dashboard/admin/users', destination: '/admin/users', permanent: false },
+      { source: '/admin/colleges', destination: '/admin/growth/colleges', permanent: false },
+      { source: '/admin/leads', destination: '/admin/growth/leads', permanent: false },
+      { source: '/admin/ambassadors', destination: '/admin/growth/ambassadors', permanent: false },
+      { source: '/admin/campaigns', destination: '/admin/growth/campaigns', permanent: false },
+      { source: '/admin/masterclasses', destination: '/admin/growth/masterclasses', permanent: false },
+      { source: '/admin/rewards', destination: '/admin/growth/rewards', permanent: false },
+
       // Legal
       { source: '/terms', destination: '/legal/terms', permanent: false },
       { source: '/privacy', destination: '/legal/privacy', permanent: false },
