@@ -22,6 +22,7 @@ import {
   Code2,
 } from "lucide-react"
 import { AxelSkeleton } from "@/components/skeletons"
+import { isAllowedAxelRoute } from "@/lib/ai/allowed-routes"
 
 export function AIAssistantWidget() {
   const router = useRouter()
@@ -132,12 +133,8 @@ export function AIAssistantWidget() {
   }
 
   const handleActionClick = (target?: string) => {
-    if (!target) return
-    if (target.startsWith("http")) {
-      window.open(target, "_blank")
-    } else {
-      router.push(target)
-    }
+    if (!target || !isAllowedAxelRoute(target)) return
+    router.push(target.trim())
   }
 
   // Do not render on excluded pages (e.g. /dsa/problems/* has its own Ask Axel AI button and dual-pane IDE)
@@ -322,6 +319,11 @@ export function AIAssistantWidget() {
                           : "bg-background dark:bg-[#141414] border border-hairline dark:border-[#242424] text-foreground rounded-tl-xs shadow-xs font-sans"
                       }`}
                     >
+                      {m.role === "axel" && m.isOfflineFallback && (
+                        <span className="mb-1.5 inline-flex items-center rounded-md border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                          Offline Mentor
+                        </span>
+                      )}
                       <p className="whitespace-pre-wrap">{m.content}</p>
 
                       {/* Structured Study Plan Bento Box */}

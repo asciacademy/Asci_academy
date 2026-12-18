@@ -220,6 +220,8 @@ export function AxelProvider({ children }: { children: React.ReactNode }) {
           action: data.action,
           plan: data.plan,
           suggestions: data.suggestions,
+          source: data.source,
+          isOfflineFallback: data.isOfflineFallback === true || data.source === "offline_fallback",
         }
 
         setMessages((prev) => [...prev, axelMsg])

@@ -58,6 +58,8 @@ export interface AxelMessage {
   action?: AxelAction
   plan?: AxelPlan
   suggestions?: string[]
+  source?: "gemini" | "offline_fallback"
+  isOfflineFallback?: boolean
 }
 
 export interface AxelChatResponse {
@@ -67,6 +69,8 @@ export interface AxelChatResponse {
   action?: AxelAction
   suggestions?: string[]
   plan?: AxelPlan
+  source?: "gemini" | "offline_fallback"
+  isOfflineFallback?: boolean
 }
 
 export interface StudentContext {

@@ -70,15 +70,13 @@ export async function POST(req: Request) {
       )
     }
 
-    // Identify signed-in user when present for rate-limiting and safe personalization
+    // Identify signed-in user when present for rate-limiting only (do not send email PII to Gemini)
     let userId: string | undefined
-    let userEmail: string | undefined
     try {
       const supabase = await createClient()
       const { data } = await supabase.auth.getUser()
       if (data?.user) {
         userId = data.user.id
-        userEmail = data.user.email ?? undefined
       }
     } catch {
       // Guest chat remains allowed within strict IP rate limit
@@ -100,9 +98,9 @@ export async function POST(req: Request) {
       courseSlug: context.courseSlug,
       lessonId: context.lessonId,
       topic: context.topic,
-      streak: context.streak ?? 0,
-      enrolledCount: context.enrolledCount ?? 0,
-      currentGoal: context.currentGoal || (userEmail ? `Learner (${userEmail})` : "Master Engineering & DSA"),
+      streak: context.streak,
+      enrolledCount: context.enrolledCount,
+      currentGoal: context.currentGoal,
       problemId: context.problemId,
       problemTitle: context.problemTitle,
       simpleMission: context.simpleMission,
@@ -113,19 +111,26 @@ export async function POST(req: Request) {
       failingTest: context.failingTest,
     }
 
+    const normalizedHistory = history.slice(-6).map((item) => ({
+      role: item.role === "user" ? ("user" as const) : ("axel" as const),
+      content: item.content,
+    }))
+
     const response = await generateAxelResponse(
       userPrompt,
       studentContext,
-      history as Parameters<typeof generateAxelResponse>[2]
+      normalizedHistory
     )
     return NextResponse.json(response)
   } catch (error) {
     console.error("Error in /api/axel/chat route:", error)
     return NextResponse.json(
       {
-        message: "I ran into a temporary hiccup in my neural circuit, but I'm right here! Let's try that again.",
+        message: "[Offline Mentor] I ran into a temporary error. Please try your question again in a moment.",
         emotion: "shocked",
         state: "confused",
+        source: "offline_fallback",
+        isOfflineFallback: true,
         suggestions: ["Explain BFS vs DFS", "Plan a 30-minute session", "Review course roadmap"],
       },
       { status: 200 }

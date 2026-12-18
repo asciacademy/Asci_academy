@@ -108,7 +108,6 @@ Extract structured data into this JSON schema:
         config: {
           systemInstruction: EXTRACTION_SYSTEM_INSTRUCTION,
           responseMimeType: "application/json",
-          temperature: 0.1, // Near-zero temperature for maximum factual consistency
         },
       })
 

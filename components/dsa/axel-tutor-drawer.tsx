@@ -20,6 +20,7 @@ interface ChatMessage {
   timestamp: number
   emotion?: AxelEmotion
   suggestions?: string[]
+  isOfflineFallback?: boolean
 }
 
 interface AxelTutorDrawerProps {
@@ -122,8 +123,7 @@ export function AxelTutorDrawer({
             problemTitle: problem.title,
             simpleMission: problem.simpleMission,
             realWorldAnalogy: problem.realWorldAnalogy,
-            starterCode: problem.starterCode.javascript,
-            userCode,
+            userCode: userCode || problem.starterCode.javascript,
             mode: mode || "general",
             failingTest: failingCase ? {
               input: failingCase.inputFormatted,
@@ -131,7 +131,7 @@ export function AxelTutorDrawer({
               actual: failingCase.outputFormatted
             } : undefined
           },
-          history: messages.slice(-6).map(m => ({ role: m.role, content: m.content }))
+          history: messages.slice(-4).map(m => ({ role: m.role, content: m.content }))
         })
       })
 
@@ -144,7 +144,8 @@ export function AxelTutorDrawer({
         content: data.message || "I'm right here with you! Let's examine this step-by-step.",
         timestamp: Date.now(),
         emotion: data.emotion || "normal",
-        suggestions: data.suggestions
+        suggestions: data.suggestions,
+        isOfflineFallback: data.isOfflineFallback === true || data.source === "offline_fallback",
       }
 
       setMessages(prev => [...prev, axelMsg])
@@ -153,9 +154,10 @@ export function AxelTutorDrawer({
       const fallbackMsg: ChatMessage = {
         id: Math.random().toString(36).substring(7),
         role: "axel",
-        content: `For **${problem.title}**, remember the core pattern: ${problem.hints[0] || "Break the problem down into what you know vs what you need to find at each step."}`,
+        content: `[Offline Mentor] For **${problem.title}**, remember the core pattern: ${problem.hints[0] || "Break the problem down into what you know vs what you need to find at each step."}`,
         timestamp: Date.now(),
         emotion: "smile",
+        isOfflineFallback: true,
         suggestions: [
           "Explain this problem simple as hell",
           "Give me a hint without spoiling the answer"
@@ -180,13 +182,13 @@ export function AxelTutorDrawer({
       {/* Header Bar */}
       <div className="px-4 py-3.5 border-b border-border bg-secondary/30 flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-[9px] bg-[#FFF2EB] border border-[#F05A00]/25 flex items-center justify-center text-[#F05A00] dark:bg-[#F05A00]/10 dark:text-[#FF9B6A] shadow-xs">
+          <div className="h-8 w-8 rounded-[9px] bg-[#EFF6FF] border border-[#0D6EFD]/25 flex items-center justify-center text-[#0D6EFD] dark:bg-[#0D6EFD]/10 dark:text-[#60A5FA] shadow-xs">
             <Lightbulb className="h-4 w-4" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
               <h3 className="text-xs font-bold text-foreground">Diagnostic Assistant</h3>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F05A00] animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#0D6EFD] animate-pulse" />
             </div>
             <p className="text-[10px] text-muted-foreground truncate max-w-[200px]">
               Active: {problem.title}
@@ -210,7 +212,7 @@ export function AxelTutorDrawer({
           className={cn(
             "flex-1 py-1.5 px-3 rounded-[9px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer",
             activeTab === "chat"
-              ? "bg-[#F05A00] text-white shadow-xs font-semibold"
+              ? "bg-[#0D6EFD] text-white shadow-xs font-semibold"
               : "bg-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
@@ -222,7 +224,7 @@ export function AxelTutorDrawer({
           className={cn(
             "flex-1 py-1.5 px-3 rounded-[9px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer",
             activeTab === "socratic"
-              ? "bg-[#F05A00] text-white shadow-xs font-semibold"
+              ? "bg-[#0D6EFD] text-white shadow-xs font-semibold"
               : "bg-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/60"
           )}
         >
@@ -301,8 +303,13 @@ export function AxelTutorDrawer({
             <div className="flex items-center gap-1 text-[10px] text-muted-foreground px-1">
               {msg.role === "axel" ? (
                 <>
-                  <Lightbulb className="h-2.5 w-2.5 text-[#F05A00]" />
-                  <span className="font-semibold text-[#F05A00]">Diagnostic Engine</span>
+                  <Lightbulb className="h-2.5 w-2.5 text-[#0D6EFD]" />
+                  <span className="font-semibold text-[#0D6EFD]">Diagnostic Engine</span>
+                  {msg.isOfflineFallback && (
+                    <span className="ml-1 rounded border border-amber-500/30 bg-amber-500/10 px-1 py-0.5 font-mono text-[9px] font-semibold text-amber-600 dark:text-amber-300">
+                      Offline Mentor
+                    </span>
+                  )}
                 </>
               ) : (
                 <span>You</span>
