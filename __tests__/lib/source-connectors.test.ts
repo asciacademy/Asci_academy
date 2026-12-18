@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest"
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
 import { SourceRegistry } from "@/lib/intelligence/source-registry"
 import { MockTestConnector } from "@/lib/intelligence/connectors/mock-test-connector"
 import { UnstopConnector } from "@/lib/intelligence/connectors/unstop-connector"
@@ -196,15 +196,59 @@ describe("Opportunity Source Connector Framework", () => {
   })
 
   describe("6. Reference Connectors Health & Structure", () => {
-    it("initializes default Unstop and Devpost connectors cleanly", async () => {
+    afterEach(() => {
+      vi.restoreAllMocks()
+      vi.unstubAllGlobals()
+    })
+
+    it("parses live Unstop and Devpost payloads and propagates HTTP failures", async () => {
+      const fetchMock = vi.fn().mockImplementation(async (input: RequestInfo | URL) => {
+        const url = String(input)
+        if (url.includes("unstop.com")) {
+          return new Response(
+            JSON.stringify({
+              data: {
+                data: [
+                  {
+                    id: 101,
+                    title: "Open Systems Challenge",
+                    public_url: "competitions/open-systems-challenge",
+                    organisation: { name: "Example Org" },
+                    region: "online",
+                    type: "competition",
+                  },
+                ],
+              },
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        }
+        return new Response(
+          JSON.stringify({
+            hackathons: [
+              {
+                id: 202,
+                title: "Open Builder Hackathon",
+                url: "https://devpost.com/hackathons/open-builder",
+                organization_name: "Builder Org",
+                displayed_location: { location: "Online" },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        )
+      })
+      vi.stubGlobal("fetch", fetchMock)
+
       const unstop = new UnstopConnector()
       expect(unstop.type).toBe("WEB_PAGE")
       const unstopHealth = await unstop.healthCheck()
       expect(unstopHealth.ok).toBe(true)
 
       const unstopItems = await unstop.discover()
-      expect(unstopItems.length).toBeGreaterThan(0)
+      expect(unstopItems.length).toBe(1)
       expect(unstopItems[0].source).toBe("unstop")
+      expect(unstopItems[0].title).toBe("Open Systems Challenge")
 
       const devpost = new DevpostConnector()
       expect(devpost.type).toBe("RSS")
@@ -212,8 +256,15 @@ describe("Opportunity Source Connector Framework", () => {
       expect(devpostHealth.ok).toBe(true)
 
       const devpostItems = await devpost.discover()
-      expect(devpostItems.length).toBeGreaterThan(0)
+      expect(devpostItems.length).toBe(1)
       expect(devpostItems[0].source).toBe("devpost")
+      expect(devpostItems[0].title).toBe("Open Builder Hackathon")
+
+      // Verify HTTP failure propagates instead of returning hardcoded fallback items
+      fetchMock.mockResolvedValue(new Response("Service Unavailable", { status: 503, statusText: "Service Unavailable" }))
+      vi.spyOn(console, "error").mockImplementation(() => {})
+      await expect(new UnstopConnector({ id: "unstop-fail-test" }).discover()).rejects.toThrow("HTTP 503")
+      await expect(new DevpostConnector({ id: "devpost-fail-test" }).discover()).rejects.toThrow("HTTP 503")
     })
   })
 })
