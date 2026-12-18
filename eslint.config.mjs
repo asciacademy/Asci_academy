@@ -2,6 +2,43 @@ import { defineConfig, globalIgnores } from "eslint/config"
 import nextVitals from "eslint-config-next/core-web-vitals"
 import nextTypescript from "eslint-config-next/typescript"
 
+const FEATURE_NAMES = [
+  "learning",
+  "practice",
+  "projects",
+  "career",
+  "opportunities",
+  "payments",
+  "axel",
+  "admin",
+  "growth",
+  "auth",
+]
+
+const featureBoundaryConfigs = FEATURE_NAMES.map((name) => {
+  const otherFeatures = FEATURE_NAMES.filter((other) => other !== name)
+  return {
+    files: [`features/${name}/**/*.{ts,tsx,js,jsx}`],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: otherFeatures.flatMap((other) => [
+            {
+              group: [`@/features/${other}/*`, `@/features/${other}/**/*`],
+              message: `Feature "${name}" must not import internals of "${other}". Import from "@/features/${other}" instead.`,
+            },
+            {
+              group: [`../${other}/*`, `../${other}/**/*`, `../../${other}/*`, `../../${other}/**/*`],
+              message: `Feature "${name}" must not import internals of "${other}" via relative paths. Import from "@/features/${other}" instead.`,
+            },
+          ]),
+        },
+      ],
+    },
+  }
+})
+
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
@@ -10,6 +47,7 @@ export default defineConfig([
     files: ["scripts/**/*.js"],
     rules: { "@typescript-eslint/no-require-imports": "off" },
   },
+  ...featureBoundaryConfigs,
   globalIgnores([
     // Build outputs, generated declarations, and test reports.
     ".next/**",
