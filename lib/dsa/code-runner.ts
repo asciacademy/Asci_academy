@@ -1,3 +1,5 @@
+import { legacyStatusToUnified, type UnifiedExecutionStatus } from "@/lib/execution/types"
+
 /** Local JavaScript practice runner. A disposable worker keeps loops off the UI thread.
  * This is a learning tool, not a server judge or a security boundary for hostile code.
  */
@@ -20,6 +22,7 @@ export interface SingleTestResult {
 
 export interface RunResult {
   status: RunStatus
+  unifiedStatus: UnifiedExecutionStatus
   totalTests: number
   passedTests: number
   /** Sum of completed function calls, or null when execution never completed. */
@@ -122,7 +125,7 @@ export async function executeCode(
   options: { timeoutMs?: number } = {},
 ): Promise<RunResult> {
   const empty = (status: RunStatus, errorMessage: string): RunResult => ({
-    status, totalTests: testCases.length, passedTests: 0, runtimeMs: null,
+    status, unifiedStatus: legacyStatusToUnified(status), totalTests: testCases.length, passedTests: 0, runtimeMs: null,
     memoryMB: null, testResults: [], errorMessage,
   })
   if (!isRunnableLanguage(language)) {
@@ -147,7 +150,7 @@ export async function executeCode(
       worker?.terminate()
       if (url) URL.revokeObjectURL(url)
       resolve({
-        status, totalTests: testCases.length,
+        status, unifiedStatus: legacyStatusToUnified(status), totalTests: testCases.length,
         passedTests: results.filter(result => result.passed).length,
         runtimeMs: results.length ? results.reduce((sum, result) => sum + result.runtimeMs, 0) : null,
         memoryMB: null, testResults: results, errorMessage,
