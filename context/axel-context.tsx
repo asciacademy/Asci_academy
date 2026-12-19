@@ -56,7 +56,7 @@ export function AxelProvider({ children }: { children: React.ReactNode }) {
   const [isThinking, setIsThinking] = useState<boolean>(false)
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false)
 
-  const [messages, setMessages] = useState<AxelMessage[]>([
+  const [messages, setMessages] = useState<AxelMessage[]>(() => [
     {
       id: "init-1",
       role: "axel",
@@ -82,12 +82,17 @@ export function AxelProvider({ children }: { children: React.ReactNode }) {
 
   // Load saved speech preference
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("asci_axel_speech_enabled")
-      if (saved !== null) {
-        setSpeechEnabled(saved === "true")
-      }
-    } catch (_) {}
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      try {
+        const saved = localStorage.getItem("asci_axel_speech_enabled")
+        if (saved !== null) {
+          setSpeechEnabled(saved === "true")
+        }
+      } catch (_) {}
+    })
+    return () => { active = false }
   }, [])
 
   const toggleSpeech = useCallback(() => {
@@ -304,31 +309,36 @@ export function AxelProvider({ children }: { children: React.ReactNode }) {
 
   // Contextual suggestions based on route
   useEffect(() => {
-    if (pathname.includes("dsa")) {
-      setQuickSuggestions([
-        "Why queues in BFS?",
-        "Explain Big-O Time & Space",
-        "Give me a 30-minute study sprint",
-      ])
-    } else if (pathname.includes("courses")) {
-      setQuickSuggestions([
-        "Which course should I start first?",
-        "DSA vs Full Stack roadmap",
-        "How do 1-on-1 teardowns work?",
-      ])
-    } else if (pathname.includes("dashboard")) {
-      setQuickSuggestions([
-        "Plan today's 30-min session",
-        "What are my weakest topics?",
-        "Review interview milestones",
-      ])
-    } else {
-      setQuickSuggestions([
-        "I have 30 minutes to study",
-        "Why are queues used in BFS?",
-        "Recommend my next course",
-      ])
-    }
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      if (pathname.includes("dsa")) {
+        setQuickSuggestions([
+          "Why queues in BFS?",
+          "Explain Big-O Time & Space",
+          "Give me a 30-minute study sprint",
+        ])
+      } else if (pathname.includes("courses")) {
+        setQuickSuggestions([
+          "Which course should I start first?",
+          "DSA vs Full Stack roadmap",
+          "How do 1-on-1 teardowns work?",
+        ])
+      } else if (pathname.includes("dashboard")) {
+        setQuickSuggestions([
+          "Plan today's 30-min session",
+          "What are my weakest topics?",
+          "Review interview milestones",
+        ])
+      } else {
+        setQuickSuggestions([
+          "I have 30 minutes to study",
+          "Why are queues used in BFS?",
+          "Recommend my next course",
+        ])
+      }
+    })
+    return () => { active = false }
   }, [pathname])
 
   return (

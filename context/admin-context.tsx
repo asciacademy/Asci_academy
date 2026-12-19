@@ -19,7 +19,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     const [isLoading, setIsLoading] = useState(true)
 
     useEffect(() => {
-        if (!auth.isLoading) {
+        if (auth.isLoading) return
+        let active = true
+        queueMicrotask(() => {
+            if (!active) return
             if (!auth.user) {
                 setIsAdmin(false)
                 setIsLoading(false)
@@ -30,7 +33,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
             const adminVal = Boolean(role === "admin" || role === "super_admin")
             setIsAdmin(adminVal)
             setIsLoading(false)
-        }
+        })
+        return () => { active = false }
     }, [auth.user, auth.profile, auth.isLoading])
 
     const toggleEditMode = () => {

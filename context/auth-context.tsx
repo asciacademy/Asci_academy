@@ -122,9 +122,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const cachedUser = getStoredUser()
     const cachedProfile = getStoredProfile()
     if (cachedUser && isMounted) {
-      setUser(cachedUser)
-      if (cachedProfile) setProfile(cachedProfile)
-      setIsLoading(false)
+      queueMicrotask(() => {
+        if (!isMounted) return
+        setUser(cachedUser)
+        if (cachedProfile) setProfile(cachedProfile)
+        setIsLoading(false)
+      })
     }
 
     const initializeAuth = async () => {
@@ -133,7 +136,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!isMounted) return
 
         let activeUser = initialSession?.user ?? null
-        let activeSession = initialSession ?? null
+        const activeSession = initialSession ?? null
 
         // If getSession didn't return user, do a quick fallback check with getUser()
         if (!activeUser) {

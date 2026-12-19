@@ -54,19 +54,24 @@ export function UserSettingsProvider({ children }: { children: React.ReactNode }
 
     // Load settings from localStorage on mount
     useEffect(() => {
-        try {
-            const stored = localStorage.getItem(STORAGE_KEY)
-            if (stored) {
-                const parsed = JSON.parse(stored)
-                const sanitizedAccent = sanitizeAccentColor(parsed.accentColor)
-                const sanitized = { ...DEFAULT_SETTINGS, ...parsed, accentColor: sanitizedAccent }
-                setSettings(sanitized)
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized))
-                } catch { }
-            }
-        } catch { }
-        setLoaded(true)
+        let active = true
+        queueMicrotask(() => {
+            if (!active) return
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY)
+                if (stored) {
+                    const parsed = JSON.parse(stored)
+                    const sanitizedAccent = sanitizeAccentColor(parsed.accentColor)
+                    const sanitized = { ...DEFAULT_SETTINGS, ...parsed, accentColor: sanitizedAccent }
+                    setSettings(sanitized)
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized))
+                    } catch { }
+                }
+            } catch { }
+            setLoaded(true)
+        })
+        return () => { active = false }
     }, [])
 
     // Apply accent color to CSS custom properties whenever it changes

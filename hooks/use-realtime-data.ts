@@ -13,7 +13,9 @@ export function useRealtimeData<T extends { id: string }>(
     const supabase = createClient()
 
     useEffect(() => {
-        setData(initialData)
+        let active = true
+        queueMicrotask(() => { if (active) setData(initialData) })
+        return () => { active = false }
     }, [initialData])
 
     useEffect(() => {
