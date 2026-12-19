@@ -1,59 +1,50 @@
-import CallStackDive from "@/components/dsa/call-stack-dive";
-import Link from "next/link";
-import { ArrowLeft, Layers, Terminal } from "lucide-react";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
-import { AxelStage } from "@/components/axel/axel-stage";
+import Link from "next/link"
+import { ArrowLeft, ChevronRight } from "lucide-react"
+import UnifiedNavbar from "@/components/navigation/UnifiedNavbar"
+import UnstopFooter from "@/components/unstop-landing/UnstopFooter"
+import { PageHeader } from "@/components/ui/page-header"
+import CallStackDive from "@/components/dsa/call-stack-dive"
 
 export const metadata = {
-  title: "Call Stack Simulator Sandbox | ASCI",
-};
+  title: "Call Stack Visualizer | ASCI Academy",
+  description: "Step through recursive factorial execution with playback speed controls and text narration of every frame push and pop.",
+}
 
 export default function SandboxCallStackPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground flex flex-col font-sans transition-colors duration-300">
-      <Navbar />
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 w-full flex-1 flex flex-col gap-8">
-        <div className="flex items-center justify-between">
-          <Link
-            href="/courses"
-            className="flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
-          >
-            <ArrowLeft size={14} />
-            <span className="uppercase tracking-widest font-semibold">Back to Courses</span>
-          </Link>
-          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
-            Interactive Code Sandbox
-          </div>
-        </div>
+    <div className="flex min-h-screen flex-col bg-[var(--ds-canvas)] text-[var(--ds-text)]">
+      <UnifiedNavbar />
 
-        <section id="sandbox-hero" className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 scroll-mt-24">
-          <div className="space-y-3">
-            <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl font-normal text-foreground tracking-tight">
-              How Recursion Works in Memory
-            </h1>
-            <p className="text-sm sm:text-base text-muted-foreground font-sans max-w-3xl leading-relaxed">
-              Step through program memory to see how functions run one by one.
-              Watch how a recursive function calls itself, waits for the answer, and passes results back up until complete.
-            </p>
-          </div>
-          <AxelStage
-            id="sandbox-hero-robot-anchor"
-            sectionId="sandbox-hero"
-            label="Call Stack Visualizer"
-            emotion="curious"
-            scale={0.46}
-            size="sm"
-          />
-        </section>
+      <main id="main-content" className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <PageHeader
+          breadcrumb={
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5">
+              <Link href="/" className="hover:text-[var(--ds-primary)]">Home</Link>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <Link href="/practice" className="hover:text-[var(--ds-primary)]">Practice</Link>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span aria-current="page" className="font-medium text-[var(--ds-text)]">Call stack visualizer</span>
+            </nav>
+          }
+          title="How recursion works in memory"
+          description="Step forward, backward, or auto-play at your preferred speed. Each step includes a text description announced for assistive technology."
+          actions={
+            <Link
+              href="/practice/dsa"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-xs font-semibold text-[var(--ds-text)] hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Back to DSA sheet</span>
+            </Link>
+          }
+        />
 
-        {/* Simulator Component */}
-        <div className="rounded-2xl border border-border overflow-hidden shadow-xl bg-card">
+        <div className="overflow-hidden rounded-[var(--ds-radius-xl)] border border-[var(--ds-border-strong)] shadow-[var(--ds-shadow-md)]">
           <CallStackDive />
         </div>
-      </div>
+      </main>
 
-      <Footer />
-    </main>
-  );
+      <UnstopFooter />
+    </div>
+  )
 }

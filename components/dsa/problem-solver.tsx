@@ -130,6 +130,7 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
   } | null>(null)
   const [revealedHints, setRevealedHints] = useState<Record<number, boolean>>({})
   const [isMobileScreen, setIsMobileScreen] = useState(false)
+  const [mobilePane, setMobilePane] = useState<"statement" | "editor" | "tests" | "console">("statement")
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -260,6 +261,7 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
     if (isRunning || isSubmitting) return
     setIsRunning(true)
     setConsoleTab("testresult")
+    if (isMobileScreen) setMobilePane("console")
 
     try {
       // Run against first 3 test cases
@@ -290,6 +292,7 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
     if (isRunning || isSubmitting) return
     setIsSubmitting(true)
     setConsoleTab("testresult")
+    if (isMobileScreen) setMobilePane("console")
 
     try {
       // Submission grading always uses the original fixtures, never edited sample inputs.
@@ -550,14 +553,60 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
       </header>
 
       {/* ========================================================================= */}
-      {/* MAIN SPLIT WORKSPACE (Resizable Horizontal Panels)                       */}
+      {/* MOBILE WORKSPACE TABS (< 1024px)                                          */}
+      {/* ========================================================================= */}
+      <div
+        role="tablist"
+        aria-label="Problem workspace panes"
+        className="grid grid-cols-4 border-b border-border bg-card lg:hidden shrink-0"
+      >
+        {(
+          [
+            { id: "statement", label: "Statement" },
+            { id: "editor", label: "Editor" },
+            { id: "tests", label: "Tests" },
+            { id: "console", label: "Console" },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={mobilePane === tab.id}
+            onClick={() => {
+              setMobilePane(tab.id)
+              if (tab.id === "tests") setConsoleTab("testcase")
+              if (tab.id === "console") setConsoleTab("testresult")
+            }}
+            className={cn(
+              "min-h-11 text-xs font-semibold transition-colors border-b-2",
+              mobilePane === tab.id
+                ? "border-primary text-primary bg-primary/5"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* MAIN SPLIT WORKSPACE (Resizable Horizontal Panels on Desktop)             */}
       {/* ========================================================================= */}
       <div className="flex-1 overflow-hidden">
         <ResizablePanelGroup direction={isMobileScreen ? "vertical" : "horizontal"} className="h-full w-full">
           {/* --------------------------------------------------------------------- */}
           {/* LEFT PANEL: Problem Description, Editorial & Submissions              */}
           {/* --------------------------------------------------------------------- */}
-          <ResizablePanel defaultSize={isMobileScreen ? 45 : 44} minSize={20} maxSize={80} className="flex flex-col bg-card border-r border-border overflow-hidden">
+          <ResizablePanel
+            defaultSize={isMobileScreen ? 45 : 44}
+            minSize={isMobileScreen ? 0 : 20}
+            maxSize={isMobileScreen ? 100 : 80}
+            className={cn(
+              "flex flex-col bg-card border-r border-border overflow-hidden",
+              isMobileScreen && mobilePane !== "statement" && "!hidden",
+              isMobileScreen && mobilePane === "statement" && "!flex !flex-1 !basis-full !h-full !w-full border-r-0"
+            )}
+          >
             {/* Left Header Tabs */}
             <div className="flex items-center justify-between border-b border-border bg-secondary/20 px-3 py-1.5 shrink-0">
               <div className="flex items-center gap-1 text-xs">
@@ -1023,15 +1072,31 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
             </div>
           </ResizablePanel>
 
-          <ResizableHandle withHandle />
+          <ResizableHandle withHandle className={isMobileScreen ? "hidden" : undefined} />
 
           {/* --------------------------------------------------------------------- */}
           {/* RIGHT PANEL: CodeMirror Editor (Top) & Test Console (Bottom)          */}
           {/* --------------------------------------------------------------------- */}
-          <ResizablePanel defaultSize={56} minSize={35} className="flex flex-col bg-background overflow-hidden">
+          <ResizablePanel
+            defaultSize={56}
+            minSize={isMobileScreen ? 0 : 35}
+            className={cn(
+              "flex flex-col bg-background overflow-hidden",
+              isMobileScreen && mobilePane === "statement" && "!hidden",
+              isMobileScreen && mobilePane !== "statement" && "!flex !flex-1 !basis-full !h-full !w-full"
+            )}
+          >
             <ResizablePanelGroup direction="vertical" className="h-full w-full">
               {/* Top Sub-Panel: Code Editor */}
-              <ResizablePanel defaultSize={62} minSize={30} className="flex flex-col bg-[#1e1e1e] overflow-hidden">
+              <ResizablePanel
+                defaultSize={62}
+                minSize={isMobileScreen ? 0 : 30}
+                className={cn(
+                  "flex flex-col bg-[#1e1e1e] overflow-hidden",
+                  isMobileScreen && mobilePane !== "editor" && "!hidden",
+                  isMobileScreen && mobilePane === "editor" && "!flex !flex-1 !basis-full !h-full"
+                )}
+              >
                 {/* Editor Header Bar */}
                 <div className="h-10 border-b border-[#2d2d2d] bg-[#181818] px-3 flex items-center justify-between shrink-0 select-none">
                   {/* Left: Language Selector */}
@@ -1165,10 +1230,18 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
                 />
               </ResizablePanel>
 
-              <ResizableHandle withHandle />
+              <ResizableHandle withHandle className={isMobileScreen ? "hidden" : undefined} />
 
               {/* Bottom Sub-Panel: Testcase & Results Tray */}
-              <ResizablePanel defaultSize={38} minSize={20} className="flex flex-col bg-card border-t border-border overflow-hidden">
+              <ResizablePanel
+                defaultSize={38}
+                minSize={isMobileScreen ? 0 : 20}
+                className={cn(
+                  "flex flex-col bg-card border-t border-border overflow-hidden",
+                  isMobileScreen && mobilePane !== "tests" && mobilePane !== "console" && "!hidden",
+                  isMobileScreen && (mobilePane === "tests" || mobilePane === "console") && "!flex !flex-1 !basis-full !h-full"
+                )}
+              >
                 {/* Console Header Tabs */}
                 <div className="h-10 border-b border-border bg-secondary/30 px-3 flex items-center justify-between shrink-0 select-none">
                   <div className="flex items-center gap-2">

@@ -58,7 +58,7 @@ export function ProblemVisualizer({ problem, className }: ProblemVisualizerProps
 
   const [currentStepIdx, setCurrentStepIdx] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [speed, setSpeed] = useState<1 | 2>(1)
+  const [speed, setSpeed] = useState<0.5 | 1 | 2>(1)
 
   const steps = visualSpec.steps
   const currentStep: VisualStep = steps[currentStepIdx] || steps[0]
@@ -74,7 +74,7 @@ export function ProblemVisualizer({ problem, className }: ProblemVisualizerProps
   useEffect(() => {
     if (!isPlaying) return
 
-    const intervalTime = speed === 1 ? 2000 : 1000
+    const intervalTime = speed === 0.5 ? 3200 : speed === 1 ? 2000 : 1000
     const timer = setInterval(() => {
       setCurrentStepIdx(prev => {
         if (prev >= totalSteps - 1) {
@@ -132,13 +132,17 @@ export function ProblemVisualizer({ problem, className }: ProblemVisualizerProps
 
         {/* Step Progress Pill & Speed */}
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => setSpeed(s => (s === 1 ? 2 : 1))}
-            className="px-2 py-0.5 rounded-md border border-border hover:bg-secondary text-[11px] font-mono text-muted-foreground hover:text-foreground transition-colors"
-            title="Toggle playback speed"
+          <label htmlFor="visualizer-speed" className="sr-only">Playback speed</label>
+          <select
+            id="visualizer-speed"
+            value={speed}
+            onChange={(e) => setSpeed(Number(e.target.value) as 0.5 | 1 | 2)}
+            className="min-h-8 rounded-md border border-border bg-card px-2 text-[11px] font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
           >
-            {speed}x Speed
-          </button>
+            <option value={0.5}>0.5x</option>
+            <option value={1}>1x</option>
+            <option value={2}>2x</option>
+          </select>
           <div className="px-2.5 py-0.5 rounded-full bg-secondary text-[11px] font-mono text-foreground/80 border border-border">
             Step {currentStepIdx + 1} / {totalSteps}
           </div>
@@ -251,7 +255,7 @@ export function ProblemVisualizer({ problem, className }: ProblemVisualizerProps
       </div>
 
       {/* Step Explanation Callout */}
-      <div className="p-4 border-t border-border bg-secondary/15 space-y-1.5">
+      <div role="status" aria-live="polite" className="p-4 border-t border-border bg-secondary/15 space-y-1.5">
         <div className="flex items-center gap-2">
           <span className={cn(
             "px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase tracking-wider",

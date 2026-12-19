@@ -1,88 +1,49 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { AxelStage } from "@/components/axel/axel-stage"
+import { ChevronRight } from "lucide-react"
+import UnifiedNavbar from "@/components/navigation/UnifiedNavbar"
+import UnstopFooter from "@/components/unstop-landing/UnstopFooter"
+import { PageHeader } from "@/components/ui/page-header"
 import { A2ZSheetViewer } from "@/components/dsa/a2z-sheet-viewer"
-import {
-  BookOpen, Layers, Terminal, ChevronRight,
-  Trophy, CheckCircle2, ShieldCheck, ArrowRight
-} from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "ASCI A2Z DSA Master Track - Complete 18-Step Algorithmic Roadmap | ASCI LMS",
-  description: "Master Data Structures and Algorithms with 18 structured steps, 62 subtopics, and 474 problems. Interactive solving checklist, complexity analysis, and video lectures.",
+  title: "474 DSA Sheet — ASCI A2Z Track | ASCI Academy",
+  description:
+    "Structured 18-step Data Structures and Algorithms track with 474 curated problems, search, topic/difficulty/status filters, and browser progress tracking.",
 }
 
 export default function AsciA2ZSheetPage() {
   return (
-    <main className="min-h-screen bg-white lg:bg-[#DEEDFC] dark:bg-background text-foreground">
-      <Navbar />
+    <div className="flex min-h-screen flex-col bg-[var(--ds-canvas)] text-[var(--ds-text)]">
+      <UnifiedNavbar />
 
-      {/* Hero Header */}
-      <section id="a2z-hero" className="relative overflow-hidden border-b border-hairline bg-card/80 backdrop-blur-md py-8 sm:py-12 scroll-mt-24">
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 text-xs text-muted-foreground mb-6 font-mono">
-            <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link href="/dsa" className="hover:text-foreground transition-colors">DSA Sheets</Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-primary font-medium">ASCI A2Z Sheet</span>
-          </nav>
+      <main id="main-content" className="mx-auto w-full max-w-[1240px] flex-1 space-y-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <PageHeader
+          breadcrumb={
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5">
+              <Link href="/" className="hover:text-[var(--ds-primary)]">Home</Link>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <Link href="/practice" className="hover:text-[var(--ds-primary)]">Practice</Link>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span aria-current="page" className="font-medium text-[var(--ds-text)]">474 DSA Sheet</span>
+            </nav>
+          }
+          title="474 DSA Sheet"
+          description="18 structured steps covering arrays, binary search, trees, graphs, and dynamic programming. Only expanded steps render problem rows so navigation stays fast."
+          actions={
+            <Link
+              href="/sandbox/call-stack"
+              className="inline-flex min-h-10 items-center rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-xs font-semibold text-[var(--ds-text)] hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary)]"
+            >
+              Recursion visualizer
+            </Link>
+          }
+        />
 
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="text-center lg:text-left max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary mb-4">
-                <Terminal className="h-3.5 w-3.5" />
-                <span className="font-mono uppercase tracking-widest text-[11px]">Flagship Algorithmic Curriculum</span>
-              </div>
+        <A2ZSheetViewer />
+      </main>
 
-              <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
-                ASCI A2Z <span className="text-primary">DSA Master Track</span>
-              </h1>
-
-              <p className="mt-4 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
-                The definitive computer science curriculum covering algorithmic patterns, dynamic programming, tree traversals, graphs, and complexity analysis. 18 systematic steps, 62 core subtopics, and 474 curated interview problems with interactive solution tracking.
-              </p>
-
-              {/* Badges / Highlights */}
-              <div className="mt-6 flex flex-wrap items-center gap-3 justify-center lg:justify-start text-xs font-mono">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-card px-3.5 py-1.5 text-foreground">
-                  <Layers className="h-3.5 w-3.5 text-primary" />
-                  <span>18 Structured Steps</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-card px-3.5 py-1.5 text-foreground">
-                  <Terminal className="h-3.5 w-3.5 text-primary" />
-                  <span>474 Curated Problems</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-card px-3.5 py-1.5 text-foreground">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
-                  <span>Interactive Progress Persistence</span>
-                </span>
-              </div>
-            </div>
-
-            {/* Axel Companion Anchor */}
-            <AxelStage
-              id="a2z-hero-robot-anchor"
-              sectionId="a2z-hero"
-              label="ASCI A2Z"
-              emotion="happy"
-              scale={0.48}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Main Interactive Sheet Section */}
-      <section className="py-10 sm:py-14 bg-transparent">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-          <A2ZSheetViewer />
-        </div>
-      </section>
-
-      <Footer />
-    </main>
+      <UnstopFooter />
+    </div>
   )
 }

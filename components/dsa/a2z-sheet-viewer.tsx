@@ -24,6 +24,7 @@ export function A2ZSheetViewer() {
   const [solvedIds, setSolvedIds] = useState<Set<string>>(new Set())
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedDifficulty, setSelectedDifficulty] = useState<ProblemDifficulty | "All">("All")
+  const [selectedTopic, setSelectedTopic] = useState<string>("all")
   const [statusFilter, setStatusFilter] = useState<"all" | "completed" | "pending">("all")
   const [expandedSteps, setExpandedSteps] = useState<Record<number, boolean>>({ 1: true })
   const [isClient, setIsClient] = useState(false)
@@ -105,7 +106,7 @@ export function A2ZSheetViewer() {
   const filteredSteps = useMemo(() => {
     const q = searchQuery.toLowerCase().trim()
 
-    return A2Z_SHEET_STEPS.map(step => {
+    return A2Z_SHEET_STEPS.filter(step => selectedTopic === "all" || String(step.stepNumber) === selectedTopic).map(step => {
       const filteredSubcats = step.subcategories.map(sub => {
         const filteredProblems = sub.problems.filter(prob => {
           // Search query
@@ -143,7 +144,7 @@ export function A2ZSheetViewer() {
         visibleProblems
       }
     }).filter(step => step.visibleProblems > 0)
-  }, [searchQuery, selectedDifficulty, statusFilter, solvedIds])
+  }, [searchQuery, selectedDifficulty, selectedTopic, statusFilter, solvedIds])
 
   // Aggregate stats
   const totalSolved = solvedIds.size
@@ -163,7 +164,7 @@ export function A2ZSheetViewer() {
               Your Learning Journey
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              {totalSolved} of {A2Z_SHEET_STATS.totalProblems} problems solved ({progressPercent}%)
+              {totalSolved} of {A2Z_SHEET_STATS.totalProblems} problems solved ({progressPercent}%) · Progress saved in this browser
             </p>
           </div>
 
@@ -228,6 +229,22 @@ export function A2ZSheetViewer() {
               </button>
             )}
           </div>
+
+          {/* Topic / Step Filter */}
+          <label className="sr-only" htmlFor="dsa-topic-filter">Filter by topic</label>
+          <select
+            id="dsa-topic-filter"
+            value={selectedTopic}
+            onChange={e => setSelectedTopic(e.target.value)}
+            className="min-h-10 rounded-[var(--ds-radius-md)] border border-hairline bg-background px-3 text-xs font-medium text-foreground focus:border-primary focus:outline-none"
+          >
+            <option value="all">All 18 topics</option>
+            {A2Z_SHEET_STEPS.map(s => (
+              <option key={s.stepNumber} value={String(s.stepNumber)}>
+                Step {s.stepNumber}: {s.title}
+              </option>
+            ))}
+          </select>
 
           {/* Difficulty Filter */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
@@ -318,7 +335,7 @@ export function A2ZSheetViewer() {
               Try adjusting your search query or reset the difficulty and status filters to see all 474 problems.
             </p>
             <button
-              onClick={() => { setSearchQuery(""); setSelectedDifficulty("All"); setStatusFilter("all"); }}
+              onClick={() => { setSearchQuery(""); setSelectedDifficulty("All"); setSelectedTopic("all"); setStatusFilter("all"); }}
               className="mt-4 rounded-full bg-primary hover:bg-primary-hover px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors"
             >
               Reset Filters
@@ -341,6 +358,7 @@ export function A2ZSheetViewer() {
             return (
               <div
                 key={step.id}
+                style={{ contentVisibility: "auto", containIntrinsicSize: "0 180px" }}
                 className="rounded-2xl border border-hairline bg-card transition-all overflow-hidden shadow-xs hover:border-hairline/80"
               >
                 {/* Step Header Accordion Trigger */}
@@ -423,7 +441,7 @@ export function A2ZSheetViewer() {
                                   </button>
 
                                   <Link
-                                    href={`/dsa/problems/${prob.id}`}
+                                    href={`/practice/dsa/${prob.id}`}
                                     className={cn(
                                       "text-xs sm:text-sm font-medium truncate hover:text-primary hover:underline transition-colors",
                                       isSolved && "text-muted-foreground line-through hover:text-foreground"
@@ -438,7 +456,7 @@ export function A2ZSheetViewer() {
                                 <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                                   {/* Solve in Workspace Button */}
                                   <Link
-                                    href={`/dsa/problems/${prob.id}`}
+                                    href={`/practice/dsa/${prob.id}`}
                                     className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-primary/10 hover:bg-primary text-primary hover:text-primary-foreground border border-primary/20 transition-all shadow-2xs"
                                     title="Open interactive LeetCode-style solving workspace"
                                   >

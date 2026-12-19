@@ -86,6 +86,8 @@ export default function CallStackDive() {
   const [nInput, setNInput] = useState<number>(4);
   const [trace, setTrace] = useState<TraceStep[]>([]);
   const [currentStep, setCurrentStep] = useState<number>(0);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
   const [mounted, setMounted] = useState(false);
   const terminalEndRef = useRef<HTMLDivElement>(null);
 
@@ -96,7 +98,23 @@ export default function CallStackDive() {
   useEffect(() => {
     setTrace(buildTrace(nInput));
     setCurrentStep(0);
+    setIsPlaying(false);
   }, [nInput]);
+
+  useEffect(() => {
+    if (!isPlaying || trace.length === 0) return;
+    const ms = speed === 0.5 ? 2000 : speed === 1 ? 1200 : 600;
+    const timer = setInterval(() => {
+      setCurrentStep((prev) => {
+        if (prev >= trace.length - 1) {
+          setIsPlaying(false);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, ms);
+    return () => clearInterval(timer);
+  }, [isPlaying, speed, trace.length]);
 
   useEffect(() => {
     if (terminalEndRef.current) {
@@ -271,31 +289,63 @@ export default function CallStackDive() {
                 <span className="text-[10px] font-mono text-zinc-500">(1 to 5)</span>
             </div>
 
+            <div className="flex flex-wrap items-center gap-2">
+                <label htmlFor="callstack-speed" className="text-[11px] font-mono text-zinc-400">Speed</label>
+                <select
+                  id="callstack-speed"
+                  value={speed}
+                  onChange={(e) => setSpeed(Number(e.target.value) as 0.5 | 1 | 2)}
+                  className="rounded-lg border border-white/15 bg-[#100f0e] px-2 py-1 font-mono text-xs text-zinc-200"
+                >
+                  <option value={0.5}>0.5x</option>
+                  <option value={1}>1x</option>
+                  <option value={2}>2x</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (currentStep >= trace.length - 1) setCurrentStep(0);
+                    setIsPlaying((p) => !p);
+                  }}
+                  className="ml-auto inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-[#F59E0B] px-3 text-xs font-semibold text-[#0F172A]"
+                >
+                  <Play size={13} />
+                  <span>{isPlaying ? "Pause" : "Auto-play"}</span>
+                </button>
+            </div>
+
             <div className="grid grid-cols-3 gap-2">
                 <button 
                   onClick={handlePrev}
                   disabled={currentStep === 0}
                   className="flex items-center justify-center p-2.5 bg-[#141413] border border-white/10 rounded-xl text-zinc-300 hover:text-white hover:border-white/30 disabled:opacity-40 transition-colors cursor-pointer"
                   title="Step Backward"
+                  aria-label="Previous step"
                 >
                   <ChevronLeft size={16} />
                 </button>
                 <button 
                   onClick={handleNext}
                   disabled={currentStep === trace.length - 1}
-                  className="flex items-center justify-center gap-1.5 p-2.5 bg-primary hover:bg-primary-active text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-xl disabled:opacity-40 transition-all cursor-pointer active:scale-95"
+                  className="flex items-center justify-center gap-1.5 p-2.5 bg-primary hover:bg-primary-active text-white font-mono text-xs font-semibold rounded-xl disabled:opacity-40 transition-all cursor-pointer active:scale-95"
+                  aria-label="Next step"
                 >
                   <span>Step</span>
                   <ChevronRight size={14} />
                 </button>
                 <button 
-                  onClick={handleReset}
+                  onClick={() => { setIsPlaying(false); handleReset(); }}
                   className="flex items-center justify-center p-2.5 bg-[#141413] border border-white/10 rounded-xl text-zinc-300 hover:text-white hover:border-white/30 transition-colors cursor-pointer"
                   title="Reset Simulator"
+                  aria-label="Reset visualizer"
                 >
                    <RotateCcw size={14} />
                 </button>
             </div>
+
+            <p role="status" aria-live="polite" className="rounded-lg border border-white/10 bg-[#100f0e] p-3 text-xs leading-5 text-zinc-200">
+              <strong className="font-mono text-[#F59E0B]">Step {currentStep + 1}:</strong> {activeState.logMsg}
+            </p>
           </div>
 
           {/* Syslog Output */}
