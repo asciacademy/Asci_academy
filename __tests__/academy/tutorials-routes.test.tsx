@@ -12,7 +12,12 @@ import { TutorialSelfCheck } from "@/components/academy/tutorial-self-check"
 vi.mock("@/components/academy/academy-shell", () => ({
   AcademyPageShell: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,
 }))
-vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("NEXT_NOT_FOUND") } }))
+vi.mock("next/navigation", () => ({
+  notFound: () => { throw new Error("NEXT_NOT_FOUND") },
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
+  usePathname: () => "/tutorials",
+  useSearchParams: () => new URLSearchParams(),
+}))
 
 describe("tutorial routes", () => {
   it("renders the catalog with actual content counts and reachable language links", () => {
@@ -21,7 +26,7 @@ describe("tutorial routes", () => {
     expect(html).toContain(`${lessonCount} introductory lessons`)
     expect(html).toContain("Search languages and topics")
     for (const track of LEARNING_LANGUAGES) expect(html).toContain(`href="${track.tutorialHref}"`)
-    expect(html).toContain("code is not executed in the tutorial reader")
+    expect(html).toContain("JavaScript and Python tutorial examples can run directly in browser Web Workers")
   })
 
   it("pre-renders exactly the available track and lesson routes", () => {

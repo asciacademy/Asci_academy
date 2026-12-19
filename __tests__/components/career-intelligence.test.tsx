@@ -35,17 +35,36 @@ vi.mock("next/navigation", () => ({
 // Mock Supabase Server Client
 vi.mock("@/utils/supabase/server", () => ({
   createClient: vi.fn().mockResolvedValue({
-    from: vi.fn(() => ({
-      select: vi.fn().mockReturnThis(),
-      eq: vi.fn().mockReturnThis(),
-      single: vi.fn().mockResolvedValue({ data: null, error: null }),
-      update: vi.fn().mockReturnValue({
-        eq: vi.fn().mockResolvedValue({ error: null }),
+    auth: {
+      getUser: vi.fn().mockResolvedValue({
+        data: { user: { id: "admin-uuid", email: "admin@asci.academy" } },
+        error: null,
       }),
-      insert: vi.fn().mockResolvedValue({ error: null }),
-    })),
+    },
+    from: vi.fn((table: string) => {
+      if (table === "profiles") {
+        return {
+          select: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis(),
+          maybeSingle: vi.fn().mockResolvedValue({ data: { role: "admin" }, error: null }),
+        }
+      }
+      return {
+        select: vi.fn().mockReturnThis(),
+        eq: vi.fn().mockReturnThis(),
+        single: vi.fn().mockResolvedValue({ data: null, error: null }),
+        maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+        update: vi.fn().mockReturnValue({
+          eq: vi.fn().mockResolvedValue({ error: null }),
+        }),
+        insert: vi.fn().mockResolvedValue({ error: null }),
+      }
+    }),
   }),
 }))
+
+const FUTURE_JOB_DEADLINE = new Date(Date.now() + 45 * 86_400_000).toISOString()
+const FUTURE_INTERN_DEADLINE = new Date(Date.now() + 30 * 86_400_000).toISOString()
 
 // Mock db
 vi.mock("@/lib/intelligence/db", () => ({
@@ -95,9 +114,9 @@ describe("ASCI Career & Opportunity Intelligence Engine (Jobs & Internships)", (
     source_url: "https://boards-api.greenhouse.io/v1/boards/google/jobs/101",
     registration_url: "https://boards.greenhouse.io/google/jobs/101#apply",
     application_url: "https://boards.greenhouse.io/google/jobs/101#apply",
-    registration_deadline: "2026-11-30T23:59:59.000Z",
-    registration_end_date: "2026-11-30T23:59:59.000Z",
-    application_deadline: "2026-11-30T23:59:59.000Z",
+    registration_deadline: FUTURE_JOB_DEADLINE,
+    registration_end_date: FUTURE_JOB_DEADLINE,
+    application_deadline: FUTURE_JOB_DEADLINE,
     posted_at: "2026-09-20T08:00:00.000Z",
     location: "Bengaluru, Karnataka, India",
     city: "Bengaluru",
@@ -152,9 +171,9 @@ describe("ASCI Career & Opportunity Intelligence Engine (Jobs & Internships)", (
     source_url: "https://api.lever.co/v0/postings/stripe/lever-202",
     registration_url: "https://jobs.lever.co/stripe/lever-202/apply",
     application_url: "https://jobs.lever.co/stripe/lever-202/apply",
-    registration_deadline: "2026-10-25T23:59:59.000Z",
-    registration_end_date: "2026-10-25T23:59:59.000Z",
-    application_deadline: "2026-10-25T23:59:59.000Z",
+    registration_deadline: FUTURE_INTERN_DEADLINE,
+    registration_end_date: FUTURE_INTERN_DEADLINE,
+    application_deadline: FUTURE_INTERN_DEADLINE,
     posted_at: "2026-09-22T10:00:00.000Z",
     location: "Remote - India",
     city: "Remote",
@@ -203,7 +222,7 @@ describe("ASCI Career & Opportunity Intelligence Engine (Jobs & Internships)", (
       expect(mockJob.technologies).toContain("React")
       expect(mockJob.education).toBe("B.Tech / M.Tech in CS or equivalent")
       expect(mockJob.posted_at).toBeDefined()
-      expect(mockJob.application_deadline).toBe("2026-11-30T23:59:59.000Z")
+      expect(mockJob.application_deadline).toBe(FUTURE_JOB_DEADLINE)
       expect(mockJob.application_url).toBe("https://boards.greenhouse.io/google/jobs/101#apply")
     })
 
@@ -218,7 +237,7 @@ describe("ASCI Career & Opportunity Intelligence Engine (Jobs & Internships)", (
       expect(mockInternship.skills).toContain("Python")
       expect(mockInternship.technologies).toContain("PostgreSQL")
       expect(mockInternship.education).toBe("Enrolled in University Computer Science Degree")
-      expect(mockInternship.application_deadline).toBe("2026-10-25T23:59:59.000Z")
+      expect(mockInternship.application_deadline).toBe(FUTURE_INTERN_DEADLINE)
       expect(mockInternship.application_url).toBe("https://jobs.lever.co/stripe/lever-202/apply")
     })
 
@@ -382,6 +401,7 @@ describe("ASCI Career & Opportunity Intelligence Engine (Jobs & Internships)", (
           update: vi.fn().mockReturnValue({
             eq: vi.fn().mockResolvedValue({ error: null }),
           }),
+          insert: vi.fn().mockResolvedValue({ error: null }),
         })),
       }
 

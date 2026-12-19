@@ -44,11 +44,9 @@ describe("ASCI Academy — Phase 10: Motion Design, Loading States & Accessibili
       expect(html).toContain('aria-busy="true"')
       expect(html).toContain('aria-label="Loading student workspace"')
 
-      // Editorial header skeleton
-      expect(html).toContain("max-w-[1040px]")
-
-      // Wireframe cards: Next Action hero, today tasks, and progress blocks
-      expect(html).toContain("rounded-2xl border-2 border-border/60")
+      // Skeleton structure matches current dashboard loading layout
+      expect(html).toContain("space-y-7 animate-pulse")
+      expect(html).toContain("rounded-2xl border")
     })
 
     it("renders standardized Course Detail skeleton screen", () => {
@@ -161,10 +159,10 @@ describe("ASCI Academy — Phase 10: Motion Design, Loading States & Accessibili
     it("defines calm high-contrast tokens complying with WCAG AAA", () => {
       const css = readFileSync(resolve("app/globals.css"), "utf8")
 
-      // High contrast text #151515 or #171717 with canvas and primary accent #F05A00
-      expect(css).toContain("#F05A00")
-      expect(css).toContain("#151515")
-      expect(css).toContain("#FDFDFC")
+      // Phase 5 primary brand token (#1C49C2), neutral surface, and dark text tokens
+      expect(css).toContain("#1C49C2")
+      expect(css).toContain("#0F172A")
+      expect(css).toContain("#FBF9F8")
       expect(css).toContain("#111722")
     })
   })

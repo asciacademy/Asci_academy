@@ -7,9 +7,10 @@ const mocks = vi.hoisted(() => ({
 }))
 vi.mock("@/utils/supabase/server", () => ({ createClient: mocks.createClient }))
 vi.mock("@supabase/ssr", () => ({ createServerClient: mocks.createClient }))
-vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }))
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn(), unstable_cache: <T extends (...args: never[]) => unknown>(fn: T) => fn }))
 vi.mock("next/navigation", () => ({ redirect: (path: string) => { throw new Error(`REDIRECT:${path}`) } }))
 vi.mock("@/components/admin/admin-sidebar", () => ({ AdminSidebar: () => null }))
+vi.mock("@/app/dashboard/DashboardShell", () => ({ default: ({ children }: { children: unknown }) => children }))
 vi.mock("@/components/dashboard/dashboard-workspace", () => ({ DashboardWorkspace: () => null }))
 vi.mock("@/app/actions/user", () => ({ getDashboardBundle: vi.fn() }))
 vi.mock("next/headers", () => ({ cookies: vi.fn(async () => ({ get: () => ({ value: "admin" }), has: () => true })) }))
@@ -42,7 +43,7 @@ afterEach(() => vi.unstubAllEnvs())
 
 describe("protected route authentication", () => {
   it("admin layout rejects demo cookie without verified authentication", async () => {
-    await expect(AdminLayout({ children: null })).rejects.toThrow("REDIRECT:/login?next=/admin")
+    await expect(AdminLayout({ children: null })).rejects.toThrow("REDIRECT:/auth/login?next=%2Fadmin")
   })
   it("admin layout rejects an authenticated ordinary user with demo cookie", async () => {
     mocks.getUser.mockResolvedValue({ data: { user: { id: "verified-id" } }, error: null })
@@ -51,7 +52,7 @@ describe("protected route authentication", () => {
   it("dashboard rejects demo cookie without falling back to unverified session data", async () => {
     const getSession = vi.fn(async () => ({ data: { session: { user: { id: "forged" } } } }))
     mocks.createClient.mockResolvedValue({ auth: { getUser: mocks.getUser, getSession } })
-    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/login?next=/dashboard")
+    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/auth/login")
     expect(getSession).not.toHaveBeenCalled()
   })
   it.each(["/admin", "/dashboard", "/profile"])("rejects forged demo cookie on %s including prefetch", async (path) => {
@@ -60,7 +61,7 @@ describe("protected route authentication", () => {
     })
     const response = await updateSession(request)
     expect(response.status).toBe(307)
-    expect(new URL(response.headers.get("location")!).pathname).toBe("/login")
+    expect(new URL(response.headers.get("location")!).pathname).toBe("/auth/login")
   })
   it("fails closed when authentication is not configured", async () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "")

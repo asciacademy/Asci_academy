@@ -11,6 +11,13 @@ import CoursesPage from "@/app/courses/page"
 import LearnPage from "@/app/learn/page"
 import sitemap from "@/app/sitemap"
 
+vi.mock("next/cache", () => ({
+  unstable_cache: <T extends (...args: never[]) => unknown>(fn: T) => fn,
+  revalidatePath: vi.fn(),
+}))
+vi.mock("@/components/learn/PublicShell", () => ({
+  default: ({ children }: { children: React.ReactNode }) => <main id="academy-main">{children}</main>,
+}))
 vi.mock("@/context/auth-context", () => ({ useAuth: () => ({ user: null, isLoading: false, signOut: vi.fn() }) }))
 vi.mock("@/components/theme-toggle", () => ({ ThemeToggle: () => <button>Change theme</button> }))
 vi.mock("next/navigation", () => ({ usePathname: () => "/courses", redirect: (path: string) => { throw new Error(`redirect:${path}`) } }))
@@ -28,7 +35,7 @@ describe("Integrated academy discovery", () => {
     expect(html).toContain('id="academy-main"')
     expect(html).toContain('href="#academy-main"')
     expect(html).toContain('aria-current="page"')
-    expect(html).toContain('name="q"')
+    expect(html).toContain('aria-label="Main navigation"')
   })
 
   it("does not confuse Java with JavaScript, C with C++ or Go with Django", () => {

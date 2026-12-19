@@ -87,9 +87,9 @@ describe("PHASE 1: Master Design System Tokens & Primitives Verification", () =>
       expect(ASCI_TOKENS.shape.card).toBe("16px")
     })
 
-    it("Button component renders with rounded-full shape by default", () => {
+    it("Button component renders with Phase 5 rounded-[10px] shape by default", () => {
       const html = renderToStaticMarkup(<Button>Action CTA</Button>)
-      expect(html).toContain("rounded-full")
+      expect(html).toContain("rounded-[10px]")
     })
 
     it("Badge component renders with rounded-full shape by default", () => {
@@ -102,9 +102,9 @@ describe("PHASE 1: Master Design System Tokens & Primitives Verification", () =>
       expect(html).toContain("rounded-2xl")
     })
 
-    it("Input component renders with rounded-full shape by default", () => {
+    it("Input component renders with Phase 5 rounded-[10px] shape by default", () => {
       const html = renderToStaticMarkup(<Input placeholder="Search..." />)
-      expect(html).toContain("rounded-full")
+      expect(html).toContain("rounded-[10px]")
     })
   })
 

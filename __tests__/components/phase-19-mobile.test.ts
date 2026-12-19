@@ -73,7 +73,7 @@ describe("Phase 19: Mobile Ecosystem & Ergonomics Re-Design", () => {
       // Must not use raw bottom-4 right-4 which directly collides with MobileBottomNav Profile button
       expect(widgetContent).not.toContain('className="fixed bottom-4 right-4')
       // Must elevate above MobileBottomNav on mobile screens (< md)
-      expect(widgetContent).toMatch(/bottom-\[calc\(env\(safe-area-inset-bottom\)\+4\.75rem\)\]/)
+      expect(widgetContent).toMatch(/bottom-\[calc\(env\(safe-area-inset-bottom\)\+5\.25rem\)\]/)
       expect(widgetContent).toContain("md:bottom-6")
     })
 
@@ -81,18 +81,19 @@ describe("Phase 19: Mobile Ecosystem & Ergonomics Re-Design", () => {
       const fs = await import("fs")
       const path = await import("path")
       const navbarContent = fs.readFileSync(
-        path.resolve(process.cwd(), "components/navbar.tsx"),
+        path.resolve(process.cwd(), "components/navigation/UnifiedNavbar.tsx"),
         "utf8"
       )
       const bottomNavContent = fs.readFileSync(
         path.resolve(process.cwd(), "components/navigation/mobile-bottom-nav.tsx"),
         "utf8"
       )
-      // Header has mobile account / sign-in access
-      expect(navbarContent).toContain('aria-label="Sign In to Account"')
-      // Mobile drawer has account card with Profile, Dashboard, and Sign Out
-      expect(navbarContent).toContain("ASCI Account")
-      expect(navbarContent).toContain("Sign Out")
+      // Header has mobile navigation menu & Log in access
+      expect(navbarContent).toContain("Open navigation menu")
+      expect(navbarContent).toContain("Log in")
+      // Mobile drawer includes Dashboard & account controls
+      expect(navbarContent).toContain("Mobile navigation")
+      expect(navbarContent).toContain("Sign out")
       // Bottom navigation supports avatar when authenticated
       expect(bottomNavContent).toContain("avatarUrl")
     })

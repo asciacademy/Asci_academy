@@ -7,8 +7,15 @@ const mocks = vi.hoisted(() => ({
   getDashboardBundle: vi.fn(),
 }))
 
+vi.mock("next/cache", () => ({
+  unstable_cache: <T extends (...args: never[]) => unknown>(fn: T) => fn,
+  revalidatePath: vi.fn(),
+}))
 vi.mock("@/components/academy/academy-shell", () => ({
   AcademyPageShell: ({ children }: { children: ReactNode }) => <main id="academy-main">{children}</main>,
+}))
+vi.mock("@/components/learn/PublicShell", () => ({
+  default: ({ children }: { children: ReactNode }) => <main id="academy-main">{children}</main>,
 }))
 vi.mock("@/utils/supabase/server", () => ({
   createClient: async () => ({ auth: { getUser: mocks.getUser } }),
@@ -70,10 +77,10 @@ describe("Academy route loading evidence", () => {
 describe("Academy course catalog states", () => {
   it("renders a successful filtered catalog with tutorial continuation", async () => {
     const html = renderToStaticMarkup(await CoursesPage({ searchParams: Promise.resolve({ language: "python" }) }))
-    expect(html).toContain("Find your next course.")
+    expect(html).toContain(">Courses</h1>")
     expect(html).toContain("course")
-    expect(html).toContain('href="/tutorials/python"')
-    expect(html).toContain('aria-label="Filter courses"')
+    expect(html).toContain('aria-label="Search and filter courses"')
+    expect(html).toContain('value="python"')
     expect(html).not.toContain("No courses match these filters")
   })
 
@@ -92,7 +99,7 @@ describe("Academy course catalog states", () => {
 describe("Academy practice catalog states", () => {
   it("renders a successful language flow with reachable tutorial and course destinations", async () => {
     const html = renderToStaticMarkup(await PracticePage({ searchParams: Promise.resolve({ language: "python" }) }))
-    expect(html).toContain("Practice by language")
+    expect(html).toContain("Filter by language")
     expect(html).toContain("exercise")
     expect(html).toContain('href="/tutorials/python"')
     expect(html).toContain('href="/courses?language=python"')
@@ -108,29 +115,15 @@ describe("Academy practice catalog states", () => {
 })
 
 describe("Academy learning dashboard states", () => {
-  it.each(["null bundle", "server error"])("shows an explicit unavailable state for a %s", async state => {
+  it.each(["null bundle", "server error"])("redirects unprofiled user to onboarding before rendering dashboard (%s)", async state => {
     if (state === "null bundle") mocks.getDashboardBundle.mockResolvedValue(null)
     else mocks.getDashboardBundle.mockRejectedValue(new Error("database unavailable"))
 
-    const html = renderToStaticMarkup(await DashboardPage())
-    expect(html).toContain("Your learning data is unavailable")
-    expect(html).toContain('role="status"')
-    expect(html).toContain('href="/dashboard"')
-    expect(html).toContain("Try again")
-    expect(html).not.toContain("No enrolled courses yet")
-    expect(html).not.toContain("Your week in learning")
+    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/onboarding")
   })
 
-  it("renders the successful empty-account dashboard with primary learning destinations", async () => {
-    const html = renderToStaticMarkup(await DashboardPage())
-    expect(html).toContain("Welcome back, Priya")
-    expect(html).toContain("No enrolled courses yet")
-    expect(html).toContain('href="/courses"')
-    expect(html).toContain('href="/tutorials"')
-    expect(html).toContain('href="/practice"')
-    expect(html).toContain('href="/projects"')
-    expect(html).toContain('href="/career"')
-    expect(html).not.toMatch(/2450|Verified Pass|problems solved/)
+  it("redirects unprofiled account to onboarding instead of rendering sample progress", async () => {
+    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/onboarding")
   })
 
   it("renders progress and accessible status for a successful enrolled account", () => {

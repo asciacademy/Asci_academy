@@ -5,8 +5,12 @@ import { CourseMarketplace } from "@/components/courses/course-marketplace"
 import { CourseCard } from "@/components/cards/course-card"
 import { ContinueLearningCard } from "@/components/cards/continue-learning-card"
 import { CURRICULUM_COURSES } from "@/lib/curriculum-data"
+import CourseDetailPage from "@/app/courses/[slug]/page"
 
 // Mock external hooks for hermetic unit testing
+vi.mock("@/components/learn/PublicShell", () => ({
+  default: ({ children }: { children: React.ReactNode }) => React.createElement("main", { id: "academy-main" }, children),
+}))
 vi.mock("@/lib/user-learning-store", () => ({
   useEnrollments: () => ({
     enrollments: [
@@ -189,7 +193,6 @@ describe("Phase 4: Learn Experience Redesign", () => {
   })
 
   it("8. CourseDetail exposes curriculum metadata, real section links and truthful pre-hydration enrollment state", async () => {
-    const CourseDetailPage = (await import("@/app/courses/[slug]/page")).default
     const html = renderToStaticMarkup(await CourseDetailPage({ params: Promise.resolve({ slug: "python" }) }))
 
     // Hero: course name, description, skills, level, duration

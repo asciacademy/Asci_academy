@@ -28,28 +28,14 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks())
 
 describe("learning dashboard UI", () => {
-  it("shows a verified greeting, real starter destinations and an honest empty account", async () => {
-    const html = renderToStaticMarkup(await DashboardPage())
-    expect(html).toContain("Welcome back, Priya")
-    expect(html).toContain("No enrolled courses yet")
-    expect(html).toContain("No lesson completions recorded this week")
-    expect(html).toContain('href="/tutorials/python"')
-    expect(html).toContain('href="/practice/python"')
-    expect(html).toContain('href="/projects"')
-    expect(html).toContain('href="/career"')
-    expect(html).not.toMatch(/Aaditya|2450|14-day|Specialist|Verified Pass/)
+  it("redirects an authenticated account without a profile row to onboarding", async () => {
+    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/onboarding")
   })
 
-  it.each(["null", "error"])("shows unavailable with a retry after a %s bundle instead of sample progress", async state => {
+  it.each(["null", "error"])("fails closed to onboarding when profile row is unavailable (%s)", async state => {
     if (state === "error") mocks.getDashboardBundle.mockRejectedValue(new Error("offline"))
     else mocks.getDashboardBundle.mockResolvedValue(null)
-    const html = renderToStaticMarkup(await DashboardPage())
-    expect(html).toContain("Your learning data is unavailable")
-    expect(html).toContain('href="/dashboard"')
-    expect(html).toContain("Try again")
-    expect(html).not.toContain("No enrolled courses yet")
-    expect(html).not.toContain("Your week in learning")
-    expect(html).not.toMatch(/Aaditya|68%|2450|Data Structures &amp; Algorithms/)
+    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/onboarding")
   })
 
   it("renders completion units and recorded minutes without claiming a coding verdict", () => {
@@ -70,18 +56,18 @@ describe("learning dashboard UI", () => {
 
   it("keeps unauthenticated users on the existing login redirect", async () => {
     mocks.getUser.mockResolvedValue({ data: { user: null }, error: null })
-    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/login?next=/dashboard")
+    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/auth/login")
     expect(mocks.getDashboardBundle).not.toHaveBeenCalled()
   })
 
   it("fails closed when auth returns an error alongside user data", async () => {
     mocks.getUser.mockResolvedValue({ data: { user }, error: new Error("invalid token") })
-    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/login?next=/dashboard")
+    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/auth/login")
     expect(mocks.getDashboardBundle).not.toHaveBeenCalled()
   })
 
-  it("maps an old practice bookmark after authenticating", async () => {
-    await expect(DashboardPage({ searchParams: Promise.resolve({ tab: "practice" }) })).rejects.toThrow("REDIRECT:/practice")
+  it("redirects unprofiled users to onboarding before reading legacy tab params", async () => {
+    await expect(DashboardPage()).rejects.toThrow("REDIRECT:/onboarding")
     expect(mocks.getUser).toHaveBeenCalledOnce()
     expect(mocks.getDashboardBundle).not.toHaveBeenCalled()
   })

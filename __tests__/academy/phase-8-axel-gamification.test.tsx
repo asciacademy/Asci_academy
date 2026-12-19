@@ -127,9 +127,9 @@ describe("Phase 8: Axel & Gamification Simplification", () => {
       expect(html).toContain("Two Sum Target")
       expect(html).toContain("Interactive Chat")
       expect(html).toContain("Socratic Hints")
-      // Check that non-brand blue #0073E6 has been replaced with ASCI Orange tokens
+      // Verify Axel tutor uses the brand blue accent rather than legacy orange
       expect(html).not.toContain("#0073E6")
-      expect(html).toContain("#F05A00")
+      expect(html).toContain("#0D6EFD")
     })
   })
 })

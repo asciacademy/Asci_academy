@@ -58,13 +58,16 @@ describe("ASCI Opportunity Intelligence Engine - Full Lifecycle E2E Suite", () =
   describe("Scenario 1: New Hackathon Discovery to Publication", () => {
     it("completes discover -> queue -> extract -> verify -> publish without fabricated fields", async () => {
       const sourceId = "e2e-devpost-source"
+      const futureDeadline = new Date(Date.now() + 45 * 86_400_000).toISOString()
+      const futureStart = new Date(Date.now() + 50 * 86_400_000).toISOString()
+      const futureEnd = new Date(Date.now() + 52 * 86_400_000).toISOString()
       const rawHtml = `
         <div class="hackathon-details">
           <h1>National AI Innovation Hackathon 2026</h1>
           <p class="organizer">Organized by IIT Delhi and Ministry of Electronics & IT</p>
           <p class="overview">Build generative AI applications to solve public health and climate challenges.</p>
           <div class="meta">
-            <span class="deadline">Registration Deadline: 2026-11-20T23:59:59.000Z</span>
+            <span class="deadline">Registration Deadline: ${futureDeadline}</span>
             <span class="prizes">Total Prize Pool: ₹15,00,000</span>
             <span class="mode">Online</span>
             <span class="eligibility">College students and working professionals</span>
@@ -126,9 +129,9 @@ describe("ASCI Opportunity Intelligence Engine - Full Lifecycle E2E Suite", () =
         description: normalized.data.description || "Hackathon description",
         source_url: sourceUrl,
         application_url: "https://devpost.com/hackathons/national-ai-2026/register",
-        registration_deadline: "2026-11-20T23:59:59.000Z",
-        start_date: "2026-11-25T00:00:00.000Z",
-        end_date: "2026-11-27T00:00:00.000Z",
+        registration_deadline: futureDeadline,
+        start_date: futureStart,
+        end_date: futureEnd,
         prize_pool: 1500000,
         prize_pool_currency: "INR",
         mode: "online",

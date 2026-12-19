@@ -83,7 +83,7 @@ describe("Footer01 UI Component with ASCI Academy Details", () => {
     expect(containerHtml).toContain("Content");
 
     const dotSuccess = renderToStaticMarkup(<StatusDot tone="success" pulse />);
-    expect(dotSuccess).toContain("bg-[#0073E6]");
+    expect(dotSuccess).toContain("bg-[#0D6EFD]");
     expect(dotSuccess).toContain("animate-ping");
 
     const dotWarning = renderToStaticMarkup(<StatusDot tone="warning" pulse={false} />);

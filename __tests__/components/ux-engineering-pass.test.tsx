@@ -194,10 +194,10 @@ describe("ASCI Academy — Production-Quality UX Engineering Pass", () => {
   describe("4. Responsive Design & Touch Ergonomics", () => {
     it("ensures primary action buttons meet minimum touch target guidelines (>= 36-40px)", () => {
       const defaultButton = renderToStaticMarkup(<Button size="default">Apply</Button>)
-      expect(defaultButton).toContain("h-9")
+      expect(defaultButton).toContain("h-10")
 
       const lgButton = renderToStaticMarkup(<Button size="lg">Start Course</Button>)
-      expect(lgButton).toContain("h-10")
+      expect(lgButton).toContain("h-11")
     })
 
     it("enforces container boundary clamping to prevent horizontal scrolling", () => {
