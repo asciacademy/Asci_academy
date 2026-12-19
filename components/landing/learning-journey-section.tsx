@@ -54,8 +54,8 @@ export function LearningJourneySection() {
       deliverable: "47+ Comprehensive Courses",
       iconComponent: BookOpen,
       appleVariant: "swift-orange",
-      icon: <BookOpen className="w-5 h-5 text-[#F05A00]" />,
-      color: "#F05A00",
+      icon: <BookOpen className="w-5 h-5 text-[#0D6EFD]" />,
+      color: "#0D6EFD",
       tag: "THEORY & FOUNDATIONS",
       token: "{ }",
       annotation: "PHASE 01: INGESTION",
@@ -69,8 +69,8 @@ export function LearningJourneySection() {
       deliverable: "474 Curated Challenges",
       iconComponent: Terminal,
       appleVariant: "xcode-blue",
-      icon: <Terminal className="w-5 h-5 text-[#0073E6]" />,
-      color: "#0073E6",
+      icon: <Terminal className="w-5 h-5 text-[#0D6EFD]" />,
+      color: "#0D6EFD",
       tag: "PROBLEM SOLVING",
       token: "●—●",
       annotation: "PHASE 02: RUNTIME SYNTHESIS",
@@ -84,8 +84,8 @@ export function LearningJourneySection() {
       deliverable: "Production Deployments",
       iconComponent: FolderGit2,
       appleVariant: "safari-teal",
-      icon: <FolderGit2 className="w-5 h-5 text-[#0073E6]" />,
-      color: "#0073E6",
+      icon: <FolderGit2 className="w-5 h-5 text-[#0D6EFD]" />,
+      color: "#0D6EFD",
       tag: "PORTFOLIO CODE",
       token: "</>",
       annotation: "PHASE 03: DISTRIBUTED REPOS",
@@ -114,8 +114,8 @@ export function LearningJourneySection() {
       deliverable: "Career Placement",
       iconComponent: Briefcase,
       appleVariant: "testflight-cyan",
-      icon: <Briefcase className="w-5 h-5 text-[#171717] dark:text-white" />,
-      color: "#171717",
+      icon: <Briefcase className="w-5 h-5 text-[#0F172A] dark:text-white" />,
+      color: "#0F172A",
       tag: "PLACEMENT",
       token: "↗",
       annotation: "PHASE 05: PLACEMENT OUTCOMES",
@@ -185,7 +185,7 @@ export function LearningJourneySection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#FAFAF8] dark:bg-[#0B0E14] border-b border-[#E6E6E3] dark:border-[#232D3F] transition-colors overflow-hidden"
+      className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#F5F9FF] dark:bg-[#0B0E14] border-b border-[#E2E8F0] dark:border-[#232D3F] transition-colors overflow-hidden"
     >
       {/* Subtle Engineering Drawing Blueprint Grid */}
       <TechnicalGrid opacity="opacity-[0.3]" coordinateLabel="SYS:JOURNEY-01 // TRAJECTORY ENGINE" showCoordinates />
@@ -202,9 +202,9 @@ export function LearningJourneySection() {
               accent="orange"
             />
 
-            <h2 className="font-ui font-extrabold text-3xl sm:text-4xl lg:text-[46px] leading-[1.08] text-[#171717] dark:text-white tracking-tight">
+            <h2 className="font-ui font-extrabold text-3xl sm:text-4xl lg:text-[46px] leading-[1.08] text-[#0F172A] dark:text-white tracking-tight">
               <span>From Curious </span>
-              <span className="text-[#0073E6]">to Career Ready.</span>
+              <span className="text-[#0D6EFD]">to Career Ready.</span>
             </h2>
 
             <p className="mt-3 text-sm sm:text-base text-[#667085] dark:text-[#94A3B8] font-sans leading-relaxed">
@@ -212,8 +212,8 @@ export function LearningJourneySection() {
             </p>
           </div>
 
-          <div className="hidden lg:flex items-center gap-2 font-mono text-xs px-3 py-1.5 rounded-full bg-white dark:bg-[#111722] border border-[#E6E6E3] dark:border-[#232D3F] shadow-3xs text-[#667085] dark:text-[#94A3B8]">
-            <Activity className="w-3.5 h-3.5 text-[#0073E6]" />
+          <div className="hidden lg:flex items-center gap-2 font-mono text-xs px-3 py-1.5 rounded-full bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] shadow-3xs text-[#667085] dark:text-[#94A3B8]">
+            <Activity className="w-3.5 h-3.5 text-[#0D6EFD]" />
             <span>PROGRESSIVE TRAJECTORY ACTIVATION</span>
           </div>
         </div>
@@ -234,7 +234,7 @@ export function LearningJourneySection() {
                 y1="50%"
                 x2="96%"
                 y2="50%"
-                stroke="#E6E6E3"
+                stroke="#E2E8F0"
                 strokeWidth="2"
                 strokeDasharray="4 6"
               />
@@ -243,14 +243,14 @@ export function LearningJourneySection() {
               <path
                 ref={pathRef}
                 d="M 40 24 L 1180 24"
-                stroke="#F05A00"
+                stroke="#0D6EFD"
                 strokeWidth="2.5"
                 fill="none"
               />
 
               {/* Traveling Photon Pulse on Path */}
               {!prefersReduced && (
-                <circle r="4" fill="#F05A00" stroke="#FFFFFF" strokeWidth="1.5">
+                <circle r="4" fill="#0D6EFD" stroke="#FFFFFF" strokeWidth="1.5">
                   <animateMotion
                     dur="5s"
                     repeatCount="indefinite"
@@ -276,15 +276,15 @@ export function LearningJourneySection() {
                   onClick={() => setActiveStage(idx)}
                   className={`group relative text-left p-4 sm:p-5 rounded-2xl border transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-white dark:bg-[#141C2B] border-[#F05A00] shadow-[0_12px_28px_rgba(240,90,0,0.12)] scale-[1.02] ring-2 ring-[#F05A00]/15"
-                      : "bg-white dark:bg-[#111722] border-[#E6E6E3] dark:border-[#232D3F] hover:border-[#D0D0CB] hover:bg-[#FAFAF8]"
+                      ? "bg-white dark:bg-[#141C2B] border-[#0D6EFD] shadow-[0_12px_28px_rgba(240,90,0,0.12)] scale-[1.02] ring-2 ring-[#0D6EFD]/15"
+                      : "bg-white dark:bg-[#111722] border-[#E2E8F0] dark:border-[#232D3F] hover:border-[#CBD5E1] hover:bg-[#F5F9FF]"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <AppleGlassIcon icon={st.iconComponent} variant={st.appleVariant} size="sm" />
                     <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${
                       isActive
-                        ? "bg-[#F05A00] text-white"
+                        ? "bg-[#0D6EFD] text-white"
                         : "bg-[#F4F4F0] dark:bg-[#1A2333] text-[#667085] dark:text-[#94A3B8]"
                     }`}>
                       {st.step}
@@ -292,7 +292,7 @@ export function LearningJourneySection() {
                   </div>
 
                   <div className={`font-ui font-bold text-sm sm:text-base tracking-tight mb-1 ${
-                    isActive ? "text-[#F05A00]" : "text-[#171717] dark:text-white group-hover:text-[#F05A00]"
+                    isActive ? "text-[#0D6EFD]" : "text-[#0F172A] dark:text-white group-hover:text-[#0D6EFD]"
                   }`}>
                     {st.name}
                   </div>
@@ -316,7 +316,7 @@ export function LearningJourneySection() {
         {/* ============================================================ */}
         <div
           ref={detailCardRef}
-          className="bg-white dark:bg-[#111722] rounded-3xl border border-[#E6E6E3] dark:border-[#232D3F] p-6 sm:p-8 lg:p-10 shadow-sm"
+          className="bg-white dark:bg-[#111722] rounded-3xl border border-[#E2E8F0] dark:border-[#232D3F] p-6 sm:p-8 lg:p-10 shadow-sm"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Content (7 cols) */}
@@ -325,20 +325,20 @@ export function LearningJourneySection() {
                 <AppleGlassIcon icon={cur.iconComponent} variant={cur.appleVariant} size="md" />
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[#F05A00] bg-[#FFF2EB] dark:bg-[#F05A00]/20 px-2.5 py-0.5 rounded-md">
-                      STAGE {cur.step} // {cur.name}
+                    <span className="font-mono text-xs font-bold text-[#0D6EFD] bg-[#EFF6FF] dark:bg-[#0D6EFD]/20 px-2.5 py-0.5 rounded-md">
+                      STAGE {cur.step} {"//"} {cur.name}
                     </span>
                     <span className="font-mono text-xs text-[#667085] dark:text-[#94A3B8]">
                       • {cur.tag}
                     </span>
                   </div>
-                  <h3 className="font-ui font-extrabold text-2xl sm:text-3xl text-[#171717] dark:text-white tracking-tight mt-1">
+                  <h3 className="font-ui font-extrabold text-2xl sm:text-3xl text-[#0F172A] dark:text-white tracking-tight mt-1">
                     {cur.title}
                   </h3>
                 </div>
               </div>
 
-              <p className="font-mono text-xs sm:text-sm text-[#0073E6] font-medium">
+              <p className="font-mono text-xs sm:text-sm text-[#0D6EFD] font-medium">
                 {cur.subtitle}
               </p>
 
@@ -347,14 +347,14 @@ export function LearningJourneySection() {
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
-                <div className="font-mono text-xs bg-[#FAFAF8] dark:bg-[#1A2333] border border-[#E6E6E3] dark:border-[#232D3F] px-3.5 py-2 rounded-xl text-[#171717] dark:text-white">
+                <div className="font-mono text-xs bg-[#F5F9FF] dark:bg-[#1A2333] border border-[#E2E8F0] dark:border-[#232D3F] px-3.5 py-2 rounded-xl text-[#0F172A] dark:text-white">
                   <span className="text-[#8C95A6] block text-[10px] uppercase">DELIVERABLE</span>
                   <strong>{cur.deliverable}</strong>
                 </div>
 
                 <Link
                   href="/courses"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#171717] dark:bg-white text-white dark:text-[#171717] font-ui font-bold text-xs hover:bg-[#F05A00] dark:hover:bg-[#F05A00] dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] font-ui font-bold text-xs hover:bg-[#0D6EFD] dark:hover:bg-[#0D6EFD] dark:hover:text-white transition-colors"
                 >
                   <span>Explore Stage {cur.step}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -368,14 +368,14 @@ export function LearningJourneySection() {
               className="lg:col-span-5 bg-[#090B0F] rounded-2xl border border-[#232D3F] p-6 text-white font-mono text-xs space-y-3"
             >
               <div className="flex items-center justify-between pb-2 border-b border-[#1E293B] text-[10.5px] text-[#94A3B8]">
-                <span className="text-[#0073E6] font-bold">STAGE TELEMETRY</span>
+                <span className="text-[#0D6EFD] font-bold">STAGE TELEMETRY</span>
                 <span>STATUS: VERIFIED</span>
               </div>
 
               <div className="space-y-1.5 text-[11px] text-[#CBD5E1]">
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">PHASE:</span>
-                  <span className="text-[#F05A00] font-bold">{cur.name}</span>
+                  <span className="text-[#0D6EFD] font-bold">{cur.name}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">DELIVERABLE:</span>
@@ -393,7 +393,7 @@ export function LearningJourneySection() {
 
               <div className="pt-2 border-t border-[#1E293B] flex items-center justify-between text-[10px] text-[#64748B]">
                 <span>HASH: 0x9f4a...21e</span>
-                <span className="text-[#0073E6] font-semibold">STAGE INVARIANT PASS</span>
+                <span className="text-[#0D6EFD] font-semibold">STAGE INVARIANT PASS</span>
               </div>
             </div>
           </div>

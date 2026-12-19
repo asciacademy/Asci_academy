@@ -32,8 +32,13 @@ export function PremiumHero() {
   const [output, setOutput] = useState<string | null>(null)
 
   useEffect(() => {
-    setOutput(null)
-    setRunning(false)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setOutput(null)
+      setRunning(false)
+    })
+    return () => { active = false }
   }, [tab])
 
   const runTests = () => {
@@ -82,7 +87,7 @@ export function PremiumHero() {
           <div className="lg:col-span-5 xl:col-span-5">
             <motion.p
               {...enter(0)}
-              className="font-[family-name:var(--font-plus-jakarta)] text-[13px] sm:text-sm font-bold tracking-[0.08em] uppercase text-[#0073E6]"
+              className="font-[family-name:var(--font-plus-jakarta)] text-[13px] sm:text-sm font-bold tracking-[0.08em] uppercase text-[#0D6EFD]"
             >
               ASCI Academy
             </motion.p>
@@ -92,7 +97,7 @@ export function PremiumHero() {
               className="mt-3 font-[family-name:var(--font-plus-jakarta)] text-[2.35rem] sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-[-0.035em] leading-[1.05] text-[#112C4D]"
             >
               Learn. Compete.
-              <span className="block text-[#0073E6]">Get hired.</span>
+              <span className="block text-[#0D6EFD]">Get hired.</span>
             </motion.h1>
 
             <motion.p
@@ -108,14 +113,14 @@ export function PremiumHero() {
             >
               <Link
                 href="/signup"
-                className="inline-flex items-center justify-center h-12 px-6 rounded-xl text-[15px] font-semibold text-white bg-[#0073E6] hover:bg-[#005CB8] shadow-[0_1px_2px_rgba(0,115,230,0.25)] transition-[transform,background-color] duration-150 ease-out active:scale-[0.98]"
+                className="inline-flex items-center justify-center h-12 px-6 rounded-xl text-[15px] font-semibold text-white bg-[#0D6EFD] hover:bg-[#0B5ED7] shadow-[0_1px_2px_rgba(0,115,230,0.25)] transition-[transform,background-color] duration-150 ease-out active:scale-[0.98]"
               >
                 Start free
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
               <Link
                 href="/discover"
-                className="inline-flex items-center justify-center h-12 px-6 rounded-xl text-[15px] font-semibold text-[#1C4980] bg-white/80 border border-[#D5E3F2] hover:bg-white hover:border-[#0073E6]/40 transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.98]"
+                className="inline-flex items-center justify-center h-12 px-6 rounded-xl text-[15px] font-semibold text-[#1C4980] bg-white/80 border border-[#D5E3F2] hover:bg-white hover:border-[#0D6EFD]/40 transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.98]"
               >
                 Explore opportunities
               </Link>
@@ -153,7 +158,7 @@ export function PremiumHero() {
                         className={cn(
                           "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[12px] font-semibold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] whitespace-nowrap",
                           active
-                            ? "bg-white text-[#0073E6] shadow-sm border border-[#E2E2E2]"
+                            ? "bg-white text-[#0D6EFD] shadow-sm border border-[#E2E2E2]"
                             : "text-[#727272] hover:text-[#1C4980] hover:bg-white/70"
                         )}
                       >
@@ -247,7 +252,7 @@ function CompetePreview() {
           </div>
           <Link
             href="/competitions"
-            className="shrink-0 text-[12px] font-semibold text-[#0073E6] hover:text-[#005CB8]"
+            className="shrink-0 text-[12px] font-semibold text-[#0D6EFD] hover:text-[#0B5ED7]"
           >
             Enter
           </Link>
@@ -278,7 +283,7 @@ function CareerPreview() {
       ))}
       <Link
         href="/internships"
-        className="inline-flex items-center text-[13px] font-semibold text-[#0073E6]"
+        className="inline-flex items-center text-[13px] font-semibold text-[#0D6EFD]"
       >
         Browse all roles
         <ArrowRight className="w-3.5 h-3.5 ml-1" />
@@ -299,7 +304,7 @@ function LearnPreview() {
         <Link
           key={card.title}
           href={card.href}
-          className="rounded-xl border border-[#E8EEF5] bg-[#F8FBFE] p-4 hover:border-[#0073E6]/35 hover:bg-white transition-[border-color,background-color,transform] duration-150 ease-out hover:-translate-y-0.5"
+          className="rounded-xl border border-[#E8EEF5] bg-[#F8FBFE] p-4 hover:border-[#0D6EFD]/35 hover:bg-white transition-[border-color,background-color,transform] duration-150 ease-out hover:-translate-y-0.5"
         >
           <p className="text-[14px] font-semibold text-[#1C1C1C]">{card.title}</p>
           <p className="text-[12px] text-[#727272] mt-1">{card.meta}</p>

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 import { SkeletonAvatar } from "../SkeletonAvatar"
 
-export interface AxelResponseSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type AxelResponseSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function AxelResponseSkeleton({ className, ...props }: AxelResponseSkeletonProps) {
   return (

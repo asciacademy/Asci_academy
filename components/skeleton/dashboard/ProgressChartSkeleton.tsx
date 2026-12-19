@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 import { SkeletonCard } from "../SkeletonCard"
 
-export interface ProgressChartSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type ProgressChartSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function ProgressChartSkeleton({ className, ...props }: ProgressChartSkeletonProps) {
   return (

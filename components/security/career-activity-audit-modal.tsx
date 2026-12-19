@@ -48,9 +48,12 @@ export function CareerActivityAuditModal({
   const [isProcessing, setIsProcessing] = useState(false)
 
   useEffect(() => {
-    if (isOpen) {
-      setRecords(getCareerAuditRecords())
-    }
+    if (!isOpen) return
+    let active = true
+    queueMicrotask(() => {
+      if (active) setRecords(getCareerAuditRecords())
+    })
+    return () => { active = false }
   }, [isOpen])
 
   if (!isOpen) return null

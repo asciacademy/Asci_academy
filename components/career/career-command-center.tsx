@@ -733,7 +733,7 @@ export function CareerCommandCenter({
             ))
           ) : (
             <div className="p-8 rounded-2xl border border-dashed border-border text-center space-y-2">
-              <p className="text-sm text-muted-foreground">No applications currently in the "{selectedStageFilter}" stage.</p>
+              <p className="text-sm text-muted-foreground">No applications currently in the &ldquo;{selectedStageFilter}&rdquo; stage.</p>
               <button
                 onClick={() => setSelectedStageFilter("All")}
                 className="text-xs font-semibold text-primary hover:underline cursor-pointer"
@@ -809,7 +809,7 @@ export function CareerCommandCenter({
                 Recommended Improvement:
               </span>
               <p className="text-xs text-foreground leading-relaxed">
-                "Add one deployed backend project with quantified retrieval throughput (e.g. '&lt;120ms p95 latency on 50k chunks') to strengthen your AI Engineer profile."
+                &ldquo;Add one deployed backend project with quantified retrieval throughput (e.g. &apos;&lt;120ms p95 latency on 50k chunks&apos;) to strengthen your AI Engineer profile.&rdquo;
               </p>
             </div>
           </div>
@@ -872,7 +872,7 @@ export function CareerCommandCenter({
                 Practice Recommendation
               </span>
               <p className="text-xs text-foreground leading-relaxed">
-                "Complete targeted system design simulation on Vector Indexing, Cache Eviction, and Streaming FastAPI responses."
+                &ldquo;Complete targeted system design simulation on Vector Indexing, Cache Eviction, and Streaming FastAPI responses.&rdquo;
               </p>
             </div>
 
@@ -1056,7 +1056,7 @@ export function CareerCommandCenter({
               <span>Priority Recommendation</span>
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-foreground">
-              "Add one deployed backend project to strengthen your AI Engineer profile."
+              &ldquo;Add one deployed backend project to strengthen your AI Engineer profile.&rdquo;
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
               Top AI Engineering teams require demonstrated proof of deploying concurrency-safe API services with containerization and retrieval pipelines.
@@ -1079,10 +1079,10 @@ export function CareerCommandCenter({
             <div className="space-y-1.5">
               <div className="text-[10px] font-mono uppercase text-muted-foreground font-bold">Interview Drill</div>
               <h4 className="font-bold text-sm text-foreground">
-                "Simulate Acme Labs Round 2 on Distributed Vector Indexing."
+                &ldquo;Simulate Acme Labs Round 2 on Distributed Vector Indexing.&rdquo;
               </h4>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Rehearse chunk partitioning, HNSW graph construction, and cache invalidation before tomorrow's screen.
+                Rehearse chunk partitioning, HNSW graph construction, and cache invalidation before tomorrow&apos;s screen.
               </p>
             </div>
             <button
@@ -1098,7 +1098,7 @@ export function CareerCommandCenter({
             <div className="space-y-1.5">
               <div className="text-[10px] font-mono uppercase text-muted-foreground font-bold">Resume Proof</div>
               <h4 className="font-bold text-sm text-foreground">
-                "Document p95 query latency on 50,000 chunks for RAG Knowledge Assistant."
+                &ldquo;Document p95 query latency on 50,000 chunks for RAG Knowledge Assistant.&rdquo;
               </h4>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Quantified latency metrics dramatically boost ATS score and candidate credibility with hiring managers.
@@ -1216,7 +1216,7 @@ export function CareerCommandCenter({
             <div className="space-y-4">
               <div>
                 <h4 className="text-base font-bold text-foreground">
-                  "Add one deployed backend project to strengthen your AI Engineer profile."
+                  &ldquo;Add one deployed backend project to strengthen your AI Engineer profile.&rdquo;
                 </h4>
                 <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                   Hiring managers for AI Engineering evaluate your ability to take a model from a notebook and deploy it into a production-grade, concurrent service.

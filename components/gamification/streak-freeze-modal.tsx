@@ -28,7 +28,7 @@ export function StreakFreezeModal({
     try {
       const active = localStorage.getItem("asci_streak_shield_active")
       if (active === "true") {
-        setHasShield(true)
+        queueMicrotask(() => setHasShield(true))
       }
     } catch {
       // ignore

@@ -51,7 +51,7 @@ export function CareerOverviewTab() {
           Good morning, Theja.
         </h1>
         <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
-          Your career profile is becoming stronger. You're 3 strategic actions away from the top 10th percentile for Tier-1 engineering roles.
+          Your career profile is becoming stronger. You&apos;re 3 strategic actions away from the top 10th percentile for Tier-1 engineering roles.
         </p>
       </div>
 
@@ -227,7 +227,7 @@ export function CareerOverviewTab() {
           </div>
 
           <div className="space-y-2">
-            <span className="font-semibold text-foreground text-[11px]">This Week's Progress:</span>
+            <span className="font-semibold text-foreground text-[11px]">This Week&apos;s Progress:</span>
             <div className="space-y-1.5">
               {weeklyBrief.completedAchievements.slice(0, 3).map((ach, idx) => (
                 <div key={idx} className="flex items-start gap-2 text-muted-foreground">

@@ -86,10 +86,12 @@ export function OnboardingWizard() {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const parsed = JSON.parse(saved)
-        if (parsed.data) setData(parsed.data)
-        if (parsed.step && parsed.step >= 1 && parsed.step <= 8) {
-          setCurrentStep(parsed.step as OnboardingStep)
-        }
+        queueMicrotask(() => {
+          if (parsed.data) setData(parsed.data)
+          if (parsed.step && parsed.step >= 1 && parsed.step <= 8) {
+            setCurrentStep(parsed.step as OnboardingStep)
+          }
+        })
       }
     } catch {
       // ignore

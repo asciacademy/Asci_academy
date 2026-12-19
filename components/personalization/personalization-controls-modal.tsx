@@ -45,14 +45,18 @@ export function PersonalizationControlsModal({
   const [savedSuccess, setSavedSuccess] = useState(false)
 
   useEffect(() => {
-    if (isOpen) {
+    if (!isOpen) return
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
       setSelectedRoles(preferences.targetRoles || ["AI Engineer"])
       setSelectedLocations(preferences.preferredLocations || ["India", "Remote"])
       setSelectedModes(preferences.preferredWorkModes || ["remote", "hybrid"])
       setPersonalizationState(getPersonalizationState())
       setResetSuccess(false)
       setSavedSuccess(false)
-    }
+    })
+    return () => { active = false }
   }, [isOpen, preferences])
 
   if (!isOpen) return null

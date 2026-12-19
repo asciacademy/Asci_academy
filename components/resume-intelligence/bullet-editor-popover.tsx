@@ -264,7 +264,7 @@ function BulletEditorContent({ selectedBullet }: {
             <span className="text-primary font-bold">Standard</span>
           </div>
           <div className="text-xs p-2.5 rounded-lg bg-muted/40 border border-border/50 text-foreground leading-relaxed font-mono">
-            "Engineered {selectedBullet.text.replace(/^(\w+)\s/, "").slice(0, 50)}... sustaining [Measure scale, e.g. 25,000 req/sec] under sub-millisecond p99 latency."
+            &ldquo;Engineered {selectedBullet.text.replace(/^(\w+)\s/, "").slice(0, 50)}... sustaining [Measure scale, e.g. 25,000 req/sec] under sub-millisecond p99 latency.&rdquo;
           </div>
           <p className="text-[10px] text-muted-foreground leading-relaxed">
             Note: Replace bracketed placeholders with your actual measured benchmark data before applying.

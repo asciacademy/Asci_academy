@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 
-export interface AlgorithmVisualizerSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type AlgorithmVisualizerSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function AlgorithmVisualizerSkeleton({
   className,

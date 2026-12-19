@@ -157,7 +157,7 @@ export function LandingTrustPositioningSection() {
 
           {/* Quick Metrics Counter: Unstop Pill */}
           <div className="flex items-center gap-2.5 bg-white dark:bg-[#111722] px-4 py-2 rounded-full border border-[#E2E2E2] dark:border-white/10 shadow-xs self-start md:self-auto">
-            <div className="w-7 h-7 rounded-full bg-[#DCEBFE] dark:bg-[#161D2B] flex items-center justify-center text-[#0073E6]">
+            <div className="w-7 h-7 rounded-full bg-[#DCEBFE] dark:bg-[#161D2B] flex items-center justify-center text-[#0D6EFD]">
               <Sparkles className="w-3.5 h-3.5" />
             </div>
             <div className="font-sans text-[12px]">
@@ -173,7 +173,7 @@ export function LandingTrustPositioningSection() {
           <div className="relative w-full h-[4px] bg-[#E2E2E2] dark:bg-white/10 rounded-full overflow-hidden">
             <motion.div
               style={{ width: lineWidth }}
-              className="absolute left-0 top-0 h-full bg-[#0073E6] rounded-full transition-all duration-150"
+              className="absolute left-0 top-0 h-full bg-[#0D6EFD] rounded-full transition-all duration-150"
             />
           </div>
 
@@ -190,25 +190,25 @@ export function LandingTrustPositioningSection() {
                   onClick={() => setActiveStageIndex(idx)}
                   className={`p-4 rounded-2xl border transition-all duration-150 cursor-pointer text-left flex flex-col justify-between space-y-2 relative shadow-xs ${
                     isCurrent
-                      ? "bg-white dark:bg-[#161D2B] border-[#0073E6] ring-2 ring-[#0073E6]/20 -translate-y-1"
+                      ? "bg-white dark:bg-[#161D2B] border-[#0D6EFD] ring-2 ring-[#0D6EFD]/20 -translate-y-1"
                       : isPastOrActive
-                      ? "bg-white dark:bg-[#111722] border-[#E2E2E2] dark:border-white/10 hover:border-[#0073E6]/50"
+                      ? "bg-white dark:bg-[#111722] border-[#E2E2E2] dark:border-white/10 hover:border-[#0D6EFD]/50"
                       : "bg-white/70 dark:bg-[#07090E]/60 border-[#E2E2E2]/70 dark:border-white/5 opacity-80 hover:opacity-100 hover:bg-white dark:hover:bg-[#111722]"
                   }`}
                 >
                   {isCurrent && (
-                    <span className="absolute -top-2.5 left-4 px-2 py-0.5 rounded-full bg-[#0073E6] text-white font-mono text-[9px] font-bold uppercase tracking-wider">
+                    <span className="absolute -top-2.5 left-4 px-2 py-0.5 rounded-full bg-[#0D6EFD] text-white font-mono text-[9px] font-bold uppercase tracking-wider">
                       Selected
                     </span>
                   )}
 
                   <div className="flex items-center justify-between">
-                    <span className={`font-mono text-[12px] font-bold ${isCurrent ? "text-[#0073E6]" : "text-[#727272]"}`}>
+                    <span className={`font-mono text-[12px] font-bold ${isCurrent ? "text-[#0D6EFD]" : "text-[#727272]"}`}>
                       {stage.step}
                     </span>
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                       isCurrent
-                        ? "bg-[#DCEBFE] text-[#0073E6] dark:bg-[#232D3F]"
+                        ? "bg-[#DCEBFE] text-[#0D6EFD] dark:bg-[#232D3F]"
                         : "bg-[#F2F8FE] dark:bg-[#161D2B] text-[#727272]"
                     }`}>
                       <Icon className="w-4 h-4" />
@@ -216,7 +216,7 @@ export function LandingTrustPositioningSection() {
                   </div>
 
                   <div>
-                    <h3 className={`font-mono text-[11px] font-bold tracking-wider uppercase truncate ${isCurrent ? "text-[#0073E6]" : "text-[#1F1F1F] dark:text-white"}`}>
+                    <h3 className={`font-mono text-[11px] font-bold tracking-wider uppercase truncate ${isCurrent ? "text-[#0D6EFD]" : "text-[#1F1F1F] dark:text-white"}`}>
                       {stage.title}
                     </h3>
                     <p className="font-sans text-[13px] font-semibold text-[#1F1F1F] dark:text-white mt-0.5 leading-snug line-clamp-1">
@@ -251,7 +251,7 @@ export function LandingTrustPositioningSection() {
                 </div>
 
                 <div className="text-[16px] font-sans font-bold text-[#1F1F1F] dark:text-white flex items-center gap-2">
-                  <CurrentIcon className="w-4 h-4 text-[#0073E6]" />
+                  <CurrentIcon className="w-4 h-4 text-[#0D6EFD]" />
                   <span>{currentStage.subtitle}</span>
                 </div>
 
@@ -274,7 +274,7 @@ export function LandingTrustPositioningSection() {
               <div className="shrink-0 flex flex-col items-stretch gap-1.5 w-full md:w-auto">
                 <Link
                   href={currentStage.ctaHref}
-                  className="inline-flex items-center justify-center gap-2 px-5 h-10 rounded-full bg-[#0073E6] hover:bg-[#005CB8] text-white text-[13px] font-semibold shadow-xs transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 h-10 rounded-full bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white text-[13px] font-semibold shadow-xs transition-all cursor-pointer"
                 >
                   <span>{currentStage.ctaText}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -289,7 +289,7 @@ export function LandingTrustPositioningSection() {
 
         {/* 3. VERTICAL PROGRESSIVE PATHWAY (MOBILE & TABLET) */}
         <div className="lg:hidden space-y-3">
-          <div className="relative border-l-2 border-[#0073E6]/40 pl-4 space-y-4 ml-1">
+          <div className="relative border-l-2 border-[#0D6EFD]/40 pl-4 space-y-4 ml-1">
             {PATHWAY_STAGES.map((stage, idx) => {
               const isPastOrActive = idx <= activeStageIndex
               const Icon = stage.icon
@@ -301,12 +301,12 @@ export function LandingTrustPositioningSection() {
                 >
                   {/* Indicator Dot */}
                   <div className={`absolute -left-[23px] top-4 w-3.5 h-3.5 rounded-full border-2 border-[#DEEDFC] dark:border-[#0B0E14] ${
-                    isPastOrActive ? "bg-[#0073E6]" : "bg-[#E2E2E2] dark:bg-[#161D2B]"
+                    isPastOrActive ? "bg-[#0D6EFD]" : "bg-[#E2E2E2] dark:bg-[#161D2B]"
                   }`} />
 
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-bold text-[#0073E6]">
-                      {stage.step} // {stage.title}
+                    <span className="font-mono text-[11px] font-bold text-[#0D6EFD]">
+                      {stage.step} {"//"} {stage.title}
                     </span>
                     <Icon className="w-4 h-4 text-[#727272]" />
                   </div>
@@ -323,7 +323,7 @@ export function LandingTrustPositioningSection() {
                     <span className="text-[10.5px] font-mono text-[#727272] truncate">{stage.metric}</span>
                     <Link
                       href={stage.ctaHref}
-                      className="text-[11.5px] font-semibold text-[#0073E6] flex items-center gap-1 shrink-0"
+                      className="text-[11.5px] font-semibold text-[#0D6EFD] flex items-center gap-1 shrink-0"
                     >
                       <span>Explore</span>
                       <ChevronRight className="w-3.5 h-3.5" />

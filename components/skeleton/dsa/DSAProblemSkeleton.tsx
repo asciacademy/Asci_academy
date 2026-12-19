@@ -6,7 +6,7 @@ import { SkeletonButton } from "../SkeletonButton"
 import { SkeletonParagraph } from "../SkeletonParagraph"
 import { CodeEditorSkeleton } from "./CodeEditorSkeleton"
 
-export interface DSAProblemSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type DSAProblemSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function DSAProblemSkeleton({ className, ...props }: DSAProblemSkeletonProps) {
   return (

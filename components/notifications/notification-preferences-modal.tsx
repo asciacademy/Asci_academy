@@ -39,10 +39,14 @@ export function NotificationPreferencesModal({
   const [isSaved, setIsSaved] = useState(false)
 
   useEffect(() => {
-    if (isOpen) {
+    if (!isOpen) return
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
       setPreferences(getStoredNotificationPreferences())
       setIsSaved(false)
-    }
+    })
+    return () => { active = false }
   }, [isOpen])
 
   if (!isOpen) return null

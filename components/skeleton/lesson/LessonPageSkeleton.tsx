@@ -8,7 +8,7 @@ import { SkeletonParagraph } from "../SkeletonParagraph"
 import { CodeEditorSkeleton } from "../dsa/CodeEditorSkeleton"
 import { LessonSidebarSkeleton } from "./LessonSidebarSkeleton"
 
-export interface LessonPageSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type LessonPageSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function LessonPageSkeleton({ className, ...props }: LessonPageSkeletonProps) {
   return (

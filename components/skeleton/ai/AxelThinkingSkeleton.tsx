@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 
-export interface AxelThinkingSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type AxelThinkingSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function AxelThinkingSkeleton({ className, ...props }: AxelThinkingSkeletonProps) {
   return (

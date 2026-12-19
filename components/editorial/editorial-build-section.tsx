@@ -24,15 +24,15 @@ export function EditorialBuildSection() {
   }
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#161C26] border-b border-[#E6E6E3] dark:border-white/10" data-purpose="editorial-build-section">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#161C26] border-b border-[#E2E8F0] dark:border-white/10" data-purpose="editorial-build-section">
       <div className="max-w-[1240px] mx-auto">
         {/* Section Header matching Section 15 */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E6E6E3] dark:border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <EditorialStamp>02 / BUILD</EditorialStamp>
               <span className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest">
-                // PROJECT-FIRST ENGINE
+                {"//"} PROJECT-FIRST ENGINE
               </span>
             </div>
 
@@ -92,7 +92,7 @@ export function EditorialBuildSection() {
             ].map((proj) => (
               <div
                 key={proj.title}
-                className="group p-6 rounded-3xl bg-[#FAFAF8] dark:bg-[#111827] border-2 border-gray-900/15 dark:border-white/15 hover:border-[#1C49C2] dark:hover:border-[#F97316] transition-all transform hover:-translate-y-0.5"
+                className="group p-6 rounded-3xl bg-[#F5F9FF] dark:bg-[#111827] border-2 border-gray-900/15 dark:border-white/15 hover:border-[#1C49C2] dark:hover:border-[#F97316] transition-all transform hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between pb-3 border-b border-gray-900/10 dark:border-white/10 font-mono text-xs">
                   <span className="font-bold text-[#1C49C2] dark:text-[#F97316] uppercase">

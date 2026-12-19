@@ -45,15 +45,15 @@ export function EditorialCompeteSection() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#FAFAF8] dark:bg-[#111827] border-b border-[#E6E6E3] dark:border-white/10" data-purpose="editorial-compete-section">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F5F9FF] dark:bg-[#111827] border-b border-[#E2E8F0] dark:border-white/10" data-purpose="editorial-compete-section">
       <div className="max-w-[1240px] mx-auto">
         {/* Section Header matching Section 16 */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E6E6E3] dark:border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <EditorialStamp>03 / COMPETE</EditorialStamp>
               <span className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest">
-                // ARENA &amp; CODING EVENTS
+                {"//"} ARENA &amp; CODING EVENTS
               </span>
             </div>
 
@@ -111,7 +111,7 @@ export function EditorialCompeteSection() {
                   {ch.tags.map((t) => (
                     <span
                       key={t}
-                      className="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#FAFAF8] dark:bg-[#111827] border border-gray-900/10 text-gray-700 dark:text-gray-300"
+                      className="px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-[#F5F9FF] dark:bg-[#111827] border border-gray-900/10 text-gray-700 dark:text-gray-300"
                     >
                       🏷 {t}
                     </span>

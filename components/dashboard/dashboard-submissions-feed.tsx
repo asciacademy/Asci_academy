@@ -17,12 +17,13 @@ export function DashboardSubmissionsFeed({
   className,
 }: DashboardSubmissionsFeedProps) {
   const { submissions, stats, isLoaded } = useSubmissions()
+  const [nowMs] = React.useState(() => Date.now())
   const displaySubs = submissions.slice(0, limit)
 
   // Relative time helper
   const getRelativeTime = (timestamp: string) => {
     try {
-      const diffMs = Date.now() - new Date(timestamp).getTime()
+      const diffMs = nowMs - new Date(timestamp).getTime()
       const diffMins = Math.floor(diffMs / (1000 * 60))
       if (diffMins < 1) return "Just now"
       if (diffMins < 60) return `${diffMins}m ago`
@@ -75,7 +76,7 @@ export function DashboardSubmissionsFeed({
           </div>
           <Link
             href="/dsa"
-            className="inline-flex items-center gap-1 font-medium text-[#F05A00] hover:text-[#d95100] transition-colors ml-2"
+            className="inline-flex items-center gap-1 font-medium text-[#0D6EFD] hover:text-[#d95100] transition-colors ml-2"
           >
             <span>All Problems</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -119,7 +120,7 @@ export function DashboardSubmissionsFeed({
                   <td className="py-3 px-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">
                     <Link
                       href={`/dsa/problem/${sub.problemSlug}`}
-                      className="hover:text-[#F05A00] transition-colors inline-flex items-center gap-1.5"
+                      className="hover:text-[#0D6EFD] transition-colors inline-flex items-center gap-1.5"
                     >
                       <span>{sub.problemTitle}</span>
                       <ExternalLink className="w-3 h-3 text-neutral-400 shrink-0 opacity-0 group-hover:opacity-100" />

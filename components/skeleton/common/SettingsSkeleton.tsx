@@ -4,7 +4,7 @@ import { Skeleton } from "../Skeleton"
 import { SkeletonAvatar } from "../SkeletonAvatar"
 import { SkeletonButton } from "../SkeletonButton"
 
-export interface SettingsSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type SettingsSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function SettingsSkeleton({ className, ...props }: SettingsSkeletonProps) {
   return (

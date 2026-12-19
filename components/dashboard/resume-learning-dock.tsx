@@ -25,12 +25,12 @@ export function ResumeLearningDock({ enrollments = [], className }: ResumeLearni
     // Check if there is an active enrollment
     if (enrollments && enrollments.length > 0) {
       const first = enrollments[0]
-      setActiveCourse({
+      queueMicrotask(() => setActiveCourse({
         title: first.courses?.title || first.title || "Full-Stack Web Development",
         lesson: first.lastLessonTitle || "Interactive Module 2: State & Component Architecture",
         href: first.courses?.slug ? `/courses/${first.courses.slug}/learn` : "/programs/webdev/course",
         percent: first.progress_percentage || 45,
-      })
+      }))
       return
     }
 
@@ -39,12 +39,12 @@ export function ResumeLearningDock({ enrollments = [], className }: ResumeLearni
       const lastProb = localStorage.getItem("asci_last_visited_problem")
       if (lastProb) {
         const parsed = JSON.parse(lastProb)
-        setActiveCourse({
+        queueMicrotask(() => setActiveCourse({
           title: "A2Z DSA Master Track",
           lesson: parsed.title || "Two Sum & Two Pointers",
           href: `/dsa/problems/${parsed.id || 1}`,
           percent: 35,
-        })
+        }))
         return
       }
     } catch {
@@ -52,12 +52,12 @@ export function ResumeLearningDock({ enrollments = [], className }: ResumeLearni
     }
 
     // Default recommendation if fresh student
-    setActiveCourse({
+    queueMicrotask(() => setActiveCourse({
       title: "Full-Stack Web Development",
       lesson: "Module 1: Foundations & React Server Components",
       href: "/programs/webdev/course",
       percent: 20,
-    })
+    }))
   }, [enrollments])
 
   if (!isOpen || !activeCourse) return null

@@ -28,7 +28,7 @@ function useCountUp(target: string, active: boolean) {
     const num = parseFloat(target.replace(/[^0-9.]/g, ""))
     const suffix = target.replace(/[0-9.]/g, "")
     if (isNaN(num)) {
-      setDisplay(target)
+      queueMicrotask(() => setDisplay(target))
       return
     }
 
@@ -42,7 +42,7 @@ function useCountUp(target: string, active: boolean) {
       count += increment
       if (count >= num) {
         clearInterval(timer)
-        setDisplay(target)
+        queueMicrotask(() => setDisplay(target))
         return
       }
       setDisplay(count >= 10 ? Math.floor(count).toString() + suffix : count.toFixed(1) + suffix)

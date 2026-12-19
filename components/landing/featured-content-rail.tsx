@@ -98,7 +98,7 @@ function CardPreview({ type }: { type: FeaturedItem["previewType"] }) {
             <span className="text-[#64748B]">FAISS / Pinecone</span>
           </div>
           <div className="space-y-1 text-[#94A3B8] text-[9.5px]">
-            <div>&gt; query = <span className="text-pearl">"CRDT Lamport vs Vector"</span></div>
+            <div>&gt; query = <span className="text-pearl">&quot;CRDT Lamport vs Vector&quot;</span></div>
             <div>&gt; embedding: <span className="text-action-sapphire">dim=1536</span> [cos_sim: <span className="text-pearl">0.942</span>]</div>
             <div>&gt; chunks retrieved: <span className="text-action-sapphire">3 docs (420 tokens)</span></div>
           </div>
@@ -171,7 +171,7 @@ function CardPreview({ type }: { type: FeaturedItem["previewType"] }) {
           </div>
           <div className="space-y-1 text-[9.5px] text-[#94A3B8]">
             <div>WAL_RECORD [LSN: <span className="text-action-sapphire">0x004F</span>] OP: <span className="text-pearl">PUT</span></div>
-            <div>PAYLOAD: <span className="text-pearl">key="user:92"</span> val=84B</div>
+            <div>PAYLOAD: <span className="text-pearl">key=&quot;user:92&quot;</span> val=84B</div>
             <div>FSYNC: <span className="text-action-sapphire font-semibold">PASS</span> [0.12ms disk write]</div>
           </div>
           <div className="flex items-center justify-between pt-1 border-t border-[#232D3F] text-[9px]">

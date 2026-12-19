@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 
-export interface TrustSectionSkeletonProps extends React.HTMLAttributes<HTMLElement> {}
+export type TrustSectionSkeletonProps = React.HTMLAttributes<HTMLElement>
 
 export function TrustSectionSkeleton({ className, ...props }: TrustSectionSkeletonProps) {
   return (

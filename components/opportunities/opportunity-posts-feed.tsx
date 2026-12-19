@@ -117,10 +117,11 @@ export function OpportunityPostsFeed({
     }
   }
 
+  const [nowMs] = useState(() => Date.now())
   const formatPostTimestamp = (iso: string) => {
     try {
       const d = new Date(iso)
-      const diffMinutes = Math.floor((Date.now() - d.getTime()) / (1000 * 60))
+      const diffMinutes = Math.floor((nowMs - d.getTime()) / (1000 * 60))
       if (diffMinutes < 1) return "Just now"
       if (diffMinutes < 60) return `${diffMinutes}m ago`
       const diffHours = Math.floor(diffMinutes / 60)

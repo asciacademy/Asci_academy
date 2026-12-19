@@ -5,7 +5,7 @@ import { SkeletonBadge } from "../SkeletonBadge"
 import { SkeletonButton } from "../SkeletonButton"
 import { SkeletonParagraph } from "../SkeletonParagraph"
 
-export interface ATSScannerSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type ATSScannerSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function ATSScannerSkeleton({ className, ...props }: ATSScannerSkeletonProps) {
   return (

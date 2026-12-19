@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useRef, useEffect } from "react"
+import Link from "next/link"
 import {
   Search,
   TrendingUp,
@@ -216,7 +217,7 @@ export function P1Categories() {
             const Icon = cat.icon
             return (
               <P1Reveal key={cat.label} delay={i * 0.04}>
-                <a
+                <Link
                   href="/courses"
                   className="group block p-5 rounded-2xl bg-[#121217] border border-[#262630] hover:border-[#3E3E4C] hover:-translate-y-1 transition-all duration-200 shadow-xs hover:shadow-lg h-full flex flex-col justify-between select-none"
                 >
@@ -237,7 +238,7 @@ export function P1Categories() {
                       {cat.desc}
                     </p>
                   </div>
-                </a>
+                </Link>
               </P1Reveal>
             )
           })}

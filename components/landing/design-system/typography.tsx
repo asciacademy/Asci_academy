@@ -59,10 +59,11 @@ export const HeroHeading = forwardRef<HTMLHeadingElement, HeroHeadingProps>(
     )
   }
 )
+HeroHeading.displayName = "HeroHeading"
 export const Hero = HeroHeading
 
 // 3. H1 (Primary page-level headings — Inter bold)
-export interface H1Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+export type H1Props = React.HTMLAttributes<HTMLHeadingElement>
 export const H1 = forwardRef<HTMLHeadingElement, H1Props>(
   ({ className, children, ...props }, ref) => {
     return (
@@ -82,7 +83,7 @@ export const H1 = forwardRef<HTMLHeadingElement, H1Props>(
 H1.displayName = "H1"
 
 // 4. H2 (Major chapter and section titles — Inter semibold/bold)
-export interface H2Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+export type H2Props = React.HTMLAttributes<HTMLHeadingElement>
 export const H2 = forwardRef<HTMLHeadingElement, H2Props>(
   ({ className, children, ...props }, ref) => {
     return (
@@ -102,7 +103,7 @@ export const H2 = forwardRef<HTMLHeadingElement, H2Props>(
 H2.displayName = "H2"
 
 // 5. H3 (Sub-section headings and modal titles — Inter semibold)
-export interface H3Props extends React.HTMLAttributes<HTMLHeadingElement> {}
+export type H3Props = React.HTMLAttributes<HTMLHeadingElement>
 export const H3 = forwardRef<HTMLHeadingElement, H3Props>(
   ({ className, children, ...props }, ref) => {
     return (

@@ -99,6 +99,7 @@ export function OpportunityCard({
   const compensation = formatCompensation()
 
   // 3. Deadline Calculation
+  const [nowMs] = useState(() => Date.now())
   const formatDeadline = () => {
     const raw =
       opportunity.registration_deadline ||
@@ -109,7 +110,7 @@ export function OpportunityCard({
     if (!raw) return null
 
     const deadlineDate = new Date(raw)
-    const diffMs = deadlineDate.getTime() - Date.now()
+    const diffMs = deadlineDate.getTime() - nowMs
     const diffHours = Math.floor(diffMs / (1000 * 60 * 60))
     const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24))
 

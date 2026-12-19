@@ -29,7 +29,9 @@ export function BrutalistNavbar() {
 
   // Close mobile menu on route change
   useEffect(() => {
-    setIsMobileMenuOpen(false)
+    let active = true
+    queueMicrotask(() => { if (active) setIsMobileMenuOpen(false) })
+    return () => { active = false }
   }, [pathname])
 
   // Prevent background scroll when mobile menu is open

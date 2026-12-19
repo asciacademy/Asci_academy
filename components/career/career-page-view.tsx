@@ -86,7 +86,9 @@ export function CareerPageView({
         "mentorship",
       ].includes(queryTab)
     ) {
-      setActiveTab(queryTab)
+      let active = true
+      queueMicrotask(() => { if (active) setActiveTab(queryTab) })
+      return () => { active = false }
     }
   }, [queryTab])
 
@@ -428,7 +430,7 @@ export function CareerPageView({
                 </p>
                 <Link
                   href="/dsa"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[9px] bg-[#0073E6] text-white hover:bg-[#005CB8] text-xs font-semibold shadow-xs"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[9px] bg-[#0D6EFD] text-white hover:bg-[#0B5ED7] text-xs font-semibold shadow-xs"
                 >
                   <span>Launch Technical Simulator</span>
                   <ArrowRight className="h-3.5 w-3.5" />

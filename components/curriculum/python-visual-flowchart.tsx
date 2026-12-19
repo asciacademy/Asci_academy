@@ -286,7 +286,7 @@ export function PythonMemoryModelFlowchart() {
               )}
             >
               <div className="flex items-center gap-2">
-                <span className="font-bold text-foreground">var 'a'</span>
+                <span className="font-bold text-foreground">var &apos;a&apos;</span>
                 <span className="text-[10px] text-muted-foreground">Name Pointer</span>
               </div>
               <span className="text-primary font-bold">
@@ -305,7 +305,7 @@ export function PythonMemoryModelFlowchart() {
               )}
             >
               <div className="flex items-center gap-2">
-                <span className="font-bold text-foreground">var 'b'</span>
+                <span className="font-bold text-foreground">var &apos;b&apos;</span>
                 <span className="text-[10px] text-muted-foreground">Name Pointer</span>
               </div>
               <span className="text-primary font-bold">
@@ -354,7 +354,7 @@ export function PythonMemoryModelFlowchart() {
               </div>
               <div className="p-2 rounded bg-secondary/50">
                 <span className="text-[10px] text-muted-foreground block">ob_type</span>
-                <span className="text-foreground">&rarr; &lt;class 'int'&gt;</span>
+                <span className="text-foreground">&rarr; &lt;class &apos;int&apos;&gt;</span>
               </div>
               <div className="p-2 rounded bg-secondary/50 col-span-2">
                 <span className="text-[10px] text-muted-foreground block">ob_ival (Payload)</span>
@@ -810,7 +810,7 @@ export function SqliteAcidPipelineFlowchart() {
             Using parameter placeholders (<code className="text-primary font-bold">?</code>) compiles the SQL statement once into a byte-code VDBE (Virtual Database Engine) program. Values are bound strictly as data literals, rendering SQL injection attacks impossible.
           </p>
           <div className="p-3 bg-card border border-border rounded-xl text-foreground">
-            <code>cursor.execute("SELECT * FROM users WHERE email = ?", (user_input,))</code>
+            <code>cursor.execute(&quot;SELECT * FROM users WHERE email = ?&quot;, (user_input,))</code>
           </div>
         </div>
       )}

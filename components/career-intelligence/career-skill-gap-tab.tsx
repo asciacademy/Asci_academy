@@ -311,7 +311,7 @@ export function CareerSkillGapTab() {
                     Sample Output Resume Bullet:
                   </span>
                   <p className="font-mono text-muted-foreground leading-relaxed text-[10.5px]">
-                    "{proj.sampleResumeBullet}"
+                    &ldquo;{proj.sampleResumeBullet}&rdquo;
                   </p>
                 </div>
               </div>

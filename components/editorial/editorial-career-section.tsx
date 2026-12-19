@@ -93,21 +93,21 @@ export function EditorialCareerSection() {
   }, [activeTab, searchQuery])
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#161C26] border-b border-[#E6E6E3] dark:border-white/10" data-purpose="editorial-career-section">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#161C26] border-b border-[#E2E8F0] dark:border-white/10" data-purpose="editorial-career-section">
       <div className="max-w-[1240px] mx-auto">
         {/* Section Header matching Section 17 */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E6E6E3] dark:border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <EditorialStamp>04 / CAREER</EditorialStamp>
               <span className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest">
-                // MARKETPLACE &amp; PLACEMENT
+                {"//"} MARKETPLACE &amp; PLACEMENT
               </span>
             </div>
 
             <h2 className="text-4xl sm:text-6xl font-black text-[#111827] dark:text-white tracking-tight uppercase leading-[0.95]">
               TURN SKILLS INTO <br />
-              <span className="text-[#1C49C2] dark:text-[#0073E6]">OPPORTUNITIES.</span>
+              <span className="text-[#1C49C2] dark:text-[#0D6EFD]">OPPORTUNITIES.</span>
             </h2>
 
             <div className="flex items-center gap-2 mt-3">
@@ -130,7 +130,7 @@ export function EditorialCareerSection() {
         </div>
 
         {/* Opportunity Filter Bar matching Section 18 */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-2xl bg-[#FAFAF8] dark:bg-[#111827] border-2 border-gray-900/15 dark:border-white/15 mb-8 font-mono text-xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-2xl bg-[#F5F9FF] dark:bg-[#111827] border-2 border-gray-900/15 dark:border-white/15 mb-8 font-mono text-xs">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             {[
               { id: "all", label: "ALL" },
@@ -178,7 +178,7 @@ export function EditorialCareerSection() {
           {filtered.map((item) => (
             <div
               key={item.id}
-              className="group p-6 rounded-3xl bg-[#FAFAF8] dark:bg-[#111827] border-2 border-gray-900/15 dark:border-white/15 hover:border-[#1C49C2] dark:hover:border-[#0073E6] transition-all transform hover:-translate-x-0.5 hover:-translate-y-0.5 flex flex-col justify-between"
+              className="group p-6 rounded-3xl bg-[#F5F9FF] dark:bg-[#111827] border-2 border-gray-900/15 dark:border-white/15 hover:border-[#1C49C2] dark:hover:border-[#0D6EFD] transition-all transform hover:-translate-x-0.5 hover:-translate-y-0.5 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between pb-3 border-b border-gray-900/10 dark:border-white/10 font-mono text-xs">
@@ -190,7 +190,7 @@ export function EditorialCareerSection() {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-black text-[#111827] dark:text-white mt-3 uppercase tracking-tight group-hover:text-[#1C49C2] dark:group-hover:text-[#0073E6] transition-colors">
+                <h3 className="text-xl font-black text-[#111827] dark:text-white mt-3 uppercase tracking-tight group-hover:text-[#1C49C2] dark:group-hover:text-[#0D6EFD] transition-colors">
                   {item.role}
                 </h3>
 
@@ -223,7 +223,7 @@ export function EditorialCareerSection() {
 
                 <Link
                   href={`/opportunities/${item.slug}`}
-                  className="inline-flex items-center gap-1.5 font-bold text-[#1C49C2] dark:text-[#0073E6] hover:underline uppercase"
+                  className="inline-flex items-center gap-1.5 font-bold text-[#1C49C2] dark:text-[#0D6EFD] hover:underline uppercase"
                 >
                   <span>Apply Now</span>
                   <ArrowRight className="w-3.5 h-3.5" />

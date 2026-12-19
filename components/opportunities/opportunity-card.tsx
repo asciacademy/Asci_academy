@@ -76,8 +76,13 @@ export function OpportunityCard({
   const [actionToast, setActionToast] = useState<string | null>(null)
 
   useEffect(() => {
-    setIsSaved(OpportunityUserActions.getSavedIds().includes(id))
-    setIsDismissed(OpportunityUserActions.getDismissedIds().includes(id))
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setIsSaved(OpportunityUserActions.getSavedIds().includes(id))
+      setIsDismissed(OpportunityUserActions.getDismissedIds().includes(id))
+    })
+    return () => { active = false }
   }, [id])
 
   const rawOrganizerName = organizer?.name || company?.name || "Verified Organization"
@@ -238,7 +243,7 @@ export function OpportunityCard({
 
           <Link
             href={detailUrl}
-            className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-full bg-primary hover:bg-[var(--primary-hover,#005CB8)] text-primary-foreground text-xs font-semibold tracking-wide transition-all shadow-2xs"
+            className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-full bg-primary hover:bg-[var(--primary-hover,#0B5ED7)] text-primary-foreground text-xs font-semibold tracking-wide transition-all shadow-2xs"
           >
             <span>View opportunity</span>
             <span className="sr-only"> / View Details</span>
@@ -453,7 +458,7 @@ export function OpportunityCard({
 
           <Link
             href={detailUrl}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary hover:bg-[var(--primary-hover,#005CB8)] text-primary-foreground text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary hover:bg-[var(--primary-hover,#0B5ED7)] text-primary-foreground text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
           >
             <span>View opportunity</span>
             <span className="sr-only"> / View Details</span>

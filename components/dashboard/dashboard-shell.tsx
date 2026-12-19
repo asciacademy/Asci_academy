@@ -164,18 +164,31 @@ export function DashboardShell({
 
   // Restore sidebar collapse preference from localStorage
   React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("asci_sidebar_collapsed")
-      if (stored === "true") {
-        setIsCollapsed(true)
-      }
+    if (typeof window === "undefined") return
+    let active = true
+    const stored = localStorage.getItem("asci_sidebar_collapsed")
+    if (stored === "true") {
+      queueMicrotask(() => { if (active) setIsCollapsed(true) })
     }
+    return () => { active = false }
   }, [])
 
   // Close mobile drawer on route change
   React.useEffect(() => {
-    setMobileDrawerOpen(false)
+    let active = true
+    queueMicrotask(() => { if (active) setMobileDrawerOpen(false) })
+    return () => { active = false }
   }, [pathname])
+
+  const toggleSidebar = React.useCallback(() => {
+    setIsCollapsed((prev) => {
+      const next = !prev
+      if (typeof window !== "undefined") {
+        localStorage.setItem("asci_sidebar_collapsed", String(next))
+      }
+      return next
+    })
+  }, [])
 
   // Keyboard shortcut: Cmd+[ or Cmd+B to toggle sidebar, Cmd+K for search
   React.useEffect(() => {
@@ -187,17 +200,7 @@ export function DashboardShell({
     }
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [isCollapsed])
-
-  const toggleSidebar = () => {
-    setIsCollapsed((prev) => {
-      const next = !prev
-      if (typeof window !== "undefined") {
-        localStorage.setItem("asci_sidebar_collapsed", String(next))
-      }
-      return next
-    })
-  }
+  }, [toggleSidebar])
 
   // Determine active nav ID based on pathname
   const resolvedActiveId = React.useMemo(() => {
@@ -322,14 +325,14 @@ export function DashboardShell({
                     className={cn(
                       "w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer group relative",
                       isActive
-                        ? "bg-[#F05A00]/10 text-[#F05A00] dark:bg-[#F05A00]/15 dark:text-[#F05A00] font-semibold border border-[#F05A00]/20"
+                        ? "bg-[#0D6EFD]/10 text-[#0D6EFD] dark:bg-[#0D6EFD]/15 dark:text-[#0D6EFD] font-semibold border border-[#0D6EFD]/20"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-transparent",
                       isCollapsed && "justify-center px-0 py-1.5 border-transparent bg-transparent"
                     )}
                   >
                     {/* Subtle active accent indicator bar */}
                     {isActive && !isCollapsed && (
-                      <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[#F05A00]" />
+                      <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[#0D6EFD]" />
                     )}
 
                     {/* Redesigned Icon Badge Container */}
@@ -338,7 +341,7 @@ export function DashboardShell({
                         "rounded-lg flex items-center justify-center shrink-0 transition-all duration-150",
                         isCollapsed ? "size-9" : "size-7",
                         isActive
-                          ? "bg-[#F05A00] text-white"
+                          ? "bg-[#0D6EFD] text-white"
                           : "bg-secondary/60 text-muted-foreground group-hover:bg-secondary group-hover:text-foreground group-hover:scale-105"
                       )}
                     >
@@ -352,7 +355,7 @@ export function DashboardShell({
                     </div>
 
                     {!isCollapsed && (
-                      <span className={cn("truncate tracking-tight flex-1 text-left", isActive ? "text-[#F05A00] font-semibold" : "text-foreground/90")}>
+                      <span className={cn("truncate tracking-tight flex-1 text-left", isActive ? "text-[#0D6EFD] font-semibold" : "text-foreground/90")}>
                         {item.label}
                       </span>
                     )}
@@ -367,7 +370,7 @@ export function DashboardShell({
                     {item.hasNotification && (
                       <span
                         className={cn(
-                          "size-1.5 rounded-full bg-[#F05A00] shrink-0",
+                          "size-1.5 rounded-full bg-[#0D6EFD] shrink-0",
                           isCollapsed ? "absolute top-1.5 right-1.5" : "ml-auto"
                         )}
                         aria-label="New update"
@@ -410,14 +413,14 @@ export function DashboardShell({
                     className={cn(
                       "w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer group relative",
                       isActive
-                        ? "bg-[#F05A00]/10 text-[#F05A00] dark:bg-[#F05A00]/15 dark:text-[#F05A00] font-semibold border border-[#F05A00]/20"
+                        ? "bg-[#0D6EFD]/10 text-[#0D6EFD] dark:bg-[#0D6EFD]/15 dark:text-[#0D6EFD] font-semibold border border-[#0D6EFD]/20"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-transparent",
                       isCollapsed && "justify-center px-0 py-1.5 border-transparent bg-transparent"
                     )}
                   >
                     {/* Subtle active accent bar */}
                     {isActive && !isCollapsed && (
-                      <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[#F05A00]" />
+                      <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[#0D6EFD]" />
                     )}
 
                     {/* Redesigned Icon Badge Container */}
@@ -426,7 +429,7 @@ export function DashboardShell({
                         "rounded-lg flex items-center justify-center shrink-0 transition-all duration-150",
                         isCollapsed ? "size-9" : "size-7",
                         isActive
-                          ? "bg-[#F05A00] text-white"
+                          ? "bg-[#0D6EFD] text-white"
                           : "bg-secondary/60 text-muted-foreground group-hover:bg-secondary group-hover:text-foreground group-hover:scale-105"
                       )}
                     >
@@ -440,7 +443,7 @@ export function DashboardShell({
                     </div>
 
                     {!isCollapsed && (
-                      <span className={cn("truncate tracking-tight flex-1 text-left", isActive ? "text-[#F05A00] font-semibold" : "text-foreground/90")}>
+                      <span className={cn("truncate tracking-tight flex-1 text-left", isActive ? "text-[#0D6EFD] font-semibold" : "text-foreground/90")}>
                         {item.label}
                       </span>
                     )}
@@ -481,20 +484,20 @@ export function DashboardShell({
                   className={cn(
                     "flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 group relative cursor-pointer",
                     isActive
-                      ? "bg-[#F05A00]/10 text-[#F05A00] dark:bg-[#F05A00]/15 dark:text-[#F05A00] font-semibold border border-[#F05A00]/20"
+                      ? "bg-[#0D6EFD]/10 text-[#0D6EFD] dark:bg-[#0D6EFD]/15 dark:text-[#0D6EFD] font-semibold border border-[#0D6EFD]/20"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-transparent",
                     isCollapsed && "justify-center px-0 py-1.5 border-transparent bg-transparent"
                   )}
                 >
                   {isActive && !isCollapsed && (
-                    <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[#F05A00]" />
+                    <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[#0D6EFD]" />
                   )}
                   <div
                     className={cn(
                       "rounded-lg flex items-center justify-center shrink-0 transition-all duration-150",
                       isCollapsed ? "size-9" : "size-7",
                       isActive
-                        ? "bg-[#F05A00] text-white"
+                        ? "bg-[#0D6EFD] text-white"
                         : "bg-secondary/60 text-muted-foreground group-hover:bg-secondary group-hover:text-foreground group-hover:scale-105"
                     )}
                   >
@@ -530,7 +533,7 @@ export function DashboardShell({
                 className="flex items-center gap-2 min-w-0 flex-1 hover:opacity-85 transition-opacity"
                 title="View Profile"
               >
-                <div className="size-7 rounded-full bg-[#F05A00]/10 border border-[#F05A00]/20 flex items-center justify-center text-xs font-semibold text-[#F05A00] shrink-0 overflow-hidden">
+                <div className="size-7 rounded-full bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 flex items-center justify-center text-xs font-semibold text-[#0D6EFD] shrink-0 overflow-hidden">
                   {user.avatar ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={user.avatar} alt={user.name || "Student"} className="size-full object-cover" />
@@ -652,7 +655,7 @@ export function DashboardShell({
             <div className="flex items-center gap-2 shrink-0">
               {/* Quick Streak & XP Badges */}
               <div className="hidden sm:flex items-center gap-1.5 mr-1">
-                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 text-xs font-mono font-bold" title="Daily Streak Active">
+                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20 text-xs font-mono font-bold" title="Daily Streak Active">
                   <span>🔥</span>
                   <span>{user?.streak ?? 0}d</span>
                 </div>
@@ -681,7 +684,7 @@ export function DashboardShell({
                     className="flex items-center gap-1.5 p-1 rounded-md hover:bg-secondary cursor-pointer transition-colors focus:outline-none"
                     aria-label="Open user profile menu"
                   >
-                    <div className="size-7 rounded-full bg-[#F05A00]/10 border border-[#F05A00]/20 flex items-center justify-center text-xs font-semibold text-[#F05A00] overflow-hidden">
+                    <div className="size-7 rounded-full bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 flex items-center justify-center text-xs font-semibold text-[#0D6EFD] overflow-hidden">
                       {user.avatar ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={user.avatar} alt={user.name || "Student"} className="size-full object-cover" />

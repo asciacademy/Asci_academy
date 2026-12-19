@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 
-export interface SandboxSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type SandboxSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function SandboxSkeleton({ className, ...props }: SandboxSkeletonProps) {
   return (

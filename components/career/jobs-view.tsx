@@ -539,7 +539,7 @@ export function JobsView({
             </div>
             <h3 className="text-lg font-bold text-foreground mb-2">No matching jobs found</h3>
             <p className="text-xs text-muted-foreground mb-6">
-              We couldn't find any verified positions matching your current filter combinations. Try broadening your criteria or reset the filters.
+              We couldn&apos;t find any verified positions matching your current filter combinations. Try broadening your criteria or reset the filters.
             </p>
             <Button
               variant="outline"

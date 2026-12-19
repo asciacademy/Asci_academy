@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 
-export interface StatSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type StatSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function StatSkeleton({ className, ...props }: StatSkeletonProps) {
   return (

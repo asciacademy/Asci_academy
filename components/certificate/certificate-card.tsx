@@ -42,9 +42,10 @@ export function CertificateCard({ certificate, isPrintMode = false }: Certificat
   const [origin, setOrigin] = useState<string>("")
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      setOrigin(window.location.origin)
-    }
+    if (typeof window === "undefined") return
+    let active = true
+    queueMicrotask(() => { if (active) setOrigin(window.location.origin) })
+    return () => { active = false }
   }, [])
 
   const verifyUrl = `${origin || "https://verify.asci.gravit.agency"}/verify/${certificate.certificate_id}`

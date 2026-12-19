@@ -49,11 +49,16 @@ export function CareerWorkspace({ initialTab = "goal" }: CareerWorkspaceProps) {
   })
 
   useEffect(() => {
-    if (queryTab && ["goal", "skills", "resume", "projects", "portfolio", "applications"].includes(queryTab)) {
-      setActiveTab(queryTab)
-    } else if (queryTab === ("skill-gap" as any)) {
-      setActiveTab("skills")
-    }
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      if (queryTab && ["goal", "skills", "resume", "projects", "portfolio", "applications"].includes(queryTab)) {
+        setActiveTab(queryTab)
+      } else if (queryTab === ("skill-gap" as any)) {
+        setActiveTab("skills")
+      }
+    })
+    return () => { active = false }
   }, [queryTab])
 
   const handleTabChange = (tabId: CareerWorkspaceTab) => {

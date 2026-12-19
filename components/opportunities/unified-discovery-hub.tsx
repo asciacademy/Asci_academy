@@ -191,6 +191,7 @@ export function UnifiedDiscoveryHub({
 
   // 1. Core State
   const [activePillar, setActivePillar] = useState(initialPillar || "explore")
+  const [nowMs] = useState(() => Date.now())
   const [search, setSearch] = useState(searchParams.get("q") || "")
   const [debouncedSearch, setDebouncedSearch] = useState(search)
   const [activeType, setActiveType] = useState<string>(searchParams.get("type") || "all")
@@ -232,10 +233,10 @@ export function UnifiedDiscoveryHub({
       (opp) =>
         !opp.is_expired &&
         opp.status !== "expired" &&
-        new Date(opp.registration_deadline || opp.expires_at || 0).getTime() > Date.now()
+        new Date(opp.registration_deadline || opp.expires_at || 0).getTime() > nowMs
     ).sort((a, b) => (b.match_score || 0) - (a.match_score || 0))
     return pool.slice(0, 4) // 4 high-match opportunities (3–6 specified by prompt)
-  }, [initialOpportunities])
+  }, [initialOpportunities, nowMs])
 
   // 3. Debounce Search Input (200ms)
   useEffect(() => {
@@ -254,7 +255,7 @@ export function UnifiedDiscoveryHub({
       (opp) =>
         !opp.is_expired &&
         opp.status !== "expired" &&
-        new Date(opp.registration_deadline || opp.expires_at || 0).getTime() > Date.now()
+        new Date(opp.registration_deadline || opp.expires_at || 0).getTime() > nowMs
     )
 
     // Natural Keyword / Role / Skill / Organization / Technology
@@ -352,7 +353,7 @@ export function UnifiedDiscoveryHub({
 
     // Deadline Filter
     if (deadlineFilter && deadlineFilter !== "all") {
-      const now = Date.now()
+      const now = nowMs
       list = list.filter((opp) => {
         const d = new Date(opp.registration_deadline || opp.expires_at || 0).getTime()
         if (d <= now) return false

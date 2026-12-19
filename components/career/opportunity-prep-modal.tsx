@@ -336,7 +336,7 @@ export function OpportunityPrepModal({
                   <div key={`bullet-${idx}`} className="p-4 rounded-2xl border border-border bg-secondary/20 space-y-3">
                     <div className="text-xs text-muted-foreground">
                       <span className="font-mono uppercase text-[10px] text-muted-foreground/70">Original:</span>{" "}
-                      "{item.originalClaim}"
+                      &ldquo;{item.originalClaim}&rdquo;
                     </div>
                     <div className="p-3 rounded-xl bg-card border border-primary/20 text-xs font-sans text-foreground leading-relaxed">
                       {item.optimizedBullet}
@@ -374,7 +374,7 @@ export function OpportunityPrepModal({
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Compare your verified competencies against the employer's stated technical requirements. Use targeted bridges to close any gaps before technical screening.
+                  Compare your verified competencies against the employer&apos;s stated technical requirements. Use targeted bridges to close any gaps before technical screening.
                 </p>
               </div>
 

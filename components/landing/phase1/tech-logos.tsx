@@ -659,7 +659,7 @@ export function TechBadge({
       title={name}
       aria-label={name}
     >
-      <Icon className={cn(iconSizes[size], "shrink-0")} />
+      {React.createElement(Icon, { className: cn(iconSizes[size], "shrink-0") })}
       {showLabel && (
         <span className="font-medium tracking-tight text-[12px] text-[#E5E7EB]">
           {name}

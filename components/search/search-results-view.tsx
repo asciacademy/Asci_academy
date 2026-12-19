@@ -117,21 +117,26 @@ export function SearchResultsView() {
 
   // Sync state if URL changes externally (e.g. Back/Forward button)
   useEffect(() => {
-    setQuery(queryParam)
-    setCategory(categoryParam)
-    setActiveFilters(filtersParam ? filtersParam.split(",").filter(Boolean) : [])
-    setSort(sortParam)
-    setCurrentPage(pageParam)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setQuery(queryParam)
+      setCategory(categoryParam)
+      setActiveFilters(filtersParam ? filtersParam.split(",").filter(Boolean) : [])
+      setSort(sortParam)
+      setCurrentPage(pageParam)
+    })
+    return () => { active = false }
   }, [queryParam, categoryParam, filtersParam, sortParam, pageParam])
 
   // Load recent searches and bookmarks from local storage
   useEffect(() => {
-    setRecentSearches(getStoredRecentSearches())
+    queueMicrotask(() => setRecentSearches(getStoredRecentSearches()))
     try {
       const savedBookmarks = localStorage.getItem("asci_bookmarked_searches")
       if (savedBookmarks) {
         const list: string[] = JSON.parse(savedBookmarks)
-        setIsBookmarked(list.includes(window.location.search))
+        queueMicrotask(() => setIsBookmarked(list.includes(window.location.search)))
       }
     } catch {
       // ignore

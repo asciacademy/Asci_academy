@@ -50,7 +50,9 @@ export function DashboardCertificates({
   const [coursesList, setCoursesList] = useState<any[]>([])
 
   useEffect(() => {
-    setCoursesList(enrollments || [])
+    let active = true
+    queueMicrotask(() => { if (active) setCoursesList(enrollments || []) })
+    return () => { active = false }
   }, [enrollments])
 
   // Load certificates from server & local storage
@@ -92,20 +94,24 @@ export function DashboardCertificates({
       if (viewId) {
         const found = certificates.find((c) => c.certificate_id === viewId)
         if (found) {
-          setSelectedCertificate(found)
-          setModalOpen(true)
+          queueMicrotask(() => {
+            setSelectedCertificate(found)
+            setModalOpen(true)
+          })
         }
       } else if (completed) {
-        setGenerationSuccessMsg(
-          "Curriculum 100% Completed! Your official ASCI Academy Engineering Credential is conferred and ready to view below."
-        )
         const matchingCert = certificates.find(
           (c) => c.course_slug === completed || c.course_id === completed
         )
-        if (matchingCert && autoOpen === "true") {
-          setSelectedCertificate(matchingCert)
-          setModalOpen(true)
-        }
+        queueMicrotask(() => {
+          setGenerationSuccessMsg(
+            "Curriculum 100% Completed! Your official ASCI Academy Engineering Credential is conferred and ready to view below."
+          )
+          if (matchingCert && autoOpen === "true") {
+            setSelectedCertificate(matchingCert)
+            setModalOpen(true)
+          }
+        })
       }
     }
   }, [certificates])

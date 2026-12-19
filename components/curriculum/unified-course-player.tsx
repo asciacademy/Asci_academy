@@ -86,22 +86,25 @@ export function UnifiedCoursePlayer({
   const toggleLockRef = useRef<boolean>(false)
 
   // Phase 4: Continuous Progression Bridge (Learn → Practice → Build → Prove)
-  const progressionBridge = useMemo(() => {
-    return ProgressionLoopEngine.getProgressionLoopForLesson(activeLesson?.id || "", courseSlug)
-  }, [activeLesson?.id, courseSlug])
+  const progressionBridge = ProgressionLoopEngine.getProgressionLoopForLesson(activeLesson?.id || "", courseSlug)
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(storageKey)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed)) {
-          setCompletedIds(new Set(parsed))
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      try {
+        const saved = localStorage.getItem(storageKey)
+        if (saved) {
+          const parsed = JSON.parse(saved)
+          if (Array.isArray(parsed)) {
+            setCompletedIds(new Set(parsed))
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    })
+    return () => { active = false }
   }, [storageKey])
 
   const toggleComplete = (lessonId: string) => {
@@ -158,10 +161,14 @@ export function UnifiedCoursePlayer({
 
   // Reset quiz, code runner, and log study history when active lesson changes
   useEffect(() => {
-    setSelectedQuizOption(null)
-    setIsQuizSubmitted(false)
-    setSimulatedOutput(null)
-    setActiveTab(activeLesson.livePreviewHtml ? "preview" : "code")
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setSelectedQuizOption(null)
+      setIsQuizSubmitted(false)
+      setSimulatedOutput(null)
+      setActiveTab(activeLesson.livePreviewHtml ? "preview" : "code")
+    })
     window.scrollTo({ top: 0, behavior: "smooth" })
 
     if (activeLesson?.id && courseSlug) {
@@ -177,6 +184,7 @@ export function UnifiedCoursePlayer({
         playerUrl: `/programs/${courseSlug}/course`,
       })
     }
+    return () => { active = false }
   }, [activeLesson?.id, courseSlug, courseTitle, trackBadge, allLessons.length, completedIds.size])
 
   const toggleChapter = (chapterId: string) => {

@@ -4,7 +4,7 @@ import { Skeleton } from "../Skeleton"
 import { SkeletonButton } from "../SkeletonButton"
 import { SkeletonParagraph } from "../SkeletonParagraph"
 
-export interface DialogSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type DialogSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function DialogSkeleton({ className, ...props }: DialogSkeletonProps) {
   return (

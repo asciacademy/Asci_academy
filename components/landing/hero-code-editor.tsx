@@ -59,14 +59,14 @@ export function HeroCodeEditor() {
         >
           {activeTab === "arena.c" ? (
             <code>
-              <span className="text-[#64748B]">// Pre-allocate aligned memory block</span>
+              <span className="text-[#64748B]">{"//"} Pre-allocate aligned memory block</span>
               {"\n"}
               <span className="text-action-sapphire font-semibold">void</span> *
               <span className="text-pearl font-bold">arena_alloc</span>(Arena *a,{" "}
               <span className="text-action-sapphire">size_t</span> size) {"{\n"}
               {"  "}<span className="text-action-sapphire">uintptr_t</span> cur = (<span className="text-action-sapphire">uintptr_t</span>)a-&gt;buf + a-&gt;offset;
               {"\n"}
-              {"  "}<span className="text-action-sapphire">uintptr_t</span> aligned = (cur + 7) &amp; ~7; <span className="text-[#64748B]">// 8-byte</span>
+              {"  "}<span className="text-action-sapphire">uintptr_t</span> aligned = (cur + 7) &amp; ~7; <span className="text-[#64748B]">{"//"} 8-byte</span>
               {"\n"}
               {"  "}<span className="text-action-sapphire">size_t</span> total = (aligned - (<span className="text-action-sapphire">uintptr_t</span>)a-&gt;buf) + size;
               {"\n"}
@@ -80,7 +80,7 @@ export function HeroCodeEditor() {
             </code>
           ) : (
             <code>
-              <span className="text-[#64748B]">// Arena allocator definition</span>
+              <span className="text-[#64748B]">{"//"} Arena allocator definition</span>
               {"\n"}
               <span className="text-action-sapphire font-semibold">typedef struct</span> Arena {"{\n"}
               {"  "}<span className="text-action-sapphire">uint8_t</span> *buf;

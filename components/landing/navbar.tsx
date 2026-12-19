@@ -45,9 +45,12 @@ export function LandingNavbar() {
 
   // Detect OS for shortcut hint
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      setIsMac(/(Mac|iPhone|iPod|iPad)/i.test(navigator.userAgent))
-    }
+    if (typeof window === "undefined") return
+    let active = true
+    queueMicrotask(() => {
+      if (active) setIsMac(/(Mac|iPhone|iPod|iPad)/i.test(navigator.userAgent))
+    })
+    return () => { active = false }
   }, [])
 
   // Handle scroll compression
@@ -156,7 +159,7 @@ export function LandingNavbar() {
                 className={cn(
                   "inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] font-ui text-[13.5px] font-medium transition-colors select-none",
                   activeMenu === "learn"
-                    ? "text-action-sapphire bg-[#0073E6]/10 font-semibold"
+                    ? "text-action-sapphire bg-[#0D6EFD]/10 font-semibold"
                     : "text-[#475569] dark:text-[#94A3B8] hover:text-obsidian dark:hover:text-pearl hover:bg-black/5 dark:hover:bg-white/5",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-sapphire"
                 )}
@@ -286,7 +289,7 @@ export function LandingNavbar() {
                 className={cn(
                   "inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] font-ui text-[13.5px] font-medium transition-colors select-none",
                   activeMenu === "practice"
-                    ? "text-action-sapphire bg-[#0073E6]/10 font-semibold"
+                    ? "text-action-sapphire bg-[#0D6EFD]/10 font-semibold"
                     : "text-[#475569] dark:text-[#94A3B8] hover:text-obsidian dark:hover:text-pearl hover:bg-black/5 dark:hover:bg-white/5",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-sapphire"
                 )}
@@ -361,7 +364,7 @@ export function LandingNavbar() {
                 className={cn(
                   "inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] font-ui text-[13.5px] font-medium transition-colors select-none",
                   activeMenu === "build"
-                    ? "text-action-sapphire bg-[#0073E6]/10 font-semibold"
+                    ? "text-action-sapphire bg-[#0D6EFD]/10 font-semibold"
                     : "text-[#475569] dark:text-[#94A3B8] hover:text-obsidian dark:hover:text-pearl hover:bg-black/5 dark:hover:bg-white/5",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-sapphire"
                 )}
@@ -436,7 +439,7 @@ export function LandingNavbar() {
                 className={cn(
                   "inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] font-ui text-[13.5px] font-medium transition-colors select-none",
                   activeMenu === "career"
-                    ? "text-action-sapphire bg-[#0073E6]/10 font-semibold"
+                    ? "text-action-sapphire bg-[#0D6EFD]/10 font-semibold"
                     : "text-[#475569] dark:text-[#94A3B8] hover:text-obsidian dark:hover:text-pearl hover:bg-black/5 dark:hover:bg-white/5",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-sapphire"
                 )}
@@ -512,7 +515,7 @@ export function LandingNavbar() {
                 className={cn(
                   "inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] font-ui text-[13.5px] font-medium transition-colors select-none",
                   activeMenu === "community"
-                    ? "text-action-sapphire bg-[#0073E6]/10 font-semibold"
+                    ? "text-action-sapphire bg-[#0D6EFD]/10 font-semibold"
                     : "text-[#475569] dark:text-[#94A3B8] hover:text-obsidian dark:hover:text-pearl hover:bg-black/5 dark:hover:bg-white/5",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-sapphire"
                 )}

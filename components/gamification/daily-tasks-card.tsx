@@ -85,8 +85,10 @@ export function DailyTasksCard({ onXpAwarded, className = "" }: DailyTasksCardPr
   useEffect(() => {
     // Load initial state
     const state = getLocalDailyTasksState()
-    setTasksState(state)
-    setTimeLeft(getTimeUntilDailyReset())
+    queueMicrotask(() => {
+      setTasksState(state)
+      setTimeLeft(getTimeUntilDailyReset())
+    })
 
     // Update timer every minute
     const timer = setInterval(() => {
@@ -341,7 +343,7 @@ export function DailyTasksCard({ onXpAwarded, className = "" }: DailyTasksCardPr
         <div className="mt-4 pt-3 border-t border-hairline">
           <div className="flex items-center justify-between p-2.5 rounded-xl bg-secondary/50 border border-hairline">
             <div className="flex items-center gap-2">
-              <Gift className="h-4 w-4 text-[#0073E6]" />
+              <Gift className="h-4 w-4 text-[#0D6EFD]" />
               <div>
                 <span className="text-xs sm:text-sm font-semibold text-foreground block">
                   Daily Bonus

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 import { SkeletonButton } from "../SkeletonButton"
 
-export interface OpportunityDetailSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type OpportunityDetailSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function OpportunityDetailSkeleton({ className, ...props }: OpportunityDetailSkeletonProps) {
   return (

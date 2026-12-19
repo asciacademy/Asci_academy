@@ -308,7 +308,7 @@ export function OpportunityFeed({
                 <h2 className="text-xl font-bold text-white tracking-tight">Closing soon</h2>
               </div>
               <p className="text-xs text-white/60 mt-1">
-                Registrations closing in the next few days — don't miss the deadline
+                Registrations closing in the next few days — don&apos;t miss the deadline
               </p>
             </div>
           </div>
@@ -365,7 +365,7 @@ export function OpportunityFeed({
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-[#0073E6]/15 border border-[#0073E6]/30 text-[#0073E6]">
+                <span className="p-1.5 rounded-lg bg-[#0D6EFD]/15 border border-[#0D6EFD]/30 text-[#0D6EFD]">
                   <Flame className="w-4 h-4" />
                 </span>
                 <h2 className="text-xl font-bold text-white tracking-tight">Popular</h2>

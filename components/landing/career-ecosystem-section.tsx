@@ -56,7 +56,7 @@ function OpportunityCard({
   return (
     <div
       ref={cardRef}
-      className="opportunity-card bg-white dark:bg-[#111722] rounded-2xl border border-[#E6E6E3] dark:border-[#232D3F] hover:border-[#F05A00]/50 p-6 flex flex-col justify-between shadow-xs hover:shadow-[0_12px_28px_rgba(240,90,0,0.08)] transition-all duration-200 group"
+      className="opportunity-card bg-white dark:bg-[#111722] rounded-2xl border border-[#E2E8F0] dark:border-[#232D3F] hover:border-[#0D6EFD]/50 p-6 flex flex-col justify-between shadow-xs hover:shadow-[0_12px_28px_rgba(240,90,0,0.08)] transition-all duration-200 group"
     >
       <div>
         {/* Top Bar: Company & Type Badge */}
@@ -64,26 +64,26 @@ function OpportunityCard({
           <div className="flex items-start gap-3">
             <AppleGlassIcon icon={OppIcon} variant={appleVariant} size="sm" className="mt-0.5 shrink-0" />
             <div>
-              <span className="text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider">
                 {item.company}
               </span>
-              <h3 className="font-ui font-bold text-base text-[#171717] dark:text-[#F8FAFC] group-hover:text-[#F05A00] transition-colors mt-0.5">
+              <h3 className="font-ui font-bold text-base text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0D6EFD] transition-colors mt-0.5">
                 {item.title}
               </h3>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F4F4F0] dark:bg-[#0B0E14] text-[#667085] dark:text-[#94A3B8] border border-[#E6E6E3] dark:border-[#232D3F]">
+            <span className="font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F4F4F0] dark:bg-[#0B0E14] text-[#667085] dark:text-[#94A3B8] border border-[#E2E8F0] dark:border-[#232D3F]">
               {item.type}
             </span>
             <button
               type="button"
               onClick={(e) => onToggleBookmark(item.id, e)}
               aria-label={isSaved ? "Saved" : "Save opportunity"}
-              className="p-1 rounded-full text-[#667085] hover:text-[#F05A00] transition-colors cursor-pointer"
+              className="p-1 rounded-full text-[#667085] hover:text-[#0D6EFD] transition-colors cursor-pointer"
             >
-              <Bookmark className={cn("w-3.5 h-3.5", isSaved && "fill-[#F05A00] text-[#F05A00]")} />
+              <Bookmark className={cn("w-3.5 h-3.5", isSaved && "fill-[#0D6EFD] text-[#0D6EFD]")} />
             </button>
           </div>
         </div>
@@ -94,12 +94,12 @@ function OpportunityCard({
             <MapPin className="w-3.5 h-3.5" />
             <span>{item.location}</span>
           </div>
-          <div className="flex items-center gap-1 text-[#171717] dark:text-white font-bold">
+          <div className="flex items-center gap-1 text-[#0F172A] dark:text-white font-bold">
             <span>{item.stipend}</span>
           </div>
           <span className="text-[#98A2B3]">·</span>
           <span>{item.experience}</span>
-          <div className="ml-auto flex items-center gap-1 text-[10px] font-bold text-[#0073E6] bg-[#0073E6]/10 px-2 py-0.5 rounded-full">
+          <div className="ml-auto flex items-center gap-1 text-[10px] font-bold text-[#0D6EFD] bg-[#0D6EFD]/10 px-2 py-0.5 rounded-full">
             <Zap className="w-2.5 h-2.5" />
             <span>{item.matchScore}% Match</span>
           </div>
@@ -110,7 +110,7 @@ function OpportunityCard({
           {item.skills.map((skill) => (
             <span
               key={skill}
-              className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-[#F4F4F0] dark:bg-[#0B0E14] text-[#667085] dark:text-[#94A3B8] border border-[#E6E6E3] dark:border-[#232D3F]"
+              className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-[#F4F4F0] dark:bg-[#0B0E14] text-[#667085] dark:text-[#94A3B8] border border-[#E2E8F0] dark:border-[#232D3F]"
             >
               {skill}
             </span>
@@ -119,18 +119,18 @@ function OpportunityCard({
       </div>
 
       {/* Footer: Deadline & Action */}
-      <div className="pt-4 border-t border-[#E6E6E3] dark:border-[#232D3F] flex items-center justify-between">
+      <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-xs font-mono">
           <Calendar className="w-3.5 h-3.5 text-[#667085]" />
-          <span className={item.urgent ? "text-[#F05A00] font-bold flex items-center gap-1" : "text-[#667085] dark:text-[#94A3B8]"}>
-            {item.urgent && <span className="w-1.5 h-1.5 rounded-full bg-[#F05A00] animate-pulse" />}
+          <span className={item.urgent ? "text-[#0D6EFD] font-bold flex items-center gap-1" : "text-[#667085] dark:text-[#94A3B8]"}>
+            {item.urgent && <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] animate-pulse" />}
             {item.deadline}
           </span>
         </div>
 
         <Link
           href={item.applyHref}
-          className="inline-flex items-center gap-1 text-xs font-ui font-bold text-[#0073E6] group-hover:text-[#F05A00] transition-colors"
+          className="inline-flex items-center gap-1 text-xs font-ui font-bold text-[#0D6EFD] group-hover:text-[#0D6EFD] transition-colors"
         >
           <span>Apply</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -278,7 +278,7 @@ export function CareerEcosystemSection() {
     <section
       id="career-ecosystem"
       ref={containerRef}
-      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E6E6E3] dark:border-[#232D3F] transition-colors overflow-hidden"
+      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E2E8F0] dark:border-[#232D3F] transition-colors overflow-hidden"
     >
       {/* Subtle Engineering Drawing Blueprint Grid */}
       <TechnicalGrid opacity="opacity-[0.25]" coordinateLabel="SYS:BOARD-01 // OPPORTUNITY MATRIX" showCoordinates />
@@ -295,19 +295,19 @@ export function CareerEcosystemSection() {
               accent="orange"
             />
 
-            <h2 className="font-ui text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#171717] dark:text-white leading-[1.08]">
+            <h2 className="font-ui text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.08]">
               <span>Skills are step one. </span>
-              <span className="text-[#0073E6]">Opportunities are next.</span>
+              <span className="text-[#0D6EFD]">Opportunities are next.</span>
             </h2>
 
             <p className="mt-3 text-sm sm:text-base text-[#667085] dark:text-[#94A3B8] font-sans leading-relaxed">
-              Companies don't hire generic certificates; they hire verifiable project builders. Access live internships, roles, bounties, and mock interview studios.
+              Companies don&apos;t hire generic certificates; they hire verifiable project builders. Access live internships, roles, bounties, and mock interview studios.
             </p>
           </div>
 
           <Link
             href="/career"
-            className="group inline-flex items-center gap-2 text-sm font-sans font-bold text-[#171717] dark:text-white hover:text-[#F05A00] dark:hover:text-[#F05A00] transition-colors shrink-0"
+            className="group inline-flex items-center gap-2 text-sm font-sans font-bold text-[#0F172A] dark:text-white hover:text-[#0D6EFD] dark:hover:text-[#0D6EFD] transition-colors shrink-0"
           >
             <span>Explore All Opportunities</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -318,37 +318,37 @@ export function CareerEcosystemSection() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           <button
             onClick={() => setActiveTab("Job")}
-            className="p-3.5 rounded-2xl bg-[#FAFAF8] dark:bg-[#111722] border border-[#E6E6E3] dark:border-[#232D3F] text-left hover:border-[#F05A00]/40 transition-colors"
+            className="p-3.5 rounded-2xl bg-[#F5F9FF] dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] text-left hover:border-[#0D6EFD]/40 transition-colors"
           >
-            <div className="text-[10px] font-mono font-bold text-[#F05A00] uppercase">DESTINATION 01</div>
-            <div className="font-ui font-extrabold text-sm sm:text-base text-[#171717] dark:text-white">JOBS</div>
+            <div className="text-[10px] font-mono font-bold text-[#0D6EFD] uppercase">DESTINATION 01</div>
+            <div className="font-ui font-extrabold text-sm sm:text-base text-[#0F172A] dark:text-white">JOBS</div>
             <div className="text-[11px] font-mono text-[#667085] dark:text-[#94A3B8]">Direct Placement</div>
           </button>
 
           <button
             onClick={() => setActiveTab("Internship")}
-            className="p-3.5 rounded-2xl bg-[#FAFAF8] dark:bg-[#111722] border border-[#E6E6E3] dark:border-[#232D3F] text-left hover:border-[#F05A00]/40 transition-colors"
+            className="p-3.5 rounded-2xl bg-[#F5F9FF] dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] text-left hover:border-[#0D6EFD]/40 transition-colors"
           >
-            <div className="text-[10px] font-mono font-bold text-[#0073E6] uppercase">DESTINATION 02</div>
-            <div className="font-ui font-extrabold text-sm sm:text-base text-[#171717] dark:text-white">INTERNSHIPS</div>
+            <div className="text-[10px] font-mono font-bold text-[#0D6EFD] uppercase">DESTINATION 02</div>
+            <div className="font-ui font-extrabold text-sm sm:text-base text-[#0F172A] dark:text-white">INTERNSHIPS</div>
             <div className="text-[11px] font-mono text-[#667085] dark:text-[#94A3B8]">Paid Stipends</div>
           </button>
 
           <button
             onClick={() => setActiveTab("Hackathon")}
-            className="p-3.5 rounded-2xl bg-[#FAFAF8] dark:bg-[#111722] border border-[#E6E6E3] dark:border-[#232D3F] text-left hover:border-[#F05A00]/40 transition-colors"
+            className="p-3.5 rounded-2xl bg-[#F5F9FF] dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] text-left hover:border-[#0D6EFD]/40 transition-colors"
           >
             <div className="text-[10px] font-mono font-bold text-[#F59E0B] uppercase">DESTINATION 03</div>
-            <div className="font-ui font-extrabold text-sm sm:text-base text-[#171717] dark:text-white">HACKATHONS</div>
+            <div className="font-ui font-extrabold text-sm sm:text-base text-[#0F172A] dark:text-white">HACKATHONS</div>
             <div className="text-[11px] font-mono text-[#667085] dark:text-[#94A3B8]">Prize Pools</div>
           </button>
 
           <button
             onClick={() => setActiveTab("Mock Interview")}
-            className="p-3.5 rounded-2xl bg-[#FAFAF8] dark:bg-[#111722] border border-[#E6E6E3] dark:border-[#232D3F] text-left hover:border-[#F05A00]/40 transition-colors"
+            className="p-3.5 rounded-2xl bg-[#F5F9FF] dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] text-left hover:border-[#0D6EFD]/40 transition-colors"
           >
             <div className="text-[10px] font-mono font-bold text-purple-600 uppercase">DESTINATION 04</div>
-            <div className="font-ui font-extrabold text-sm sm:text-base text-[#171717] dark:text-white">MOCK INTERVIEWS</div>
+            <div className="font-ui font-extrabold text-sm sm:text-base text-[#0F172A] dark:text-white">MOCK INTERVIEWS</div>
             <div className="text-[11px] font-mono text-[#667085] dark:text-[#94A3B8]">1-on-1 Practice</div>
           </button>
         </div>
@@ -362,8 +362,8 @@ export function CareerEcosystemSection() {
               className={cn(
                 "px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all shrink-0 cursor-pointer",
                 activeTab === tab.id
-                  ? "bg-[#171717] text-white dark:bg-white dark:text-[#171717] shadow-xs"
-                  : "bg-[#FAFAF8] dark:bg-[#111722] text-[#667085] dark:text-[#94A3B8] border border-[#E6E6E3] dark:border-[#232D3F] hover:text-[#171717]"
+                  ? "bg-[#0F172A] text-white dark:bg-white dark:text-[#0F172A] shadow-xs"
+                  : "bg-[#F5F9FF] dark:bg-[#111722] text-[#667085] dark:text-[#94A3B8] border border-[#E2E8F0] dark:border-[#232D3F] hover:text-[#0F172A]"
               )}
             >
               {tab.label}

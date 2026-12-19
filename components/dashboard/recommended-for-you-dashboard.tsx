@@ -149,9 +149,10 @@ export function RecommendedForYouDashboard({
   }
 
   useEffect(() => {
-    if (!initialFeed) {
-      loadFeed()
-    }
+    if (initialFeed) return
+    let active = true
+    queueMicrotask(() => { if (active) void loadFeed() })
+    return () => { active = false }
   }, [initialFeed])
 
   const bestRoleMatches = (feed?.bestRoleMatches || feed?.recommendedForYou || []).slice(0, limitPerSection)

@@ -6,7 +6,7 @@ import { SkeletonBadge } from "../SkeletonBadge"
 import { SkeletonButton } from "../SkeletonButton"
 import { SkeletonParagraph } from "../SkeletonParagraph"
 
-export interface ProfileSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type ProfileSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function ProfileSkeleton({ className, ...props }: ProfileSkeletonProps) {
   return (

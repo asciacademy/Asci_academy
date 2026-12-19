@@ -29,9 +29,10 @@ export function DashboardCareer({ initialSubTab = "jobs" }: DashboardCareerProps
   const [subTab, setSubTab] = useState<CareerSubTab>(initialSubTab)
 
   useEffect(() => {
-    if (initialSubTab) {
-      setSubTab(initialSubTab)
-    }
+    if (!initialSubTab) return
+    let active = true
+    queueMicrotask(() => { if (active) setSubTab(initialSubTab) })
+    return () => { active = false }
   }, [initialSubTab])
 
   return (

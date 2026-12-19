@@ -335,7 +335,7 @@ export function BrutalistHeroSection() {
                     <span>COMPILER: C++20 / TS</span>
                     <span>TARGET: WASM</span>
                   </div>
-                  <div className="text-[#A1A1A1]">// Zero boilerplate. Test-driven.</div>
+                  <div className="text-[#A1A1A1]">{"//"} Zero boilerplate. Test-driven.</div>
                   <div className="text-white mt-1">
                     <span className="text-[#FF6B00]">const</span> runner ={" "}
                     <span className="text-[#1C49C2]">new</span> ASCIEngine();

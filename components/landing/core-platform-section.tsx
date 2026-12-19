@@ -83,7 +83,7 @@ export function LandingCorePlatformSection() {
         {/* SECTION HEADER: Compact & Clear */}
         <div className="max-w-3xl space-y-2">
           <div className="inline-flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0073E6] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
+            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0D6EFD] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
               CORE PLATFORM // WORKSPACE MODULES
             </span>
           </div>
@@ -100,16 +100,16 @@ export function LandingCorePlatformSection() {
         {/* =========================================================================
             FEATURE 01: LEARN (Large Feature Block — Compact Bento & Streamlined)
             ========================================================================= */}
-        <div className="rounded-2xl bg-[#F2F8FE]/60 dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] p-5 sm:p-6 lg:p-7 transition-all hover:border-[#0073E6]/60 shadow-xs">
+        <div className="rounded-2xl bg-[#F2F8FE]/60 dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] p-5 sm:p-6 lg:p-7 transition-all hover:border-[#0D6EFD]/60 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             
             {/* Left Narrative: 5 Columns */}
             <div className="lg:col-span-5 space-y-3">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[11px] font-bold text-[#1F1F1F] dark:text-[#0073E6] uppercase tracking-wider">
+                <span className="font-mono text-[11px] font-bold text-[#1F1F1F] dark:text-[#0D6EFD] uppercase tracking-wider">
                   FEATURE 01 // CURRICULUM
                 </span>
-                <span className="px-2 py-0.2 rounded-md bg-[#FFFFFF] dark:bg-[#161D2B] text-[10px] font-mono text-[#1F1F1F] dark:text-[#0073E6] font-bold border border-[#E2E2E2] dark:border-[#232D3F]">
+                <span className="px-2 py-0.2 rounded-md bg-[#FFFFFF] dark:bg-[#161D2B] text-[10px] font-mono text-[#1F1F1F] dark:text-[#0D6EFD] font-bold border border-[#E2E2E2] dark:border-[#232D3F]">
                   Curated Tracks
                 </span>
               </div>
@@ -139,7 +139,7 @@ export function LandingCorePlatformSection() {
                       }}
                       className={`px-2.5 py-1 rounded-lg text-[11.5px] font-mono transition-all cursor-pointer ${
                         selectedTrack === t.id
-                          ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white shadow-xs font-bold border border-[#0073E6]/40"
+                          ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white shadow-xs font-bold border border-[#0D6EFD]/40"
                           : "bg-[#FFFFFF] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] text-[#383838] dark:text-[#D1D5DB] hover:text-[#1F1F1F]"
                       }`}
                     >
@@ -152,7 +152,7 @@ export function LandingCorePlatformSection() {
               <div className="pt-1">
                 <Link
                   href="/courses"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white text-[12.5px] font-semibold transition-all shadow-xs cursor-pointer border border-[#0073E6]/30"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white text-[12.5px] font-semibold transition-all shadow-xs cursor-pointer border border-[#0D6EFD]/30"
                 >
                   <span>Explore All 12 Tracks</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -167,7 +167,7 @@ export function LandingCorePlatformSection() {
                 {/* Course Window Header */}
                 <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#F2F8FE] dark:bg-[#0B0E14] border-b border-[#E2E2E2] dark:border-[#232D3F] text-[11.5px] font-mono">
                   <div className="flex items-center gap-2">
-                    <BookOpen className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <BookOpen className="w-3.5 h-3.5 text-[#0D6EFD]" />
                     <span className="text-[#1F1F1F] dark:text-[#FFFFFF] font-semibold">{currentTrack.title}</span>
                   </div>
                   <span className="text-[#727272] dark:text-[#727272]">{currentTrack.trackNo} &bull; {currentTrack.moduleCount}</span>
@@ -179,8 +179,8 @@ export function LandingCorePlatformSection() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#E2E2E2] dark:border-[#232D3F]">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono uppercase font-bold text-[#1F1F1F] dark:text-[#0073E6]">
-                          Module {currentTrack.activeLessonNum} // Active
+                        <span className="text-[10px] font-mono uppercase font-bold text-[#1F1F1F] dark:text-[#0D6EFD]">
+                          Module {currentTrack.activeLessonNum} {"//"} Active
                         </span>
                         <h4 className="font-sans font-bold text-[14px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
                           {currentTrack.activeLessonTitle}
@@ -192,7 +192,7 @@ export function LandingCorePlatformSection() {
                     </div>
 
                     <div className="shrink-0">
-                      <span className="px-2 py-0.5 rounded-md bg-[#F2F8FE] dark:bg-[#161D2B] text-[10.5px] font-mono font-bold text-[#1F1F1F] dark:text-[#0073E6] border border-[#E2E2E2] dark:border-[#232D3F]">
+                      <span className="px-2 py-0.5 rounded-md bg-[#F2F8FE] dark:bg-[#161D2B] text-[10.5px] font-mono font-bold text-[#1F1F1F] dark:text-[#0D6EFD] border border-[#E2E2E2] dark:border-[#232D3F]">
                         {currentTrack.progress} Done
                       </span>
                     </div>
@@ -206,9 +206,9 @@ export function LandingCorePlatformSection() {
                         onClick={() => setActiveCourseModule(idx)}
                         className={`p-2 rounded-lg border transition-all cursor-pointer flex items-center justify-between text-[12px] ${
                           idx === activeCourseModule
-                            ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0073E6] text-[#1F1F1F] dark:text-[#FFFFFF] font-semibold"
+                            ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0D6EFD] text-[#1F1F1F] dark:text-[#FFFFFF] font-semibold"
                             : mod.status === "completed"
-                            ? "bg-[#FFFFFF] dark:bg-[#111722] border-[#E2E2E2] dark:border-[#232D3F] text-[#383838] dark:text-[#D1D5DB] hover:border-[#0073E6]/40"
+                            ? "bg-[#FFFFFF] dark:bg-[#111722] border-[#E2E2E2] dark:border-[#232D3F] text-[#383838] dark:text-[#D1D5DB] hover:border-[#0D6EFD]/40"
                             : "bg-[#FFFFFF] dark:bg-[#111722] border-[#E2E2E2] dark:border-[#232D3F] text-[#727272] dark:text-[#727272] opacity-60"
                         }`}
                       >
@@ -222,10 +222,10 @@ export function LandingCorePlatformSection() {
                         <div className="flex items-center gap-2 shrink-0">
                           <span className="font-mono text-[10.5px] text-[#727272] dark:text-[#727272]">{mod.duration}</span>
                           {mod.status === "completed" && (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6] dark:text-[#38bdf8]" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD] dark:text-[#38bdf8]" />
                           )}
                           {idx === activeCourseModule && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#0B0E14] dark:bg-[#0073E6]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#0B0E14] dark:bg-[#0D6EFD]" />
                           )}
                         </div>
                       </div>
@@ -234,7 +234,7 @@ export function LandingCorePlatformSection() {
 
                   {/* Chapter Checkpoints Bar */}
                   <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-[#727272] dark:text-[#727272] border-t border-[#E2E2E2] dark:border-[#232D3F]">
-                    <span className="flex items-center gap-1.5 text-[#0073E6] dark:text-[#38bdf8] font-medium">
+                    <span className="flex items-center gap-1.5 text-[#0D6EFD] dark:text-[#38bdf8] font-medium">
                       <Check className="w-3 h-3" />
                       {currentTrack.passedCheckpoint}
                     </span>
@@ -254,13 +254,13 @@ export function LandingCorePlatformSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           
           {/* FEATURE 02: PRACTICE ARENA (6 Columns) */}
-          <div className="lg:col-span-6 rounded-2xl bg-[#F2F8FE]/60 dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:border-[#0073E6]/60 transition-all shadow-xs">
+          <div className="lg:col-span-6 rounded-2xl bg-[#F2F8FE]/60 dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:border-[#0D6EFD]/60 transition-all shadow-xs">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] font-bold text-[#1F1F1F] dark:text-[#0073E6] uppercase tracking-wider">
+                <span className="font-mono text-[11px] font-bold text-[#1F1F1F] dark:text-[#0D6EFD] uppercase tracking-wider">
                   FEATURE 02 // PRACTICE ARENA
                 </span>
-                <span className="px-2 py-0.2 rounded-md bg-[#FFFFFF] dark:bg-[#161D2B] text-[10px] font-mono text-[#1F1F1F] dark:text-[#0073E6] font-bold border border-[#E2E2E2] dark:border-[#232D3F]">
+                <span className="px-2 py-0.2 rounded-md bg-[#FFFFFF] dark:bg-[#161D2B] text-[10px] font-mono text-[#1F1F1F] dark:text-[#0D6EFD] font-bold border border-[#E2E2E2] dark:border-[#232D3F]">
                   474 Challenges
                 </span>
               </div>
@@ -278,12 +278,12 @@ export function LandingCorePlatformSection() {
             <div className="rounded-xl bg-[#07090E] border border-[#232D3F] text-slate-100 overflow-hidden text-[11.5px] font-mono shadow-xs">
               <div className="px-3.5 py-2 bg-[#0B0E14] border-b border-[#232D3F] flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                  <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                   <span className="text-[#FFFFFF] font-semibold">LRU Cache Implementation</span>
                 </div>
                 <button
                   onClick={() => setPracticeAccepted(!practiceAccepted)}
-                  className="text-[9.5px] px-2 py-0.5 rounded bg-[#0073E6]/20 text-[#0073E6] dark:text-[#38bdf8] border border-[#0073E6]/30 font-bold cursor-pointer"
+                  className="text-[9.5px] px-2 py-0.5 rounded bg-[#0D6EFD]/20 text-[#0D6EFD] dark:text-[#38bdf8] border border-[#0D6EFD]/30 font-bold cursor-pointer"
                 >
                   {practiceAccepted ? "ACCEPTED • 0.2ms" : "RUNNING TEST"}
                 </button>
@@ -298,7 +298,7 @@ export function LandingCorePlatformSection() {
                   </div>
                   <div className="p-2 rounded bg-[#111722]/60 border border-[#232D3F] space-y-0.5">
                     <span className="text-[9.5px] uppercase text-[#727272] dark:text-[#727272] block">Result</span>
-                    <code className="text-[#0073E6] dark:text-[#38bdf8] block">Node Linked O(1)</code>
+                    <code className="text-[#0D6EFD] dark:text-[#38bdf8] block">Node Linked O(1)</code>
                     <span className="text-[9.5px] text-[#727272] dark:text-[#727272]">Doubly-Linked Map</span>
                   </div>
                 </div>
@@ -311,7 +311,7 @@ export function LandingCorePlatformSection() {
             </div>
 
             <div>
-              <Link href="/dsa" className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#0073E6] hover:underline flex items-center gap-1.5 cursor-pointer">
+              <Link href="/dsa" className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#0D6EFD] hover:underline flex items-center gap-1.5 cursor-pointer">
                 <span>Enter Practice Arena &amp; Solve 474 Challenges</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -319,13 +319,13 @@ export function LandingCorePlatformSection() {
           </div>
 
           {/* FEATURE 03: SIMULATION LAB (6 Columns) */}
-          <div className="lg:col-span-6 rounded-2xl bg-[#F2F8FE]/60 dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:border-[#0073E6]/60 transition-all shadow-xs">
+          <div className="lg:col-span-6 rounded-2xl bg-[#F2F8FE]/60 dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:border-[#0D6EFD]/60 transition-all shadow-xs">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] font-bold text-[#1F1F1F] dark:text-[#0073E6] uppercase tracking-wider">
+                <span className="font-mono text-[11px] font-bold text-[#1F1F1F] dark:text-[#0D6EFD] uppercase tracking-wider">
                   FEATURE 03 // SIMULATION LAB
                 </span>
-                <span className="px-2 py-0.2 rounded-md bg-[#FFFFFF] dark:bg-[#161D2B] text-[10px] font-mono text-[#1F1F1F] dark:text-[#0073E6] font-bold border border-[#E2E2E2] dark:border-[#232D3F]">
+                <span className="px-2 py-0.2 rounded-md bg-[#FFFFFF] dark:bg-[#161D2B] text-[10px] font-mono text-[#1F1F1F] dark:text-[#0D6EFD] font-bold border border-[#E2E2E2] dark:border-[#232D3F]">
                   Interactive
                 </span>
               </div>
@@ -343,7 +343,7 @@ export function LandingCorePlatformSection() {
             <div className="rounded-xl bg-[#FFFFFF] dark:bg-[#07090E] border border-[#E2E2E2] dark:border-[#232D3F] p-3.5 space-y-2.5 font-mono text-xs shadow-xs">
               <div className="flex items-center justify-between pb-1.5 border-b border-[#E2E2E2] dark:border-[#232D3F]">
                 <span className="font-bold text-[#1F1F1F] dark:text-[#FFFFFF] text-[11px]">Interactive Request Topology</span>
-                <span className="text-[#0073E6] dark:text-[#38bdf8] font-semibold text-[10.5px]">14ms Latency &bull; Select Node</span>
+                <span className="text-[#0D6EFD] dark:text-[#38bdf8] font-semibold text-[10.5px]">14ms Latency &bull; Select Node</span>
               </div>
 
               <div className="grid grid-cols-4 gap-1.5 text-center text-[10px]">
@@ -361,8 +361,8 @@ export function LandingCorePlatformSection() {
                       onClick={() => setSimActiveNode(node.id as any)}
                       className={`p-2 rounded-lg border transition-all cursor-pointer flex flex-col items-center gap-1 ${
                         isSelected
-                          ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white border-[#0073E6]/40 shadow-2xs font-bold"
-                          : "bg-[#F2F8FE] dark:bg-[#111722] border-[#E2E2E2] dark:border-[#232D3F] text-[#1F1F1F] dark:text-[#FFFFFF] hover:border-[#0073E6]/50"
+                          ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white border-[#0D6EFD]/40 shadow-2xs font-bold"
+                          : "bg-[#F2F8FE] dark:bg-[#111722] border-[#E2E2E2] dark:border-[#232D3F] text-[#1F1F1F] dark:text-[#FFFFFF] hover:border-[#0D6EFD]/50"
                       }`}
                     >
                       <NodeIcon className="w-3.5 h-3.5" />
@@ -379,14 +379,14 @@ export function LandingCorePlatformSection() {
                   {simActiveNode === "app" && "FastAPI worker parsing JSON in 1.2ms"}
                   {simActiveNode === "cache" && "Cache hit: Key retrieved from ring in 0.4ms"}
                 </span>
-                <span className="text-[#1F1F1F] dark:text-[#0073E6] font-semibold shrink-0">
+                <span className="text-[#1F1F1F] dark:text-[#0D6EFD] font-semibold shrink-0">
                   {simActiveNode === "cache" ? "DB Bypassed" : "Active Hop"}
                 </span>
               </div>
             </div>
 
             <div>
-              <Link href="#simulations" className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#0073E6] hover:underline flex items-center gap-1.5 cursor-pointer">
+              <Link href="#simulations" className="text-[13px] font-semibold text-[#1F1F1F] dark:text-[#0D6EFD] hover:underline flex items-center gap-1.5 cursor-pointer">
                 <span>Explore All 28 System Simulators</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -398,14 +398,14 @@ export function LandingCorePlatformSection() {
         {/* =========================================================================
             FEATURE 04: OPPORTUNITIES (Horizontal Full-Width Card: Compact & Low Load)
             ========================================================================= */}
-        <div className="rounded-2xl bg-[#F2F8FE]/60 dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] p-5 sm:p-6 hover:border-[#0073E6]/60 transition-all shadow-xs space-y-4">
+        <div className="rounded-2xl bg-[#F2F8FE]/60 dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] p-5 sm:p-6 hover:border-[#0D6EFD]/60 transition-all shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[11px] font-bold text-[#1F1F1F] dark:text-[#0073E6] uppercase tracking-wider">
+                <span className="font-mono text-[11px] font-bold text-[#1F1F1F] dark:text-[#0D6EFD] uppercase tracking-wider">
                   FEATURE 04 // CAREER RADAR
                 </span>
-                <span className="px-2 py-0.2 rounded-md bg-[#0073E6]/15 text-[10px] font-mono text-[#0073E6] dark:text-[#38bdf8] font-bold">
+                <span className="px-2 py-0.2 rounded-md bg-[#0D6EFD]/15 text-[10px] font-mono text-[#0D6EFD] dark:text-[#38bdf8] font-bold">
                   140+ Active Roles
                 </span>
               </div>
@@ -416,7 +416,7 @@ export function LandingCorePlatformSection() {
 
             <Link
               href="/career"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white text-[12px] font-semibold self-start sm:self-auto shadow-xs cursor-pointer border border-[#0073E6]/30"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white text-[12px] font-semibold self-start sm:self-auto shadow-xs cursor-pointer border border-[#0D6EFD]/30"
             >
               <span>View All Opportunities</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -429,7 +429,7 @@ export function LandingCorePlatformSection() {
               {
                 company: "Razorpay",
                 badge: "R",
-                badgeColor: "bg-[#0B0E14] text-[#0073E6]",
+                badgeColor: "bg-[#0B0E14] text-[#0D6EFD]",
                 role: "AI & ML Summer Intern",
                 pay: "₹45,000 / mo",
                 match: "96% Match",
@@ -449,7 +449,7 @@ export function LandingCorePlatformSection() {
               {
                 company: "Zepto",
                 badge: "Z",
-                badgeColor: "bg-[#161D2B] text-[#0073E6]",
+                badgeColor: "bg-[#161D2B] text-[#0D6EFD]",
                 role: "Platform Infrastructure Trainee",
                 pay: "₹60,000 / mo",
                 match: "89% Match",
@@ -459,16 +459,16 @@ export function LandingCorePlatformSection() {
             ].map((opp) => (
               <div
                 key={opp.company}
-                className="p-3.5 rounded-xl bg-[#FFFFFF] dark:bg-[#07090E] border border-[#E2E2E2] dark:border-[#232D3F] space-y-2 hover:border-[#0073E6]/50 transition-all shadow-2xs"
+                className="p-3.5 rounded-xl bg-[#FFFFFF] dark:bg-[#07090E] border border-[#E2E2E2] dark:border-[#232D3F] space-y-2 hover:border-[#0D6EFD]/50 transition-all shadow-2xs"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className={`w-6 h-6 rounded-md ${opp.badgeColor} border border-[#0073E6]/30 flex items-center justify-center font-mono font-bold text-[11px] shadow-2xs`}>
+                    <div className={`w-6 h-6 rounded-md ${opp.badgeColor} border border-[#0D6EFD]/30 flex items-center justify-center font-mono font-bold text-[11px] shadow-2xs`}>
                       {opp.badge}
                     </div>
                     <span className="font-sans font-bold text-[14px] text-[#1F1F1F] dark:text-[#FFFFFF]">{opp.company}</span>
                   </div>
-                  <span className="px-1.5 py-0.2 rounded font-mono text-[10px] font-bold bg-[#F2F8FE] dark:bg-[#161D2B] text-[#1F1F1F] dark:text-[#0073E6] border border-[#E2E2E2] dark:border-[#232D3F]">
+                  <span className="px-1.5 py-0.2 rounded font-mono text-[10px] font-bold bg-[#F2F8FE] dark:bg-[#161D2B] text-[#1F1F1F] dark:text-[#0D6EFD] border border-[#E2E2E2] dark:border-[#232D3F]">
                     {opp.match}
                   </span>
                 </div>
@@ -485,7 +485,7 @@ export function LandingCorePlatformSection() {
                 </div>
                 <div className="pt-1.5 border-t border-[#E2E2E2] dark:border-[#232D3F] flex items-center justify-between text-[10.5px] font-mono text-[#727272] dark:text-[#727272]">
                   <span>Closes in {opp.deadline}</span>
-                  <Link href="/career" className="text-[#1F1F1F] dark:text-[#0073E6] hover:underline font-sans font-semibold">
+                  <Link href="/career" className="text-[#1F1F1F] dark:text-[#0D6EFD] hover:underline font-sans font-semibold">
                     Apply &rarr;
                   </Link>
                 </div>

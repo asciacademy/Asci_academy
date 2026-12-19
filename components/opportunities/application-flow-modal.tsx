@@ -96,7 +96,7 @@ export function ApplicationFlowModal({
       const saved = localStorage.getItem(draftKey)
       if (saved) {
         const parsed = JSON.parse(saved)
-        setFormData((prev) => ({ ...prev, ...parsed }))
+        queueMicrotask(() => setFormData((prev) => ({ ...prev, ...parsed })))
       }
     } catch {
       // ignore
@@ -513,7 +513,7 @@ export function ApplicationFlowModal({
                   {type === "hackathon" && (
                     <div className="space-y-1.5">
                       <label className="text-xs font-semibold text-foreground">
-                        Team Details (Team Name or 'Solo')
+                        Team Details (Team Name or &apos;Solo&apos;)
                       </label>
                       <input
                         type="text"

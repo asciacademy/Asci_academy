@@ -58,6 +58,7 @@ export function DiscoverHub({ initialTab = "all" }: DiscoverHubProps) {
   const searchParams = useSearchParams()
 
   const [isPending, startTransition] = useTransition()
+  const [nowMs] = useState(() => Date.now())
   const [filters, setFilters] = useState<DiscoverFilterState>(() => {
     const tabParam = searchParams.get("tab") as DiscoverTabId | null
     const validTabs: DiscoverTabId[] = [
@@ -207,7 +208,7 @@ export function DiscoverHub({ initialTab = "all" }: DiscoverHubProps) {
       if (filters.deadline !== "all") {
         const raw = opp.registration_deadline || opp.expires_at || opp.deadlines?.registration_deadline
         if (!raw) return false
-        const diffMs = new Date(raw).getTime() - Date.now()
+        const diffMs = new Date(raw).getTime() - nowMs
         const diffHours = diffMs / (1000 * 60 * 60)
         const diffDays = diffMs / (1000 * 60 * 60 * 24)
 

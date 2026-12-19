@@ -33,22 +33,22 @@ interface CourseThumbnailProps {
 /**
  * 16:9 High-Fidelity Course Visual Thumbnails
  * Clean, vector-crisp UI representations with strong visual identity and ASCI branding.
- * Palette: Obsidian (#0B0E14), Pearl (#FDFDFC), Action Sapphire Blue (#0073E6), Soft Gold (#F59E0B). Zero Green.
+ * Palette: Obsidian (#0B0E14), Pearl (#FFFFFF), Action Sapphire Blue (#0D6EFD), Soft Gold (#F59E0B). Zero Green.
  */
 export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
   switch (id) {
     case "web-dev":
       return (
-        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0073E6]/50 transition-colors ${className}`}>
+        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0D6EFD]/50 transition-colors ${className}`}>
           {/* Subtle gradient glow */}
-          <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#0073E6]/15 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#0D6EFD]/15 rounded-full blur-2xl pointer-events-none" />
           
           {/* Browser Window Header */}
           <div className="flex items-center justify-between border-b border-[#1E293B] pb-2 text-[10px] font-mono text-[#94A3B8]">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#EF4444]/80" />
               <span className="w-2 h-2 rounded-full bg-[#F59E0B]/80" />
-              <span className="w-2 h-2 rounded-full bg-[#0073E6]/80" />
+              <span className="w-2 h-2 rounded-full bg-[#0D6EFD]/80" />
               <span className="ml-1 text-[#64748B]">app.asci.dev</span>
             </div>
             <span className="text-[#38BDF8] flex items-center gap-1 font-semibold">
@@ -60,7 +60,7 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
           <div className="grid grid-cols-12 gap-2 my-auto py-1 items-center">
             {/* Left: Code Snippet */}
             <div className="col-span-7 bg-[#07090E] rounded-[6px] p-2 border border-[#1E293B] font-mono text-[9.5px] leading-relaxed text-[#EDEDED]">
-              <div className="text-[#64748B]">// Modern React Server Action</div>
+              <div className="text-[#64748B]">{"//"} Modern React Server Action</div>
               <div><span className="text-[#F59E0B]">export async function</span> <span className="text-[#38BDF8]">createStream</span>() &#123;</div>
               <div className="pl-2 text-[#94A3B8]">&apos;use server&apos;</div>
               <div className="pl-2"><span className="text-[#F59E0B]">return</span> stream.toResponse()</div>
@@ -69,11 +69,11 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
 
             {/* Right: Live Render Preview */}
             <div className="col-span-5 bg-[#141C2B] rounded-[6px] p-2 border border-[#1E293B] space-y-1.5">
-              <div className="h-2 w-12 bg-[#0073E6] rounded-full" />
+              <div className="h-2 w-12 bg-[#0D6EFD] rounded-full" />
               <div className="h-1.5 w-full bg-[#1E293B] rounded-full" />
               <div className="h-1.5 w-4/5 bg-[#1E293B] rounded-full" />
               <div className="pt-1 flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-[#0073E6] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#0D6EFD] animate-pulse" />
                 <span className="text-[8.5px] font-mono text-[#38BDF8]">Interactive UI</span>
               </div>
             </div>
@@ -89,7 +89,7 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
 
     case "app-dev":
       return (
-        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0073E6]/50 transition-colors ${className}`}>
+        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0D6EFD]/50 transition-colors ${className}`}>
           <div className="absolute -top-12 -left-12 w-32 h-32 bg-[#38BDF8]/10 rounded-full blur-2xl pointer-events-none" />
 
           {/* Mobile App Header */}
@@ -104,7 +104,7 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
           <div className="flex items-center justify-center gap-3 my-auto py-1">
             <div className="w-24 bg-[#141C2B] rounded-[10px] p-2 border border-[#232D3F] shadow-sm space-y-1.5">
               <div className="w-6 h-1 bg-[#232D3F] rounded-full mx-auto" />
-              <div className="h-2 w-8 bg-[#0073E6] rounded-full" />
+              <div className="h-2 w-8 bg-[#0D6EFD] rounded-full" />
               <div className="h-4 bg-[#07090E] rounded-[4px] border border-[#1E293B] flex items-center justify-center">
                 <span className="text-[7.5px] font-mono text-[#EDEDED]">60 FPS Gestures</span>
               </div>
@@ -112,7 +112,7 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
             </div>
 
             <div className="space-y-1 text-left">
-              <span className="inline-block text-[9px] font-mono text-[#38BDF8] bg-[#0073E6]/10 px-1.5 py-0.5 rounded-[4px]">
+              <span className="inline-block text-[9px] font-mono text-[#38BDF8] bg-[#0D6EFD]/10 px-1.5 py-0.5 rounded-[4px]">
                 Offline-First SQLite
               </span>
               <div className="text-[10px] font-mono text-[#EDEDED] font-semibold">Native Animations</div>
@@ -138,12 +138,12 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
             <span className="text-[#F59E0B] flex items-center gap-1 font-semibold">
               <Brain className="w-3 h-3" /> Autonomous AI &amp; LLMs
             </span>
-            <span className="text-[#0073E6]">LangGraph &amp; MCP</span>
+            <span className="text-[#0D6EFD]">LangGraph &amp; MCP</span>
           </div>
 
           {/* Agent Workflow Graph Diagram */}
           <div className="my-auto py-1 flex items-center justify-center gap-2">
-            <div className="px-2 py-1.5 rounded-[6px] bg-[#141C2B] border border-[#0073E6]/40 text-center">
+            <div className="px-2 py-1.5 rounded-[6px] bg-[#141C2B] border border-[#0D6EFD]/40 text-center">
               <span className="text-[8px] font-mono uppercase text-[#38BDF8] block">State Node</span>
               <span className="text-[9.5px] font-mono font-bold text-[#EDEDED]">Planner</span>
             </div>
@@ -152,7 +152,7 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
               <span className="text-[8px] font-mono uppercase text-[#F59E0B] block">Tool Call</span>
               <span className="text-[9.5px] font-mono font-bold text-[#EDEDED]">Executor</span>
             </div>
-            <div className="text-[#0073E6] text-[10px] font-mono">→</div>
+            <div className="text-[#0D6EFD] text-[10px] font-mono">→</div>
             <div className="px-2 py-1.5 rounded-[6px] bg-[#141C2B] border border-[#38BDF8]/40 text-center">
               <span className="text-[8px] font-mono uppercase text-[#38BDF8] block">Feedback</span>
               <span className="text-[9.5px] font-mono font-bold text-[#EDEDED]">Verifier</span>
@@ -169,8 +169,8 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
 
     case "software-eng":
       return (
-        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0073E6]/50 transition-colors ${className}`}>
-          <div className="absolute -top-12 -left-12 w-32 h-32 bg-[#0073E6]/15 rounded-full blur-2xl pointer-events-none" />
+        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0D6EFD]/50 transition-colors ${className}`}>
+          <div className="absolute -top-12 -left-12 w-32 h-32 bg-[#0D6EFD]/15 rounded-full blur-2xl pointer-events-none" />
 
           {/* SWE Header */}
           <div className="flex items-center justify-between border-b border-[#1E293B] pb-2 text-[10px] font-mono text-[#94A3B8]">
@@ -185,9 +185,9 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
             <div className="col-span-6 bg-[#07090E] rounded-[6px] p-2 border border-[#1E293B] space-y-1">
               <span className="text-[8px] font-mono text-[#F59E0B] uppercase">Topological Sort</span>
               <div className="flex items-center justify-around py-0.5">
-                <span className="w-4 h-4 rounded-full bg-[#0073E6] text-[8px] font-mono flex items-center justify-center text-white font-bold">A</span>
+                <span className="w-4 h-4 rounded-full bg-[#0D6EFD] text-[8px] font-mono flex items-center justify-center text-white font-bold">A</span>
                 <span className="text-[8px] text-[#64748B]">→</span>
-                <span className="w-4 h-4 rounded-full bg-[#141C2B] border border-[#0073E6] text-[8px] font-mono flex items-center justify-center text-[#38BDF8] font-bold">B</span>
+                <span className="w-4 h-4 rounded-full bg-[#141C2B] border border-[#0D6EFD] text-[8px] font-mono flex items-center justify-center text-[#38BDF8] font-bold">B</span>
                 <span className="text-[8px] text-[#64748B]">→</span>
                 <span className="w-4 h-4 rounded-full bg-[#F59E0B] text-[8px] font-mono flex items-center justify-center text-[#0B0E14] font-bold">C</span>
               </div>
@@ -210,8 +210,8 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
 
     case "digital-products":
       return (
-        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0073E6]/50 transition-colors ${className}`}>
-          <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#0073E6]/10 rounded-full blur-2xl pointer-events-none" />
+        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0D6EFD]/50 transition-colors ${className}`}>
+          <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#0D6EFD]/10 rounded-full blur-2xl pointer-events-none" />
 
           {/* Product Header */}
           <div className="flex items-center justify-between border-b border-[#1E293B] pb-2 text-[10px] font-mono text-[#94A3B8]">
@@ -249,7 +249,7 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
 
     case "career":
       return (
-        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0073E6]/50 transition-colors ${className}`}>
+        <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#0B0E14] border border-[#232D3F] p-3 flex flex-col justify-between select-none group-hover:border-[#0D6EFD]/50 transition-colors ${className}`}>
           <div className="absolute -top-12 -left-12 w-32 h-32 bg-[#F59E0B]/10 rounded-full blur-2xl pointer-events-none" />
 
           {/* Career Header */}
@@ -266,7 +266,7 @@ export function CourseThumbnail({ id, className = "" }: CourseThumbnailProps) {
               <div className="text-[8px] font-mono text-[#64748B]">Verified Candidate Profile</div>
               <div className="text-[9.5px] font-mono font-bold text-[#EDEDED]">Alex Chen • Staff Track</div>
               <div className="flex gap-1">
-                <span className="text-[7.5px] font-mono text-[#38BDF8] bg-[#0073E6]/10 px-1 py-0.5 rounded-[3px]">Go</span>
+                <span className="text-[7.5px] font-mono text-[#38BDF8] bg-[#0D6EFD]/10 px-1 py-0.5 rounded-[3px]">Go</span>
                 <span className="text-[7.5px] font-mono text-[#F59E0B] bg-[#F59E0B]/10 px-1 py-0.5 rounded-[3px]">Next.js</span>
                 <span className="text-[7.5px] font-mono text-[#94A3B8] bg-[#1E293B] px-1 py-0.5 rounded-[3px]">Docker</span>
               </div>

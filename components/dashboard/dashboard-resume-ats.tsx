@@ -123,16 +123,18 @@ export function DashboardResumeAts() {
 
   // Keep resumeData synced when atsResume loads or updates
   useEffect(() => {
-    if (atsResume) {
-      setResumeData(atsResume)
-    }
+    if (!atsResume) return
+    let active = true
+    queueMicrotask(() => { if (active) setResumeData(atsResume) })
+    return () => { active = false }
   }, [atsResume])
 
   // Sync selectedJobId once jobs are loaded
   useEffect(() => {
-    if (!selectedJobId && jobs.length > 0) {
-      setSelectedJobId(jobs[0].id)
-    }
+    if (selectedJobId || jobs.length === 0) return
+    let active = true
+    queueMicrotask(() => { if (active) setSelectedJobId(jobs[0].id) })
+    return () => { active = false }
   }, [jobs, selectedJobId])
 
   const showToast = (msg: string) => {

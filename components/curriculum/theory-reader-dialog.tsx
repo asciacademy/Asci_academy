@@ -49,8 +49,13 @@ export function TheoryReaderDialog({
 
   // Reset quiz state whenever current lesson changes
   useEffect(() => {
-    setSelectedQuizOption(null)
-    setIsQuizSubmitted(false)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setSelectedQuizOption(null)
+      setIsQuizSubmitted(false)
+    })
+    return () => { active = false }
   }, [currentLesson?.id])
 
   // Handle ESC key to close

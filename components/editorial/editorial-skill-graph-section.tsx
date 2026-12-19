@@ -88,21 +88,21 @@ export function EditorialSkillGraphSection() {
   const [selectedNode, setSelectedNode] = useState<DagNode>(DAG_NODES[3])
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#FAFAF8] dark:bg-[#111827] border-b border-[#E6E6E3] dark:border-white/10" data-purpose="editorial-skill-graph-section">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F5F9FF] dark:bg-[#111827] border-b border-[#E2E8F0] dark:border-white/10" data-purpose="editorial-skill-graph-section">
       <div className="max-w-[1240px] mx-auto">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E6E6E3] dark:border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <EditorialStamp>05 / ROADMAP</EditorialStamp>
               <span className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest">
-                // YOUR LEARNING PROGRESS
+                {"//"} YOUR LEARNING PROGRESS
               </span>
             </div>
 
             <h2 className="text-4xl sm:text-6xl font-black text-[#111827] dark:text-white tracking-tight uppercase leading-[0.95]">
               DYNAMIC SKILL <br />
-              <span className="text-[#1C49C2] dark:text-[#0073E6]">GRAPH.</span>
+              <span className="text-[#1C49C2] dark:text-[#0D6EFD]">GRAPH.</span>
             </h2>
 
             <div className="flex items-center gap-2 mt-3">
@@ -216,7 +216,7 @@ export function EditorialSkillGraphSection() {
 
             <Link
               href="/practice"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-[#1C49C2] hover:bg-[#0073E6] text-white uppercase tracking-wider"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-[#1C49C2] hover:bg-[#0D6EFD] text-white uppercase tracking-wider"
             >
               <span>Practice This Node</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -395,12 +395,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     try {
       const stored = localStorage.getItem(RECENT_SEARCHES_KEY)
       if (stored) {
-        setRecentSearches(JSON.parse(stored).slice(0, 5))
+        queueMicrotask(() => setRecentSearches(JSON.parse(stored).slice(0, 5)))
       } else {
-        setRecentSearches(["Striver 474", "Raft Consensus", "Token Bucket API Gateway", "Graph Traversal"])
+        queueMicrotask(() => setRecentSearches(["Striver 474", "Raft Consensus", "Token Bucket API Gateway", "Graph Traversal"]))
       }
     } catch {
-      setRecentSearches(["Striver 474", "Raft Consensus", "Token Bucket API Gateway", "Graph Traversal"])
+      queueMicrotask(() => setRecentSearches(["Striver 474", "Raft Consensus", "Token Bucket API Gateway", "Graph Traversal"]))
     }
   }, [])
 
@@ -426,9 +426,11 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   // Handle modal open/close lifecycle
   useEffect(() => {
     if (isOpen) {
-      setQuery("")
-      setSelectedIndex(0)
-      setSelectedCategory("All")
+      queueMicrotask(() => {
+        setQuery("")
+        setSelectedIndex(0)
+        setSelectedCategory("All")
+      })
       document.body.style.overflow = "hidden"
       const timer = setTimeout(() => inputRef.current?.focus(), 50)
       return () => clearTimeout(timer)
@@ -616,7 +618,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   "px-2.5 py-1 rounded-[6px] font-ui text-[12px] font-medium whitespace-nowrap transition-colors select-none min-h-[32px] sm:min-h-0 flex items-center cursor-pointer",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-sapphire",
                   isSelected
-                    ? "bg-[#0073E6]/10 text-action-sapphire border border-action-sapphire font-semibold"
+                    ? "bg-[#0D6EFD]/10 text-action-sapphire border border-action-sapphire font-semibold"
                     : "text-[#64748B] dark:text-[#94A3B8] hover:text-obsidian dark:hover:text-pearl border border-transparent"
                 )}
               >
@@ -729,7 +731,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     className={cn(
                       "p-3 rounded-[10px] cursor-pointer flex items-center justify-between gap-3 transition-colors select-none",
                       isSelected
-                        ? "bg-[#0073E6]/10 dark:bg-[#0073E6]/15 border border-action-sapphire/40"
+                        ? "bg-[#0D6EFD]/10 dark:bg-[#0D6EFD]/15 border border-action-sapphire/40"
                         : "hover:bg-[#F8FAFC] dark:hover:bg-[#0B0E14] border border-transparent"
                     )}
                   >

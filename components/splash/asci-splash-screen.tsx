@@ -113,28 +113,28 @@ export function AsciSplashScreen({
   }, [forceShow, onComplete])
 
   useEffect(() => {
-    setMounted(true)
+    queueMicrotask(() => setMounted(true))
 
     // Check prefers-reduced-motion
     if (typeof window !== "undefined") {
       const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-      setReducedMotion(mediaQuery.matches)
+      queueMicrotask(() => setReducedMotion(mediaQuery.matches))
     }
 
     // Check session storage to avoid repeating splash during in-app navigation
     if (!forceShow && typeof window !== "undefined") {
       const hasSeen = sessionStorage.getItem("asci_splash_seen")
       if (hasSeen === "true") {
-        setIsVisible(false)
-        if (typeof window !== "undefined") {
+        queueMicrotask(() => {
+          setIsVisible(false)
           window.dispatchEvent(new CustomEvent("asci:splash-complete"))
-        }
-        onComplete?.()
+          onComplete?.()
+        })
         return
       }
     }
 
-    setIsVisible(true)
+    queueMicrotask(() => setIsVisible(true))
     startTimeRef.current = Date.now()
 
     // Phase 2 Signal: Glitch is only active between 120ms and 320ms, then locked to 100% clean

@@ -188,7 +188,7 @@ function AdminConsoleContent() {
                   IF <span className="text-foreground font-semibold">{rule.condition}</span>
                 </div>
                 <div className="text-muted-foreground text-[11px]">
-                  THEN recommend: <strong className="text-foreground">"{rule.recommendation}"</strong>
+                  THEN recommend: <strong className="text-foreground">&ldquo;{rule.recommendation}&rdquo;</strong>
                 </div>
               </div>
               <span className="px-2.5 py-1 rounded bg-muted text-muted-foreground font-mono text-[10px] font-bold self-start sm:self-auto">

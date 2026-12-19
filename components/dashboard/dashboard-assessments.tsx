@@ -76,7 +76,6 @@ export function DashboardAssessments() {
       setTimeLeftSeconds((prev) => {
         if (prev <= 1) {
           clearInterval(timer)
-          handleSubmitTest()
           return 0
         }
         return prev - 1
@@ -112,6 +111,25 @@ export function DashboardAssessments() {
     setTestResult({ score, passed, correctCount: correct })
     setTestCompleted(true)
   }
+
+  // Auto-submit when timer reaches zero
+  useEffect(() => {
+    if (!activeTest || testCompleted || timeLeftSeconds > 0) return
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      let correct = 0
+      activeTest.questions.forEach((q) => {
+        if (selectedAnswers[q.id] === q.correctIndex) correct++
+      })
+      const score = Math.round((correct / activeTest.questions.length) * 100)
+      const passed = score >= activeTest.passingScore
+      recordAssessmentResult(activeTest.id, score, passed)
+      setTestResult({ score, passed, correctCount: correct })
+      setTestCompleted(true)
+    })
+    return () => { active = false }
+  }, [activeTest, testCompleted, timeLeftSeconds, selectedAnswers, recordAssessmentResult])
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60)
@@ -315,7 +333,7 @@ export function DashboardAssessments() {
                 {assessment.passed && (
                   <button
                     onClick={() => setSelectedCredential(assessment)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#0073E6]/15 text-[#0073E6] border border-[#0073E6]/30 hover:bg-[#0073E6]/25 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#0D6EFD]/15 text-[#0D6EFD] border border-[#0D6EFD]/30 hover:bg-[#0D6EFD]/25 transition-colors cursor-pointer"
                   >
                     <Award className="w-3.5 h-3.5" />
                     <span>View Credential</span>
@@ -390,7 +408,7 @@ export function DashboardAssessments() {
                         setActiveTest(null)
                         if (finishedTest) setSelectedCredential(finishedTest)
                       }}
-                      className="px-5 py-2.5 rounded-xl bg-[#0073E6]/20 text-[#0073E6] border border-[#0073E6]/40 text-xs font-medium hover:bg-[#0073E6]/30 cursor-pointer flex items-center gap-1.5"
+                      className="px-5 py-2.5 rounded-xl bg-[#0D6EFD]/20 text-[#0D6EFD] border border-[#0D6EFD]/40 text-xs font-medium hover:bg-[#0D6EFD]/30 cursor-pointer flex items-center gap-1.5"
                     >
                       <Award className="w-4 h-4" />
                       <span>View Verified Credential</span>
@@ -539,12 +557,12 @@ export function DashboardAssessments() {
       ══════════════════════════════════════════════ */}
       {selectedCredential && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-fadeIn overflow-y-auto">
-          <div className="bg-card border-2 border-[#0073E6]/40 rounded-3xl max-w-2xl w-full p-8 shadow-2xl space-y-6 relative my-8">
+          <div className="bg-card border-2 border-[#0D6EFD]/40 rounded-3xl max-w-2xl w-full p-8 shadow-2xl space-y-6 relative my-8">
             {/* Top Close Button & Axel Proctor Anchor */}
             <div className="flex items-center justify-between border-b border-hairline pb-4" id="dashboard-credential-header">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#0073E6] animate-pulse" />
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#0073E6] font-semibold">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#0D6EFD] animate-pulse" />
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#0D6EFD] font-semibold">
                   Verified Skill Certificate
                 </span>
               </div>
@@ -567,14 +585,14 @@ export function DashboardAssessments() {
             </div>
 
             {/* Certificate Decorative Parchment */}
-            <div className="p-8 rounded-2xl border border-[#0073E6]/30 bg-secondary/30 relative overflow-hidden text-center space-y-5">
+            <div className="p-8 rounded-2xl border border-[#0D6EFD]/30 bg-secondary/30 relative overflow-hidden text-center space-y-5">
               {/* Watermark / Seal */}
-              <div className="w-16 h-16 rounded-2xl bg-[#0073E6]/15 border border-[#0073E6]/40 mx-auto flex items-center justify-center text-[#0073E6] shadow-inner">
+              <div className="w-16 h-16 rounded-2xl bg-[#0D6EFD]/15 border border-[#0D6EFD]/40 mx-auto flex items-center justify-center text-[#0D6EFD] shadow-inner">
                 <Shield className="w-9 h-9" />
               </div>
 
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#0073E6] font-semibold">
+                <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#0D6EFD] font-semibold">
                   ASCI Academy · Verification of Excellence
                 </span>
                 <h2 className="font-sans text-2xl sm:text-3xl font-bold text-foreground mt-1">
@@ -594,7 +612,7 @@ export function DashboardAssessments() {
                   <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 font-semibold">
                     Category: {selectedCredential.category}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-[#0073E6]/15 text-[#0073E6] border border-[#0073E6]/30 font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-[#0D6EFD]/15 text-[#0D6EFD] border border-[#0D6EFD]/30 font-semibold">
                     Top 6% Nationwide (94th Percentile)
                   </span>
                   <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono bg-primary/10 text-primary border border-primary/20 font-semibold">

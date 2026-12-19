@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 
-export interface CertificateSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type CertificateSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function CertificateSkeleton({ className, ...props }: CertificateSkeletonProps) {
   return (

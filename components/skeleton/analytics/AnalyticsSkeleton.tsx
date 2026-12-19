@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 import { SkeletonBadge } from "../SkeletonBadge"
 
-export interface AnalyticsSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type AnalyticsSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function AnalyticsSkeleton({ className, ...props }: AnalyticsSkeletonProps) {
   return (

@@ -273,7 +273,9 @@ export function DashboardCurriculum({
 
   // Auto-reset catalog page on category/search change
   React.useEffect(() => {
-    setCatalogPage(1)
+    let active = true
+    queueMicrotask(() => { if (active) setCatalogPage(1) })
+    return () => { active = false }
   }, [catalogCategory, search])
 
   const paginatedCatalogTracks = useMemo(() => {

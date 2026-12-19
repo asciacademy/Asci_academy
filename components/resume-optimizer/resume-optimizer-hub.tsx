@@ -70,8 +70,10 @@ export function ResumeOptimizerHub() {
   }, [])
 
   useEffect(() => {
-    setMounted(true)
-    refreshVersions()
+    queueMicrotask(() => {
+      setMounted(true)
+      refreshVersions()
+    })
 
     const handleVersionChange = () => refreshVersions()
     window.addEventListener("asci-resume-versions-updated", handleVersionChange)

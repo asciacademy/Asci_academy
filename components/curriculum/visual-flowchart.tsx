@@ -498,7 +498,7 @@ export function HashMapTreeifyFlowchart() {
       </div>
 
       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-        Java 8 introduced an algorithmic defense against HashDoS attacks: when hash collisions in a single bucket reach the <code>TREEIFY_THRESHOLD = 8</code> and table capacity $\ge 64$, the bucket's linear linked list is automatically converted into a balanced <strong>Red-Black Tree</strong>, improving lookup from $O(N)$ to $O(\log N)$.
+        Java 8 introduced an algorithmic defense against HashDoS attacks: when hash collisions in a single bucket reach the <code>TREEIFY_THRESHOLD = 8</code> and table capacity $\ge 64$, the bucket&apos;s linear linked list is automatically converted into a balanced <strong>Red-Black Tree</strong>, improving lookup from $O(N)$ to $O(\log N)$.
       </p>
 
       {/* Visual Pipeline Stages */}

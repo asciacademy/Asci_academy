@@ -46,9 +46,14 @@ export function PersonalizationPreferencesView() {
   }, [])
 
   useEffect(() => {
-    if (preferences.targetRoles) setTargetRoles(preferences.targetRoles)
-    if (preferences.preferredLocations) setLocations(preferences.preferredLocations)
-    if (preferences.preferredWorkModes) setModes(preferences.preferredWorkModes)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      if (preferences.targetRoles) setTargetRoles(preferences.targetRoles)
+      if (preferences.preferredLocations) setLocations(preferences.preferredLocations)
+      if (preferences.preferredWorkModes) setModes(preferences.preferredWorkModes)
+    })
+    return () => { active = false }
   }, [preferences])
 
   const handleToggleRole = (role: string) => {

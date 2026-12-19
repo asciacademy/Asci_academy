@@ -232,9 +232,10 @@ export function CommunityContent({ embedded = false }: CommunityContentProps) {
   const [selectedTag, setSelectedTag] = useState("All")
 
   useEffect(() => {
-    if (queryTab && ["feed", "questions", "projects", "discussions"].includes(queryTab)) {
-      setActiveTab(queryTab)
-    }
+    if (!queryTab || !["feed", "questions", "projects", "discussions"].includes(queryTab)) return
+    let active = true
+    queueMicrotask(() => { if (active) setActiveTab(queryTab) })
+    return () => { active = false }
   }, [queryTab])
 
   const handleTabChange = (tabId: CommunityTabId) => {

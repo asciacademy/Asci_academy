@@ -34,7 +34,7 @@ const COURSES: CoursePoster[] = [
     iconName: "ai",
     modules: "14 MODULES",
     level: "INTERMEDIATE",
-    accentColor: "border-[#1C49C2] dark:border-[#0073E6]",
+    accentColor: "border-[#1C49C2] dark:border-[#0D6EFD]",
     bgTint: "bg-blue-50/60 dark:bg-blue-950/20",
     href: "/courses",
     featured: true,
@@ -57,7 +57,7 @@ const COURSES: CoursePoster[] = [
     iconName: "programming",
     modules: "10 MODULES",
     level: "BEGINNER",
-    accentColor: "border-[#F05A00]",
+    accentColor: "border-[#0D6EFD]",
     bgTint: "bg-orange-50/60 dark:bg-orange-950/20",
     href: "/courses",
   },
@@ -78,21 +78,21 @@ export function EditorialLearnSection() {
   const [activeRole, setActiveRole] = useState<"ai" | "backend" | "swe">("ai")
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#FAFAF8] dark:bg-[#111827] border-b border-[#E6E6E3] dark:border-white/10" data-purpose="editorial-learn-section">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F5F9FF] dark:bg-[#111827] border-b border-[#E2E8F0] dark:border-white/10" data-purpose="editorial-learn-section">
       <div className="max-w-[1240px] mx-auto">
         {/* Editorial Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E6E6E3] dark:border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <EditorialStamp>01 / LEARN</EditorialStamp>
               <span className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest">
-                // FOUNDATIONAL CRAFT
+                {"//"} FOUNDATIONAL CRAFT
               </span>
             </div>
 
             <h2 className="text-4xl sm:text-6xl font-black text-[#111827] dark:text-white tracking-tight uppercase leading-[0.95]">
               MASTER THE <br />
-              <span className="text-[#1C49C2] dark:text-[#0073E6]">FOUNDATIONS.</span>
+              <span className="text-[#1C49C2] dark:text-[#0D6EFD]">FOUNDATIONS.</span>
             </h2>
 
             <div className="flex items-center gap-2 mt-3">
@@ -167,8 +167,8 @@ export function EditorialLearnSection() {
         {/* ==============================================================
             SECTION 14: Interactive Career Learning Paths
         ============================================================== */}
-        <div className="mt-16 p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#161C26] border border-[#E6E6E3] dark:border-white/10">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E6E6E3] dark:border-white/10">
+        <div className="mt-16 p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#161C26] border border-[#E2E8F0] dark:border-white/10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
             <div>
               <span className="text-[11px] font-mono font-bold tracking-widest text-[#F97316] uppercase block mb-1">
                 CAREER-ORIENTED PIPELINE
@@ -211,7 +211,7 @@ export function EditorialLearnSection() {
                     ? "bg-[#1C49C2]/10 border-[#1C49C2] text-[#1C49C2] dark:text-blue-300"
                     : node.state === "trophy"
                     ? "bg-amber-500/15 border-amber-500 text-amber-700 dark:text-amber-300 font-bold"
-                    : "bg-[#FAFAF8] dark:bg-[#111827] border-gray-900/10 dark:border-white/10 text-gray-500"
+                    : "bg-[#F5F9FF] dark:bg-[#111827] border-gray-900/10 dark:border-white/10 text-gray-500"
                 }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-bold">

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 import { SkeletonIcon } from "../SkeletonIcon"
 
-export interface SearchOverlaySkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type SearchOverlaySkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function SearchOverlaySkeleton({ className, ...props }: SearchOverlaySkeletonProps) {
   return (

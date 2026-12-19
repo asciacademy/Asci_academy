@@ -122,7 +122,7 @@ export function CareerResumeModuleTab() {
               </button>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              Calculated using verifiable citations from your active project bullets and work history. Click "Open Full 3-Column Workspace" to review inline token-level diagnostics.
+              Calculated using verifiable citations from your active project bullets and work history. Click &ldquo;Open Full 3-Column Workspace&rdquo; to review inline token-level diagnostics.
             </p>
           </div>
         )}
@@ -135,7 +135,7 @@ export function CareerResumeModuleTab() {
           <div className="flex items-center gap-2 border-b border-border/70 pb-3">
             <CheckCircle2 className="size-4 text-primary" />
             <h2 className="text-sm font-bold text-foreground uppercase tracking-wider font-mono">
-              What's Working (Positive Analysis)
+              What&apos;s Working (Positive Analysis)
             </h2>
           </div>
 

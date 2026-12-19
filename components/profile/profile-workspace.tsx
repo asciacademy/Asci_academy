@@ -69,7 +69,7 @@ export function ProfileWorkspace({
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
+    queueMicrotask(() => setMounted(true))
     if (initialProfile?.avatar_url && !settings.avatar) {
       updateSetting("avatar", initialProfile.avatar_url)
     }

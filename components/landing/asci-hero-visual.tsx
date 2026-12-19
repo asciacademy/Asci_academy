@@ -137,7 +137,7 @@ export function AsciHeroVisual() {
     <div className="relative w-full max-w-[680px] mx-auto lg:max-w-none">
       {/* Ambient sapphire atmospheric glow */}
       <div
-        className="absolute -inset-2 bg-gradient-to-tr from-[#0073E6]/10 via-[#1C49C2]/5 to-[#F59E0B]/5 rounded-[26px] blur-xl pointer-events-none -z-10"
+        className="absolute -inset-2 bg-gradient-to-tr from-[#0D6EFD]/10 via-[#1C49C2]/5 to-[#F59E0B]/5 rounded-[26px] blur-xl pointer-events-none -z-10"
         aria-hidden="true"
       />
 
@@ -167,7 +167,7 @@ export function AsciHeroVisual() {
             className={cn(
               "flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-[12px] font-medium transition-all cursor-pointer whitespace-nowrap",
               activeTab === "studio"
-                ? "bg-white dark:bg-[#1A2333] text-[#0073E6] dark:text-[#38BDF8] shadow-xs font-semibold border border-[#E7E7E3] dark:border-[#232D3F]"
+                ? "bg-white dark:bg-[#1A2333] text-[#0D6EFD] dark:text-[#38BDF8] shadow-xs font-semibold border border-[#E7E7E3] dark:border-[#232D3F]"
                 : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
             )}
           >
@@ -181,7 +181,7 @@ export function AsciHeroVisual() {
             className={cn(
               "flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-[12px] font-medium transition-all cursor-pointer whitespace-nowrap",
               activeTab === "compiler"
-                ? "bg-white dark:bg-[#1A2333] text-[#0073E6] dark:text-[#38BDF8] shadow-xs font-semibold border border-[#E7E7E3] dark:border-[#232D3F]"
+                ? "bg-white dark:bg-[#1A2333] text-[#0D6EFD] dark:text-[#38BDF8] shadow-xs font-semibold border border-[#E7E7E3] dark:border-[#232D3F]"
                 : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
             )}
           >
@@ -195,7 +195,7 @@ export function AsciHeroVisual() {
             className={cn(
               "flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-[12px] font-medium transition-all cursor-pointer whitespace-nowrap",
               activeTab === "ai"
-                ? "bg-white dark:bg-[#1A2333] text-[#0073E6] dark:text-[#38BDF8] shadow-xs font-semibold border border-[#E7E7E3] dark:border-[#232D3F]"
+                ? "bg-white dark:bg-[#1A2333] text-[#0D6EFD] dark:text-[#38BDF8] shadow-xs font-semibold border border-[#E7E7E3] dark:border-[#232D3F]"
                 : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
             )}
           >
@@ -209,7 +209,7 @@ export function AsciHeroVisual() {
             className={cn(
               "flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-[12px] font-medium transition-all cursor-pointer whitespace-nowrap",
               activeTab === "capstone"
-                ? "bg-white dark:bg-[#1A2333] text-[#0073E6] dark:text-[#38BDF8] shadow-xs font-semibold border border-[#E7E7E3] dark:border-[#232D3F]"
+                ? "bg-white dark:bg-[#1A2333] text-[#0D6EFD] dark:text-[#38BDF8] shadow-xs font-semibold border border-[#E7E7E3] dark:border-[#232D3F]"
                 : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
             )}
           >
@@ -225,7 +225,7 @@ export function AsciHeroVisual() {
           {activeTab === "studio" && (
             <div className="space-y-3 animate-in fade-in duration-200">
               {/* Upcoming Live Class & Instructor Stage */}
-              <div className="p-4 rounded-[12px] bg-[#FDFDFC] dark:bg-[#141C2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
+              <div className="p-4 rounded-[12px] bg-[#FFFFFF] dark:bg-[#141C2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge variant="accent" dot dotPulse>
                     Session in Progress
@@ -266,16 +266,16 @@ export function AsciHeroVisual() {
 
                   <div className="flex items-center gap-2">
                     {/* Audio Waveform simulation */}
-                    <div className="flex items-center gap-0.5 px-2 py-1 rounded-[6px] bg-[#0073E6]/10 text-[#0073E6] text-[10px] font-mono">
+                    <div className="flex items-center gap-0.5 px-2 py-1 rounded-[6px] bg-[#0D6EFD]/10 text-[#0D6EFD] text-[10px] font-mono">
                       <Volume2 className="w-3 h-3 mr-1" />
-                      <span className="w-0.5 h-2.5 bg-[#0073E6] rounded-full animate-pulse" />
-                      <span className="w-0.5 h-3.5 bg-[#0073E6] rounded-full animate-pulse delay-75" />
-                      <span className="w-0.5 h-2 bg-[#0073E6] rounded-full animate-pulse delay-150" />
-                      <span className="w-0.5 h-3 bg-[#0073E6] rounded-full animate-pulse" />
+                      <span className="w-0.5 h-2.5 bg-[#0D6EFD] rounded-full animate-pulse" />
+                      <span className="w-0.5 h-3.5 bg-[#0D6EFD] rounded-full animate-pulse delay-75" />
+                      <span className="w-0.5 h-2 bg-[#0D6EFD] rounded-full animate-pulse delay-150" />
+                      <span className="w-0.5 h-3 bg-[#0D6EFD] rounded-full animate-pulse" />
                       <span className="ml-1 font-semibold">Live</span>
                     </div>
 
-                    <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-[#0073E6] bg-[#0073E6]/10 px-2 py-0.5 rounded-[6px]">
+                    <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-[#0D6EFD] bg-[#0D6EFD]/10 px-2 py-0.5 rounded-[6px]">
                       <Radio className="w-3 h-3 animate-pulse" />
                       Terminal Synced
                     </span>
@@ -290,20 +290,20 @@ export function AsciHeroVisual() {
                     <Terminal className="w-3.5 h-3.5 text-[#F59E0B]" />
                     <span className="text-[#EDEDED]">event_bus.go</span>
                   </div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#0073E6]">
+                  <span className="text-[10px] uppercase tracking-wider text-[#0D6EFD]">
                     Go 1.22 • Passing
                   </span>
                 </div>
                 <pre className="text-[11.5px] font-mono text-[#EDEDED]">
                   <code>
-                    <span className="text-[#8A8A8A]">// Live Instructor Buffer Dispatch</span>
+                    <span className="text-[#8A8A8A]">{"//"} Live Instructor Buffer Dispatch</span>
                     {"\n"}
                     <span className="text-[#F59E0B]">func</span> (b *EventBus) <span className="text-[#38BDF8]">Dispatch</span>(evt Event) error &#123;
                     {"\n"}  <span className="text-[#F59E0B]">select</span> &#123;
                     {"\n"}  <span className="text-[#F59E0B]">case</span> b.stream &lt;- evt:
                     {"\n"}    <span className="text-[#F59E0B]">return</span> nil
                     {"\n"}  <span className="text-[#F59E0B]">default</span>:
-                    {"\n"}    <span className="text-[#EF4444]">return</span> ErrBufferOverflow <span className="text-[#8A8A8A]">// Non-blocking backpressure</span>
+                    {"\n"}    <span className="text-[#EF4444]">return</span> ErrBufferOverflow <span className="text-[#8A8A8A]">{"//"} Non-blocking backpressure</span>
                     {"\n"}  &#125;
                     {"\n"}&#125;
                   </code>
@@ -329,7 +329,7 @@ export function AsciHeroVisual() {
                       className={cn(
                         "px-2.5 py-1 rounded-[6px] text-[11px] font-mono font-medium transition-all capitalize cursor-pointer",
                         activeLang === lang
-                          ? "bg-[#0073E6] text-white shadow-xs font-semibold"
+                          ? "bg-[#0D6EFD] text-white shadow-xs font-semibold"
                           : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-white"
                       )}
                     >
@@ -343,7 +343,7 @@ export function AsciHeroVisual() {
                   type="button"
                   onClick={handleRunCode}
                   disabled={isRunning}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#0073E6] hover:bg-[#005CB8] text-white text-[11px] font-mono font-semibold shadow-xs cursor-pointer transition-all active:scale-95 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white text-[11px] font-mono font-semibold shadow-xs cursor-pointer transition-all active:scale-95 disabled:opacity-50"
                 >
                   {isRunning ? (
                     <RotateCw className="w-3 h-3 animate-spin" />
@@ -358,7 +358,7 @@ export function AsciHeroVisual() {
               <div className="rounded-[10px] bg-[#111111] border border-[#262626] p-3.5 text-[#EDEDED] font-mono text-[12px] leading-relaxed shadow-inner">
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#262626] text-[11px] text-[#8A8A8A]">
                   <div className="flex items-center gap-1.5">
-                    <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                     <span className="text-[#EDEDED]">{currentSnippet.filename}</span>
                   </div>
                   <span className="text-[10px] text-[#8A8A8A] font-mono">{currentSnippet.lang}</span>
@@ -384,7 +384,7 @@ export function AsciHeroVisual() {
           {/* TAB 3: AXEL AI SOKRATIC MENTOR */}
           {activeTab === "ai" && (
             <div className="space-y-3 animate-in fade-in duration-200">
-              <div className="p-4 rounded-[12px] bg-[#FDFDFC] dark:bg-[#141C2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
+              <div className="p-4 rounded-[12px] bg-[#FFFFFF] dark:bg-[#141C2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-[8px] bg-[#F59E0B]/15 text-[#D97706] flex items-center justify-center">
@@ -409,8 +409,8 @@ export function AsciHeroVisual() {
                     &ldquo;Should we use an unbuffered channel or a worker pool for the event dispatcher?&rdquo;
                   </div>
 
-                  <div className="p-3 rounded-[8px] bg-[#0073E6]/10 border border-[#0073E6]/20 text-[12px] text-[#151515] dark:text-[#EDEDED] space-y-1">
-                    <div className="text-[10px] font-mono text-[#0073E6] dark:text-[#38BDF8] uppercase font-semibold">
+                  <div className="p-3 rounded-[8px] bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 text-[12px] text-[#151515] dark:text-[#EDEDED] space-y-1">
+                    <div className="text-[10px] font-mono text-[#0D6EFD] dark:text-[#38BDF8] uppercase font-semibold">
                       Axel Socratic Guidance
                     </div>
                     <p className="leading-relaxed">
@@ -425,15 +425,15 @@ export function AsciHeroVisual() {
           {/* TAB 4: PRODUCTION CAPSTONE CI/CD */}
           {activeTab === "capstone" && (
             <div className="space-y-3 animate-in fade-in duration-200">
-              <div className="p-4 rounded-[12px] bg-[#FDFDFC] dark:bg-[#141C2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
+              <div className="p-4 rounded-[12px] bg-[#FFFFFF] dark:bg-[#141C2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <GitPullRequest className="w-4 h-4 text-[#0073E6]" />
+                    <GitPullRequest className="w-4 h-4 text-[#0D6EFD]" />
                     <span className="text-[13px] font-mono font-semibold text-[#151515] dark:text-[#EDEDED]">
                       asci-academy/event-bus
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#0073E6] dark:text-[#38BDF8] font-semibold">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#0D6EFD] dark:text-[#38BDF8] font-semibold">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     CI Passed
                   </span>
@@ -446,7 +446,7 @@ export function AsciHeroVisual() {
                   </div>
                   <div className="flex items-center justify-between p-2 rounded-[6px] bg-[#F7F7F5] dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F]">
                     <span className="text-[#666666] dark:text-[#94A3B8]">Verified Commit</span>
-                    <span className="font-mono text-[#0073E6]">c4f82a1 verified by instructor</span>
+                    <span className="font-mono text-[#0D6EFD]">c4f82a1 verified by instructor</span>
                   </div>
                   <div className="flex items-center justify-between p-2 rounded-[6px] bg-[#F7F7F5] dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F]">
                     <span className="text-[#666666] dark:text-[#94A3B8]">Portfolio Defense Status</span>
@@ -478,7 +478,7 @@ export function AsciHeroVisual() {
             <div className="p-3.5 rounded-[12px] bg-[#F7F7F5] dark:bg-[#141C2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-2">
               <div className="flex items-center justify-between text-[11px] font-mono">
                 <span className="text-[#8A8A8A] uppercase">Production Capstone</span>
-                <span className="inline-flex items-center gap-1 text-[#0073E6] dark:text-[#38BDF8] font-semibold">
+                <span className="inline-flex items-center gap-1 text-[#0D6EFD] dark:text-[#38BDF8] font-semibold">
                   <CheckCircle2 className="w-3 h-3" />
                   CI Passed
                 </span>
@@ -487,7 +487,7 @@ export function AsciHeroVisual() {
                 asci-academy/event-bus
               </div>
               <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-[#666666] dark:text-[#94A3B8]">
-                <GitPullRequest className="w-3 h-3 text-[#0073E6]" />
+                <GitPullRequest className="w-3 h-3 text-[#0D6EFD]" />
                 <span>PR #14: Buffer Metrics merged</span>
               </div>
               <div className="text-[10px] font-mono text-[#8A8A8A] truncate">
@@ -515,7 +515,7 @@ export function AsciHeroVisual() {
 
             {/* 6. Career Milestone */}
             <div className="p-3 rounded-[10px] bg-[#FFFFFF] dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] flex items-start gap-2.5 shadow-xs">
-              <div className="w-6 h-6 rounded-[6px] bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-[6px] bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center shrink-0 mt-0.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
               </div>
               <div className="space-y-0.5 text-left">

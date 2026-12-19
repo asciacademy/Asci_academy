@@ -41,7 +41,7 @@ export function inferColorFromContext(text: string): string {
     return "#db2777" // Sunset Rose
   }
   if (lower.includes("orange") || lower.includes("bootcamp") || lower.includes("python")) {
-    return "#0073E6" // Unstop Action Blue
+    return "#0D6EFD" // Unstop Action Blue
   }
   // Default to sleek Tech Blue
   return "#2563eb"
@@ -71,7 +71,7 @@ export function extractVibrantColor(
   }
 
   // Safe fallback color
-  const safeFallback = fallback && fallback !== "auto" && !fallback.includes("#0073E6") && !fallback.includes("#0073E6")
+  const safeFallback = fallback && fallback !== "auto" && !fallback.includes("#0D6EFD") && !fallback.includes("#0D6EFD")
     ? fallback
     : inferColorFromContext(imgSrc + " " + contextHint)
 
@@ -156,9 +156,9 @@ export function adjustBrightness(hex: string, delta: number): string {
     const num = parseInt(cleanHex, 16)
     if (isNaN(num)) return hex
 
-    let r = Math.min(255, Math.max(0, (num >> 16) + delta))
-    let g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + delta))
-    let b = Math.min(255, Math.max(0, (num & 0x0000ff) + delta))
+    const r = Math.min(255, Math.max(0, (num >> 16) + delta))
+    const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + delta))
+    const b = Math.min(255, Math.max(0, (num & 0x0000ff) + delta))
 
     return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`
   } catch {
@@ -233,13 +233,14 @@ export function SitePopupModal() {
   useEffect(() => {
     if (!popup) return
 
-    setImageError(false)
-
     const initialFallback = popup.accent_color && popup.accent_color !== "auto"
       ? popup.accent_color
       : "#2563eb"
 
-    setExtractedColor(initialFallback)
+    queueMicrotask(() => {
+      setImageError(false)
+      setExtractedColor(initialFallback)
+    })
 
     if (resolvedImageUrl) {
       extractVibrantColor(resolvedImageUrl, initialFallback, (color) => {
@@ -454,7 +455,7 @@ export function SitePopupModal() {
                 onClick={handleDismiss}
                 className="hover:text-zinc-400 underline underline-offset-2 transition-colors cursor-pointer"
               >
-                Don't show this again
+                Don&apos;t show this again
               </button>
             </div>
           </div>

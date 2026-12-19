@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 import { SkeletonCard } from "../SkeletonCard"
 
-export interface CareerPathwaySkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type CareerPathwaySkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function CareerPathwaySkeleton({ className, ...props }: CareerPathwaySkeletonProps) {
   return (

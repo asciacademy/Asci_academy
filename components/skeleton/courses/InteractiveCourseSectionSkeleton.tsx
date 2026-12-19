@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 import { CourseGridSkeleton } from "./CourseGridSkeleton"
 
-export interface InteractiveCourseSectionSkeletonProps extends React.HTMLAttributes<HTMLElement> {}
+export type InteractiveCourseSectionSkeletonProps = React.HTMLAttributes<HTMLElement>
 
 export function InteractiveCourseSectionSkeleton({
   className,

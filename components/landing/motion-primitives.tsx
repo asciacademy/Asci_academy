@@ -154,11 +154,13 @@ export function CountUpNumber({
 
   useEffect(() => {
     if (!isInView || prefersReduced) {
-      if (prefersReduced) setCurrent(target)
-      return
+      if (!prefersReduced) return
+      let active = true
+      queueMicrotask(() => { if (active) setCurrent(target) })
+      return () => { active = false }
     }
 
-    let start = 0
+    const start = 0
     const startTime = performance.now()
     const durationMs = duration * 1000
 

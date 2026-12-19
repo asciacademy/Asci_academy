@@ -366,7 +366,7 @@ export function DashboardWorkspace({ initialData, user }: DashboardWorkspaceProp
     }))
   }, [])
 
-  const catalogTracks = useMemo(() => {
+  const catalogTracks = (() => {
     const rawList = (initialData?.catalogTracks && initialData.catalogTracks.length > 0)
       ? initialData.catalogTracks
       : allCurriculumTracksFallback
@@ -388,7 +388,7 @@ export function DashboardWorkspace({ initialData, user }: DashboardWorkspaceProp
         enrolled: isEnrolled,
       }
     })
-  }, [initialData?.catalogTracks, allCurriculumTracksFallback, mergedEnrollments])
+  })()
 
   const router = useRouter()
 

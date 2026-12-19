@@ -65,9 +65,14 @@ export function ApplicationWorkspace({
 
   // Initialize application
   useEffect(() => {
-    setMounted(true)
-    const app = createNormalizedApplication(opportunityId)
-    setApplication(app)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setMounted(true)
+      const app = createNormalizedApplication(opportunityId)
+      setApplication(app)
+    })
+    return () => { active = false }
   }, [opportunityId])
 
   const copyToClipboard = (text: string, sectionName: string) => {

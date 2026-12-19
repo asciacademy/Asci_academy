@@ -133,14 +133,19 @@ export function OpportunityDetail({
 
   // Initialize persistence & actions
   useEffect(() => {
-    setIsSaved(OpportunityUserActions.getSavedIds().includes(id))
-    setIsDismissed(OpportunityUserActions.getDismissedIds().includes(id))
-    const applied = OpportunityUserActions.getAppliedIds().includes(id)
-    setIsApplied(applied)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setIsSaved(OpportunityUserActions.getSavedIds().includes(id))
+      setIsDismissed(OpportunityUserActions.getDismissedIds().includes(id))
+      const applied = OpportunityUserActions.getAppliedIds().includes(id)
+      setIsApplied(applied)
+    })
+    return () => { active = false }
 
     if (typeof window !== "undefined") {
       const draft = localStorage.getItem(`asci_app_draft_${id}`)
-      setHasDraft(Boolean(draft))
+      queueMicrotask(() => { if (active) setHasDraft(Boolean(draft)) })
     }
   }, [id])
 

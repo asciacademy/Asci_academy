@@ -260,7 +260,7 @@ export function WhatIsAsci() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#232D3F]">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] font-bold text-action-sapphire">
-                  STAGE {activeStage.number} // {activeStage.title}
+                  STAGE {activeStage.number} {"//"} {activeStage.title}
                 </span>
                 <span className="text-[#64748B] dark:text-[#64748B] hidden sm:inline">•</span>
                 <span className="font-ui text-[13px] font-semibold text-pearl">

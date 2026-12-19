@@ -103,7 +103,9 @@ export function CareerOperatingSystemView() {
   const [applications, setApplications] = useState(getStoredApplications())
 
   useEffect(() => {
-    setApplications(getStoredApplications())
+    let active = true
+    queueMicrotask(() => { if (active) setApplications(getStoredApplications()) })
+    return () => { active = false }
   }, [])
 
   const targetRole = useMemo(() => {
@@ -267,7 +269,7 @@ export function CareerOperatingSystemView() {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <Target className="w-4 h-4 text-[#0073E6]" />
+                <Target className="w-4 h-4 text-[#0D6EFD]" />
                 <span>Skill Gaps ({targetRole})</span>
               </span>
               <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">

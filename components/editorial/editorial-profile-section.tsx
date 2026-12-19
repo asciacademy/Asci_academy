@@ -7,21 +7,21 @@ import { SparkStar, EditorialStamp } from "./doodle-library"
 
 export function EditorialProfileSection() {
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#161C26] border-b border-[#E6E6E3] dark:border-white/10" data-purpose="editorial-profile-section">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#161C26] border-b border-[#E2E8F0] dark:border-white/10" data-purpose="editorial-profile-section">
       <div className="max-w-[1240px] mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E6E6E3] dark:border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <EditorialStamp>05 / IDENTITY</EditorialStamp>
               <span className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest">
-                // PROOF-OF-WORK LEDGER
+                {"//"} PROOF-OF-WORK LEDGER
               </span>
             </div>
 
             <h2 className="text-4xl sm:text-6xl font-black text-[#111827] dark:text-white tracking-tight uppercase leading-[0.95]">
               VERIFIED CAREER <br />
-              <span className="text-[#F05A00]">IDENTITY.</span>
+              <span className="text-[#0D6EFD]">IDENTITY.</span>
             </h2>
 
             <div className="flex items-center gap-2 mt-3">
@@ -43,9 +43,9 @@ export function EditorialProfileSection() {
         </div>
 
         {/* Identity Card Poster matching Section 19 */}
-        <div className="rounded-3xl bg-[#FAFAF8] dark:bg-[#111827] border border-[#E6E6E3] dark:border-white/10 p-8 sm:p-10 font-mono">
+        <div className="rounded-3xl bg-[#F5F9FF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-white/10 p-8 sm:p-10 font-mono">
           {/* Top Row: Name, Role, Links */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E6E6E3] dark:border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-2xl bg-[#1C49C2] text-white flex items-center justify-center font-black text-2xl">
                 T

@@ -50,7 +50,7 @@ import {
 
 export function LandingArchitectureSkeleton() {
   return (
-    <div className="min-h-screen bg-[#FAF8FF] text-[#0F172A] font-sans antialiased selection:bg-[#0073E6] selection:text-white">
+    <div className="min-h-screen bg-[#FAF8FF] text-[#0F172A] font-sans antialiased selection:bg-[#0D6EFD] selection:text-white">
 
       {/* ==================================================
           01 NAVBAR (Sticky, 12-Col Responsive Alignment)
@@ -89,7 +89,7 @@ export function LandingArchitectureSkeleton() {
             {/* Left Column (7 cols on lg) */}
             <div className="col-span-4 md:col-span-8 lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] text-[#1C49C2] text-xs font-mono font-bold uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#0073E6] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#0D6EFD] animate-pulse" />
                 <span>ACADEMY OF SOFTWARE CRAFT &amp; INTELLIGENCE</span>
               </div>
 
@@ -113,15 +113,15 @@ export function LandingArchitectureSkeleton() {
 
               <div className="flex flex-wrap items-center gap-6 pt-4 text-xs font-mono text-[#64748B]">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
                   <span>474+ Striver DSA Problems</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
                   <span>Verified ISO Credentials</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
                   <span>Top 5% Talent Pass</span>
                 </div>
               </div>
@@ -141,17 +141,17 @@ export function LandingArchitectureSkeleton() {
                 </div>
 
                 <div className="space-y-1 text-xs text-slate-300 font-mono">
-                  <p className="text-slate-500">// Algorithmic Invariant &amp; Concurrency Check</p>
-                  <p><span className="text-[#0073E6]">pub fn</span> <span className="text-amber-300">solve_partition</span>(nums: &amp;mut [i32]) -&gt; bool &#123;</p>
+                  <p className="text-slate-500">{"//"} Algorithmic Invariant &amp; Concurrency Check</p>
+                  <p><span className="text-[#0D6EFD]">pub fn</span> <span className="text-amber-300">solve_partition</span>(nums: &amp;mut [i32]) -&gt; bool &#123;</p>
                   <p className="pl-4">let mut low = 0; let mut high = nums.len() - 1;</p>
-                  <p className="pl-4"><span className="text-sky-400">// Invariant: zero-copy in-place pointer swap</span></p>
+                  <p className="pl-4"><span className="text-sky-400">{"//"} Invariant: zero-copy in-place pointer swap</span></p>
                   <p className="pl-4">nums.swap(low, high);</p>
                   <p>&#125;</p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs font-mono">
                   <span className="text-slate-400">Latency: 0.18ms</span>
-                  <span className="text-[#0073E6] font-bold">100% Tests Passed (14/14)</span>
+                  <span className="text-[#0D6EFD] font-bold">100% Tests Passed (14/14)</span>
                 </div>
               </LandingCard>
             </div>
@@ -206,7 +206,7 @@ export function LandingArchitectureSkeleton() {
             <LandingCard variant="terminal" className="p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#0073E6] flex items-center justify-center text-white font-mono font-bold text-xs">
+                  <div className="w-8 h-8 rounded-lg bg-[#0D6EFD] flex items-center justify-center text-white font-mono font-bold text-xs">
                     IDE
                   </div>
                   <div>
@@ -219,7 +219,7 @@ export function LandingArchitectureSkeleton() {
                   <LandingButton variant="secondary" className="text-xs py-1.5 px-3 bg-slate-800 text-white border-slate-700">
                     Reset State
                   </LandingButton>
-                  <LandingButton variant="primary" className="text-xs py-1.5 px-4 bg-[#0073E6]">
+                  <LandingButton variant="primary" className="text-xs py-1.5 px-4 bg-[#0D6EFD]">
                     Execute Benchmark
                   </LandingButton>
                 </div>
@@ -228,11 +228,11 @@ export function LandingArchitectureSkeleton() {
               {/* Code Mock */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 font-mono text-xs">
                 <div className="lg:col-span-8 space-y-1 text-slate-300">
-                  <p><span className="text-[#0073E6]">impl</span>&lt;T&gt; LockFreeQueue&lt;T&gt; &#123;</p>
-                  <p className="pl-4"><span className="text-[#0073E6]">pub fn</span> <span className="text-amber-300">push</span>(&amp;self, item: T) -&gt; bool &#123;</p>
+                  <p><span className="text-[#0D6EFD]">impl</span>&lt;T&gt; LockFreeQueue&lt;T&gt; &#123;</p>
+                  <p className="pl-4"><span className="text-[#0D6EFD]">pub fn</span> <span className="text-amber-300">push</span>(&amp;self, item: T) -&gt; bool &#123;</p>
                   <p className="pl-8">let current_tail = self.tail.load(Ordering::Acquire);</p>
                   <p className="pl-8">let next_tail = (current_tail + 1) &amp; (self.capacity - 1);</p>
-                  <p className="pl-8 text-sky-400">// Invariant: bitwise capacity mask eliminates modulo overhead</p>
+                  <p className="pl-8 text-sky-400">{"//"} Invariant: bitwise capacity mask eliminates modulo overhead</p>
                   <p className="pl-8">self.tail.store(next_tail, Ordering::Release);</p>
                   <p className="pl-8">true</p>
                   <p className="pl-4">&#125;</p>
@@ -252,7 +252,7 @@ export function LandingArchitectureSkeleton() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Memory Allocation:</span>
-                      <span className="text-[#0073E6] font-bold">Zero Heap</span>
+                      <span className="text-[#0D6EFD] font-bold">Zero Heap</span>
                     </div>
                   </div>
                 </div>
@@ -278,7 +278,7 @@ export function LandingArchitectureSkeleton() {
                   <Link
                     key={idx}
                     href={action.href}
-                    className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E2E8F0] hover:border-[#0073E6] transition-all flex items-center gap-3.5 group shadow-2xs"
+                    className="p-4 rounded-2xl bg-[#FAF8FF] border border-[#E2E8F0] hover:border-[#0D6EFD] transition-all flex items-center gap-3.5 group shadow-2xs"
                   >
                     <div className="w-10 h-10 rounded-xl bg-[#F2F3FF] group-hover:bg-[#1C49C2] group-hover:text-white text-[#1C49C2] transition-colors flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
@@ -365,7 +365,7 @@ export function LandingArchitectureSkeleton() {
                 <LandingCard className="space-y-4 p-6 sm:p-8">
                   <div className="flex items-center justify-between">
                     <LandingBadge variant="eyebrow">Enterprise Tier Track</LandingBadge>
-                    <span className="text-xs font-mono font-bold text-[#0073E6]">100% Free Open Access</span>
+                    <span className="text-xs font-mono font-bold text-[#0D6EFD]">100% Free Open Access</span>
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
@@ -387,7 +387,7 @@ export function LandingArchitectureSkeleton() {
                     </div>
                     <div className="p-3 rounded-xl bg-[#FAF8FF] border border-[#E2E8F0]">
                       <span className="text-[10px] text-[#64748B] block">Capstone</span>
-                      <span className="font-bold text-[#0073E6]">Sharded KV Store</span>
+                      <span className="font-bold text-[#0D6EFD]">Sharded KV Store</span>
                     </div>
                   </div>
 
@@ -453,7 +453,7 @@ export function LandingArchitectureSkeleton() {
                       <span className="text-[#64748B]">{p.time}</span>
                     </div>
                     <h3 className="text-sm font-bold text-[#0F172A]">{p.name}</h3>
-                    <span className="text-[11px] font-mono text-[#0073E6]">{p.tag}</span>
+                    <span className="text-[11px] font-mono text-[#0D6EFD]">{p.tag}</span>
                   </LandingCard>
                 ))}
               </div>
@@ -463,7 +463,7 @@ export function LandingArchitectureSkeleton() {
                 <LandingCard variant="terminal" className="space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                     <span className="text-xs text-slate-300 font-bold">Solution.cpp — Two Pointer Invariant</span>
-                    <LandingButton variant="primary" className="text-xs py-1.5 px-3 bg-[#0073E6] hover:bg-[#0073E6]">
+                    <LandingButton variant="primary" className="text-xs py-1.5 px-3 bg-[#0D6EFD] hover:bg-[#0D6EFD]">
                       Compile &amp; Test (5/5)
                     </LandingButton>
                   </div>
@@ -518,11 +518,11 @@ export function LandingArchitectureSkeleton() {
                     </div>
                     <h3 className="text-base font-bold text-[#0F172A]">{proj.title}</h3>
                     <p className="text-xs text-[#475569] leading-relaxed">{proj.desc}</p>
-                    <span className="text-[11px] font-mono text-[#0073E6] block">{proj.stack}</span>
+                    <span className="text-[11px] font-mono text-[#0D6EFD] block">{proj.stack}</span>
                   </div>
 
                   <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-mono">
-                    <span className="text-[#0073E6]">SHA-256 Confirmed</span>
+                    <span className="text-[#0D6EFD]">SHA-256 Confirmed</span>
                     <span className="text-[#1C49C2] font-bold">Inspect Spec →</span>
                   </div>
                 </LandingCard>
@@ -678,13 +678,13 @@ export function LandingArchitectureSkeleton() {
 
               <div className="space-y-2">
                 <span className="text-xs font-mono text-[#64748B] uppercase">Certified Recipient</span>
-                <h4 className="text-xl font-bold text-[#0F172A]">Arjun Mehta — IIT Madras '25</h4>
+                <h4 className="text-xl font-bold text-[#0F172A]">Arjun Mehta — IIT Madras &apos;25</h4>
                 <p className="text-xs text-[#475569]">Advanced Distributed Systems &amp; Consensus Architecture (Track CS-409)</p>
               </div>
 
               <div className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs font-mono">
                 <span className="text-[#64748B]">SHA-256: 0x8a92f01cd582b99480112d7830b2eeea671049281a9f</span>
-                <span className="text-[#0073E6] font-bold">Instant Public Hash</span>
+                <span className="text-[#0D6EFD] font-bold">Instant Public Hash</span>
               </div>
             </LandingCard>
           </LandingContainer>
@@ -712,13 +712,13 @@ export function LandingArchitectureSkeleton() {
               ].map((comm, idx) => (
                 <LandingCard key={idx} className="space-y-3">
                   <div className="flex justify-between items-center text-xs font-mono">
-                    <span className="text-[#0073E6] font-bold">{comm.tag}</span>
+                    <span className="text-[#0D6EFD] font-bold">{comm.tag}</span>
                     <LandingBadge variant="eyebrow">Guild</LandingBadge>
                   </div>
                   <h3 className="text-sm font-bold text-[#0F172A]">{comm.title}</h3>
                   <div className="pt-3 border-t border-[#E2E8F0] flex justify-between text-xs text-[#64748B] font-mono">
                     <span>{comm.college}</span>
-                    <span className="text-[#0073E6] font-bold">Join →</span>
+                    <span className="text-[#0D6EFD] font-bold">Join →</span>
                   </div>
                 </LandingCard>
               ))}
@@ -757,7 +757,7 @@ export function LandingArchitectureSkeleton() {
                     <LandingAvatar text={t.name.split(" ").map(n => n[0]).join("")} />
                     <div>
                       <h4 className="text-xs font-bold text-[#0F172A]">{t.name}</h4>
-                      <span className="text-[11px] text-[#0073E6] font-mono">{t.role}</span>
+                      <span className="text-[11px] text-[#0D6EFD] font-mono">{t.role}</span>
                     </div>
                   </div>
                 </LandingCard>
@@ -796,15 +796,15 @@ export function LandingArchitectureSkeleton() {
 
               <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs font-mono text-[#64748B]">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
                   <span>No credit card required</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
                   <span>474+ free problems</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
                   <span>Instant sandboxes</span>
                 </div>
               </div>
@@ -828,36 +828,36 @@ export function LandingArchitectureSkeleton() {
           <div className="col-span-2 md:col-span-4 lg:col-span-2 space-y-2 font-mono">
             <h4 className="font-bold text-[#0F172A] uppercase text-[11px]">Learn</h4>
             <ul className="space-y-1.5">
-              <li><Link href="/courses" className="hover:text-[#0073E6]">Java 21 LTS</Link></li>
-              <li><Link href="/courses" className="hover:text-[#0073E6]">Distributed Systems</Link></li>
-              <li><Link href="/courses" className="hover:text-[#0073E6]">Next.js 16</Link></li>
+              <li><Link href="/courses" className="hover:text-[#0D6EFD]">Java 21 LTS</Link></li>
+              <li><Link href="/courses" className="hover:text-[#0D6EFD]">Distributed Systems</Link></li>
+              <li><Link href="/courses" className="hover:text-[#0D6EFD]">Next.js 16</Link></li>
             </ul>
           </div>
 
           <div className="col-span-2 md:col-span-4 lg:col-span-2 space-y-2 font-mono">
             <h4 className="font-bold text-[#0F172A] uppercase text-[11px]">Practice</h4>
             <ul className="space-y-1.5">
-              <li><Link href="/dsa" className="hover:text-[#0073E6]">Striver A2Z 474</Link></li>
-              <li><Link href="/dsa" className="hover:text-[#0073E6]">Blind 75 Sheet</Link></li>
-              <li><Link href="/competitions" className="hover:text-[#0073E6]">National HackSprint</Link></li>
+              <li><Link href="/dsa" className="hover:text-[#0D6EFD]">Striver A2Z 474</Link></li>
+              <li><Link href="/dsa" className="hover:text-[#0D6EFD]">Blind 75 Sheet</Link></li>
+              <li><Link href="/competitions" className="hover:text-[#0D6EFD]">National HackSprint</Link></li>
             </ul>
           </div>
 
           <div className="col-span-2 md:col-span-4 lg:col-span-2 space-y-2 font-mono">
             <h4 className="font-bold text-[#0F172A] uppercase text-[11px]">Career</h4>
             <ul className="space-y-1.5">
-              <li><Link href="/career" className="hover:text-[#0073E6]">Top 5% Talent Pass</Link></li>
-              <li><Link href="/career" className="hover:text-[#0073E6]">ATS Diagnostic</Link></li>
-              <li><Link href="/certificates" className="hover:text-[#0073E6]">ISO/IEC 17024</Link></li>
+              <li><Link href="/career" className="hover:text-[#0D6EFD]">Top 5% Talent Pass</Link></li>
+              <li><Link href="/career" className="hover:text-[#0D6EFD]">ATS Diagnostic</Link></li>
+              <li><Link href="/certificates" className="hover:text-[#0D6EFD]">ISO/IEC 17024</Link></li>
             </ul>
           </div>
 
           <div className="col-span-2 md:col-span-4 lg:col-span-2 space-y-2 font-mono">
             <h4 className="font-bold text-[#0F172A] uppercase text-[11px]">Trust</h4>
             <ul className="space-y-1.5">
-              <li><Link href="/privacy" className="hover:text-[#0073E6]">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-[#0073E6]">Terms of Service</Link></li>
-              <li><span className="text-[#0073E6]">• Operational</span></li>
+              <li><Link href="/privacy" className="hover:text-[#0D6EFD]">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="hover:text-[#0D6EFD]">Terms of Service</Link></li>
+              <li><span className="text-[#0D6EFD]">• Operational</span></li>
             </ul>
           </div>
         </LandingContainer>

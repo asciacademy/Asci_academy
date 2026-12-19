@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { Skeleton } from "../Skeleton"
 import { SkeletonButton } from "../SkeletonButton"
 
-export interface FilterDrawerSkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type FilterDrawerSkeletonProps = React.HTMLAttributes<HTMLDivElement>
 
 export function FilterDrawerSkeleton({ className, ...props }: FilterDrawerSkeletonProps) {
   return (
