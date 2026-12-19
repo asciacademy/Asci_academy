@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { ImageResponse } from 'next/og'
 
 export const alt = 'ASCI Academy — Learn. Build. Become.'
@@ -7,7 +9,19 @@ export const size = {
 }
 export const contentType = 'image/png'
 
+function getLogoDataUri(): string | null {
+  try {
+    const filePath = path.join(process.cwd(), 'public', 'images', 'asci-logo.png')
+    const data = fs.readFileSync(filePath)
+    return `data:image/png;base64,${data.toString('base64')}`
+  } catch {
+    return null
+  }
+}
+
 export default function OpenGraphImage() {
+  const logoSrc = getLogoDataUri()
+
   return new ImageResponse(
     (
       <div
@@ -17,10 +31,10 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#FBF9F8',
-          color: '#0F172A',
+          backgroundColor: '#FFFFFF',
+          color: '#1D1D1F',
           padding: '64px 72px',
-          borderTop: '14px solid #1C49C2',
+          borderTop: '10px solid #0259FB',
           fontFamily: 'sans-serif',
         }}
       >
@@ -28,35 +42,46 @@ export default function OpenGraphImage() {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '16px',
+            gap: '20px',
           }}
         >
-          <div
-            style={{
-              width: '52px',
-              height: '52px',
-              borderRadius: '12px',
-              backgroundColor: '#1C49C2',
-              color: '#FFFFFF',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '28px',
-              fontWeight: 700,
-            }}
-          >
-            A
-          </div>
+          {logoSrc ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={logoSrc}
+              alt="ASCI Academy"
+              width={64}
+              height={64}
+              style={{ objectFit: 'contain' }}
+            />
+          ) : (
+            <div
+              style={{
+                width: '56px',
+                height: '56px',
+                borderRadius: '14px',
+                backgroundColor: '#0259FB',
+                color: '#FFFFFF',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '28px',
+                fontWeight: 700,
+              }}
+            >
+              A
+            </div>
+          )}
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
             }}
           >
-            <span style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.02em' }}>
+            <span style={{ fontSize: '28px', fontWeight: 700, letterSpacing: '-0.025em', color: '#063992' }}>
               ASCI Academy
             </span>
-            <span style={{ fontSize: '16px', color: '#475569' }}>
+            <span style={{ fontSize: '16px', color: '#6E6E73' }}>
               Academy of Software Craft &amp; Intelligence
             </span>
           </div>
@@ -65,24 +90,24 @@ export default function OpenGraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <div
             style={{
-              fontSize: '76px',
+              fontSize: '78px',
               fontWeight: 700,
-              letterSpacing: '-0.03em',
-              lineHeight: 1.05,
-              color: '#0F172A',
+              letterSpacing: '-0.035em',
+              lineHeight: 1.04,
+              color: '#063992',
             }}
           >
             Learn. Build. Become.
           </div>
           <div
             style={{
-              fontSize: '28px',
-              lineHeight: 1.35,
-              color: '#334155',
+              fontSize: '27px',
+              lineHeight: 1.38,
+              color: '#515154',
               maxWidth: '880px',
             }}
           >
-            Programming tutorials, structured courses, browser coding practice, projects, and live engineering opportunities.
+            Structured Computer Science courses, free language tutorials, browser coding labs, guided projects, and verified certificates.
           </div>
         </div>
 
@@ -91,20 +116,20 @@ export default function OpenGraphImage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '2px solid #E2E8F0',
+            borderTop: '1px solid #E5E5EA',
             paddingTop: '24px',
             fontSize: '20px',
-            color: '#475569',
+            color: '#6E6E73',
           }}
         >
           <span>Learn · Practice · Build · Career</span>
           <span
             style={{
-              backgroundColor: '#F59E0B',
-              color: '#0F172A',
-              fontWeight: 700,
-              padding: '8px 18px',
-              borderRadius: '8px',
+              backgroundColor: '#0259FB',
+              color: '#FFFFFF',
+              fontWeight: 600,
+              padding: '10px 22px',
+              borderRadius: '9999px',
               fontSize: '18px',
             }}
           >

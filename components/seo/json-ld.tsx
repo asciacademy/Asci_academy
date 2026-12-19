@@ -9,7 +9,7 @@ export function JsonLd() {
     name: "ASCI Academy",
     alternateName: "ASCI",
     url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
+    logo: `${siteUrl}/images/asci-logo.png`,
     description:
       "Engineering learning platform with original programming tutorials, explained examples, structured courses, JavaScript practice, language self-checks and projects.",
     sameAs: [

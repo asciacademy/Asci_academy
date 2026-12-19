@@ -1,4 +1,4 @@
-// Single source of truth for the product's name. Change these to rebrand.
+// Single source of truth for the product's name and brand assets.
 export const BRAND = {
   name: 'ASCI Academy',
   short: 'ASCI',
@@ -6,5 +6,5 @@ export const BRAND = {
   plan: 'ASCI Plus',
   company: 'ASCI Academy',
   aiEvaluator: 'ASCI AI Evaluator',
-  logo: '/asci-logo.webp',
+  logo: '/images/asci-logo.png',
 } as const;
