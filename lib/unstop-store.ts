@@ -1071,24 +1071,28 @@ export function useUnstopEcosystem() {
 
   // Initialize from storage or seed defaults, then hydrate live from Supabase
   useEffect(() => {
-    const storedHacks = getStoredData<HackathonItem[]>(STORAGE_KEYS.HACKATHONS, INITIAL_HACKATHONS)
-    const storedJobs = getStoredData<JobOpportunity[]>(STORAGE_KEYS.JOBS, INITIAL_JOBS)
-    const storedAssessments = getStoredData<SkillAssessment[]>(STORAGE_KEYS.ASSESSMENTS, INITIAL_ASSESSMENTS)
-    const storedBookings = getStoredData<MentorBooking[]>(STORAGE_KEYS.BOOKINGS, [])
-    const storedTeammates = getStoredData<TeammatePost[]>(STORAGE_KEYS.TEAMMATES, INITIAL_TEAMMATES)
-    const storedPotd = getStoredData<POTDProblem>(STORAGE_KEYS.POTD, INITIAL_POTD)
-    const storedAmbassador = getStoredData<AmbassadorProfile>(STORAGE_KEYS.AMBASSADOR, INITIAL_AMBASSADOR)
-    const storedAtsResume = getStoredData<AtsResumeData>(STORAGE_KEYS.RESUME_ATS, INITIAL_ATS_RESUME)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      const storedHacks = getStoredData<HackathonItem[]>(STORAGE_KEYS.HACKATHONS, INITIAL_HACKATHONS)
+      const storedJobs = getStoredData<JobOpportunity[]>(STORAGE_KEYS.JOBS, INITIAL_JOBS)
+      const storedAssessments = getStoredData<SkillAssessment[]>(STORAGE_KEYS.ASSESSMENTS, INITIAL_ASSESSMENTS)
+      const storedBookings = getStoredData<MentorBooking[]>(STORAGE_KEYS.BOOKINGS, [])
+      const storedTeammates = getStoredData<TeammatePost[]>(STORAGE_KEYS.TEAMMATES, INITIAL_TEAMMATES)
+      const storedPotd = getStoredData<POTDProblem>(STORAGE_KEYS.POTD, INITIAL_POTD)
+      const storedAmbassador = getStoredData<AmbassadorProfile>(STORAGE_KEYS.AMBASSADOR, INITIAL_AMBASSADOR)
+      const storedAtsResume = getStoredData<AtsResumeData>(STORAGE_KEYS.RESUME_ATS, INITIAL_ATS_RESUME)
 
-    setHackathons(storedHacks)
-    setJobs(storedJobs)
-    setAssessments(storedAssessments)
-    setBookings(storedBookings)
-    setTeammatePosts(storedTeammates)
-    setPotd(storedPotd)
-    setAmbassador(storedAmbassador)
-    setAtsResume(storedAtsResume)
-    setIsLoaded(true)
+      setHackathons(storedHacks)
+      setJobs(storedJobs)
+      setAssessments(storedAssessments)
+      setBookings(storedBookings)
+      setTeammatePosts(storedTeammates)
+      setPotd(storedPotd)
+      setAmbassador(storedAmbassador)
+      setAtsResume(storedAtsResume)
+      setIsLoaded(true)
+    })
 
     // Hydrate real live data directly from Supabase (de-duplicated across components)
     fetchEcosystemOnce()
@@ -1133,6 +1137,9 @@ export function useUnstopEcosystem() {
       .catch((err) => {
         console.warn("Could not sync live ecosystem data from Supabase:", err)
       })
+    return () => {
+      active = false
+    }
   }, [])
 
   // Sync back to storage & call Supabase Server Actions
@@ -1549,7 +1556,7 @@ export function useUnstopEcosystem() {
     if (potd?.id) {
       solvePOTDAction(potd.id, code).catch((err) => console.warn("Supabase POTD solve sync error:", err))
     }
-  }, [potd?.id])
+  }, [potd])
 
   // Ambassador Actions
   const claimAmbassadorPerk = useCallback((perk: string) => {

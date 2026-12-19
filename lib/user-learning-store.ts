@@ -206,13 +206,20 @@ export function useWishlist() {
   }, [])
 
   useEffect(() => {
-    refresh()
-    const handleUpdate = (e: any) => {
-      if (e.detail) setWishlist(e.detail)
+    let active = true
+    queueMicrotask(() => {
+      if (active) refresh()
+    })
+    const handleUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<WishlistItem[] | undefined>).detail
+      if (detail) setWishlist(detail)
       else refresh()
     }
     window.addEventListener("asci-wishlist-update", handleUpdate)
-    return () => window.removeEventListener("asci-wishlist-update", handleUpdate)
+    return () => {
+      active = false
+      window.removeEventListener("asci-wishlist-update", handleUpdate)
+    }
   }, [refresh])
 
   const isSaved = useCallback(
@@ -256,13 +263,20 @@ export function useLearningHistory() {
   }, [])
 
   useEffect(() => {
-    refresh()
-    const handleUpdate = (e: any) => {
-      if (e.detail) setHistory(e.detail)
+    let active = true
+    queueMicrotask(() => {
+      if (active) refresh()
+    })
+    const handleUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<HistoryItem[] | undefined>).detail
+      if (detail) setHistory(detail)
       else refresh()
     }
     window.addEventListener("asci-history-update", handleUpdate)
-    return () => window.removeEventListener("asci-history-update", handleUpdate)
+    return () => {
+      active = false
+      window.removeEventListener("asci-history-update", handleUpdate)
+    }
   }, [refresh])
 
   const record = useCallback((entry: Omit<HistoryItem, "id" | "lastAccessedAt">) => {
@@ -419,13 +433,20 @@ export function useEnrollments() {
   }, [])
 
   useEffect(() => {
-    refresh()
-    const handleUpdate = (e: any) => {
-      if (e.detail && Array.isArray(e.detail)) setEnrollments(e.detail)
+    let active = true
+    queueMicrotask(() => {
+      if (active) refresh()
+    })
+    const handleUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<EnrollmentItem[] | undefined>).detail
+      if (detail && Array.isArray(detail)) setEnrollments(detail)
       else refresh()
     }
     window.addEventListener("asci-enrollment-update", handleUpdate)
-    return () => window.removeEventListener("asci-enrollment-update", handleUpdate)
+    return () => {
+      active = false
+      window.removeEventListener("asci-enrollment-update", handleUpdate)
+    }
   }, [refresh])
 
   const isEnrolled = useCallback(

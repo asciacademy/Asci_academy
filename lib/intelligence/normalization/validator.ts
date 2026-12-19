@@ -134,7 +134,7 @@ export function validateNormalizedOpportunity(
   const startDate = parseIsoDate(data.startDate)
   const endDate = parseIsoDate(data.endDate)
   const registrationDeadline = parseIsoDate(data.registrationDeadline)
-  let expiresAt = parseIsoDate(data.expiresAt) || registrationDeadline || endDate
+  const expiresAt = parseIsoDate(data.expiresAt) || registrationDeadline || endDate
 
   if (startDate && endDate) {
     if (new Date(startDate).getTime() > new Date(endDate).getTime()) {

@@ -230,7 +230,7 @@ export function recordBehaviorEvent(input: {
   }
 
   // Track saved companies
-  let savedCompanies = [...state.savedCompanies]
+  const savedCompanies = [...state.savedCompanies]
   if (input.type === "company_saved" && safeTitle) {
     if (!savedCompanies.includes(safeTitle)) {
       savedCompanies.push(safeTitle)

@@ -231,7 +231,7 @@ export const useResumeIntelligenceStore = create<ResumeIntelligenceState>((set, 
 
   updateBulletText: (section, itemId, bulletId, newText) => {
     const currentDoc = get().document
-    let updatedDoc = { ...currentDoc }
+    const updatedDoc = { ...currentDoc }
 
     if (section === "experience") {
       updatedDoc.experience = currentDoc.experience.map((exp) => {
@@ -289,7 +289,7 @@ export const useResumeIntelligenceStore = create<ResumeIntelligenceState>((set, 
 
   addBullet: (section, itemId, text = "Spearheaded technical implementation with automated tests and monitoring.") => {
     const currentDoc = get().document
-    let updatedDoc = { ...currentDoc }
+    const updatedDoc = { ...currentDoc }
     const newBullet = {
       id: `b-${Date.now()}`,
       text,
@@ -323,7 +323,7 @@ export const useResumeIntelligenceStore = create<ResumeIntelligenceState>((set, 
 
   removeBullet: (section, itemId, bulletId) => {
     const currentDoc = get().document
-    let updatedDoc = { ...currentDoc }
+    const updatedDoc = { ...currentDoc }
 
     if (section === "experience") {
       updatedDoc.experience = currentDoc.experience.map((e) =>

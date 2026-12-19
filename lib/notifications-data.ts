@@ -331,7 +331,10 @@ export function useNotifications() {
 
   useEffect(() => {
     // Client-side hydration sync
-    setNotifications(getStoredNotifications())
+    let active = true
+    queueMicrotask(() => {
+      if (active) setNotifications(getStoredNotifications())
+    })
 
     const handleUpdate = () => {
       setNotifications(getStoredNotifications())
@@ -341,6 +344,7 @@ export function useNotifications() {
     window.addEventListener("storage", handleUpdate)
 
     return () => {
+      active = false
       window.removeEventListener(NOTIFICATIONS_UPDATED_EVENT, handleUpdate)
       window.removeEventListener("storage", handleUpdate)
     }

@@ -124,7 +124,10 @@ export function useCareerIntelligence() {
   }, [])
 
   useEffect(() => {
-    refresh()
+    let active = true
+    queueMicrotask(() => {
+      if (active) void refresh()
+    })
 
     const handleUpdate = () => {
       setPreferences(getLocalCareerPreferences())
@@ -134,6 +137,7 @@ export function useCareerIntelligence() {
     window.addEventListener("storage", handleUpdate)
 
     return () => {
+      active = false
       window.removeEventListener("asci-career-profile-updated", handleUpdate)
       window.removeEventListener("storage", handleUpdate)
     }

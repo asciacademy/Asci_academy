@@ -62,14 +62,18 @@ export function useOptimisticToggle({
 
   // Keep ref of onAsyncMutation to avoid stale closures
   const mutationRef = useRef(onAsyncMutation)
-  mutationRef.current = onAsyncMutation
+  useEffect(() => {
+    mutationRef.current = onAsyncMutation
+  }, [onAsyncMutation])
 
   // Sync when initialActive changes from parent
-  useEffect(() => {
+  const [prevInitialActive, setPrevInitialActive] = useState(initialActive)
+  if (initialActive !== prevInitialActive) {
+    setPrevInitialActive(initialActive)
     if (typeof initialActive === "boolean") {
       setIsActive(initialActive)
     }
-  }, [initialActive])
+  }
 
   // Sync with global store changes across other components
   useEffect(() => {

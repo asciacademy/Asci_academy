@@ -58,7 +58,7 @@ export function auditPromptInjection(untrustedText: string): PromptInjectionAudi
 
   // Sanitize text by neutralizing any attempted delimiter breakouts
   // Replace attempts to close our safe structural XML tags
-  let sanitized = untrustedText
+  const sanitized = untrustedText
     .replace(/<\/untrusted_external_content>/gi, "[ESCAPED_CLOSING_TAG]")
     .replace(/<untrusted_external_content[^>]*>/gi, "[ESCAPED_OPENING_TAG]")
     .replace(/<system_instruction>/gi, "[ESCAPED_SYSTEM_TAG]")

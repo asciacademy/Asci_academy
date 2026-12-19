@@ -17,9 +17,15 @@ export function CinematicPreloader({ onComplete }: { onComplete?: () => void }) 
     const hasSeen = sessionStorage.getItem("asci_intro_seen")
 
     if (prefersReducedMotion || hasSeen) {
-      setIsDone(true)
-      onComplete?.()
-      return
+      let active = true
+      queueMicrotask(() => {
+        if (!active) return
+        setIsDone(true)
+        onComplete?.()
+      })
+      return () => {
+        active = false
+      }
     }
 
     sessionStorage.setItem("asci_intro_seen", "true")

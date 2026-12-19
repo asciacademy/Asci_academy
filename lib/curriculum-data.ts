@@ -89,10 +89,10 @@ export function getCurriculumLessonInfo(lessonId: string): {
   if (!lessonId) return undefined
   const targetId = lessonId.toLowerCase().trim()
   for (const course of CURRICULUM_COURSES) {
-    for (const module of course.modules) {
-      for (const lesson of module.lessons) {
+    for (const mod of course.modules) {
+      for (const lesson of mod.lessons) {
         if (lesson.id?.toLowerCase().trim() === targetId) {
-          return { course, module, lesson }
+          return { course, module: mod, lesson }
         }
       }
     }
