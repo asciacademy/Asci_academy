@@ -85,15 +85,15 @@ export function TutorialCatalog({ languages }: { languages: TutorialCatalogLangu
   )
 
   const chip = (active: boolean) =>
-    `min-h-9 cursor-pointer rounded-[var(--ds-radius-md)] border px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
+    `min-h-9 cursor-pointer rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
       active
-        ? "border-[var(--ds-primary)] bg-[var(--ds-primary)] text-[var(--ds-primary-fg)]"
-        : "border-[var(--ds-border)] bg-[var(--ds-canvas)] text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:text-[var(--ds-text)]"
+        ? "border-[var(--ds-primary)] bg-[var(--ds-primary)] text-white shadow-[0_2px_8px_-2px_rgba(0,115,230,0.4)]"
+        : "border-[var(--ds-border)] bg-[var(--ds-canvas)] text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-heading)]"
     }`
 
   return (
     <section aria-labelledby={`${id}-heading`} className="space-y-6">
-      <div className="space-y-4 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4 sm:p-5">
+      <div className="space-y-4 rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4 shadow-[var(--ds-shadow-sm)] sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 id={`${id}-heading`} className="text-base font-semibold text-[var(--ds-text)]">

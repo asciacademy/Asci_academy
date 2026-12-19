@@ -71,7 +71,7 @@ export function DashboardPotdCard({
         {/* Header: Title + Countdown Timer */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20">
               <Zap className="w-3 h-3" />
               Problem of the Day
             </span>
@@ -113,7 +113,7 @@ export function DashboardPotdCard({
       {/* Footer: Reward & Action CTA */}
       <div className="mt-4 pt-3.5 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
-          <Award className="w-3.5 h-3.5 text-[#F05A00]" />
+          <Award className="w-3.5 h-3.5 text-[#0D6EFD]" />
           <span>+{problem.xpReward} XP & Streak +1</span>
         </div>
 
@@ -125,7 +125,7 @@ export function DashboardPotdCard({
         ) : (
           <Link
             href={`/dsa/problem/${problem.slug}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F05A00] hover:bg-[#d95100] text-white transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0D6EFD] hover:bg-[#d95100] text-white transition-colors"
           >
             Solve Problem
             <ArrowRight className="w-3.5 h-3.5" />

@@ -86,7 +86,7 @@ export function DashboardRatingCard({
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="text-[#F05A00]"
+                className="text-[#0D6EFD]"
                 points={pointsString}
               />
             </svg>
@@ -107,7 +107,7 @@ export function DashboardRatingCard({
         {/* Progress rail */}
         <div className="w-full h-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#F05A00] transition-all duration-300"
+            className="h-full bg-[#0D6EFD] transition-all duration-300"
             style={{
               width: `${Math.min(
                 100,
@@ -130,7 +130,7 @@ export function DashboardRatingCard({
           </span>
           <Link
             href="/dsa"
-            className="inline-flex items-center gap-1 text-xs font-medium text-neutral-900 dark:text-neutral-100 hover:text-[#F05A00] dark:hover:text-[#F05A00] transition-colors shrink-0 ml-2"
+            className="inline-flex items-center gap-1 text-xs font-medium text-neutral-900 dark:text-neutral-100 hover:text-[#0D6EFD] dark:hover:text-[#0D6EFD] transition-colors shrink-0 ml-2"
           >
             Practice Arena
             <ChevronRight className="w-3.5 h-3.5" />

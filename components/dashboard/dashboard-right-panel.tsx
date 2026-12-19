@@ -203,8 +203,8 @@ export function DashboardRightPanel({
             </p>
 
             {/* Real Points / XP Badge */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0073E6]/15 text-[#0073E6] border border-[#0073E6]/30 text-xs font-semibold">
-              <span className="text-[#0073E6]">🪙</span>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0D6EFD]/15 text-[#0D6EFD] border border-[#0D6EFD]/30 text-xs font-semibold">
+              <span className="text-[#0D6EFD]">🪙</span>
               <span>{totalXP ? totalXP.toLocaleString() : "0"} XP</span>
             </div>
           </div>
@@ -412,7 +412,7 @@ export function DashboardRightPanel({
                   <div
                     className={`w-3 sm:w-3.5 rounded-full transition-all duration-300 ${
                       isPeak
-                        ? "bg-gradient-to-t from-primary via-primary/80 to-[#0073E6] shadow-xs"
+                        ? "bg-gradient-to-t from-primary via-primary/80 to-[#0D6EFD] shadow-xs"
                         : "bg-muted-foreground/20 hover:bg-primary/40"
                     }`}
                     style={{ height: `${heightPercent}%` }}

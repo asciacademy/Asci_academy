@@ -47,7 +47,7 @@ export function ZoomMeetingModal({ isOpen, onClose, liveClass }: ZoomMeetingModa
         >
           {/* Subtle Ambient Glow */}
           <div className="absolute -top-20 -right-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-[#0073E6]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-[#0D6EFD]/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Close button */}
           <button
@@ -132,7 +132,7 @@ export function ZoomMeetingModal({ isOpen, onClose, liveClass }: ZoomMeetingModa
               <div className="p-3.5 rounded-xl bg-secondary/50 border border-border space-y-1">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">Passcode</div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-sm font-semibold text-[#0073E6] tracking-wider">
+                  <span className="font-mono text-sm font-semibold text-[#0D6EFD] tracking-wider">
                     {liveClass.zoom_passcode || "No passcode"}
                   </span>
                   {liveClass.zoom_passcode && (

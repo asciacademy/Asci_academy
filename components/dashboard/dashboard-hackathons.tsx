@@ -476,7 +476,7 @@ export function DashboardHackathons() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5 shadow-2xs">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <Users className="w-3.5 h-3.5 text-[#0073E6]" />
+            <Users className="w-3.5 h-3.5 text-[#0D6EFD]" />
             Registered Competitors
           </span>
           <p className="text-xl font-sans font-bold text-foreground mt-1">{totalCompetitors.toLocaleString()}+</p>
@@ -571,12 +571,12 @@ export function DashboardHackathons() {
                     key={entry.rank}
                     className={`rounded-2xl border p-5 flex flex-col justify-between transition-all relative overflow-hidden ${
                       isFirst
-                        ? "border-[#0073E6]/60 bg-card shadow-sm"
+                        ? "border-[#0D6EFD]/60 bg-card shadow-sm"
                         : "border-hairline bg-card shadow-2xs"
                     }`}
                   >
                     {isFirst && (
-                      <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#0073E6] via-amber-400 to-[#0073E6]" />
+                      <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#0D6EFD] via-amber-400 to-[#0D6EFD]" />
                     )}
 
                     <div>
@@ -584,7 +584,7 @@ export function DashboardHackathons() {
                         <span
                           className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
                             isFirst
-                              ? "bg-[#0073E6]/20 text-[#0073E6] border border-[#0073E6]/40 shadow-2xs"
+                              ? "bg-[#0D6EFD]/20 text-[#0D6EFD] border border-[#0D6EFD]/40 shadow-2xs"
                               : entry.rank === 2
                               ? "bg-slate-500/15 text-slate-700 dark:text-slate-300 border border-slate-500/30"
                               : "bg-amber-900/15 text-amber-700 dark:text-amber-300 border border-amber-900/30"
@@ -600,7 +600,7 @@ export function DashboardHackathons() {
                       <div className="flex items-center gap-3 mb-3">
                         <div
                           className={`w-12 h-12 rounded-2xl flex items-center justify-center font-sans text-sm font-bold text-foreground overflow-hidden border ${
-                            isFirst ? "border-[#0073E6]/50" : "border-hairline"
+                            isFirst ? "border-[#0D6EFD]/50" : "border-hairline"
                           }`}
                         >
                           <img
@@ -667,7 +667,7 @@ export function DashboardHackathons() {
                   <span>78%</span>
                 </div>
                 <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-primary to-[#0073E6] rounded-full" style={{ width: "78%" }} />
+                  <div className="h-full bg-gradient-to-r from-primary to-[#0D6EFD] rounded-full" style={{ width: "78%" }} />
                 </div>
               </div>
               <button
@@ -940,7 +940,7 @@ export function DashboardHackathons() {
                   <div className="grid grid-cols-3 gap-2 my-4 p-3 rounded-xl bg-secondary/50 border border-hairline text-center">
                     <div>
                       <span className="text-[9px] font-mono uppercase text-muted-foreground block">Prize Pool</span>
-                      <span className="text-sm font-sans font-bold text-[#0073E6]">{hackathon.prizePool}</span>
+                      <span className="text-sm font-sans font-bold text-[#0D6EFD]">{hackathon.prizePool}</span>
                     </div>
                     <div>
                       <span className="text-[9px] font-mono uppercase text-muted-foreground block">First Prize</span>

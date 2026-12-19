@@ -46,8 +46,8 @@ function getChangeConfig(changeType?: string | null, customLabel?: string | null
       return {
         label: customLabel || "Prize updated",
         icon: Trophy,
-        pillClass: "bg-[#0073E6]/20 text-[#F2B705] border-[#0073E6]/40",
-        dotClass: "bg-[#0073E6] animate-pulse",
+        pillClass: "bg-[#0D6EFD]/20 text-[#F2B705] border-[#0D6EFD]/40",
+        dotClass: "bg-[#0D6EFD] animate-pulse",
         accent: "gold",
       }
     case "eligibility_changed":

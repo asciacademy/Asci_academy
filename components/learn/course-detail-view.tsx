@@ -263,7 +263,7 @@ export function CourseDetailView({
                 onClick={handleEnroll}
                 disabled={enrolling || !progressLoaded || !lessonHref}
                 aria-busy={enrolling}
-                className="w-full touch-manipulation py-3.5 px-6 rounded-xl bg-[#F05A00] text-white font-bold text-sm shadow-md hover:bg-[#D94F00] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer group disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F05A00] focus-visible:ring-offset-2"
+                className="w-full touch-manipulation py-3.5 px-6 rounded-xl bg-[#0D6EFD] text-white font-bold text-sm shadow-md hover:bg-[#0B5ED7] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer group disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:ring-offset-2"
               >
                 <span>
                   {enrolling ? "Saving enrollment…" : enrollmentError ? "Retry enrollment" : !lessonHref ? "No lessons published" : !progressLoaded ? "Loading progress…" : savedThisVisit ? allCompleted ? "Review course" : "Continue learning" : completedCount > 0 ? "Enroll & continue" : "Enroll in course"}
@@ -305,7 +305,7 @@ export function CourseDetailView({
 
       {/* ── COURSE NAVIGATION TABS ── */}
       <nav aria-label="Course sections" className="flex flex-wrap items-center gap-2 border-b border-border/80 pb-3 text-xs font-mono">
-        <Link href="#course-curriculum" className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-xl bg-[#F05A00] text-white font-bold shadow-2xs">Curriculum</Link>
+        <Link href="#course-curriculum" className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-xl bg-[#0D6EFD] text-white font-bold shadow-2xs">Curriculum</Link>
         <Link href="#course-prerequisites" className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-xl bg-secondary text-muted-foreground font-medium hover:text-foreground">Prerequisites</Link>
         <Link href="#course-outcomes" className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-xl bg-secondary text-muted-foreground font-medium hover:text-foreground">Learning Outcomes</Link>
         {Boolean(course.highlights?.length) && <Link href="#course-projects" className="inline-flex min-h-11 items-center px-3.5 py-1.5 rounded-xl bg-secondary text-muted-foreground font-medium hover:text-foreground">Projects</Link>}

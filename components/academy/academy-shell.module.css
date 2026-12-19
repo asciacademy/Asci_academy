@@ -1,16 +1,16 @@
 .shell {
-  --academy-action: #F05A00;
-  --academy-brand: #171717;
-  --academy-accent: #F05A00;
-  --academy-secondary: #27272A;
-  --academy-canvas: #FAFAF8;
+  --academy-action: #0D6EFD;
+  --academy-brand: #0F172A;
+  --academy-accent: #0D6EFD;
+  --academy-secondary: #334155;
+  --academy-canvas: #FFFFFF;
   --academy-surface: #FFFFFF;
-  --academy-ink: #171717;
-  --academy-muted: #667085;
-  --academy-border: #E6E6E3;
-  --academy-action-surface: #FFF2EB;
-  --academy-accent-surface: #FFF2EB;
-  --academy-secondary-surface: #FAFAF8;
+  --academy-ink: #0F172A;
+  --academy-muted: #475569;
+  --academy-border: #E2E8F0;
+  --academy-action-surface: #EFF6FF;
+  --academy-accent-surface: #FEF9C3;
+  --academy-secondary-surface: #F5F9FF;
   --radius-card: 16px;
   -webkit-tap-highlight-color: transparent;
 }

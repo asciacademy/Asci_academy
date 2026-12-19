@@ -387,7 +387,7 @@ export function UniversalOpportunityCard(props: UniversalOpportunityCardProps) {
           <Link
             href={href}
             data-testid="opportunity-primary-cta"
-            className="inline-flex items-center justify-center gap-1.5 px-4 h-9 rounded-full bg-primary hover:bg-[var(--primary-hover,#005CB8)] text-primary-foreground text-xs font-semibold tracking-wide transition-all shadow-xs"
+            className="inline-flex items-center justify-center gap-1.5 px-4 h-9 rounded-full bg-primary hover:bg-[var(--primary-hover,#0B5ED7)] text-primary-foreground text-xs font-semibold tracking-wide transition-all shadow-xs"
           >
             <span>{ctaLabel}</span>
             <ArrowRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -574,7 +574,7 @@ export function UniversalOpportunityCard(props: UniversalOpportunityCardProps) {
         <Link
           href={href}
           data-testid="opportunity-primary-cta"
-          className="inline-flex items-center justify-center gap-1.5 px-4 h-9 rounded-full bg-primary hover:bg-[var(--primary-hover,#005CB8)] text-primary-foreground text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 px-4 h-9 rounded-full bg-primary hover:bg-[var(--primary-hover,#0B5ED7)] text-primary-foreground text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer shrink-0"
         >
           <span>{ctaLabel}</span>
           <ArrowRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />

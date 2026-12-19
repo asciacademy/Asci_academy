@@ -170,8 +170,8 @@ function resolveUpdateVisuals(
       return {
         label: customLabel || (relativeTime ? `Prize Pool Updated • ${relativeTime}` : "Prize Pool Updated"),
         icon: Trophy,
-        pillClass: "bg-[#0073E6]/20 text-[#F2B705] border-[#0073E6]/40",
-        dotClass: "bg-[#0073E6]",
+        pillClass: "bg-[#0D6EFD]/20 text-[#F2B705] border-[#0D6EFD]/40",
+        dotClass: "bg-[#0D6EFD]",
         glowBorder: "shadow-[0_0_12px_rgba(212,184,114,0.3)]",
         prefix: "Updated",
       }

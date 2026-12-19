@@ -475,7 +475,7 @@ export function DashboardMentorship() {
 
         <div className="rounded-2xl border border-hairline bg-card p-4 sm:p-5 shadow-2xs">
           <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#0073E6]" />
+            <Calendar className="w-3.5 h-3.5 text-[#0D6EFD]" />
             My Booked Sessions
           </span>
           <p className="text-xl font-sans font-bold text-foreground mt-1">{confirmedBookings.length}</p>

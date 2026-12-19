@@ -37,7 +37,7 @@ export function DashboardStreakCard({
         {/* Header: Flame + Freeze Shield Count */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-1.5">
-            <Flame className="w-4 h-4 text-[#F05A00]" />
+            <Flame className="w-4 h-4 text-[#0D6EFD]" />
             <span className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider">
               Learning Streak
             </span>
@@ -73,7 +73,7 @@ export function DashboardStreakCard({
               className={cn(
                 "flex flex-col items-center justify-center py-1.5 rounded-lg border text-center transition-colors",
                 item.isToday
-                  ? "border-[#F05A00] bg-[#F05A00]/5 text-neutral-900 dark:text-neutral-100 font-semibold"
+                  ? "border-[#0D6EFD] bg-[#0D6EFD]/5 text-neutral-900 dark:text-neutral-100 font-semibold"
                   : item.frozen
                   ? "border-blue-300 dark:border-blue-800 bg-blue-50/60 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300"
                   : item.active
@@ -99,7 +99,7 @@ export function DashboardStreakCard({
       {/* Footer Info */}
       <div className="mt-4 pt-3.5 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
         <span>Next Milestone: 30 Days</span>
-        <span className="text-[#F05A00] font-medium">+1,000 XP Bonus</span>
+        <span className="text-[#0D6EFD] font-medium">+1,000 XP Bonus</span>
       </div>
     </div>
   )

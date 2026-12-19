@@ -88,7 +88,7 @@ export async function getCourseMetadata(slug: string) {
   }
   const curriculum = getCurriculumCourseBySlug(slug);
   if (curriculum) {
-    return { title: `${curriculum.title} | ASCI Academy`, description: curriculum.description };
+    return { title: curriculum.title, description: curriculum.description };
   }
   return { title: 'Course not found' };
 }
@@ -113,11 +113,17 @@ export function CourseDetailBody({
 
   const cta = isPreviewCatalog ? (
     <div className="space-y-2.5">
-      <Link href={practiceHref} className="tl-btn tl-btn-primary w-full">
-        <Code2 className="h-4 w-4" /> Try coding labs now
+      <Link
+        href={practiceHref}
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-sm font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-colors hover:bg-[var(--ds-primary-hover)]"
+      >
+        <Code2 className="h-4 w-4" aria-hidden="true" /> Try coding labs now
       </Link>
       {!signedIn && (
-        <Link href="/auth/signup" className="tl-btn tl-btn-secondary w-full">
+        <Link
+          href="/auth/signup"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-5 text-sm font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary)]"
+        >
           Create a free account
         </Link>
       )}
@@ -126,28 +132,40 @@ export function CourseDetailBody({
     <div className="space-y-2.5">
       <Link
         href={`/auth/login?next=${encodeURIComponent(`${coursesHref}/${course.slug}`)}`}
-        className="tl-btn tl-btn-primary w-full"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[var(--ds-primary)] px-5 text-sm font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-colors hover:bg-[var(--ds-primary-hover)]"
       >
         Sign in to start — free
       </Link>
-      <Link href="/auth/signup" className="tl-btn tl-btn-secondary w-full">
+      <Link
+        href="/auth/signup"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-5 text-sm font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary)]"
+      >
         Create a free account
       </Link>
     </div>
   ) : enrollment ? (
-    <Link href={`/learn/${course.slug}`} className="tl-btn tl-btn-primary w-full">
-      <PlayCircle className="h-5 w-5" /> {enrollment.completed_at ? 'Review course' : done.size ? 'Continue learning' : 'Start learning'}
+    <Link
+      href={`/learn/${course.slug}`}
+      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-sm font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-colors hover:bg-[var(--ds-primary-hover)]"
+    >
+      <PlayCircle className="h-5 w-5" aria-hidden="true" /> {enrollment.completed_at ? 'Review course' : done.size ? 'Continue learning' : 'Start learning'}
     </Link>
   ) : course.status === 'published' && lessons.length > 0 ? (
     <form action={enrollInCourse}>
       <input type="hidden" name="course_id" value={course.id} />
       <input type="hidden" name="slug" value={course.slug} />
-      <button type="submit" className="tl-btn tl-btn-primary w-full">
-        <PlayCircle className="h-5 w-5" /> Start learning — free
+      <button
+        type="submit"
+        className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-sm font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-colors hover:bg-[var(--ds-primary-hover)]"
+      >
+        <PlayCircle className="h-5 w-5" aria-hidden="true" /> Start learning — free
       </button>
     </form>
   ) : canEdit ? (
-    <Link href={`/learn/${course.slug}`} className="tl-btn tl-btn-secondary w-full">
+    <Link
+      href={`/learn/${course.slug}`}
+      className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-5 text-sm font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)]"
+    >
       Preview lessons
     </Link>
   ) : null;
@@ -176,22 +194,22 @@ export function CourseDetailBody({
             )}
           </div>
 
-          <h1 className="tl-display mt-4 text-[clamp(2rem,3.4vw,2.75rem)]">{course.title}</h1>
-          {course.subtitle && <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-[var(--tl-ink-soft)]">{course.subtitle}</p>}
+          <h1 className="font-display mt-4 text-[clamp(2rem,3.4vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--ds-heading)]">{course.title}</h1>
+          {course.subtitle && <p className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-[var(--ds-text-muted)]">{course.subtitle}</p>}
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13.5px] font-medium text-[var(--tl-ink-muted)]">
-            <span className="inline-flex items-center gap-1.5"><BookOpen className="h-4 w-4 text-[#0D6EFD]" /> {lessons.length} lessons</span>
-            {minutes > 0 && <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-[#0D6EFD]" /> {formatMinutes(minutes)}</span>}
-            <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-4 w-4 text-[#0D6EFD]" /> {LEVEL_LABEL[course.level]}</span>
-            {course.enrolled_count > 0 && <span className="inline-flex items-center gap-1.5"><Users className="h-4 w-4 text-[#0D6EFD]" /> {course.enrolled_count} enrolled</span>}
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[13.5px] font-medium text-[var(--ds-text-muted)]">
+            <span className="inline-flex items-center gap-1.5"><BookOpen className="h-4 w-4 text-[var(--ds-primary)]" /> {lessons.length} lessons</span>
+            {minutes > 0 && <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-[var(--ds-primary)]" /> {formatMinutes(minutes)}</span>}
+            <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-4 w-4 text-[var(--ds-primary)]" /> {LEVEL_LABEL[course.level]}</span>
+            {course.enrolled_count > 0 && <span className="inline-flex items-center gap-1.5"><Users className="h-4 w-4 text-[var(--ds-primary)]" /> {course.enrolled_count} enrolled</span>}
           </div>
 
           {course.outcomes.length > 0 && (
-            <PaperCard className="mt-8 bg-[#F5F9FF]/80 p-6">
-              <h2 className="text-[17px] font-bold text-[#0F172A]">What you’ll learn</h2>
+            <PaperCard className="mt-8 border-[#BFDBFE] bg-[var(--ds-primary-soft)]/70 p-6">
+              <h2 className="font-display text-[17px] font-bold text-[var(--ds-heading)]">What you’ll learn</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {course.outcomes.map((o) => (
-                  <li key={o} className="flex items-start gap-2.5 text-[14px] leading-snug text-[#262626]">
+                  <li key={o} className="flex items-start gap-2.5 text-[14px] leading-snug text-[var(--ds-text)]">
                     <SketchCheckmark className="mt-0.5 text-[#059669]" />
                     <span>{o}</span>
                   </li>
@@ -202,17 +220,17 @@ export function CourseDetailBody({
 
           {course.description && (
             <section className="mt-8">
-              <h2 className="text-[20px] font-bold text-[#0F172A]">About this course</h2>
+              <h2 className="font-display text-[20px] font-bold text-[var(--ds-heading)]">About this course</h2>
               <div className="mt-3"><Markdown>{course.description}</Markdown></div>
             </section>
           )}
 
           {course.prerequisites.length > 0 && (
             <section className="mt-8">
-              <h2 className="text-[20px] font-bold text-[#0F172A]">Prerequisites</h2>
-              <ul className="mt-3 space-y-2 text-[15px] text-[var(--tl-ink-soft)]">
+              <h2 className="font-display text-[20px] font-bold text-[var(--ds-heading)]">Prerequisites</h2>
+              <ul className="mt-3 space-y-2 text-[15px] text-[var(--ds-text-muted)]">
                 {course.prerequisites.map((p) => (
-                  <li key={p} className="flex items-start gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#0D6EFD]" /><span>{p}</span></li>
+                  <li key={p} className="flex items-start gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--ds-primary)]" /><span>{p}</span></li>
                 ))}
               </ul>
             </section>
@@ -220,8 +238,8 @@ export function CourseDetailBody({
 
           <section className="mt-10">
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-[20px] font-bold text-[#0F172A]">Syllabus</h2>
-              <span className="tl-mono text-[13px] font-medium text-[var(--tl-ink-muted)]">
+              <h2 className="us-section-accent font-display text-[20px] font-bold text-[var(--ds-heading)]">Syllabus</h2>
+              <span className="font-mono text-[13px] font-medium text-[var(--ds-text-muted)]">
                 {modules.length} {modules.length === 1 ? 'module' : 'modules'} · {ordered.length} lessons
               </span>
             </div>
@@ -230,17 +248,17 @@ export function CourseDetailBody({
                 const items = ordered.filter((l) => l.module_id === m.id);
                 const modMins = items.reduce((n, l) => n + (l.est_minutes ?? 0), 0);
                 return (
-                  <details key={m.id} open={mi === 0} className="group tl-card overflow-hidden">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 hover:bg-[#F5F9FF] transition-colors">
-                      <span className="flex items-center gap-3 text-[15.5px] font-semibold text-[#0F172A]">
-                        <ChevronDown className="h-4 w-4 shrink-0 text-[#667085] transition-transform group-open:rotate-180" />
+                  <details key={m.id} open={mi === 0} className="us-card group overflow-hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 transition-colors hover:bg-[var(--ds-primary-soft)]/50">
+                      <span className="flex items-center gap-3 text-[15.5px] font-bold text-[var(--ds-heading)]">
+                        <ChevronDown className="h-4 w-4 shrink-0 text-[var(--ds-primary)] transition-transform group-open:rotate-180" />
                         <span>{mi + 1}. {m.title}</span>
                       </span>
-                      <span className="tl-mono shrink-0 text-[12.5px] font-medium text-[#667085]">
+                      <span className="font-mono shrink-0 text-[12.5px] font-medium text-[var(--ds-text-muted)]">
                         {items.length} {items.length === 1 ? 'lesson' : 'lessons'}{modMins > 0 ? ` · ${formatMinutes(modMins)}` : ''}
                       </span>
                     </summary>
-                    <ul className="divide-y divide-[#E2E8F0] border-t border-[#E2E8F0]">
+                    <ul className="divide-y divide-[var(--ds-border)] border-t border-[var(--ds-border)]">
                       {items.map((l) => {
                         const KindIcon = l.kind === 'video' ? PlayCircle : l.kind === 'quiz' ? ListChecks : l.kind === 'code' ? Code2 : FileText;
                         const gated = course.price_paise != null && !hasPass && !canEdit && (l.kind === 'quiz' || l.kind === 'code');
@@ -249,12 +267,12 @@ export function CourseDetailBody({
                             {done.has(l.id) ? (
                               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#059669]" />
                             ) : gated ? (
-                              <Lock className="h-4 w-4 shrink-0 text-[#0D6EFD]" />
+                              <Lock className="h-4 w-4 shrink-0 text-[var(--ds-primary)]" />
                             ) : (
-                              <KindIcon className="h-4 w-4 shrink-0 text-[#667085]" />
+                              <KindIcon className="h-4 w-4 shrink-0 text-[var(--ds-text-muted)]" />
                             )}
-                            <span className="min-w-0 flex-1 text-[#262626]">{l.title}</span>
-                            <span className="tl-mono shrink-0 text-[12px] text-[#667085]">
+                            <span className="min-w-0 flex-1 text-[var(--ds-text)]">{l.title}</span>
+                            <span className="font-mono shrink-0 text-[12px] text-[var(--ds-text-muted)]">
                               {LESSON_KIND_LABEL[l.kind]}{l.est_minutes ? ` · ${l.est_minutes} min` : ''}
                             </span>
                           </span>
@@ -262,7 +280,7 @@ export function CourseDetailBody({
                         return (
                           <li key={l.id}>
                             {(enrollment || canEdit) ? (
-                              <Link href={`/learn/${course.slug}/${l.id}`} className="block hover:bg-[#EFF6FF]/50 transition-colors">{row}</Link>
+                              <Link href={`/learn/${course.slug}/${l.id}`} className="block transition-colors hover:bg-[var(--ds-primary-soft)]/50">{row}</Link>
                             ) : row}
                           </li>
                         );
@@ -276,14 +294,14 @@ export function CourseDetailBody({
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="tl-card overflow-hidden">
-            <CourseCover course={course} className="rounded-none border-b border-[var(--tl-rule)]" />
+          <div className="us-card overflow-hidden">
+            <CourseCover course={course} className="rounded-none border-b border-[var(--ds-border)]" />
             <div className="space-y-4 p-6">
               {enrollment && (
                 <div>
                   <div className="mb-1.5 flex items-center justify-between text-[12.5px] font-semibold">
-                    <span className="text-[var(--tl-ink-soft)]">Your progress</span>
-                    <span className="tl-mono text-[#0D6EFD]">{Math.round(progress)}%</span>
+                    <span className="text-[var(--ds-text-muted)]">Your progress</span>
+                    <span className="font-mono text-[var(--ds-primary)]">{Math.round(progress)}%</span>
                   </div>
                   <LearnProgress value={progress} />
                 </div>
@@ -293,12 +311,12 @@ export function CourseDetailBody({
 
               {certificate && (
                 <Link href={`/verify/${certificate}`}
-                  className="flex items-center justify-center gap-2 rounded-[var(--ds-radius-md)] border border-[var(--ds-success)]/40 bg-[var(--ds-success-soft)] px-4 py-2.5 text-[13.5px] font-semibold text-[var(--ds-success)] transition-opacity hover:opacity-90">
+                  className="flex items-center justify-center gap-2 rounded-full border border-[var(--ds-success)]/40 bg-[var(--ds-success-soft)] px-4 py-2.5 text-[13.5px] font-semibold text-[var(--ds-success)] transition-opacity hover:opacity-90">
                   <Award className="h-4 w-4" /> View your certificate
                 </Link>
               )}
 
-              <div className="border-t border-[var(--tl-rule)] pt-4">
+              <div className="border-t border-[var(--ds-border)] pt-4">
                 {price ? (
                   hasPass ? (
                     <p className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#047857]">
@@ -307,22 +325,22 @@ export function CourseDetailBody({
                   ) : (
                     <>
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[14px] font-semibold text-[#0F172A]">Course Pass</span>
-                        <span className="tl-mono text-[20px] font-bold text-[#0F172A]">{price}</span>
+                        <span className="text-[14px] font-semibold text-[var(--ds-heading)]">Course Pass</span>
+                        <span className="font-mono text-[20px] font-bold text-[var(--ds-heading)]">{price}</span>
                       </div>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--tl-ink-muted)]">
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--ds-text-muted)]">
                         One-time unlock for this course: quizzes, coding exercises, PDFs, a 1:1 mentor session and the certificate.
                       </p>
                       <div className="mt-3">
                         {!signedIn ? (
                           <Link href={`/auth/login?next=${encodeURIComponent(`${coursesHref}/${course.slug}`)}`}
-                            className="tl-btn tl-btn-secondary w-full">
+                            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-5 text-sm font-semibold text-[var(--ds-heading)] hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)]">
                             <Lock className="h-4 w-4" /> Sign in to unlock ({price})
                           </Link>
                         ) : paymentsEnabled ? (
                           <BuyPassButton courseId={course.id} label={`Unlock Course Pass · ${price}`} />
                         ) : (
-                          <p className="rounded-lg border border-[var(--tl-rule)] bg-[#F5F9FF] px-3 py-2 text-[12.5px] text-[var(--tl-ink-muted)]">
+                          <p className="rounded-xl border border-[var(--ds-border)] bg-[var(--ds-primary-soft)]/70 px-3 py-2 text-[12.5px] text-[var(--ds-text-muted)]">
                             Course Pass checkout will open here once payments are active.
                           </p>
                         )}
@@ -330,7 +348,7 @@ export function CourseDetailBody({
                     </>
                   )
                 ) : (
-                  <p className="text-[13px] leading-relaxed text-[var(--tl-ink-muted)]">
+                  <p className="text-[13px] leading-relaxed text-[var(--ds-text-muted)]">
                     Every lesson, quiz and exercise in this course is free once you sign in.
                   </p>
                 )}
@@ -342,9 +360,9 @@ export function CourseDetailBody({
                   <ul className="mt-2.5 space-y-2">
                     {liveClasses.map((lc) => (
                       <li key={lc.id}>
-                        <Link href="/dashboard/live-classes" className="block rounded-lg border border-[var(--tl-rule)] bg-[#F5F9FF] px-3 py-2 text-[13px] hover:border-[#0D6EFD]/40 transition-colors">
-                          <span className="block font-semibold text-[#0F172A]">{lc.title}</span>
-                          <span className="mt-0.5 block text-[12px] text-[var(--tl-ink-muted)]">{istDate(lc.starts_at)}{lc.pass_only ? ' · Pass only' : ''}</span>
+                        <Link href="/dashboard/live-classes" className="block rounded-xl border border-[var(--ds-border)] bg-[var(--ds-primary-soft)]/60 px-3 py-2 text-[13px] transition-colors hover:border-[var(--ds-primary)]/50">
+                          <span className="block font-semibold text-[var(--ds-heading)]">{lc.title}</span>
+                          <span className="mt-0.5 block text-[12px] text-[var(--ds-text-muted)]">{istDate(lc.starts_at)}{lc.pass_only ? ' · Pass only' : ''}</span>
                         </Link>
                       </li>
                     ))}

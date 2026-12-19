@@ -80,14 +80,14 @@ export function AxelCard({
     >
       {/* Ambient background lighting */}
       <div className="absolute -top-12 -right-12 w-36 h-36 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-[#0073E6]/10 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-[#0D6EFD]/10 rounded-full blur-2xl pointer-events-none" />
 
       {/* Header Row: Axel Identity + Live Status + Chat Trigger */}
       <div className="flex items-center justify-between gap-3 relative z-10">
         <div className="flex items-center gap-3 min-w-0">
           {/* Animated Avatar */}
           <div className="relative shrink-0">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary/25 via-primary/15 to-[#0073E6]/20 border border-primary/35 flex items-center justify-center text-primary shadow-xs">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-primary/25 via-primary/15 to-[#0D6EFD]/20 border border-primary/35 flex items-center justify-center text-primary shadow-xs">
               <Bot className="w-5 h-5 text-primary animate-pulse" />
             </div>
             {/* Live Status Beacon */}

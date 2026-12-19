@@ -189,7 +189,7 @@ export function DashboardOverview({
         <header className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 sm:p-6 transition-colors">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-semibold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 font-mono mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-semibold bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20 font-mono mb-2">
                 <span>Extensible Modular Workspace</span>
               </div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 font-sans">
@@ -226,7 +226,7 @@ export function DashboardOverview({
           <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
             <div>
               <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
-                <span className="font-semibold text-[#F05A00]">Next Priority Action</span>
+                <span className="font-semibold text-[#0D6EFD]">Next Priority Action</span>
                 <span className="font-mono">12 min</span>
               </div>
               <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
@@ -239,7 +239,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/courses/python/learn"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Continue Action</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -264,7 +264,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/competitions"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Manage Application Deadlines</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -277,7 +277,7 @@ export function DashboardOverview({
             <div>
               <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
                 <span className="font-semibold text-neutral-700 dark:text-neutral-300">Recommended Opportunities</span>
-                <span className="font-mono text-[#F05A00] font-bold">92% Match</span>
+                <span className="font-mono text-[#0D6EFD] font-bold">92% Match</span>
               </div>
               <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
                 AI/ML Engineering Internship
@@ -289,7 +289,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/career"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>View & Apply</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -314,7 +314,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/courses/docker"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Bridge Docker Gap</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -339,7 +339,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/applications"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>View All Applications</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -364,7 +364,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/career/gap"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Launch Diagnostic Roadmap</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -389,7 +389,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/career?tab=resume"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Optimize ATS</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -402,7 +402,7 @@ export function DashboardOverview({
             <div>
               <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
                 <span className="font-semibold text-neutral-700 dark:text-neutral-300">Algorithm & DSA Practice</span>
-                <span className="font-mono text-[#F05A00]">+150 XP</span>
+                <span className="font-mono text-[#0D6EFD]">+150 XP</span>
               </div>
               <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
                 LRU Cache & Memory Buffer
@@ -414,7 +414,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/dsa"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Solve Daily POTD</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -439,7 +439,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Open Project Studio</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -464,7 +464,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/career/audit"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Run AI Resume Audit</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -489,7 +489,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/career/matches"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Explore AI Matches</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -514,7 +514,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/assessments/system-design"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Take Diagnostic Assessment</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -539,7 +539,7 @@ export function DashboardOverview({
             <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
               <Link
                 href="/settings/integrations"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Manage Synced Repositories</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -559,7 +559,7 @@ export function DashboardOverview({
       <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-150">
         <header className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 sm:p-8 transition-colors">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 font-mono mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20 font-mono mb-3">
               <span>Welcome to ASCI</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-100 font-sans">
@@ -615,17 +615,17 @@ export function DashboardOverview({
               <Link
                 key={item.role}
                 href={item.href}
-                className="p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-[#F05A00] transition-colors flex flex-col justify-between group shadow-2xs focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-[#0D6EFD] transition-colors flex flex-col justify-between group shadow-2xs focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <div>
-                  <h4 className="text-base font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#F05A00] transition-colors">
+                  <h4 className="text-base font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#0D6EFD] transition-colors">
                     {item.role}
                   </h4>
                   <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs font-semibold text-[#F05A00]">
+                <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs font-semibold text-[#0D6EFD]">
                   <span>Select Track</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
@@ -653,7 +653,7 @@ export function DashboardOverview({
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 font-sans">
                 {greeting}, {userName}.
               </h1>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 font-mono">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20 font-mono">
                 {rank}
               </span>
             </div>
@@ -674,7 +674,7 @@ export function DashboardOverview({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/50 text-xs font-medium text-neutral-700 dark:text-neutral-300"
               title={`Active learning streak`}
             >
-              <Flame className="w-3.5 h-3.5 text-[#F05A00] shrink-0" />
+              <Flame className="w-3.5 h-3.5 text-[#0D6EFD] shrink-0" />
               <span>Active Streak: {streak}d</span>
             </div>
 
@@ -682,7 +682,7 @@ export function DashboardOverview({
             <Link
               href="/dsa"
               className={cn(
-                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors hover:border-[#F05A00] focus-visible:ring-2 focus-visible:ring-[#F05A00]",
+                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors hover:border-[#0D6EFD] focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                 division.badgeColor
               )}
             >
@@ -726,7 +726,7 @@ export function DashboardOverview({
             <div className="flex items-center justify-between gap-2 mb-3">
               <span
                 id="next-action-heading"
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-bold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 font-mono tracking-wider uppercase"
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-bold bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20 font-mono tracking-wider uppercase"
               >
                 <Zap className="w-3.5 h-3.5" />
                 NEXT ACTION
@@ -751,14 +751,14 @@ export function DashboardOverview({
             <button
               type="button"
               onClick={() => onSwitchTab?.("courses")}
-              className="text-xs font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              className="text-xs font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             >
               Change action
             </button>
 
             <Link
               href="/courses/python/learn"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-bold bg-[#F05A00] hover:bg-[#d95100] text-white shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-bold bg-[#0D6EFD] hover:bg-[#d95100] text-white shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             >
               <span>Continue Learning</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -800,7 +800,7 @@ export function DashboardOverview({
                   <button
                     role="checkbox"
                     aria-checked={Boolean(completedTasks.task1)}
-                    className="mt-0.5 w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-xs text-[#F05A00] focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                    className="mt-0.5 w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-xs text-[#0D6EFD] focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                   >
                     {completedTasks.task1 && <CheckCircle2 className="w-3.5 h-3.5" />}
                   </button>
@@ -830,7 +830,7 @@ export function DashboardOverview({
                   <button
                     role="checkbox"
                     aria-checked={Boolean(completedTasks.task2)}
-                    className="mt-0.5 w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-xs text-[#F05A00] focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                    className="mt-0.5 w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-xs text-[#0D6EFD] focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                   >
                     {completedTasks.task2 && <CheckCircle2 className="w-3.5 h-3.5" />}
                   </button>
@@ -860,7 +860,7 @@ export function DashboardOverview({
                   <button
                     role="checkbox"
                     aria-checked={Boolean(completedTasks.task3)}
-                    className="mt-0.5 w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-xs text-[#F05A00] focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                    className="mt-0.5 w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-xs text-[#0D6EFD] focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                   >
                     {completedTasks.task3 && <CheckCircle2 className="w-3.5 h-3.5" />}
                   </button>
@@ -882,7 +882,7 @@ export function DashboardOverview({
 
           <div className="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
             <span>Today&apos;s goal: Maintain active streak</span>
-            <span className="font-mono font-semibold text-[#F05A00]">+125 XP</span>
+            <span className="font-mono font-semibold text-[#0D6EFD]">+125 XP</span>
           </div>
         </section>
       </div>
@@ -923,8 +923,8 @@ export function DashboardOverview({
           </div>
 
           {/* Current Milestone */}
-          <div className="p-4 rounded-lg bg-white dark:bg-neutral-900 border-2 border-[#F05A00] shadow-2xs">
-            <span className="text-[11px] font-mono text-[#F05A00] uppercase font-bold block mb-1">
+          <div className="p-4 rounded-lg bg-white dark:bg-neutral-900 border-2 border-[#0D6EFD] shadow-2xs">
+            <span className="text-[11px] font-mono text-[#0D6EFD] uppercase font-bold block mb-1">
               Current
             </span>
             <h3 className="text-xs sm:text-sm font-bold text-neutral-900 dark:text-neutral-100">
@@ -975,7 +975,7 @@ export function DashboardOverview({
 
           <Link
             href="/courses/python/learn"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-[#F05A00] text-white hover:bg-[#d95100] transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-[#0D6EFD] text-white hover:bg-[#d95100] transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
           >
             <span>Resume Course</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -983,7 +983,7 @@ export function DashboardOverview({
         </div>
 
         <div className="w-full h-2 bg-neutral-100 dark:bg-neutral-800 rounded-full overflow-hidden mt-4">
-          <div className="h-full bg-[#F05A00] rounded-full w-[65%]" />
+          <div className="h-full bg-[#0D6EFD] rounded-full w-[65%]" />
         </div>
       </section>
 
@@ -1019,7 +1019,7 @@ export function DashboardOverview({
             </div>
             <Link
               href="/courses/ai-ml"
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#F05A00] text-[#F05A00] text-xs font-semibold hover:bg-[#F05A00] hover:text-white transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#0D6EFD] text-[#0D6EFD] text-xs font-semibold hover:bg-[#0D6EFD] hover:text-white transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             >
               <span>Bridge Gap</span>
             </Link>
@@ -1037,7 +1037,7 @@ export function DashboardOverview({
             </div>
             <Link
               href="/courses/docker"
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#F05A00] text-[#F05A00] text-xs font-semibold hover:bg-[#F05A00] hover:text-white transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#0D6EFD] text-[#0D6EFD] text-xs font-semibold hover:bg-[#0D6EFD] hover:text-white transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             >
               <span>Bridge Gap</span>
             </Link>
@@ -1061,7 +1061,7 @@ export function DashboardOverview({
 
           <Link
             href="/career"
-            className="text-xs font-semibold text-[#F05A00] hover:underline flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+            className="text-xs font-semibold text-[#0D6EFD] hover:underline flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
           >
             <span>Explore All</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -1073,7 +1073,7 @@ export function DashboardOverview({
           <article className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between shadow-2xs">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-xs font-semibold text-[#F05A00] font-mono">
+                <span className="text-xs font-semibold text-[#0D6EFD] font-mono">
                   87% match · Python + ML match
                 </span>
                 <span className="text-[11px] font-mono text-rose-500">
@@ -1097,7 +1097,7 @@ export function DashboardOverview({
               <span className="text-xs text-neutral-400">Verified Posting</span>
               <Link
                 href="/career/opp-1"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>View</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1129,7 +1129,7 @@ export function DashboardOverview({
               <span className="text-xs text-neutral-400">Production Deliverable</span>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#F05A00] hover:underline focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0D6EFD] hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 <span>Open Project</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -1203,7 +1203,7 @@ export function DashboardOverview({
 
           <Link
             href="/courses/rag"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#F05A00] hover:underline shrink-0 focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D6EFD] hover:underline shrink-0 focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
           >
             <span>Explore Course</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -1218,7 +1218,7 @@ export function DashboardOverview({
         <button
           type="button"
           onClick={() => setCurrentView("modular")}
-          className="sm:hidden w-full py-2.5 px-4 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs font-bold text-neutral-800 dark:text-neutral-200 shadow-2xs focus-visible:ring-2 focus-visible:ring-[#F05A00]"
+          className="sm:hidden w-full py-2.5 px-4 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs font-bold text-neutral-800 dark:text-neutral-200 shadow-2xs focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
         >
           View skill gaps &amp; full recommendations
         </button>

@@ -525,7 +525,7 @@ export function StitchCompetitionsHub() {
                   {/* Badges Pill Row with Division Rating */}
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {contest.divisionRating && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/25 text-[10px] font-mono font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/25 text-[10px] font-mono font-bold">
                         {contest.divisionRating}
                       </span>
                     )}

@@ -180,7 +180,7 @@ export function DashboardPracticeArena() {
             onClick={() => setActiveTab("catalog")}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ${
               activeTab === "catalog"
-                ? "bg-[#F05A00] text-white font-semibold"
+                ? "bg-[#0D6EFD] text-white font-semibold"
                 : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80 border border-transparent"
             }`}
           >
@@ -370,11 +370,11 @@ export function DashboardPracticeArena() {
             })}
 
             {/* Target Role Readiness Card */}
-            <div className="rounded-2xl border border-[#0073E6]/40 bg-card p-5 flex flex-col justify-between shadow-2xs space-y-4 relative overflow-hidden">
-              <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#0073E6] via-amber-400 to-[#0073E6]" />
+            <div className="rounded-2xl border border-[#0D6EFD]/40 bg-card p-5 flex flex-col justify-between shadow-2xs space-y-4 relative overflow-hidden">
+              <div className="absolute top-0 right-0 left-0 h-1 bg-gradient-to-r from-[#0D6EFD] via-amber-400 to-[#0D6EFD]" />
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#0073E6] font-bold shrink-0">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#0D6EFD] font-bold shrink-0">
                     Goal Benchmark
                   </span>
                   <span className="text-xs font-mono font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20 shrink-0 leading-none">
@@ -394,7 +394,7 @@ export function DashboardPracticeArena() {
                     <span className="text-foreground font-bold">82 / 100</span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-secondary overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-primary to-[#0073E6] rounded-full" style={{ width: "82%" }} />
+                    <div className="h-full bg-gradient-to-r from-primary to-[#0D6EFD] rounded-full" style={{ width: "82%" }} />
                   </div>
                 </div>
               </div>

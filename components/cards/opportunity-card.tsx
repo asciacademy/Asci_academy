@@ -55,7 +55,7 @@ export function OpportunityCard({
         <div className="flex items-center gap-4 shrink-0">
           <Link
             href={href}
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-primary-foreground hover:bg-[var(--primary-hover,#005CB8)] text-xs font-semibold transition-all"
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-primary-foreground hover:bg-[var(--primary-hover,#0B5ED7)] text-xs font-semibold transition-all"
           >
             <span>View Opportunity</span>
             <ArrowRight className="h-3 w-3" />
@@ -122,7 +122,7 @@ export function OpportunityCard({
 
         <Link
           href={href}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-primary hover:bg-[var(--primary-hover,#005CB8)] text-primary-foreground transition-all duration-150 shrink-0"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-primary hover:bg-[var(--primary-hover,#0B5ED7)] text-primary-foreground transition-all duration-150 shrink-0"
         >
           <span>View Opportunity</span>
           <ArrowRight className="h-3 w-3" />

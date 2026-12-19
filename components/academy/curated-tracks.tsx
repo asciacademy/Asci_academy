@@ -71,25 +71,25 @@ export function CuratedTracksGrid() {
           <Link
             key={track.title}
             href={track.href}
-            className="group flex flex-col justify-between rounded-2xl border border-[#E6E6E3] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#D0D0CB] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.06)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F05A00] dark:border-[#232D3F] dark:bg-[#111722] dark:hover:border-[#38455B]"
+            className="group flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#CBD5E1] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.06)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6EFD] dark:border-[#232D3F] dark:bg-[#111722] dark:hover:border-[#38455B]"
           >
             <div>
               <div className="flex items-center justify-between gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl border border-[#E6E6E3] bg-[#FAFAF8] text-[#171717] transition-colors group-hover:border-[#F05A00] group-hover:text-[#F05A00] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-white">
+                <span className="flex size-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F5F9FF] text-[#0F172A] transition-colors group-hover:border-[#0D6EFD] group-hover:text-[#0D6EFD] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-white">
                   <Icon className="size-5" />
                 </span>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#B74400] dark:text-[#FF9B6A]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0952BD] dark:text-[#60A5FA]">
                   {track.badge}
                 </span>
               </div>
-              <h3 className="mt-4 text-base font-bold text-[#171717] transition-colors group-hover:text-[#F05A00] dark:text-white">
+              <h3 className="mt-4 text-base font-bold text-[#0F172A] transition-colors group-hover:text-[#0D6EFD] dark:text-white">
                 {track.title}
               </h3>
               <p className="mt-1.5 text-xs leading-5 text-[#667085] dark:text-[#A7B0BF]">
                 {track.description}
               </p>
             </div>
-            <div className="mt-5 flex items-center gap-1.5 text-xs font-semibold text-[#171717] transition-colors group-hover:text-[#F05A00] dark:text-white dark:group-hover:text-[#FF9B6A]">
+            <div className="mt-5 flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] transition-colors group-hover:text-[#0D6EFD] dark:text-white dark:group-hover:text-[#60A5FA]">
               <span>Explore track</span>
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
             </div>

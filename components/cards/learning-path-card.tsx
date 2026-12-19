@@ -84,7 +84,7 @@ export function LearningPathCard({
 
         <Link
           href={href}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[9px] bg-[#0073E6] text-white hover:bg-[#005CB8] text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[9px] bg-[#0D6EFD] text-white hover:bg-[#0B5ED7] text-xs font-semibold transition-all shrink-0 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
         >
           <span>{hasProgress ? "Continue Path" : "Explore Path"}</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -94,7 +94,7 @@ export function LearningPathCard({
   }
 
   return (
-    <div className="group flex flex-col justify-between p-5 rounded-[14px] border border-[#E7E7E3] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0073E6]/50 dark:hover:border-[#0073E6]/50 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
+    <div className="group flex flex-col justify-between p-5 rounded-[14px] border border-[#E7E7E3] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/50 dark:hover:border-[#0D6EFD]/50 transition-all shadow-[0_1px_3px_rgba(0,0,0,0.03)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
       <div className="space-y-4">
         {/* Visual & Top Meta */}
         <div className="flex items-center justify-between">
@@ -103,7 +103,7 @@ export function LearningPathCard({
           </div>
           <div className="flex items-center gap-1.5">
             {badge && (
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/20">
+              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20">
                 {badge}
               </span>
             )}
@@ -115,7 +115,7 @@ export function LearningPathCard({
 
         {/* Title & Description */}
         <div className="space-y-1.5">
-          <Link href={href} className="block group-hover:text-[#0073E6] transition-colors">
+          <Link href={href} className="block group-hover:text-[#0D6EFD] transition-colors">
             <h3 className="text-[16px] font-bold text-[#151515] dark:text-[#EDEDED] leading-snug">
               {title}
             </h3>
@@ -139,11 +139,11 @@ export function LearningPathCard({
           <div className="space-y-1 pt-1">
             <div className="flex items-center justify-between text-[11px] font-mono text-[#8A8A8A]">
               <span>Progress</span>
-              <span className="text-[#0073E6] font-bold">{progress}% Complete</span>
+              <span className="text-[#0D6EFD] font-bold">{progress}% Complete</span>
             </div>
             <div className="w-full h-1.5 rounded-full bg-[#F7F7F5] dark:bg-[#181818] overflow-hidden">
               <div
-                className="h-full bg-[#0073E6] rounded-full transition-all duration-300"
+                className="h-full bg-[#0D6EFD] rounded-full transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -155,7 +155,7 @@ export function LearningPathCard({
       <div className="pt-4 mt-4 border-t border-[#E7E7E3] dark:border-[#232D3F]">
         <Link
           href={href}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#F7F7F5] dark:bg-[#181818] hover:bg-[#0073E6] hover:text-white text-[#151515] dark:text-[#EDEDED] text-xs font-semibold transition-all cursor-pointer border border-[#E7E7E3] dark:border-[#262626] hover:border-[#0073E6]"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#F7F7F5] dark:bg-[#181818] hover:bg-[#0D6EFD] hover:text-white text-[#151515] dark:text-[#EDEDED] text-xs font-semibold transition-all cursor-pointer border border-[#E7E7E3] dark:border-[#262626] hover:border-[#0D6EFD]"
         >
           <span>{hasProgress ? "Continue Path" : "Explore Path"}</span>
           <ArrowRight className="w-3.5 h-3.5" />

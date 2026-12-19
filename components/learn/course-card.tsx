@@ -169,7 +169,7 @@ export function CourseCard({
           className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all shadow-xs cursor-pointer ${
             isCompleted
               ? "bg-secondary hover:bg-secondary/80 text-foreground border border-border"
-              : "bg-primary hover:bg-[var(--primary-hover,#005CB8)] text-primary-foreground"
+              : "bg-primary hover:bg-[var(--primary-hover,#0B5ED7)] text-primary-foreground"
           }`}
         >
           <span>{isCompleted ? "Review" : progress > 0 ? "Continue" : "Start Learning"}</span>

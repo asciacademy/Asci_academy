@@ -143,7 +143,7 @@ export function DashboardAmbassador() {
             unit: "Students",
             sub: `${50 - ambassador.joinedPeers} to Diamond Fellow`,
             icon: Users,
-            color: "text-[#0073E6]",
+            color: "text-[#0D6EFD]",
           },
           {
             label: "Ambassador XP",
@@ -201,7 +201,7 @@ export function DashboardAmbassador() {
                 Milestones unlocked based on campus engagement and verified registrations.
               </p>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#0073E6]/20 text-[#0073E6] border border-[#0073E6]/30">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#0D6EFD]/20 text-[#0D6EFD] border border-[#0D6EFD]/30">
               Current: {ambassador.tier}
             </span>
           </div>
@@ -281,7 +281,7 @@ export function DashboardAmbassador() {
                 <div className="flex items-center gap-3 min-w-0">
                   <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-semibold shrink-0 ${
                     item.rank === 1
-                      ? "bg-[#0073E6]/20 text-[#0073E6]"
+                      ? "bg-[#0D6EFD]/20 text-[#0D6EFD]"
                       : item.rank === 2
                       ? "bg-slate-300/30 text-foreground"
                       : item.rank === 3

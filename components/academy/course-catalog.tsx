@@ -5,8 +5,8 @@ import { LEARNING_LANGUAGES, getLearningLanguage } from "@/lib/academy/catalog"
 import { courseLessonCount, filterAcademyCourses, type CourseFilters } from "@/lib/academy/courses"
 import { AcademyCardMeta, AcademyPageHeader, AcademyState } from "./academy-primitives"
 
-const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F05A00]"
-const field = `mt-2 h-11 w-full min-w-0 rounded-xl border border-[#E6E6E3] bg-white px-3.5 text-base text-[#171717] sm:text-sm transition-colors focus:border-[#F05A00] dark:border-[#232D3F] dark:bg-[#111722] dark:text-white ${focus}`
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6EFD]"
+const field = `mt-2 h-11 w-full min-w-0 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-base text-[#0F172A] sm:text-sm transition-colors focus:border-[#0D6EFD] dark:border-[#232D3F] dark:bg-[#111722] dark:text-white ${focus}`
 
 export const ACADEMY_CATEGORIES = [
   "AI & ML",
@@ -34,7 +34,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
         actions={
           <Link
             href={language?.tutorialHref ?? "/tutorials"}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-[#F05A00] hover:text-[#D94F00] dark:text-[#FF9B6A] ${focus}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-[#0D6EFD] hover:text-[#0B5ED7] dark:text-[#60A5FA] ${focus}`}
           >
             <span>Just looking up a topic? Read a tutorial</span>
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -46,9 +46,9 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
         action="/courses"
         method="get"
         aria-label="Filter courses"
-        className="grid gap-4 rounded-2xl border border-[#E6E6E3] bg-white p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.8fr_1fr_1fr_1fr_1fr_auto] lg:items-end shadow-xs dark:border-[#232D3F] dark:bg-[#111722]"
+        className="grid gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.8fr_1fr_1fr_1fr_1fr_auto] lg:items-end shadow-xs dark:border-[#232D3F] dark:bg-[#111722]"
       >
-        <label className="min-w-0 text-sm font-medium text-[#171717] dark:text-white">
+        <label className="min-w-0 text-sm font-medium text-[#0F172A] dark:text-white">
           Search courses
           <input
             type="search"
@@ -59,7 +59,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
             className={field}
           />
         </label>
-        <label className="text-sm font-medium text-[#171717] dark:text-white">
+        <label className="text-sm font-medium text-[#0F172A] dark:text-white">
           Track
           <select name="category" defaultValue={filters.category ?? ""} className={field}>
             <option value="">All tracks</option>
@@ -70,7 +70,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
             ))}
           </select>
         </label>
-        <label className="text-sm font-medium text-[#171717] dark:text-white">
+        <label className="text-sm font-medium text-[#0F172A] dark:text-white">
           Language
           <select name="language" defaultValue={filters.language ?? ""} className={field}>
             <option value="">All languages</option>
@@ -82,7 +82,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
             ))}
           </select>
         </label>
-        <label className="text-sm font-medium text-[#171717] dark:text-white">
+        <label className="text-sm font-medium text-[#0F172A] dark:text-white">
           Experience
           <select name="level" defaultValue={filters.level ?? ""} className={field}>
             <option value="">Any level</option>
@@ -93,7 +93,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
             ))}
           </select>
         </label>
-        <label className="text-sm font-medium text-[#171717] dark:text-white">
+        <label className="text-sm font-medium text-[#0F172A] dark:text-white">
           Access
           <select name="access" defaultValue={filters.access ?? ""} className={field}>
             <option value="">All courses</option>
@@ -103,7 +103,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
         </label>
         <button
           type="submit"
-          className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#F05A00] px-5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-[#D94F00] active:scale-[0.98] ${focus}`}
+          className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0D6EFD] px-5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-[#0B5ED7] active:scale-[0.98] ${focus}`}
         >
           <Search className="size-4" aria-hidden="true" />
           <span>Find courses</span>
@@ -116,8 +116,8 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
           href="/courses"
           className={`rounded-full px-3 py-1 font-mono text-xs font-medium transition-colors ${
             !filters.category
-              ? "bg-[#171717] text-white dark:bg-white dark:text-[#171717]"
-              : "border border-[#E6E6E3] bg-white text-[#667085] hover:border-[#D0D0CB] hover:text-[#171717] dark:border-[#232D3F] dark:bg-[#111722] dark:text-[#A7B0BF]"
+              ? "bg-[#0F172A] text-white dark:bg-white dark:text-[#0F172A]"
+              : "border border-[#E2E8F0] bg-white text-[#667085] hover:border-[#CBD5E1] hover:text-[#0F172A] dark:border-[#232D3F] dark:bg-[#111722] dark:text-[#A7B0BF]"
           } ${focus}`}
         >
           All ({CURRICULUM_COURSES.length})
@@ -130,8 +130,8 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
               href={`/courses?category=${encodeURIComponent(cat)}`}
               className={`rounded-full px-3 py-1 font-mono text-xs font-medium transition-colors ${
                 isSelected
-                  ? "bg-[#F05A00] text-white"
-                  : "border border-[#E6E6E3] bg-white text-[#667085] hover:border-[#D0D0CB] hover:text-[#171717] dark:border-[#232D3F] dark:bg-[#111722] dark:text-[#A7B0BF]"
+                  ? "bg-[#0D6EFD] text-white"
+                  : "border border-[#E2E8F0] bg-white text-[#667085] hover:border-[#CBD5E1] hover:text-[#0F172A] dark:border-[#232D3F] dark:bg-[#111722] dark:text-[#A7B0BF]"
               } ${focus}`}
             >
               {cat}
@@ -140,15 +140,15 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E6E3] pt-6 dark:border-[#232D3F]">
-        <h2 className="text-lg font-bold text-[#171717] dark:text-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-6 dark:border-[#232D3F]">
+        <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
           {courses.length} {courses.length === 1 ? "course" : "courses"}
           {language ? ` for ${language.name}` : filters.category ? ` in ${filters.category}` : " to explore"}
         </h2>
         {filtered && (
           <Link
             href="/courses"
-            className={`inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-[#F05A00] hover:text-[#D94F00] dark:text-[#FF9B6A] ${focus}`}
+            className={`inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-[#0D6EFD] hover:text-[#0B5ED7] dark:text-[#60A5FA] ${focus}`}
           >
             Clear filters
           </Link>
@@ -160,23 +160,23 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
           {courses.map((course) => (
             <li
               key={course.slug}
-              className="group flex min-w-0 flex-col rounded-2xl border border-[#E6E6E3] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#D0D0CB] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.06)] dark:border-[#232D3F] dark:bg-[#111722] dark:hover:border-[#38455B]"
+              className="group flex min-w-0 flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#CBD5E1] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.06)] dark:border-[#232D3F] dark:bg-[#111722] dark:hover:border-[#38455B]"
             >
               <div className="flex items-start justify-between gap-3">
-                <span className="flex size-11 items-center justify-center rounded-xl border border-[#FED7AA] bg-[#FFF2EB] text-[#F05A00] dark:border-[#F05A00]/30 dark:bg-[#F05A00]/10 dark:text-[#FF9B6A]">
+                <span className="flex size-11 items-center justify-center rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] text-[#0D6EFD] dark:border-[#0D6EFD]/30 dark:bg-[#0D6EFD]/10 dark:text-[#60A5FA]">
                   <BookOpen className="size-5" aria-hidden="true" />
                 </span>
-                <span className="rounded-full border border-[#E6E6E3] bg-[#FAFAF8] px-3 py-1 font-mono text-xs font-medium text-[#667085] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#A7B0BF]">
+                <span className="rounded-full border border-[#E2E8F0] bg-[#F5F9FF] px-3 py-1 font-mono text-xs font-medium text-[#667085] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#A7B0BF]">
                   {course.is_premium ? "Premium course" : "Free to start"}
                 </span>
               </div>
               <AcademyCardMeta className="mt-5">
                 {course.category} · {course.level}
               </AcademyCardMeta>
-              <h3 className="mt-2 text-lg font-bold leading-snug text-[#171717] dark:text-white">
+              <h3 className="mt-2 text-lg font-bold leading-snug text-[#0F172A] dark:text-white">
                 <Link
                   href={`/courses/${course.slug}`}
-                  className={`rounded-md transition-colors group-hover:text-[#F05A00] ${focus}`}
+                  className={`rounded-md transition-colors group-hover:text-[#0D6EFD] ${focus}`}
                 >
                   {course.title}
                 </Link>
@@ -186,7 +186,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
               </p>
               <AcademyCardMeta className="mt-4">
                 <span className="flex items-center gap-2">
-                  <Layers className="size-4 text-[#F05A00]" aria-hidden="true" />
+                  <Layers className="size-4 text-[#0D6EFD]" aria-hidden="true" />
                   {course.modules.length} modules · {courseLessonCount(course)} published lessons
                 </span>
               </AcademyCardMeta>
@@ -194,7 +194,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
                 {course.tools.slice(0, 3).map((tool, index) => (
                   <li
                     key={`${tool}-${index}`}
-                    className="rounded-md border border-[#E6E6E3] bg-[#FAFAF8] px-2.5 py-1 font-mono text-xs text-[#171717] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#A7B0BF]"
+                    className="rounded-md border border-[#E2E8F0] bg-[#F5F9FF] px-2.5 py-1 font-mono text-xs text-[#0F172A] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#A7B0BF]"
                   >
                     {tool}
                   </li>
@@ -202,7 +202,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
               </ul>
               <Link
                 href={`/courses/${course.slug}`}
-                className={`mt-auto inline-flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[#E6E6E3] bg-white px-4 text-sm font-semibold text-[#171717] transition-all duration-150 hover:border-[#F05A00] hover:bg-[#FFF2EB]/20 hover:text-[#F05A00] dark:border-[#232D3F] dark:bg-[#111722] dark:text-white dark:hover:border-[#FF9B6A] ${focus}`}
+                className={`mt-auto inline-flex min-h-11 items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 text-sm font-semibold text-[#0F172A] transition-all duration-150 hover:border-[#0D6EFD] hover:bg-[#EFF6FF]/20 hover:text-[#0D6EFD] dark:border-[#232D3F] dark:bg-[#111722] dark:text-white dark:hover:border-[#60A5FA] ${focus}`}
               >
                 <span>View curriculum</span>
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -225,7 +225,7 @@ export function AcademyCourseCatalog({ filters }: { filters: CourseFilters }) {
           action={
             <Link
               href={language?.tutorialHref ?? "/tutorials"}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#F05A00] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#D94F00] ${focus}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#0D6EFD] px-4 text-sm font-semibold text-white shadow-xs hover:bg-[#0B5ED7] ${focus}`}
             >
               <span>Browse tutorials</span>
               <ArrowRight className="size-4" aria-hidden="true" />

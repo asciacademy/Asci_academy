@@ -108,13 +108,13 @@ export function NotificationDropdown() {
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         aria-label="Open notifications menu"
-        className="relative p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors cursor-pointer group"
+        className="relative grid h-9 w-9 place-items-center rounded-lg text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors cursor-pointer group"
       >
-        <Bell className="w-5 h-5 group-hover:scale-105 transition-transform" />
+        <Bell className="w-[18px] h-[18px] transition-transform" />
         {unreadCount > 0 && (
           <span
             data-testid="notification-unread-badge"
-            className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white font-mono text-[10px] font-bold flex items-center justify-center ring-2 ring-background shadow-xs pointer-events-none"
+            className="absolute top-1 right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#0D6EFD] text-white font-mono text-[10px] font-bold flex items-center justify-center ring-2 ring-white shadow-xs pointer-events-none"
           >
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
@@ -127,7 +127,7 @@ export function NotificationDropdown() {
           role="dialog"
           aria-label="Notifications Dropdown"
           data-testid="notification-dropdown"
-          className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-border bg-card shadow-2xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[85vh]"
+          className="fixed inset-x-3 top-[72px] sm:inset-x-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-96 rounded-2xl border border-[#CBD5E1] bg-white shadow-[0_20px_48px_-12px_rgba(15,23,42,0.18)] overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[calc(100dvh-88px)] sm:max-h-[80vh]"
         >
           {/* ── 1. HEADER ── */}
           <div className="px-4 py-3.5 border-b border-border/70 flex items-center justify-between bg-secondary/30 shrink-0">

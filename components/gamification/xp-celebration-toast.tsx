@@ -48,9 +48,9 @@ export function XpCelebrationToast() {
           role="status"
           aria-live="polite"
         >
-          <div className="relative overflow-hidden rounded-xl border border-[#E6E6E3] bg-white p-3.5 text-[#171717] shadow-lg dark:border-[#232D3F] dark:bg-[#111722] dark:text-white max-w-sm flex items-center gap-3">
+          <div className="relative overflow-hidden rounded-xl border border-[#E2E8F0] bg-white p-3.5 text-[#0F172A] shadow-lg dark:border-[#232D3F] dark:bg-[#111722] dark:text-white max-w-sm flex items-center gap-3">
             {/* Clean Icon Medallion */}
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF2EB] text-[#F05A00] dark:bg-[#F05A00]/10 dark:text-[#FF9B6A]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0D6EFD] dark:bg-[#0D6EFD]/10 dark:text-[#60A5FA]">
               {toastData.badgeTitle ? (
                 <Trophy className="h-4 w-4" aria-hidden="true" />
               ) : (
@@ -61,7 +61,7 @@ export function XpCelebrationToast() {
             {/* Message Body */}
             <div className="flex-1 min-w-0 pr-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-mono text-xs font-bold text-[#F05A00]">
+                <span className="font-mono text-xs font-bold text-[#0D6EFD]">
                   +{toastData.amount} XP
                 </span>
                 <span className="text-[10px] font-mono text-[#667085] dark:text-[#A7B0BF] uppercase tracking-wider">
@@ -80,7 +80,7 @@ export function XpCelebrationToast() {
               type="button"
               onClick={() => setToastData(null)}
               aria-label="Dismiss XP notification"
-              className="p-1 text-[#667085] hover:text-[#171717] dark:hover:text-white transition-colors cursor-pointer"
+              className="p-1 text-[#667085] hover:text-[#0F172A] dark:hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>

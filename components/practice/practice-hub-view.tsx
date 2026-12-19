@@ -312,7 +312,7 @@ export function PracticeHubView() {
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F05A00]/10 border border-[#F05A00]/20 text-[11px] font-mono font-semibold text-[#F05A00]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 text-[11px] font-mono font-semibold text-[#0D6EFD]">
               <Terminal className="w-3.5 h-3.5" />
               <span>CODING PRACTICE HUB</span>
             </div>
@@ -328,19 +328,19 @@ export function PracticeHubView() {
             {/* Quick Stats Pill Strip */}
             <div className="flex items-center gap-3 sm:gap-4 flex-wrap pt-2 text-xs font-mono text-neutral-600 dark:text-neutral-400">
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-                <Code2 className="w-3.5 h-3.5 text-[#F05A00]" />
+                <Code2 className="w-3.5 h-3.5 text-[#0D6EFD]" />
                 <span className="font-semibold text-neutral-900 dark:text-neutral-100">11 Languages</span>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-                <FolderGit2 className="w-3.5 h-3.5 text-[#F05A00]" />
+                <FolderGit2 className="w-3.5 h-3.5 text-[#0D6EFD]" />
                 <span className="font-semibold text-neutral-900 dark:text-neutral-100">20 Guided Projects</span>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-                <Building2 className="w-3.5 h-3.5 text-[#F05A00]" />
+                <Building2 className="w-3.5 h-3.5 text-[#0D6EFD]" />
                 <span className="font-semibold text-neutral-900 dark:text-neutral-100">Company Questions</span>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-                <Zap className="w-3.5 h-3.5 text-[#F05A00]" />
+                <Zap className="w-3.5 h-3.5 text-[#0D6EFD]" />
                 <span className="font-semibold text-neutral-900 dark:text-neutral-100">Instant Evaluation</span>
               </div>
             </div>
@@ -350,7 +350,7 @@ export function PracticeHubView() {
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
             <Link
               href="/dsa"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F05A00] hover:bg-[#d95100] text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0D6EFD] hover:bg-[#d95100] text-white text-xs font-semibold transition-colors cursor-pointer"
             >
               <Zap className="w-4 h-4" />
               <span>Browse All Problems</span>
@@ -361,7 +361,7 @@ export function PracticeHubView() {
               href="/dsa/problem/3sum-closest"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 text-xs font-semibold border border-neutral-200 dark:border-neutral-700 transition-colors"
             >
-              <Flame className="w-4 h-4 text-[#F05A00]" />
+              <Flame className="w-4 h-4 text-[#0D6EFD]" />
               <span>Problem of the Day</span>
             </Link>
           </div>
@@ -396,7 +396,7 @@ export function PracticeHubView() {
                 className={cn(
                   "px-2.5 py-1 rounded-md text-xs font-mono font-medium transition-all cursor-pointer whitespace-nowrap",
                   activeLangTab === key
-                    ? "bg-[#F05A00] text-white"
+                    ? "bg-[#0D6EFD] text-white"
                     : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100"
                 )}
               >
@@ -410,7 +410,7 @@ export function PracticeHubView() {
             type="button"
             onClick={handleRunSandbox}
             disabled={isRunningCode}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#F05A00] hover:bg-[#d95100] text-white text-xs font-semibold font-mono transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#0D6EFD] hover:bg-[#d95100] text-white text-xs font-semibold font-mono transition-colors cursor-pointer disabled:opacity-50"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>{isRunningCode ? "Running..." : "Run Code"}</span>
@@ -439,7 +439,7 @@ export function PracticeHubView() {
             </div>
             <div className="pt-4 border-t border-neutral-800 text-[11px] text-neutral-500 flex items-center justify-between">
               <span>Environment: WebAssembly / V8</span>
-              <span className="text-[#F05A00] font-semibold">Sub-50ms</span>
+              <span className="text-[#0D6EFD] font-semibold">Sub-50ms</span>
             </div>
           </div>
         </div>
@@ -468,7 +468,7 @@ export function PracticeHubView() {
                   className={cn(
                     "flex items-center gap-2 px-4 py-3 border-b-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap",
                     isActive
-                      ? "border-[#F05A00] text-[#F05A00]"
+                      ? "border-[#0D6EFD] text-[#0D6EFD]"
                       : "border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:border-neutral-300"
                   )}
                 >
@@ -477,7 +477,7 @@ export function PracticeHubView() {
                     className={cn(
                       "px-2 py-0.5 rounded-full text-[11px] font-mono",
                       isActive
-                        ? "bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20 font-bold"
+                        ? "bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20 font-bold"
                         : "bg-neutral-100 dark:bg-neutral-800 text-neutral-500 border border-neutral-200 dark:border-neutral-700"
                     )}
                   >
@@ -499,7 +499,7 @@ export function PracticeHubView() {
               placeholder={`Search ${activeTab.replace("-", " ")}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-10 pl-10 pr-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-hidden focus:border-[#F05A00]"
+              className="w-full h-10 pl-10 pr-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-xs text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-hidden focus:border-[#0D6EFD]"
             />
             {searchQuery && (
               <button
@@ -550,7 +550,7 @@ export function PracticeHubView() {
               className={cn(
                 "px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors cursor-pointer",
                 selectedTag === "All"
-                  ? "bg-[#F05A00] text-white"
+                  ? "bg-[#0D6EFD] text-white"
                   : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
               )}
             >
@@ -564,7 +564,7 @@ export function PracticeHubView() {
                 className={cn(
                   "px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors cursor-pointer",
                   selectedTag === tag
-                    ? "bg-[#F05A00] text-white"
+                    ? "bg-[#0D6EFD] text-white"
                     : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
                 )}
               >
@@ -600,7 +600,7 @@ export function PracticeHubView() {
             {filteredTracks.map((track) => (
               <div
                 key={track.id}
-                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between transition-colors hover:border-[#F05A00]/50 group"
+                className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 flex flex-col justify-between transition-colors hover:border-[#0D6EFD]/50 group"
               >
                 <div>
                   {/* Card Meta Badges */}
@@ -619,7 +619,7 @@ export function PracticeHubView() {
                         {track.level}
                       </span>
                       {track.isPopular && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#F05A00]/10 text-[#F05A00] border border-[#F05A00]/20">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20">
                           Popular
                         </span>
                       )}
@@ -637,7 +637,7 @@ export function PracticeHubView() {
 
                   {/* Title & Tagline */}
                   <div className="space-y-1">
-                    <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#F05A00] transition-colors">
+                    <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-[#0D6EFD] transition-colors">
                       {track.name}
                     </h3>
                     <p className="text-xs font-medium text-neutral-600 dark:text-neutral-400">
@@ -653,7 +653,7 @@ export function PracticeHubView() {
                   {/* Project Deliverable Banner (for Project tracks) */}
                   {track.projectDeliverable && (
                     <div className="mt-3 p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-100 dark:border-neutral-800 text-[11px] text-neutral-700 dark:text-neutral-300 flex items-center gap-2">
-                      <FolderGit2 className="w-3.5 h-3.5 text-[#F05A00] shrink-0" />
+                      <FolderGit2 className="w-3.5 h-3.5 text-[#0D6EFD] shrink-0" />
                       <span className="truncate font-medium">Builds: {track.projectDeliverable}</span>
                     </div>
                   )}
@@ -705,7 +705,7 @@ export function PracticeHubView() {
 
                   <Link
                     href={`/dsa?track=${track.slug}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F05A00] hover:bg-[#d95100] text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0D6EFD] hover:bg-[#d95100] text-white transition-colors"
                   >
                     <span>Practice Now</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -733,7 +733,7 @@ export function PracticeHubView() {
             <div className="flex items-start justify-between gap-4 border-b border-neutral-100 dark:border-neutral-800 pb-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-mono font-semibold uppercase text-[#F05A00]">
+                  <span className="text-xs font-mono font-semibold uppercase text-[#0D6EFD]">
                     {inspectModalTrack.categoryLabel}
                   </span>
                   <span>•</span>
@@ -792,8 +792,8 @@ export function PracticeHubView() {
 
             {/* Project Deliverable if applicable */}
             {inspectModalTrack.projectDeliverable && (
-              <div className="p-4 rounded-xl bg-[#F05A00]/5 border border-[#F05A00]/20 space-y-1">
-                <div className="text-xs font-bold text-[#F05A00] flex items-center gap-1.5">
+              <div className="p-4 rounded-xl bg-[#0D6EFD]/5 border border-[#0D6EFD]/20 space-y-1">
+                <div className="text-xs font-bold text-[#0D6EFD] flex items-center gap-1.5">
                   <FolderGit2 className="w-4 h-4" />
                   <span>Portfolio Project Deliverable</span>
                 </div>
@@ -816,7 +816,7 @@ export function PracticeHubView() {
                       className="p-3 flex items-center justify-between text-xs hover:bg-neutral-50 dark:hover:bg-neutral-800/40"
                     >
                       <div className="flex items-center gap-2">
-                        <Code2 className="w-3.5 h-3.5 text-[#F05A00]" />
+                        <Code2 className="w-3.5 h-3.5 text-[#0D6EFD]" />
                         <span className="font-medium text-neutral-900 dark:text-neutral-100">
                           {prob.title}
                         </span>
@@ -844,7 +844,7 @@ export function PracticeHubView() {
               </Button>
               <Link
                 href={`/dsa?track=${inspectModalTrack.slug}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#F05A00] hover:bg-[#d95100] text-white transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#0D6EFD] hover:bg-[#d95100] text-white transition-colors"
               >
                 <span>Start Practice Path</span>
                 <ArrowRight className="w-3.5 h-3.5" />

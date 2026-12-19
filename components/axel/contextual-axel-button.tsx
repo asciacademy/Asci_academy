@@ -104,7 +104,7 @@ export function ContextualAxelButton({
       <button
         type="button"
         onClick={handleTrigger}
-        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-[9px] border border-[#0073E6]/30 bg-[#0073E6]/10 hover:bg-[#0073E6]/20 text-[#0073E6] text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
+        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-[9px] border border-[#0D6EFD]/30 bg-[#0D6EFD]/10 hover:bg-[#0D6EFD]/20 text-[#0D6EFD] text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
         title={`Diagnostic: ${actionLabel}`}
         aria-label={`Diagnostic: ${actionLabel}`}
       >
@@ -120,11 +120,11 @@ export function ContextualAxelButton({
       <button
         type="button"
         onClick={handleTrigger}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[9px] border border-border bg-secondary hover:bg-secondary/80 text-foreground hover:text-[#0073E6] text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[9px] border border-border bg-secondary hover:bg-secondary/80 text-foreground hover:text-[#0D6EFD] text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
         title={`Diagnostic: "${actionLabel}"`}
         aria-label={`Diagnostic: "${actionLabel}"`}
       >
-        <Icon className="w-3.5 h-3.5 text-[#0073E6] shrink-0" />
+        <Icon className="w-3.5 h-3.5 text-[#0D6EFD] shrink-0" />
         <span>{actionLabel}</span>
       </button>
     )
@@ -134,15 +134,15 @@ export function ContextualAxelButton({
   if (variant === "banner") {
     return (
       <div
-        className={`p-4 rounded-[14px] border border-[#0073E6]/20 bg-card/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs ${className}`}
+        className={`p-4 rounded-[14px] border border-[#0D6EFD]/20 bg-card/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs ${className}`}
       >
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-[9px] bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center shrink-0 border border-[#0073E6]/20">
+          <div className="w-9 h-9 rounded-[9px] bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center shrink-0 border border-[#0D6EFD]/20">
             <Icon className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider">
                 Engineering Diagnostics
               </span>
               <span className="text-xs text-muted-foreground">• {config.subtext}</span>
@@ -156,7 +156,7 @@ export function ContextualAxelButton({
         <button
           type="button"
           onClick={handleTrigger}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[9px] bg-[#0073E6] text-white hover:bg-[#005CB8] text-xs font-semibold transition-all shrink-0 cursor-pointer shadow-2xs"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[9px] bg-[#0D6EFD] text-white hover:bg-[#0B5ED7] text-xs font-semibold transition-all shrink-0 cursor-pointer shadow-2xs"
         >
           <Icon className="w-3.5 h-3.5" />
           <span>{actionLabel}</span>
@@ -170,16 +170,16 @@ export function ContextualAxelButton({
     <button
       type="button"
       onClick={handleTrigger}
-      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[9px] border border-[#0073E6]/30 bg-[#0073E6]/5 hover:bg-[#0073E6]/15 text-foreground hover:text-[#0073E6] text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
+      className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[9px] border border-[#0D6EFD]/30 bg-[#0D6EFD]/5 hover:bg-[#0D6EFD]/15 text-foreground hover:text-[#0D6EFD] text-xs font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
       title={`Diagnostic: "${actionLabel}"`}
       aria-label={`Diagnostic: "${actionLabel}"`}
     >
-      <div className="w-5 h-5 rounded-[6px] bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center shrink-0">
+      <div className="w-5 h-5 rounded-[6px] bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center shrink-0">
         <Icon className="w-3.5 h-3.5" />
       </div>
       <div className="flex items-center gap-1">
         <span className="text-muted-foreground font-mono text-[11px]">Diagnostic:</span>
-        <span className="font-bold text-[#0073E6]">{actionLabel}</span>
+        <span className="font-bold text-[#0D6EFD]">{actionLabel}</span>
       </div>
     </button>
   )

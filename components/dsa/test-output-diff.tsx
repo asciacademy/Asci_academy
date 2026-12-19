@@ -49,7 +49,7 @@ export function TestOutputDiff({
         {onAskAxel && (
           <button
             onClick={() => onAskAxel({ expected, actual, input, errorMessage })}
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-sans font-medium text-xs transition-all shadow-xs cursor-pointer w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-sans font-medium text-xs transition-all shadow-xs cursor-pointer w-full sm:w-auto"
             title="Diagnose Failure & Invariant Discrepancy"
           >
             <Lightbulb className="h-3.5 w-3.5" />

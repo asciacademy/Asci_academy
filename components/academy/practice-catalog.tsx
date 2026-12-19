@@ -35,7 +35,7 @@ export function PracticeCatalog({ filters }: { filters: PracticeFilters }) {
         actions={
           <Link
             href="/practice/dsa"
-            className="inline-flex min-h-11 items-center gap-2 rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-4 text-sm font-semibold text-[var(--ds-primary-fg)] transition-colors hover:bg-[var(--ds-primary-hover)]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-sm font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-colors hover:bg-[var(--ds-primary-hover)]"
           >
             <span>Open 474 DSA sheet</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -44,14 +44,14 @@ export function PracticeCatalog({ filters }: { filters: PracticeFilters }) {
       />
 
       <section id="programming-languages" className="scroll-mt-24 space-y-3" aria-labelledby="practice-language-heading">
-        <h2 id="practice-language-heading" className="text-base font-semibold text-[var(--ds-text)]">
+        <h2 id="practice-language-heading" className="text-base font-bold text-[var(--ds-heading)]">
           Filter by language
         </h2>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/practice#programming-languages"
             aria-current={!filters.language ? "page" : undefined}
-            className="inline-flex min-h-9 items-center rounded-[var(--ds-radius-md)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 text-xs font-medium text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:text-[var(--ds-text)] aria-[current=page]:border-[var(--ds-primary)] aria-[current=page]:bg-[var(--ds-primary)] aria-[current=page]:text-[var(--ds-primary-fg)]"
+            className="inline-flex min-h-9 items-center rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3.5 text-xs font-semibold text-[var(--ds-text-muted)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-heading)] aria-[current=page]:border-[var(--ds-primary)] aria-[current=page]:bg-[var(--ds-primary)] aria-[current=page]:text-white"
           >
             All languages
           </Link>
@@ -60,7 +60,7 @@ export function PracticeCatalog({ filters }: { filters: PracticeFilters }) {
               key={language.slug}
               href={`${language.practiceHref}#programming-languages`}
               aria-current={filters.language === language.slug ? "page" : undefined}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-[var(--ds-radius-md)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 text-xs font-medium text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:text-[var(--ds-text)] aria-[current=page]:border-[var(--ds-primary)] aria-[current=page]:bg-[var(--ds-primary)] aria-[current=page]:text-[var(--ds-primary-fg)]"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3.5 text-xs font-semibold text-[var(--ds-text-muted)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-heading)] aria-[current=page]:border-[var(--ds-primary)] aria-[current=page]:bg-[var(--ds-primary)] aria-[current=page]:text-white"
             >
               <span>{language.name}</span>
               <span className="font-mono text-[11px] opacity-80">
@@ -74,7 +74,7 @@ export function PracticeCatalog({ filters }: { filters: PracticeFilters }) {
       <form
         action="/practice#programming-languages"
         method="get"
-        className="grid gap-4 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto]"
+        className="grid gap-4 rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4 shadow-[var(--ds-shadow-sm)] sm:grid-cols-2 sm:p-5 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto]"
       >
         <label className="text-xs font-medium text-[var(--ds-text-muted)]">
           Search exercises

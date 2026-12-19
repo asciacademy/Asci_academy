@@ -117,17 +117,17 @@ export function UserMenu({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`relative flex items-center gap-2 rounded-full border transition-all cursor-pointer pl-1.5 pr-2.5 py-1 text-xs font-medium ${
+        className={`relative flex h-9 items-center gap-2 rounded-lg px-2 text-xs font-medium transition-colors cursor-pointer ${
           isOpen
-            ? "border-primary/50 bg-secondary text-foreground shadow-2xs"
-            : "border-border bg-card hover:bg-secondary text-foreground"
+            ? "bg-[#F8FAFC] text-[#0F172A]"
+            : "bg-transparent hover:bg-[#F8FAFC] text-[#0F172A]"
         }`}
         aria-expanded={isOpen}
         aria-haspopup="true"
         aria-label="Open profile menu"
       >
         {/* Avatar */}
-        <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-[11px] uppercase border border-primary/20 overflow-hidden shrink-0">
+        <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#EFF6FF] text-[#0D6EFD] font-bold text-[11px] uppercase border border-[#DBEAFE] overflow-hidden shrink-0">
           {navAvatar ? (
             <img
               src={navAvatar}
@@ -139,12 +139,12 @@ export function UserMenu({
             userInitials
           )}
         </span>
-        <span className="hidden sm:inline-block text-xs font-semibold text-foreground/90 max-w-[90px] truncate">
+        <span className="hidden sm:inline-block text-[13.5px] font-medium text-[#0F172A] max-w-[96px] truncate">
           {displayName}
         </span>
         <ChevronDown
-          className={`h-3 w-3 text-muted-foreground transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-primary" : ""
+          className={`h-3.5 w-3.5 text-[#64748B] transition-transform duration-150 ${
+            isOpen ? "rotate-180 text-[#0D6EFD]" : ""
           }`}
         />
       </button>
@@ -167,7 +167,7 @@ export function UserMenu({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 2, scale: 0.98 }}
               transition={{ duration: 0.12, ease: "easeOut" }}
-              className="fixed sm:absolute right-3 sm:right-0 top-14 sm:top-full pt-1.5 w-[calc(100vw-24px)] max-w-[280px] sm:w-[260px] z-50 pointer-events-auto"
+              className="fixed sm:absolute right-3 sm:right-0 top-[68px] sm:top-full pt-1.5 w-[calc(100vw-24px)] max-w-[280px] sm:w-[260px] z-50 pointer-events-auto"
             >
             <div className="relative overflow-hidden rounded-xl border border-border bg-card p-2 shadow-lg">
               {/* User Identity Header */}

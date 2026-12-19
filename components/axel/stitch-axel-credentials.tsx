@@ -683,7 +683,7 @@ export function StitchAxelCredentials() {
                   <rect fill="currentColor" height="10" width="10" x="20" y="90" />
                   <circle cx="60" cy="30" fill="currentColor" r="4" />
                   <circle cx="70" cy="40" fill="currentColor" r="4" />
-                  <rect fill="#0073e6" height="20" rx="3" width="20" x="50" y="50" />
+                  <rect fill="#0D6EFD" height="20" rx="3" width="20" x="50" y="50" />
                   <path d="M57 60L59 62L64 57" stroke="white" strokeLinecap="round" strokeWidth="2" />
                   <circle cx="30" cy="60" fill="currentColor" r="4" />
                   <circle cx="80" cy="70" fill="currentColor" r="4" />

@@ -147,7 +147,7 @@ export function StitchCourseCatalog({ initialCourses }: StitchCourseCatalogProps
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[#F05A00] text-white text-xs font-bold flex items-center gap-1">
+              <span className="px-3 py-1 rounded-full bg-[#0D6EFD] text-white text-xs font-bold flex items-center gap-1">
                 <span className="material-symbols-outlined text-[16px]">bolt</span>
                 <span>Featured 2026 Bootcamp</span>
               </span>
@@ -173,15 +173,15 @@ export function StitchCourseCatalog({ initialCourses }: StitchCourseCatalogProps
             {/* Feature Metric Badges */}
             <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-gray-300">
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#F05A00] text-[18px]">view_module</span>
+                <span className="material-symbols-outlined text-[#0D6EFD] text-[18px]">view_module</span>
                 <span className="text-white">12 Structured Modules</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#F05A00] text-[18px]">terminal</span>
+                <span className="material-symbols-outlined text-[#0D6EFD] text-[18px]">terminal</span>
                 <span className="text-white">48 Hands-on Exercises</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[#F05A00] text-[18px]">menu_book</span>
+                <span className="material-symbols-outlined text-[#0D6EFD] text-[18px]">menu_book</span>
                 <span className="text-white">Downloadable PDF Notes</span>
               </div>
             </div>
@@ -189,7 +189,7 @@ export function StitchCourseCatalog({ initialCourses }: StitchCourseCatalogProps
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/courses/ai-agents-specialization"
-                className="px-6 py-2.5 rounded-full bg-[#F05A00] hover:bg-[#D95100] text-white text-xs font-bold transition-all flex items-center gap-2"
+                className="px-6 py-2.5 rounded-full bg-[#0D6EFD] hover:bg-[#D95100] text-white text-xs font-bold transition-all flex items-center gap-2"
               >
                 <span className="material-symbols-outlined text-[18px]">play_circle</span>
                 <span>Start Learning Free</span>
@@ -210,7 +210,7 @@ export function StitchCourseCatalog({ initialCourses }: StitchCourseCatalogProps
               <span className="text-[11px] text-gray-400 uppercase tracking-wider font-bold">
                 Student Progress
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-[#F05A00]/20 text-[#F05A00] text-[11px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-[#0D6EFD]/20 text-[#0D6EFD] text-[11px] font-bold">
                 Active Batch
               </span>
             </div>
@@ -223,15 +223,15 @@ export function StitchCourseCatalog({ initialCourses }: StitchCourseCatalogProps
             <div className="space-y-1">
               <div className="flex justify-between text-xs font-medium">
                 <span className="text-gray-400">Course Rating</span>
-                <span className="text-[#F05A00] font-bold">⭐ 4.9 / 5.0</span>
+                <span className="text-[#0D6EFD] font-bold">⭐ 4.9 / 5.0</span>
               </div>
               <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                <div className="h-full bg-[#F05A00] rounded-full w-[96%]" />
+                <div className="h-full bg-[#0D6EFD] rounded-full w-[96%]" />
               </div>
             </div>
 
             <div className="p-2.5 rounded-xl bg-white/5 flex items-center gap-2.5 mt-1 border border-white/5">
-              <div className="w-8 h-8 rounded-full bg-[#F05A00]/20 text-[#F05A00] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#0D6EFD]/20 text-[#0D6EFD] flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined text-[18px]">verified</span>
               </div>
               <div className="min-w-0">
@@ -385,8 +385,8 @@ export function StitchCourseCatalog({ initialCourses }: StitchCourseCatalogProps
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-on-surface">Daily Study Goal</h3>
-                  <span className="text-[11px] text-[#F05A00] font-semibold flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#F05A00]" />
+                  <span className="text-[11px] text-[#0D6EFD] font-semibold flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
                     <span>Daily Practice</span>
                   </span>
                 </div>
@@ -408,13 +408,13 @@ export function StitchCourseCatalog({ initialCourses }: StitchCourseCatalogProps
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-on-surface">Today&apos;s 30-Min Plan</span>
-                <span className="text-[11px] text-[#F05A00] font-semibold">Day 8 of 30</span>
+                <span className="text-[11px] text-[#0D6EFD] font-semibold">Day 8 of 30</span>
               </div>
 
               {/* Routine items */}
               <div className="flex flex-col gap-2 mt-1">
                 <div className="p-2.5 rounded-xl bg-surface-container-lowest dark:bg-card border border-outline-variant/20 flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-[#F05A00] text-[18px] shrink-0 mt-0.5">
+                  <span className="material-symbols-outlined text-[#0D6EFD] text-[18px] shrink-0 mt-0.5">
                     check_circle
                   </span>
                   <div className="flex-1 min-w-0">
@@ -422,7 +422,7 @@ export function StitchCourseCatalog({ initialCourses }: StitchCourseCatalogProps
                       <span className="text-xs font-semibold line-through text-on-surface-variant">
                         10 Min: Python & Logic Practice
                       </span>
-                      <span className="font-mono text-[10px] text-[#F05A00] font-bold">DONE</span>
+                      <span className="font-mono text-[10px] text-[#0D6EFD] font-bold">DONE</span>
                     </div>
                     <p className="text-[11px] text-on-surface-variant truncate">Course: Python Basics • Lesson 8</p>
                   </div>

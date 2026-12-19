@@ -154,7 +154,7 @@ export function CourseCard({
 
           <Link
             href={enrolled ? `${href}/learn` : href}
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-primary-foreground hover:bg-[var(--primary-hover,#005CB8)] text-xs font-semibold transition-all"
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-primary text-primary-foreground hover:bg-[var(--primary-hover,#0B5ED7)] text-xs font-semibold transition-all"
           >
             <span>{enrolled ? "Continue" : "View Course"}</span>
             <ArrowRight className="h-3 w-3" />
@@ -255,7 +255,7 @@ export function CourseCard({
       <div className="mt-3 pt-2.5 border-t border-border/60">
         <Link
           href={enrolled ? `${href}/learn` : href}
-          className="inline-flex items-center justify-center w-full gap-1.5 py-2 rounded-full bg-primary text-primary-foreground hover:bg-[var(--primary-hover,#005CB8)] text-xs font-semibold transition-all active:scale-[0.98]"
+          className="inline-flex items-center justify-center w-full gap-1.5 py-2 rounded-full bg-primary text-primary-foreground hover:bg-[var(--primary-hover,#0B5ED7)] text-xs font-semibold transition-all active:scale-[0.98]"
         >
           <span>{enrolled ? "Continue" : "View Course"}</span>
           <ArrowRight className="h-3 w-3" />
