@@ -29,7 +29,7 @@ export function InstructorsGrid() {
           </p>
         </div>
 
-        <span className="text-xs font-mono text-[#0073E6] dark:text-[#38BDF8] px-3 py-1 rounded-[6px] bg-[#0073E6]/10 border border-[#0073E6]/20 self-start sm:self-auto shrink-0 flex items-center gap-1.5">
+        <span className="text-xs font-mono text-[#0D6EFD] dark:text-[#38BDF8] px-3 py-1 rounded-[6px] bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 self-start sm:self-auto shrink-0 flex items-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-[#F59E0B]" />
           Verified Active Engineering Faculty
         </span>
@@ -55,7 +55,7 @@ export function InstructorsGrid() {
                   <div>
                     <h4 className="font-sans font-bold text-[17px] sm:text-[18px] text-[#151515] dark:text-[#EDEDED] leading-tight flex items-center gap-1.5">
                       <span>{inst.name}</span>
-                      <CheckCircle2 className="w-4 h-4 text-[#0073E6] dark:text-[#38BDF8]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8]" />
                     </h4>
                     <div className="text-[12.5px] font-sans text-[#666666] dark:text-[#94A3B8] mt-0.5">
                       {inst.role}
@@ -63,7 +63,7 @@ export function InstructorsGrid() {
                   </div>
                 </div>
 
-                <span className="text-[11px] font-mono text-[#0073E6] dark:text-[#38BDF8] bg-[#0073E6]/10 px-2.5 py-1 rounded-[6px] border border-[#0073E6]/20 shrink-0">
+                <span className="text-[11px] font-mono text-[#0D6EFD] dark:text-[#38BDF8] bg-[#0D6EFD]/10 px-2.5 py-1 rounded-[6px] border border-[#0D6EFD]/20 shrink-0">
                   {inst.domain}
                 </span>
               </div>
@@ -105,7 +105,7 @@ export function InstructorsGrid() {
                   href={inst.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#151515] dark:hover:text-[#EDEDED] text-[#0073E6] dark:text-[#38BDF8] transition-colors flex items-center gap-1 font-medium"
+                  className="hover:text-[#151515] dark:hover:text-[#EDEDED] text-[#0D6EFD] dark:text-[#38BDF8] transition-colors flex items-center gap-1 font-medium"
                 >
                   <Github className="w-3.5 h-3.5" />
                   <span>GitHub Profile</span>

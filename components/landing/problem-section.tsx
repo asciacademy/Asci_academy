@@ -24,7 +24,7 @@ export function LandingProblemSection() {
       <Container size="standard">
         {/* Section Header */}
         <div className="max-w-3xl space-y-3 mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
             <span>THE PARADIGM SHIFT</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-sans tracking-tight text-[#151515] dark:text-[#EDEDED] leading-tight">
@@ -80,13 +80,13 @@ export function LandingProblemSection() {
           </div>
 
           {/* RIGHT: The ASCI Active Proof-of-Work Model */}
-          <div className="rounded-[16px] bg-white dark:bg-[#111722] p-6 sm:p-8 border-2 border-[#0073E6]/30 dark:border-[#0073E6]/40 shadow-[0_4px_24px_rgba(0,115,230,0.06)] flex flex-col justify-between relative overflow-hidden">
+          <div className="rounded-[16px] bg-white dark:bg-[#111722] p-6 sm:p-8 border-2 border-[#0D6EFD]/30 dark:border-[#0D6EFD]/40 shadow-[0_4px_24px_rgba(0,115,230,0.06)] flex flex-col justify-between relative overflow-hidden">
             <div className="space-y-6 relative z-10">
               <div className="flex items-center justify-between pb-3.5 border-b border-[#F0F0EE] dark:border-[#1E2638]">
-                <span className="text-xs font-mono font-bold text-[#0073E6] dark:text-[#38BDF8] uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-[#0D6EFD] dark:text-[#38BDF8] uppercase tracking-wider">
                   The ASCI Engineering Method
                 </span>
-                <span className="text-xs font-bold text-[#0073E6] dark:text-[#38BDF8] flex items-center gap-1.5">
+                <span className="text-xs font-bold text-[#0D6EFD] dark:text-[#38BDF8] flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Active Proof-of-Work</span>
                 </span>
@@ -106,7 +106,7 @@ export function LandingProblemSection() {
                     key={item.step}
                     className="flex items-center gap-3 p-2.5 rounded-[10px] bg-[#F7F7F5] dark:bg-[#0E131D] border border-[#EBEBE7] dark:border-[#1E2638]"
                   >
-                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#0073E6] text-white shrink-0">
+                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#0D6EFD] text-white shrink-0">
                       {item.action}
                     </span>
                     <span className="text-[12.5px] font-medium text-[#151515] dark:text-[#EDEDED]">
@@ -117,7 +117,7 @@ export function LandingProblemSection() {
               </div>
             </div>
 
-            <div className="pt-5 mt-6 border-t border-[#F0F0EE] dark:border-[#1E2638] text-xs font-mono font-semibold text-[#0073E6] dark:text-[#38BDF8] flex items-center justify-between">
+            <div className="pt-5 mt-6 border-t border-[#F0F0EE] dark:border-[#1E2638] text-xs font-mono font-semibold text-[#0D6EFD] dark:text-[#38BDF8] flex items-center justify-between">
               <span>Outcome: Verifiable code capability that engineering teams actually hire.</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>

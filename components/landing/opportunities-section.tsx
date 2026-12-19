@@ -76,7 +76,7 @@ export function LandingOpportunitiesSection() {
 
           <Link
             href="/career"
-            className="text-xs font-semibold text-[#1C49C2] hover:text-[#0073E6] flex items-center gap-1 group self-start sm:self-auto"
+            className="text-xs font-semibold text-[#1C49C2] hover:text-[#0D6EFD] flex items-center gap-1 group self-start sm:self-auto"
           >
             <span>View All Opportunities</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -139,7 +139,7 @@ export function LandingOpportunitiesSection() {
               <div className="pt-3 border-t border-[#E2E8F0]">
                 <Link
                   href={item.href}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white hover:bg-[#F2F3FF] border border-[#E2E8F0] hover:border-[#1C49C2]/40 text-xs font-bold text-[#1C49C2] transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white hover:bg-[#F2F3FF] border border-[#E2E8F0] hover:border-[#1C49C2]/40 text-xs font-bold text-[#1C49C2] transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                 >
                   <span>View Opportunity</span>
                   <ArrowRight className="w-3.5 h-3.5" />

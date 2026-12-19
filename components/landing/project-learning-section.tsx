@@ -194,7 +194,7 @@ export function LandingProjectLearningSection() {
             =================================================================== */}
         <div className="max-w-3xl space-y-2">
           <div className="inline-flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0073E6] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
+            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0D6EFD] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
               PORTFOLIO CAPSTONES &amp; PROOF-OF-WORK
             </span>
           </div>
@@ -220,7 +220,7 @@ export function LandingProjectLearningSection() {
             return (
               <div
                 key={project.id}
-                className="rounded-2xl bg-white dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0073E6]/60 p-5 sm:p-6 flex flex-col justify-between space-y-4 transition-all duration-200 shadow-xs hover:shadow-[0_6px_24px_rgba(212,184,114,0.08)]"
+                className="rounded-2xl bg-white dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0D6EFD]/60 p-5 sm:p-6 flex flex-col justify-between space-y-4 transition-all duration-200 shadow-xs hover:shadow-[0_6px_24px_rgba(212,184,114,0.08)]"
               >
                 {/* Panel Header */}
                 <div className="space-y-3">
@@ -228,10 +228,10 @@ export function LandingProjectLearningSection() {
                   {/* Top Badges: Difficulty & Tech Stack */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-md text-[10.5px] font-mono font-bold uppercase tracking-wider bg-[#F2F8FE] dark:bg-[#161D2B] text-[#1F1F1F] dark:text-[#0073E6] border border-[#E2E2E2] dark:border-[#232D3F]">
+                      <span className="px-2 py-0.5 rounded-md text-[10.5px] font-mono font-bold uppercase tracking-wider bg-[#F2F8FE] dark:bg-[#161D2B] text-[#1F1F1F] dark:text-[#0D6EFD] border border-[#E2E2E2] dark:border-[#232D3F]">
                         {project.difficulty}
                       </span>
-                      <span className="text-[10.5px] font-mono text-[#0073E6] dark:text-[#38bdf8] font-semibold bg-[#0073E6]/10 dark:bg-[#0073E6]/20 px-2 py-0.5 rounded border border-[#0073E6]/25">
+                      <span className="text-[10.5px] font-mono text-[#0D6EFD] dark:text-[#38bdf8] font-semibold bg-[#0D6EFD]/10 dark:bg-[#0D6EFD]/20 px-2 py-0.5 rounded border border-[#0D6EFD]/25">
                         {project.benchmarkSLA}
                       </span>
                     </div>
@@ -256,12 +256,12 @@ export function LandingProjectLearningSection() {
                     
                     {/* Header bar */}
                     <div className="flex items-center justify-between text-[10.5px] pb-1.5 border-b border-[#232D3F] text-[#727272]">
-                      <span className="text-[#0073E6] font-semibold">{project.uiPreview.tag}</span>
+                      <span className="text-[#0D6EFD] font-semibold">{project.uiPreview.tag}</span>
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => triggerRunBenchmark(project.id)}
                           disabled={isBenchmarking}
-                          className="px-2 py-0.5 rounded bg-[#161D2B] hover:bg-[#232D3F] text-[#0073E6] hover:text-white transition-colors cursor-pointer text-[10px] flex items-center gap-1 border border-[#232D3F]"
+                          className="px-2 py-0.5 rounded bg-[#161D2B] hover:bg-[#232D3F] text-[#0D6EFD] hover:text-white transition-colors cursor-pointer text-[10px] flex items-center gap-1 border border-[#232D3F]"
                         >
                           {isBenchmarking ? (
                             <>
@@ -270,12 +270,12 @@ export function LandingProjectLearningSection() {
                             </>
                           ) : (
                             <>
-                              <Play className="w-2.5 h-2.5 text-[#0073E6]" />
+                              <Play className="w-2.5 h-2.5 text-[#0D6EFD]" />
                               <span>{isBenchmarked ? "Re-Test" : "Run Live SLA"}</span>
                             </>
                           )}
                         </button>
-                        <span className="text-[#0073E6] dark:text-[#38bdf8] font-semibold flex items-center gap-1 text-[10px]">
+                        <span className="text-[#0D6EFD] dark:text-[#38bdf8] font-semibold flex items-center gap-1 text-[10px]">
                           <CheckCircle2 className="w-3 h-3" />
                           <span>Verified</span>
                         </span>
@@ -298,7 +298,7 @@ export function LandingProjectLearningSection() {
                     </div>
 
                     {/* Terminal execution log */}
-                    <div className="flex items-center gap-1.5 text-[10.5px] text-[#0073E6] dark:text-[#38bdf8] pt-0.5">
+                    <div className="flex items-center gap-1.5 text-[10.5px] text-[#0D6EFD] dark:text-[#38bdf8] pt-0.5">
                       <Terminal className="w-3 h-3 shrink-0" />
                       <span className="truncate">{project.uiPreview.terminalSnippet}</span>
                     </div>
@@ -317,7 +317,7 @@ export function LandingProjectLearningSection() {
                           onClick={() => setTab(project.id, t.id as any)}
                           className={`flex-1 py-1 rounded-md transition-colors cursor-pointer text-center ${
                             currentTab === t.id
-                              ? "bg-[#0B0E14] text-[#0073E6] dark:bg-[#0073E6] dark:text-white font-semibold shadow-xs"
+                              ? "bg-[#0B0E14] text-[#0D6EFD] dark:bg-[#0D6EFD] dark:text-white font-semibold shadow-xs"
                               : "text-[#727272] dark:text-[#727272] hover:text-[#1F1F1F] dark:hover:text-[#FFFFFF]"
                           }`}
                         >
@@ -330,7 +330,7 @@ export function LandingProjectLearningSection() {
                     <div className="p-3 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/30 border border-[#E2E2E2] dark:border-[#232D3F] text-[12px] min-h-[78px] flex flex-col justify-center">
                       {currentTab === "overview" && (
                         <div className="space-y-1.5">
-                          <span className="text-[10px] font-mono uppercase font-bold text-[#1F1F1F] dark:text-[#0073E6]">
+                          <span className="text-[10px] font-mono uppercase font-bold text-[#1F1F1F] dark:text-[#0D6EFD]">
                             Core Competencies
                           </span>
                           <div className="flex flex-wrap items-center gap-1">
@@ -348,13 +348,13 @@ export function LandingProjectLearningSection() {
 
                       {currentTab === "architecture" && (
                         <div className="space-y-1">
-                          <span className="text-[10px] font-mono uppercase font-bold text-[#1F1F1F] dark:text-[#0073E6]">
+                          <span className="text-[10px] font-mono uppercase font-bold text-[#1F1F1F] dark:text-[#0D6EFD]">
                             End-to-End Pipeline
                           </span>
                           <div className="space-y-1 font-mono text-[11px]">
                             {project.architectureFlow.slice(0, 2).map((f) => (
                               <div key={f.step} className="flex items-center gap-1.5 truncate">
-                                <span className="font-bold text-[#1F1F1F] dark:text-[#0073E6] shrink-0">{f.step}:</span>
+                                <span className="font-bold text-[#1F1F1F] dark:text-[#0D6EFD] shrink-0">{f.step}:</span>
                                 <span className="text-[#1F1F1F] dark:text-[#FFFFFF] font-semibold shrink-0">{f.label}</span>
                                 <span className="text-[#727272] dark:text-[#727272] truncate">&bull; {f.desc}</span>
                               </div>
@@ -365,13 +365,13 @@ export function LandingProjectLearningSection() {
 
                       {currentTab === "challenges" && (
                         <div className="space-y-1">
-                          <span className="text-[10px] font-mono uppercase font-bold text-[#0073E6]">
+                          <span className="text-[10px] font-mono uppercase font-bold text-[#0D6EFD]">
                             Hard Constraint
                           </span>
                           <p className="text-[11.5px] text-[#383838] dark:text-[#D1D5DB] leading-snug truncate">
                             {project.challenges}
                           </p>
-                          <p className="text-[11px] text-[#0073E6] dark:text-[#38bdf8] font-mono">
+                          <p className="text-[11px] text-[#0D6EFD] dark:text-[#38bdf8] font-mono">
                             ✔ Expected SLA: {project.expectedOutcome}
                           </p>
                         </div>
@@ -384,13 +384,13 @@ export function LandingProjectLearningSection() {
                 {/* Card CTA & Specs Footer: Compact */}
                 <div className="pt-3 border-t border-[#E2E2E2] dark:border-[#232D3F] flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#727272] dark:text-[#727272]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#0D6EFD]" />
                     <span>Automated Test Harness</span>
                   </div>
 
                   <Link
                     href="/projects"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#07090E] text-[#FFFFFF] dark:bg-[#0073E6] dark:hover:bg-[#005CB8] dark:text-[#1F1F1F] text-[12px] font-semibold transition-colors cursor-pointer shrink-0 shadow-2xs"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#07090E] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:hover:bg-[#0B5ED7] dark:text-[#1F1F1F] text-[12px] font-semibold transition-colors cursor-pointer shrink-0 shadow-2xs"
                   >
                     <span>Inspect Spec</span>
                     <ArrowRight className="w-3 h-3" />

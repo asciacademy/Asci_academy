@@ -132,7 +132,7 @@ export function OpportunityFeedView() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#1C49C2]/10 dark:bg-[#F05A00]/10 text-[#1C49C2] dark:text-[#F05A00] mb-2 border border-[#1C49C2]/20 dark:border-[#F05A00]/20">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#1C49C2]/10 dark:bg-[#0D6EFD]/10 text-[#1C49C2] dark:text-[#0D6EFD] mb-2 border border-[#1C49C2]/20 dark:border-[#0D6EFD]/20">
               <Sparkles className="w-3.5 h-3.5" />
               <span>UNIFIED CAREER OPPORTUNITY FEED</span>
             </div>
@@ -146,7 +146,7 @@ export function OpportunityFeedView() {
 
           <Link
             href="/opportunities"
-            className="text-xs font-bold text-[#1C49C2] dark:text-[#F05A00] hover:underline shrink-0"
+            className="text-xs font-bold text-[#1C49C2] dark:text-[#0D6EFD] hover:underline shrink-0"
           >
             Open Dedicated Marketplace →
           </Link>
@@ -170,7 +170,7 @@ export function OpportunityFeedView() {
               onClick={() => setActiveTab(tab.id)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 activeTab === tab.id
-                  ? "bg-[#1C49C2] text-white shadow-sm dark:bg-[#F05A00]"
+                  ? "bg-[#1C49C2] text-white shadow-sm dark:bg-[#0D6EFD]"
                   : "bg-gray-100 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700"
               }`}
             >

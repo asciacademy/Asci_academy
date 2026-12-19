@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   Layers,
   Menu,
+  Search,
   Shield,
   Target,
   User,
@@ -262,22 +263,43 @@ export default function UnifiedNavbar({
       </a>
 
       <header
-        className={`sticky top-0 z-40 w-full border-b bg-[var(--ds-surface)]/95 backdrop-blur-md transition-colors duration-150 ${
-          scrolled ? 'border-[var(--ds-border-strong)]' : 'border-[var(--ds-border)]'
+        className={`sticky top-0 z-40 w-full border-b bg-[var(--ds-surface)]/95 backdrop-blur-md transition-[border-color,box-shadow] duration-150 ${
+          scrolled
+            ? 'border-[var(--ds-border-strong)] shadow-[0_4px_16px_-10px_rgba(28,73,128,0.2)]'
+            : 'border-[var(--ds-border)]'
         }`}
       >
-        <div className="mx-auto flex h-[68px] w-full max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-6 lg:gap-5 lg:px-8">
-          {/* Left: Brand + Primary Links */}
-          <div className="flex min-w-0 items-center gap-6 lg:gap-8">
+        <div className="mx-auto flex h-[68px] w-full max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:gap-4 lg:px-8">
+          {/* Left: Brand + Inline Unstop Pill Search */}
+          <div className="flex min-w-0 flex-1 items-center gap-4 lg:gap-5">
             <Link
               href={effectiveSignedIn ? '/dashboard' : '/'}
               aria-label={effectiveSignedIn ? `${BRAND.name} dashboard` : `${BRAND.name} home`}
-              className="inline-flex min-h-[44px] shrink-0 items-center rounded-[var(--ds-radius-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+              className="inline-flex min-h-[44px] shrink-0 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
             >
               <Logo size="sm" />
             </Link>
 
-            <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex xl:gap-1.5">
+            <form
+              action="/courses"
+              method="get"
+              role="search"
+              className="hidden max-w-[300px] flex-1 items-center gap-2 rounded-full border border-[var(--ds-border)] bg-[var(--ds-canvas)] px-3.5 transition-colors focus-within:border-[var(--ds-primary)] focus-within:bg-[var(--ds-surface)] focus-within:ring-2 focus-within:ring-[var(--ds-primary)]/15 md:flex"
+            >
+              <Search className="h-4 w-4 shrink-0 text-[var(--ds-text-muted)]" aria-hidden="true" />
+              <label htmlFor="asci-nav-search" className="sr-only">
+                Search Computer Science courses
+              </label>
+              <input
+                id="asci-nav-search"
+                name="q"
+                type="search"
+                placeholder="Search CS courses, DSA, SQL…"
+                className="h-9 min-w-0 flex-1 bg-transparent text-[13px] text-[var(--ds-text)] outline-none placeholder:text-[var(--ds-text-muted)]"
+              />
+            </form>
+
+            <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
               {PRIMARY_LINKS.map((item) => {
                 const active = isRouteActive(item.match);
                 return (
@@ -285,10 +307,10 @@ export default function UnifiedNavbar({
                     key={item.href}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`relative inline-flex h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] px-3.5 text-[13.5px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
+                    className={`relative inline-flex h-9 items-center whitespace-nowrap rounded-full px-4 text-[13.5px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
                       active
                         ? 'bg-[var(--ds-primary-soft)] font-semibold text-[var(--ds-primary)]'
-                        : 'font-medium text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)] hover:text-[var(--ds-text)]'
+                        : 'font-medium text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)] hover:text-[var(--ds-heading)]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -310,10 +332,10 @@ export default function UnifiedNavbar({
                     </div>
                     <Link
                       href="/dashboard"
-                      className={`hidden h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] px-3.5 text-[13.5px] transition-colors duration-150 lg:inline-flex ${
+                      className={`hidden h-9 items-center whitespace-nowrap rounded-full px-4 text-[13.5px] transition-colors duration-150 lg:inline-flex ${
                         isRouteActive(['/dashboard'])
                           ? 'bg-[var(--ds-primary-soft)] font-semibold text-[var(--ds-primary)]'
-                          : 'font-medium text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)] hover:text-[var(--ds-text)]'
+                          : 'font-medium text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)] hover:text-[var(--ds-heading)]'
                       }`}
                     >
                       Dashboard
@@ -332,25 +354,25 @@ export default function UnifiedNavbar({
                 ) : (
                   <Link
                     href="/dashboard"
-                    className="hidden h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-4 text-[13.5px] font-semibold text-[var(--ds-primary-fg)] transition-colors hover:bg-[var(--ds-primary-hover)] sm:inline-flex"
+                    className="hidden h-9 items-center whitespace-nowrap rounded-full bg-[var(--ds-primary)] px-4 text-[13.5px] font-semibold text-[var(--ds-primary-fg)] transition-colors hover:bg-[var(--ds-primary-hover)] sm:inline-flex"
                   >
                     Dashboard
                   </Link>
                 )}
               </div>
             ) : isResolvingClientAuth ? (
-              <div className="hidden h-9 w-[144px] animate-pulse rounded-[var(--ds-radius-md)] bg-[var(--ds-surface-muted)] sm:block" aria-hidden="true" />
+              <div className="hidden h-9 w-[144px] animate-pulse rounded-full bg-[var(--ds-surface-muted)] sm:block" aria-hidden="true" />
             ) : (
               <div className="hidden items-center gap-2 sm:flex">
                 <Link
                   href={loginHref}
-                  className="inline-flex h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-[13.5px] font-semibold text-[var(--ds-text)] transition-colors duration-150 hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+                  className="inline-flex h-9 items-center whitespace-nowrap rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-[13.5px] font-semibold text-[var(--ds-heading)] transition-colors duration-150 hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
                 >
                   Log in
                 </Link>
                 <Link
                   href="/auth/signup"
-                  className="inline-flex h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-4 text-[13.5px] font-semibold text-[var(--ds-primary-fg)] transition-colors duration-150 hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+                  className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-[var(--ds-primary)] px-5 text-[13.5px] font-semibold text-[var(--ds-primary-fg)] shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-colors duration-150 hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
                 >
                   Join free
                 </Link>
@@ -364,7 +386,7 @@ export default function UnifiedNavbar({
               aria-expanded={mobileOpen}
               aria-controls="asci-mobile-drawer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="grid h-11 w-11 cursor-pointer place-items-center rounded-[var(--ds-radius-md)] text-[var(--ds-text)] transition-colors hover:bg-[var(--ds-surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] lg:hidden"
+              className="grid h-11 w-11 cursor-pointer place-items-center rounded-full text-[var(--ds-heading)] transition-colors hover:bg-[var(--ds-surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -396,6 +418,27 @@ export default function UnifiedNavbar({
               className="relative max-h-[calc(100dvh-65px)] overflow-y-auto border-b border-[var(--ds-border)] bg-[var(--ds-surface)] px-4 py-5 shadow-[var(--ds-shadow-lg)]"
             >
               <div className="mx-auto max-w-[560px] space-y-5">
+                {/* Mobile Course Search */}
+                <form
+                  action="/courses"
+                  method="get"
+                  role="search"
+                  onSubmit={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-canvas)] px-4 focus-within:border-[var(--ds-primary)] focus-within:bg-[var(--ds-surface)]"
+                >
+                  <Search className="h-4 w-4 shrink-0 text-[var(--ds-text-muted)]" aria-hidden="true" />
+                  <label htmlFor="asci-mobile-search" className="sr-only">
+                    Search Computer Science courses
+                  </label>
+                  <input
+                    id="asci-mobile-search"
+                    name="q"
+                    type="search"
+                    placeholder="Search CS courses, DSA, Python…"
+                    className="h-11 min-w-0 flex-1 bg-transparent text-sm text-[var(--ds-text)] outline-none placeholder:text-[var(--ds-text-muted)]"
+                  />
+                </form>
+
                 {/* Primary Destinations */}
                 <div className="divide-y divide-[var(--ds-border)]">
                   {PRIMARY_LINKS.map((item) => {

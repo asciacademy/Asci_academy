@@ -200,7 +200,7 @@ export function InteractivePracticeArena() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider mb-1">
             <Code2 className="w-3.5 h-3.5" />
             <span>PRACTICE BY RATING &amp; DIFFICULTY</span>
           </div>
@@ -213,7 +213,7 @@ export function InteractivePracticeArena() {
         </div>
         <Link
           href="/dsa"
-          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#0073E6] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#0D6EFD] hover:underline"
         >
           <span>View All 474 Striver Problems</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -236,8 +236,8 @@ export function InteractivePracticeArena() {
               onClick={() => setSelectedTier(tier.id as RatingTier)}
               className={`px-3 py-1.5 rounded-[8px] text-xs font-mono font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 selectedTier === tier.id
-                  ? "bg-[#0073E6] text-white shadow-xs"
-                  : "bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0073E6] dark:hover:text-white"
+                  ? "bg-[#0D6EFD] text-white shadow-xs"
+                  : "bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0D6EFD] dark:hover:text-white"
               }`}
             >
               <span>{tier.label}</span>
@@ -254,7 +254,7 @@ export function InteractivePracticeArena() {
             placeholder="Search by topic, tag, or name..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 rounded-[8px] bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#1E293B] text-xs text-[#1C1C1C] dark:text-white placeholder-[#94A3B8] focus:outline-none focus:border-[#0073E6] font-sans shadow-xs"
+            className="w-full pl-9 pr-3 py-1.5 rounded-[8px] bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#1E293B] text-xs text-[#1C1C1C] dark:text-white placeholder-[#94A3B8] focus:outline-none focus:border-[#0D6EFD] font-sans shadow-xs"
           />
         </div>
       </div>
@@ -274,8 +274,8 @@ export function InteractivePracticeArena() {
             onClick={() => setSelectedDomain(topic.id as TopicDomain)}
             className={`px-3 py-1 rounded-[6px] transition-colors cursor-pointer ${
               selectedDomain === topic.id
-                ? "bg-[#F2F8FE] dark:bg-[#0073E6]/15 border border-[#DEEDFC] dark:border-[#0073E6]/30 text-[#0073E6] font-bold"
-                : "text-[#64748B] dark:text-[#94A3B8] hover:text-[#0073E6] dark:hover:text-white"
+                ? "bg-[#F2F8FE] dark:bg-[#0D6EFD]/15 border border-[#DEEDFC] dark:border-[#0D6EFD]/30 text-[#0D6EFD] font-bold"
+                : "text-[#64748B] dark:text-[#94A3B8] hover:text-[#0D6EFD] dark:hover:text-white"
             }`}
           >
             {topic.label}
@@ -296,7 +296,7 @@ export function InteractivePracticeArena() {
           return (
             <div
               key={prob.id}
-              className="p-4 rounded-[12px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0073E6]/50 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between group"
+              className="p-4 rounded-[12px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/50 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between group"
             >
               <div className="space-y-2.5">
                 {/* Top Row: Difficulty + Rating + Solved */}
@@ -314,7 +314,7 @@ export function InteractivePracticeArena() {
 
                 {/* Problem Title */}
                 <div>
-                  <h3 className="font-semibold text-sm text-[#1C1C1C] dark:text-white group-hover:text-[#0073E6] transition-colors line-clamp-1 font-sans">
+                  <h3 className="font-semibold text-sm text-[#1C1C1C] dark:text-white group-hover:text-[#0D6EFD] transition-colors line-clamp-1 font-sans">
                     {prob.number}. {prob.title}
                   </h3>
                 </div>
@@ -340,7 +340,7 @@ export function InteractivePracticeArena() {
 
                 <Link
                   href={prob.href}
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-[7px] bg-[#F2F8FE] dark:bg-[#0073E6]/10 border border-[#DEEDFC] dark:border-[#0073E6]/25 text-[#0073E6] dark:text-[#60A5FA] font-mono font-semibold text-[11px] hover:bg-[#0073E6] hover:text-white hover:border-[#0073E6] transition-colors shadow-xs"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-[7px] bg-[#F2F8FE] dark:bg-[#0D6EFD]/10 border border-[#DEEDFC] dark:border-[#0D6EFD]/25 text-[#0D6EFD] dark:text-[#60A5FA] font-mono font-semibold text-[11px] hover:bg-[#0D6EFD] hover:text-white hover:border-[#0D6EFD] transition-colors shadow-xs"
                 >
                   <span>Solve</span>
                   <ArrowRight className="w-3 h-3" />

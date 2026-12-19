@@ -169,7 +169,7 @@ export function HomeSandbox() {
               type="button"
               onClick={() => void handleRun()}
               disabled={running}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-sm)] bg-[#F59E0B] px-3 text-xs font-semibold text-[#0F172A] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#FFC700] px-3.5 text-xs font-bold text-[#1C4980] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC700] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {running ? (
                 <>

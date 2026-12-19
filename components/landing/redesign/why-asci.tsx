@@ -49,7 +49,7 @@ export function WhyAsciSection() {
                 className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 flex flex-col justify-between shadow-2xs"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0073E6] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/80 dark:border-white/10 flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0D6EFD] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/80 dark:border-white/10 flex items-center justify-center mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug mb-2">

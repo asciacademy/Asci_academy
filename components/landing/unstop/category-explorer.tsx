@@ -18,7 +18,7 @@ const CATEGORIES = [
     label: "Internships",
     href: "/internships",
     icon: Briefcase,
-    tint: "bg-[#F2F8FE] text-[#0073E6] border-[#DEEDFC]",
+    tint: "bg-[#F2F8FE] text-[#0D6EFD] border-[#DEEDFC]",
   },
   {
     label: "Jobs",
@@ -72,7 +72,7 @@ export function CategoryExplorer() {
           <h2 className="text-lg sm:text-xl font-bold text-[#1C1C1C]">Explore opportunities</h2>
           <Link
             href="/discover"
-            className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0073E6] hover:text-[#005CB8]"
+            className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D6EFD] hover:text-[#0B5ED7]"
           >
             View all
             <ArrowRight className="w-3.5 h-3.5" />
@@ -93,7 +93,7 @@ export function CategoryExplorer() {
                 >
                   <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
                 </span>
-                <span className="text-[11px] sm:text-[12px] font-semibold text-[#383838] group-hover:text-[#0073E6] leading-tight">
+                <span className="text-[11px] sm:text-[12px] font-semibold text-[#383838] group-hover:text-[#0D6EFD] leading-tight">
                   {cat.label}
                 </span>
               </Link>

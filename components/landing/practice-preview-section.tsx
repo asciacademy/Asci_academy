@@ -21,7 +21,7 @@ import { useGsapEffect, useGsap3DTilt, gsap } from "@/lib/gsap-motion"
  * - Left: Code with orange execution stepper and line highlights
  * - Right: Execution flow (Input → Algorithm → Memory → Output, 21ms, PASS)
  * - Bottom: Real-time telemetry (CPU, Mem, Latency, Evaluation)
- * ZERO GREEN TOKENS (Sapphire Blue #0073E6 + ASCI Orange #F05A00).
+ * ZERO GREEN TOKENS (Sapphire Blue #0D6EFD + ASCI Orange #0D6EFD).
  */
 export function PracticePreviewSection() {
   const [activeTab, setActiveTab] = useState<"dsa" | "challenges" | "system-design" | "ai-labs" | "debugging">("dsa")
@@ -253,7 +253,7 @@ export function PracticePreviewSection() {
 
           <Link
             href="/practice"
-            className="group inline-flex items-center gap-2 text-sm font-sans font-bold text-white hover:text-[#F05A00] transition-colors shrink-0"
+            className="group inline-flex items-center gap-2 text-sm font-sans font-bold text-white hover:text-[#0D6EFD] transition-colors shrink-0"
           >
             <span>Open Practice Arena</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -277,7 +277,7 @@ export function PracticePreviewSection() {
                   }}
                   className={`flex items-center gap-2.5 px-3.5 py-2 rounded-2xl text-xs font-mono font-medium transition-all shrink-0 cursor-pointer ${
                     isActive
-                      ? "bg-[#111722] text-white border border-[#F05A00] shadow-[0_8px_20px_rgba(240,90,0,0.15)]"
+                      ? "bg-[#111722] text-white border border-[#0D6EFD] shadow-[0_8px_20px_rgba(240,90,0,0.15)]"
                       : "bg-[#0D1117] text-[#94A3B8] border border-[#232D3F] hover:text-white hover:border-[#38475E]"
                   }`}
                 >
@@ -298,7 +298,7 @@ export function PracticePreviewSection() {
                 onClick={() => setPlaybackSpeed(spd)}
                 className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                   playbackSpeed === spd
-                    ? "bg-[#F05A00] text-white shadow-xs"
+                    ? "bg-[#0D6EFD] text-white shadow-xs"
                     : "text-[#94A3B8] hover:text-white"
                 }`}
               >
@@ -336,7 +336,7 @@ export function PracticePreviewSection() {
                 type="button"
                 onClick={runCode}
                 disabled={isRunning}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F05A00] hover:bg-[#d95100] text-white text-xs font-mono font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0D6EFD] hover:bg-[#d95100] text-white text-xs font-mono font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
               >
                 <Play className="w-3 h-3 fill-current" />
                 <span>{isRunning ? "Running..." : "Run Code"}</span>
@@ -356,14 +356,14 @@ export function PracticePreviewSection() {
                       key={idx}
                       className={`code-line-row flex items-center gap-3 px-2 py-0.5 rounded transition-colors ${
                         isCurrent
-                          ? "bg-[#0073E6]/15 border-l-2 border-[#0073E6] text-white font-semibold"
+                          ? "bg-[#0D6EFD]/15 border-l-2 border-[#0D6EFD] text-white font-semibold"
                           : "text-[#CBD5E1] hover:bg-[#111722]"
                       }`}
                     >
                       <span className="text-[#475569] select-none w-5 text-right text-[11px]">
                         {idx + 1}
                       </span>
-                      <span className="w-3 text-center text-[10px] text-[#F05A00]">
+                      <span className="w-3 text-center text-[10px] text-[#0D6EFD]">
                         {isCurrent ? "▶" : ""}
                       </span>
                       <span className="flex-1 font-mono">{line}</span>
@@ -377,7 +377,7 @@ export function PracticePreviewSection() {
             <div className="lg:col-span-5 p-5 bg-[#0D1117] flex flex-col justify-between space-y-4">
               <div>
                 <div className="flex items-center justify-between pb-2 border-b border-[#232D3F] font-mono text-[11px] text-[#64748B]">
-                  <span className="font-bold text-[#0073E6]">EXECUTION FLOW</span>
+                  <span className="font-bold text-[#0D6EFD]">EXECUTION FLOW</span>
                   <span>Input ↓ Algorithm ↓ Memory ↓ Output</span>
                 </div>
 
@@ -392,7 +392,7 @@ export function PracticePreviewSection() {
                         key={i}
                         className={`memory-node p-2.5 rounded-xl border font-mono text-xs transition-all ${
                           node.active
-                            ? "bg-[#111722] border-[#0073E6]/40 text-[#60A5FA]"
+                            ? "bg-[#111722] border-[#0D6EFD]/40 text-[#60A5FA]"
                             : "bg-[#090B0F] border-[#232D3F] text-[#94A3B8]"
                         }`}
                       >
@@ -412,7 +412,7 @@ export function PracticePreviewSection() {
               {/* Benchmark assertion footer */}
               <div className="pt-3 border-t border-[#232D3F] flex items-center justify-between font-mono text-xs">
                 <span className="text-[#64748B]">Assertions:</span>
-                <span className="text-[#0073E6] font-bold">
+                <span className="text-[#0D6EFD] font-bold">
                   {cur.testsPassed}/{cur.totalTests} PASSED (21ms)
                 </span>
               </div>
@@ -423,7 +423,7 @@ export function PracticePreviewSection() {
           <div className="px-5 py-3 bg-[#090B0F] border-t border-[#232D3F] flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] text-[#94A3B8]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] animate-pulse" />
                 <span>SANDBOX: ACTIVE</span>
               </span>
               <span>•</span>
@@ -435,8 +435,8 @@ export function PracticePreviewSection() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-[#0073E6] font-semibold">ALL TEST SUITES CLEAN</span>
-              <span className="px-2 py-0.5 rounded bg-[#0073E6]/15 text-[#60A5FA] font-bold">
+              <span className="text-[#0D6EFD] font-semibold">ALL TEST SUITES CLEAN</span>
+              <span className="px-2 py-0.5 rounded bg-[#0D6EFD]/15 text-[#60A5FA] font-bold">
                 PASS
               </span>
             </div>

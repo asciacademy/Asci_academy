@@ -17,7 +17,6 @@ import {
   ArrowRight,
   ChevronRight,
   Filter,
-  Flame,
   FolderGit2,
   Users,
   Award,
@@ -30,8 +29,6 @@ import {
   SEARCH_INTERNSHIPS,
   SEARCH_COMPETITIONS,
   SEARCH_ORGANIZATIONS,
-  SEARCH_CHALLENGES,
-  SEARCH_PROJECTS,
   getStoredRecentSearches,
   saveRecentSearch,
   clearRecentSearches,
@@ -104,28 +101,28 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   const [recentSearches, setRecentSearches] = useState<string[]>(() => getStoredRecentSearches())
   const [selectedIndex, setSelectedIndex] = useState(0)
 
-  // Load recent searches upon open
+  // Focus input upon open
   useEffect(() => {
-    if (isOpen) {
-      setRecentSearches(getStoredRecentSearches())
-      // Focus input after render
-      setTimeout(() => inputRef.current?.focus(), 50)
-    } else {
-      setQuery("")
-      setActiveCategory("all")
-      setSelectedIndex(0)
+    if (!isOpen) return
+    const t = setTimeout(() => inputRef.current?.focus(), 50)
+    return () => clearTimeout(t)
+  }, [isOpen])
+
+  // Lock body scroll while overlay is open
+  useEffect(() => {
+    if (!isOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = prev
     }
   }, [isOpen])
 
-  // Global Ctrl/Cmd + K listener
+  // Escape key closes overlay (Cmd/Ctrl+K toggle is handled by SearchCommandDialog)
   useEffect(() => {
+    if (!isOpen) return
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault()
-        if (isOpen) {
-          onClose()
-        }
-      } else if (e.key === "Escape" && isOpen) {
+      if (e.key === "Escape") {
         e.preventDefault()
         onClose()
       }
@@ -287,13 +284,13 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
       aria-modal="true"
       aria-label="Global Search"
       data-testid="search-overlay"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 sm:px-4 bg-background/80 backdrop-blur-xl animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 sm:px-4 bg-[#0F172A]/35 backdrop-blur-[2px]"
     >
       {/* Backdrop click dismiss */}
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Modal Dialog Window */}
-      <div className="relative w-full max-w-3xl bg-card border border-border/90 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[85vh]">
+      <div className="relative w-full max-w-3xl bg-card border border-[#CBD5E1] rounded-2xl shadow-[0_24px_60px_-16px_rgba(15,23,42,0.28)] overflow-hidden z-10 flex flex-col max-h-[85vh]">
         {/* ── 1. TOP SEARCH INPUT BAR ── */}
         <div className="flex items-center px-4 sm:px-5 py-3.5 border-b border-border/70 bg-card shrink-0">
           <Search className="w-5 h-5 text-primary mr-3 shrink-0" />

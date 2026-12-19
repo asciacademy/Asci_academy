@@ -102,7 +102,7 @@ export function IntegratedCareerEcosystemSection() {
     <section
       id="career"
       aria-label="ASCI Career Ecosystem"
-      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] transition-colors"
+      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] transition-colors"
     >
       <Container size="standard">
         <div className="space-y-12 sm:space-y-16">
@@ -135,7 +135,7 @@ export function IntegratedCareerEcosystemSection() {
                     className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
                       isActive
                         ? "border-[#F59E0B] bg-[#F59E0B]/5 shadow-xs"
-                        : "border-[#E7E7E3] dark:border-[#1E2638] bg-[#FDFDFC] dark:bg-[#0E131D] hover:border-[#CBD5E1]"
+                        : "border-[#E7E7E3] dark:border-[#1E2638] bg-[#FFFFFF] dark:bg-[#0E131D] hover:border-[#CBD5E1]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1 mb-1.5">
@@ -160,7 +160,7 @@ export function IntegratedCareerEcosystemSection() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* 1. Projects */}
             <div className="p-5 rounded-2xl border border-[#E7E7E3] dark:border-[#232D3F] bg-white dark:bg-[#111722] space-y-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center border border-[#0073E6]/20">
+              <div className="w-8 h-8 rounded-xl bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center border border-[#0D6EFD]/20">
                 <Hammer className="w-4 h-4" />
               </div>
               <h4 className="font-sans font-bold text-sm text-[#151515] dark:text-[#EDEDED]">
@@ -173,7 +173,7 @@ export function IntegratedCareerEcosystemSection() {
 
             {/* 2. Daily Challenges & DSA */}
             <div className="p-5 rounded-2xl border border-[#E7E7E3] dark:border-[#232D3F] bg-white dark:bg-[#111722] space-y-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center border border-[#0073E6]/20">
+              <div className="w-8 h-8 rounded-xl bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center border border-[#0D6EFD]/20">
                 <Terminal className="w-4 h-4" />
               </div>
               <h4 className="font-sans font-bold text-sm text-[#151515] dark:text-[#EDEDED]">
@@ -186,7 +186,7 @@ export function IntegratedCareerEcosystemSection() {
 
             {/* 3. Verified Credentials */}
             <div className="p-5 rounded-2xl border border-[#E7E7E3] dark:border-[#232D3F] bg-white dark:bg-[#111722] space-y-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center border border-[#0073E6]/20">
+              <div className="w-8 h-8 rounded-xl bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center border border-[#0D6EFD]/20">
                 <Award className="w-4 h-4" />
               </div>
               <h4 className="font-sans font-bold text-sm text-[#151515] dark:text-[#EDEDED]">
@@ -199,7 +199,7 @@ export function IntegratedCareerEcosystemSection() {
 
             {/* 4. ATS Resume Engine */}
             <div className="p-5 rounded-2xl border border-[#E7E7E3] dark:border-[#232D3F] bg-white dark:bg-[#111722] space-y-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center border border-[#0073E6]/20">
+              <div className="w-8 h-8 rounded-xl bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center border border-[#0D6EFD]/20">
                 <FileCheck2 className="w-4 h-4" />
               </div>
               <h4 className="font-sans font-bold text-sm text-[#151515] dark:text-[#EDEDED]">
@@ -224,7 +224,7 @@ export function IntegratedCareerEcosystemSection() {
               </div>
               <Link
                 href="/career"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#0073E6] hover:underline self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#0D6EFD] hover:underline self-start sm:self-auto"
               >
                 <span>View All 24+ Drives</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -244,7 +244,7 @@ export function IntegratedCareerEcosystemSection() {
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/20">
+                        <span className="font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20">
                           {row.category}
                         </span>
                         <span className="text-xs font-mono text-[#8A8A8A] flex items-center gap-1">
@@ -272,10 +272,10 @@ export function IntegratedCareerEcosystemSection() {
 
                       <Link
                         href={row.actionHref}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#E7E7E3] dark:border-[#232D3F] bg-[#FDFDFC] dark:bg-[#0E131D] hover:border-[#0073E6] text-xs font-semibold font-ui text-[#151515] dark:text-[#EDEDED] transition-all cursor-pointer group shadow-2xs"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[#E7E7E3] dark:border-[#232D3F] bg-[#FFFFFF] dark:bg-[#0E131D] hover:border-[#0D6EFD] text-xs font-semibold font-ui text-[#151515] dark:text-[#EDEDED] transition-all cursor-pointer group shadow-2xs"
                       >
                         <span>{row.actionLabel}</span>
-                        <ArrowRight className={`w-3.5 h-3.5 text-[#0073E6] transition-transform duration-200 ${isHovered ? "translate-x-1" : ""}`} />
+                        <ArrowRight className={`w-3.5 h-3.5 text-[#0D6EFD] transition-transform duration-200 ${isHovered ? "translate-x-1" : ""}`} />
                       </Link>
                     </div>
                   </div>

@@ -51,18 +51,18 @@ function CourseCard({ course }: { course: CourseItem }) {
   return (
     <div
       ref={cardRef}
-      className="bg-white dark:bg-[#111722] rounded-2xl border border-[#E6E6E3] dark:border-[#232D3F] hover:border-[#F05A00]/50 p-6 flex flex-col justify-between shadow-3xs hover:shadow-[0_14px_30px_rgba(240,90,0,0.08)] transition-all duration-200 group"
+      className="bg-white dark:bg-[#111722] rounded-2xl border border-[#E2E8F0] dark:border-[#232D3F] hover:border-[#0D6EFD]/50 p-6 flex flex-col justify-between shadow-3xs hover:shadow-[0_14px_30px_rgba(240,90,0,0.08)] transition-all duration-200 group"
     >
       <div>
         {/* Top: Apple Glassy Squircle Icon & Category Tag */}
-        <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E6E6E3] dark:border-[#232D3F]">
+        <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E2E8F0] dark:border-[#232D3F]">
           <div className="flex items-center gap-2.5">
             <AppleGlassIcon icon={CourseIcon} variant={appleVariant} size="sm" />
-            <span className="font-mono text-[10px] font-bold text-[#0073E6] uppercase tracking-wider">
+            <span className="font-mono text-[10px] font-bold text-[#0D6EFD] uppercase tracking-wider">
               {course.categoryLabel}
             </span>
           </div>
-          <span className="font-mono text-[10px] bg-[#FAFAF8] dark:bg-[#1A2333] px-2 py-0.5 rounded text-[#667085] dark:text-[#94A3B8] border border-[#E6E6E3] dark:border-[#232D3F]">
+          <span className="font-mono text-[10px] bg-[#F5F9FF] dark:bg-[#1A2333] px-2 py-0.5 rounded text-[#667085] dark:text-[#94A3B8] border border-[#E2E8F0] dark:border-[#232D3F]">
             {course.level}
           </span>
         </div>
@@ -70,12 +70,12 @@ function CourseCard({ course }: { course: CourseItem }) {
         {/* Rating */}
         <div className="flex items-center gap-1.5 text-xs text-amber-500 mb-2 font-mono">
           <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-          <span className="font-bold text-[#171717] dark:text-white">{course.rating}</span>
+          <span className="font-bold text-[#0F172A] dark:text-white">{course.rating}</span>
           <span className="text-[#8C95A6] dark:text-[#64748B]">({course.reviewsCount})</span>
         </div>
 
         {/* Title */}
-        <h3 className="font-ui font-bold text-base text-[#171717] dark:text-white group-hover:text-[#F05A00] transition-colors line-clamp-1 mb-2">
+        <h3 className="font-ui font-bold text-base text-[#0F172A] dark:text-white group-hover:text-[#0D6EFD] transition-colors line-clamp-1 mb-2">
           {course.title}
         </h3>
 
@@ -85,31 +85,31 @@ function CourseCard({ course }: { course: CourseItem }) {
         </p>
 
         {/* Dense Technical Specs: Duration & Projects */}
-        <div className="grid grid-cols-3 gap-1.5 py-2.5 px-3 rounded-xl bg-[#FAFAF8] dark:bg-[#0D1117] border border-[#E6E6E3] dark:border-[#232D3F] font-mono text-[10px] text-[#667085] dark:text-[#94A3B8] text-center mb-4">
+        <div className="grid grid-cols-3 gap-1.5 py-2.5 px-3 rounded-xl bg-[#F5F9FF] dark:bg-[#0D1117] border border-[#E2E8F0] dark:border-[#232D3F] font-mono text-[10px] text-[#667085] dark:text-[#94A3B8] text-center mb-4">
           <div>
             <span className="block text-[#8C95A6]">DURATION</span>
-            <strong className="text-[#171717] dark:text-white text-[11px]">{course.duration}</strong>
+            <strong className="text-[#0F172A] dark:text-white text-[11px]">{course.duration}</strong>
           </div>
-          <div className="border-x border-[#E6E6E3] dark:border-[#232D3F]">
+          <div className="border-x border-[#E2E8F0] dark:border-[#232D3F]">
             <span className="block text-[#8C95A6]">PROJECTS</span>
-            <strong className="text-[#171717] dark:text-white text-[11px]">{course.projects} Built</strong>
+            <strong className="text-[#0F172A] dark:text-white text-[11px]">{course.projects} Built</strong>
           </div>
           <div>
             <span className="block text-[#8C95A6]">MODULES</span>
-            <strong className="text-[#171717] dark:text-white text-[11px]">{course.lessons} Units</strong>
+            <strong className="text-[#0F172A] dark:text-white text-[11px]">{course.lessons} Units</strong>
           </div>
         </div>
       </div>
 
       {/* Card Action Bar */}
-      <div className="pt-3 border-t border-[#E6E6E3] dark:border-[#232D3F] flex items-center justify-between">
-        <span className="font-mono text-[11px] text-[#F05A00] font-bold">
+      <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between">
+        <span className="font-mono text-[11px] text-[#0D6EFD] font-bold">
           {course.isFree ? "Free Access" : "Cohort Curriculum"}
         </span>
 
         <Link
           href={`/courses/${course.slug}`}
-          className="inline-flex items-center gap-1 text-xs font-ui font-bold text-[#171717] dark:text-white group-hover:text-[#F05A00] transition-colors"
+          className="inline-flex items-center gap-1 text-xs font-ui font-bold text-[#0F172A] dark:text-white group-hover:text-[#0D6EFD] transition-colors"
         >
           <span>Explore →</span>
         </Link>
@@ -230,7 +230,7 @@ export function FeaturedCoursesSection() {
     <section
       id="courses"
       ref={containerRef}
-      className="relative w-full py-16 sm:py-20 lg:py-24 bg-white dark:bg-[#0B0E14] border-b border-[#E6E6E3] dark:border-[#232D3F] transition-colors overflow-hidden"
+      className="relative w-full py-16 sm:py-20 lg:py-24 bg-white dark:bg-[#0B0E14] border-b border-[#E2E8F0] dark:border-[#232D3F] transition-colors overflow-hidden"
     >
       {/* Subtle Engineering Drawing Blueprint Grid */}
       <TechnicalGrid opacity="opacity-[0.25]" coordinateLabel="SYS:CURRIC-01 // COURSE DIRECTORY" showCoordinates />
@@ -247,7 +247,7 @@ export function FeaturedCoursesSection() {
               accent="orange"
             />
 
-            <h2 className="font-ui text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#171717] dark:text-white leading-[1.08]">
+            <h2 className="font-ui text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.08]">
               Learn what the industry needs.
             </h2>
 
@@ -258,7 +258,7 @@ export function FeaturedCoursesSection() {
 
           <Link
             href="/courses"
-            className="group inline-flex items-center gap-2 text-sm font-sans font-bold text-[#171717] dark:text-white hover:text-[#F05A00] dark:hover:text-[#F05A00] transition-colors shrink-0"
+            className="group inline-flex items-center gap-2 text-sm font-sans font-bold text-[#0F172A] dark:text-white hover:text-[#0D6EFD] dark:hover:text-[#0D6EFD] transition-colors shrink-0"
           >
             <span>Browse Full Catalog</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -273,8 +273,8 @@ export function FeaturedCoursesSection() {
               onClick={() => setActiveCategory(cat.id)}
               className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all shrink-0 cursor-pointer ${
                 activeCategory === cat.id
-                  ? "bg-[#171717] text-white dark:bg-white dark:text-[#171717] shadow-xs"
-                  : "bg-[#FAFAF8] dark:bg-[#111722] text-[#667085] dark:text-[#94A3B8] border border-[#E6E6E3] dark:border-[#232D3F] hover:text-[#171717]"
+                  ? "bg-[#0F172A] text-white dark:bg-white dark:text-[#0F172A] shadow-xs"
+                  : "bg-[#F5F9FF] dark:bg-[#111722] text-[#667085] dark:text-[#94A3B8] border border-[#E2E8F0] dark:border-[#232D3F] hover:text-[#0F172A]"
               }`}
             >
               {cat.label}

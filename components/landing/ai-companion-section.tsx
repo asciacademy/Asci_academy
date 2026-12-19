@@ -113,7 +113,7 @@ export function LandingAiCompanionSection() {
             =================================================================== */}
         <div className="max-w-3xl space-y-2">
           <div className="inline-flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0073E6] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
+            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0D6EFD] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
               SOCRATIC TECHNICAL MENTOR
             </span>
           </div>
@@ -153,7 +153,7 @@ export function LandingAiCompanionSection() {
                     }}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-all cursor-pointer ${
                       activeScenarioId === sc.id
-                        ? "bg-[#0B0E14] text-[#0073E6] dark:bg-[#0073E6] dark:text-white font-semibold shadow-xs"
+                        ? "bg-[#0B0E14] text-[#0D6EFD] dark:bg-[#0D6EFD] dark:text-white font-semibold shadow-xs"
                         : "bg-white dark:bg-[#161D2B] text-[#727272] dark:text-[#727272] border border-[#E2E2E2] dark:border-[#232D3F] hover:text-[#1F1F1F] dark:hover:text-[#FFFFFF]"
                     }`}
                   >
@@ -165,7 +165,7 @@ export function LandingAiCompanionSection() {
               {/* Chat Chrome Bar: Compact */}
               <div className="flex items-center justify-between pb-2.5 border-b border-[#E2E2E2] dark:border-[#232D3F]">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-md bg-[#0B0E14] dark:bg-[#161D2B] text-[#0073E6] border border-[#232D3F] flex items-center justify-center font-mono text-[11px] font-bold shadow-xs">
+                  <div className="w-7 h-7 rounded-md bg-[#0B0E14] dark:bg-[#161D2B] text-[#0D6EFD] border border-[#232D3F] flex items-center justify-center font-mono text-[11px] font-bold shadow-xs">
                     AX
                   </div>
                   <div>
@@ -174,7 +174,7 @@ export function LandingAiCompanionSection() {
                   </div>
                 </div>
 
-                <span className="px-2 py-0.2 rounded-md bg-[#F2F8FE] dark:bg-[#161D2B] font-mono text-[10.5px] font-semibold text-[#1F1F1F] dark:text-[#0073E6] border border-[#E2E2E2] dark:border-[#232D3F]">
+                <span className="px-2 py-0.2 rounded-md bg-[#F2F8FE] dark:bg-[#161D2B] font-mono text-[10.5px] font-semibold text-[#1F1F1F] dark:text-[#0D6EFD] border border-[#E2E2E2] dark:border-[#232D3F]">
                   Active Session
                 </span>
               </div>
@@ -207,7 +207,7 @@ export function LandingAiCompanionSection() {
 
                     {/* 3. Visual Example: Compact */}
                     <div className="p-2.5 rounded-lg bg-[#07090E] text-[#FFFFFF] font-mono text-[11px] space-y-1.5 border border-[#232D3F]">
-                      <div className="text-[9.5px] text-[#0073E6] uppercase font-bold tracking-wider">
+                      <div className="text-[9.5px] text-[#0D6EFD] uppercase font-bold tracking-wider">
                         {activeScenario.axelBreakdown.visualTitle}
                       </div>
                       <div className="leading-relaxed text-[#D1D5DB]">
@@ -215,14 +215,14 @@ export function LandingAiCompanionSection() {
                           <div key={idx}>{line}</div>
                         ))}
                       </div>
-                      <div className="pt-0.5 text-[#0073E6] dark:text-[#38bdf8] text-[10px] border-t border-[#232D3F]">
+                      <div className="pt-0.5 text-[#0D6EFD] dark:text-[#38bdf8] text-[10px] border-t border-[#232D3F]">
                         {activeScenario.axelBreakdown.visualNote}
                       </div>
                     </div>
 
                     {/* 4. Socratic Practice Question: Compact */}
                     <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/60 border border-[#E2E2E2] dark:border-[#232D3F] space-y-1">
-                      <div className="flex items-center gap-1 text-[10.5px] font-mono font-bold text-[#1F1F1F] dark:text-[#0073E6] uppercase">
+                      <div className="flex items-center gap-1 text-[10.5px] font-mono font-bold text-[#1F1F1F] dark:text-[#0D6EFD] uppercase">
                         <HelpCircle className="w-3 h-3" />
                         <span>Socratic Check</span>
                       </div>
@@ -237,23 +237,23 @@ export function LandingAiCompanionSection() {
                         <span>Student Response</span>
                         <button
                           onClick={() => setStudentAnswered(!studentAnswered)}
-                          className="text-[#1F1F1F] dark:text-[#0073E6] font-bold underline cursor-pointer"
+                          className="text-[#1F1F1F] dark:text-[#0D6EFD] font-bold underline cursor-pointer"
                         >
                           {studentAnswered ? "Reset Attempt" : "Simulate Answer"}
                         </button>
                       </div>
 
                       {studentAnswered ? (
-                        <div className="p-2.5 rounded-lg bg-[#F2F8FE] dark:bg-[#161D2B]/80 border border-[#0073E6] space-y-1">
+                        <div className="p-2.5 rounded-lg bg-[#F2F8FE] dark:bg-[#161D2B]/80 border border-[#0D6EFD] space-y-1">
                           <div className="flex items-center justify-between text-[12px] text-[#1F1F1F] dark:text-[#FFFFFF] font-medium">
                             <span>&ldquo;{activeScenario.axelBreakdown.correctAnswer}&rdquo;</span>
-                            <span className="text-[10.5px] font-mono text-[#0073E6] dark:text-[#38bdf8] font-bold flex items-center gap-1">
+                            <span className="text-[10.5px] font-mono text-[#0D6EFD] dark:text-[#38bdf8] font-bold flex items-center gap-1">
                               <CheckCircle2 className="w-3 h-3" />
                               CORRECT
                             </span>
                           </div>
-                          <p className="text-[11.5px] text-[#383838] dark:text-[#D1D5DB] leading-relaxed pt-0.5 border-t border-[#0073E6]/20">
-                            <strong className="text-[#0073E6] dark:text-[#38bdf8]">Axel:</strong> {activeScenario.axelBreakdown.explanation}
+                          <p className="text-[11.5px] text-[#383838] dark:text-[#D1D5DB] leading-relaxed pt-0.5 border-t border-[#0D6EFD]/20">
+                            <strong className="text-[#0D6EFD] dark:text-[#38bdf8]">Axel:</strong> {activeScenario.axelBreakdown.explanation}
                           </p>
                         </div>
                       ) : (
@@ -280,7 +280,7 @@ export function LandingAiCompanionSection() {
             <div className="rounded-2xl bg-white dark:bg-[#111722]/70 border border-[#E2E2E2] dark:border-[#232D3F] p-4 sm:p-5 space-y-3.5 shadow-xs">
               
               <div className="space-y-0.5 pb-2.5 border-b border-[#E2E2E2] dark:border-[#232D3F]">
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#1F1F1F] dark:text-[#0073E6]">
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#1F1F1F] dark:text-[#0D6EFD]">
                   Supporting Capabilities
                 </span>
                 <h3 className="font-sans font-bold text-[20px] sm:text-[22px] text-[#1F1F1F] dark:text-[#FFFFFF]">
@@ -292,9 +292,9 @@ export function LandingAiCompanionSection() {
               <div className="space-y-2">
                 
                 {/* 1. Concept Explanations */}
-                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0073E6]/40 transition-all space-y-0.5">
+                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 transition-all space-y-0.5">
                   <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    <BookOpen className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0073E6]" />
+                    <BookOpen className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0D6EFD]" />
                     <span>Concept Explanations</span>
                   </div>
                   <p className="text-[11.5px] text-[#383838] dark:text-[#D1D5DB] leading-snug">
@@ -303,9 +303,9 @@ export function LandingAiCompanionSection() {
                 </div>
 
                 {/* 2. Hints */}
-                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0073E6]/40 transition-all space-y-0.5">
+                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 transition-all space-y-0.5">
                   <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    <Lightbulb className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0073E6]" />
+                    <Lightbulb className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0D6EFD]" />
                     <span>Tiered Socratic Hints</span>
                   </div>
                   <p className="text-[11.5px] text-[#383838] dark:text-[#D1D5DB] leading-snug">
@@ -314,9 +314,9 @@ export function LandingAiCompanionSection() {
                 </div>
 
                 {/* 3. Code Debugging */}
-                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0073E6]/40 transition-all space-y-0.5">
+                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 transition-all space-y-0.5">
                   <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    <Bug className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0073E6]" />
+                    <Bug className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0D6EFD]" />
                     <span>Invariant-Driven Debugging</span>
                   </div>
                   <p className="text-[11.5px] text-[#383838] dark:text-[#D1D5DB] leading-snug">
@@ -325,9 +325,9 @@ export function LandingAiCompanionSection() {
                 </div>
 
                 {/* 4. Practice Generation */}
-                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0073E6]/40 transition-all space-y-0.5">
+                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 transition-all space-y-0.5">
                   <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    <Terminal className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0073E6]" />
+                    <Terminal className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0D6EFD]" />
                     <span>Targeted Practice Generation</span>
                   </div>
                   <p className="text-[11.5px] text-[#383838] dark:text-[#D1D5DB] leading-snug">
@@ -336,9 +336,9 @@ export function LandingAiCompanionSection() {
                 </div>
 
                 {/* 5. Learning Recommendations */}
-                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0073E6]/40 transition-all space-y-0.5">
+                <div className="p-2.5 rounded-lg bg-[#FAF7F0] dark:bg-[#161D2B]/40 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 transition-all space-y-0.5">
                   <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#1F1F1F] dark:text-[#FFFFFF]">
-                    <Compass className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0073E6]" />
+                    <Compass className="w-3.5 h-3.5 text-[#1F1F1F] dark:text-[#0D6EFD]" />
                     <span>Curated Next Steps</span>
                   </div>
                   <p className="text-[11.5px] text-[#383838] dark:text-[#D1D5DB] leading-snug">
@@ -350,7 +350,7 @@ export function LandingAiCompanionSection() {
 
               {/* Design Principle Callout: Compact */}
               <div className="p-3 rounded-lg bg-gradient-to-br from-[#111722] via-[#0B0E14] to-[#07090E] text-[#FFFFFF] font-mono text-[10.5px] space-y-1 border border-[#232D3F] shadow-xs">
-                <div className="text-[#0073E6] uppercase font-bold tracking-wider">Design Philosophy</div>
+                <div className="text-[#0D6EFD] uppercase font-bold tracking-wider">Design Philosophy</div>
                 <div className="text-[#D1D5DB] leading-relaxed font-sans text-[11.5px]">
                   Technical mentor, not a magic gimmick. Zero glowing brains, zero cartoon mascots. Pure first-principles comprehension.
                 </div>

@@ -33,17 +33,17 @@ export function AxelVisorIcon({ className = "w-6 h-6", isThinking = false }: { c
       aria-label="Axel AI Learning Companion Mascot"
     >
       {/* Head chassis */}
-      <rect x="3" y="5" width="26" height="22" rx="7" fill="#0B0E14" stroke="#0073E6" strokeWidth="2" />
+      <rect x="3" y="5" width="26" height="22" rx="7" fill="#0B0E14" stroke="#0D6EFD" strokeWidth="2" />
       {/* Antenna */}
-      <line x1="16" y1="2" x2="16" y2="5" stroke="#0073E6" strokeWidth="2" strokeLinecap="round" />
-      <circle x="16" y="2" r="1.5" fill="#0073E6" />
+      <line x1="16" y1="2" x2="16" y2="5" stroke="#0D6EFD" strokeWidth="2" strokeLinecap="round" />
+      <circle x="16" y="2" r="1.5" fill="#0D6EFD" />
       {/* Visor Screen */}
       <rect x="6" y="9" width="20" height="11" rx="4" fill="#07090E" stroke="#1E2638" strokeWidth="1" />
       {/* Eyes */}
       {isThinking ? (
         <>
-          <circle cx="11.5" cy="14.5" r="2" fill="#0073E6" className="animate-pulse" />
-          <circle cx="20.5" cy="14.5" r="2" fill="#0073E6" className="animate-pulse" />
+          <circle cx="11.5" cy="14.5" r="2" fill="#0D6EFD" className="animate-pulse" />
+          <circle cx="20.5" cy="14.5" r="2" fill="#0D6EFD" className="animate-pulse" />
         </>
       ) : (
         <>
@@ -107,7 +107,7 @@ export function AxelWorkspaceSection() {
         <div className="space-y-10 sm:space-y-14">
           {/* Section Header */}
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/20 text-xs font-mono font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20 text-xs font-mono font-semibold uppercase tracking-wider">
               <AxelVisorIcon className="w-3.5 h-3.5" />
               <span>Socratic Engineering Companion</span>
             </div>
@@ -122,7 +122,7 @@ export function AxelWorkspaceSection() {
           {/* Compact AI-Learning Workspace Card */}
           <div className="max-w-4xl mx-auto rounded-3xl border border-[#E7E7E3] dark:border-[#232D3F] bg-white dark:bg-[#0B0E14] shadow-sm overflow-hidden">
             {/* Top Workspace Header Bar */}
-            <div className="flex items-center justify-between px-5 py-3.5 bg-[#FDFDFC] dark:bg-[#111722] border-b border-[#E7E7E3] dark:border-[#1E2638]">
+            <div className="flex items-center justify-between px-5 py-3.5 bg-[#FFFFFF] dark:bg-[#111722] border-b border-[#E7E7E3] dark:border-[#1E2638]">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#E2E8F0] dark:bg-[#232D3F]" />
@@ -131,7 +131,7 @@ export function AxelWorkspaceSection() {
                 </div>
                 <span className="h-4 w-[1px] bg-[#E7E7E3] dark:bg-[#232D3F]" />
                 <div className="flex items-center gap-2 text-xs font-mono text-[#666666] dark:text-[#94A3B8]">
-                  <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                  <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                   <span>practice-compiler / binary-search.py</span>
                 </div>
               </div>
@@ -145,7 +145,7 @@ export function AxelWorkspaceSection() {
                   type="button"
                   onClick={handleReplay}
                   disabled={isPlaying}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono text-[#0073E6] bg-[#0073E6]/10 hover:bg-[#0073E6]/20 transition-colors disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono text-[#0D6EFD] bg-[#0D6EFD]/10 hover:bg-[#0D6EFD]/20 transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   <RotateCcw className={`w-3 h-3 ${isPlaying ? "animate-spin" : ""}`} />
                   <span>{isPlaying ? "Playing..." : "Replay Sequence"}</span>
@@ -170,7 +170,7 @@ export function AxelWorkspaceSection() {
 
               {/* 2. Axel Thinking State (brief indicator) */}
               {currentStep === 2 && (
-                <div className="flex items-center gap-3 pl-11 text-xs font-mono text-[#0073E6] animate-pulse">
+                <div className="flex items-center gap-3 pl-11 text-xs font-mono text-[#0D6EFD] animate-pulse">
                   <AxelVisorIcon className="w-4 h-4" isThinking={true} />
                   <span>Axel is inspecting pointer invariants and loop bounds...</span>
                 </div>
@@ -179,14 +179,14 @@ export function AxelWorkspaceSection() {
               {/* 3. Axel Explanation */}
               {currentStep >= 3 && (
                 <div className="flex items-start gap-3.5 max-w-2xl">
-                  <div className="w-8 h-8 rounded-xl bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center shrink-0 border border-[#0073E6]/25">
+                  <div className="w-8 h-8 rounded-xl bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center shrink-0 border border-[#0D6EFD]/25">
                     <AxelVisorIcon className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <span className="text-[11px] font-mono text-[#0073E6] font-semibold block">Axel Mentor</span>
-                    <div className="p-4 rounded-2xl bg-white dark:bg-[#111722] border border-[#0073E6]/30 text-xs sm:text-sm text-[#151515] dark:text-[#EDEDED] leading-relaxed shadow-xs space-y-2">
+                    <span className="text-[11px] font-mono text-[#0D6EFD] font-semibold block">Axel Mentor</span>
+                    <div className="p-4 rounded-2xl bg-white dark:bg-[#111722] border border-[#0D6EFD]/30 text-xs sm:text-sm text-[#151515] dark:text-[#EDEDED] leading-relaxed shadow-xs space-y-2">
                       <p>
-                        Inspect lines 7–8: when <code className="font-mono text-[#0073E6] bg-[#0073E6]/10 px-1 py-0.5 rounded">arr[mid] &lt; target</code>, you assign <code className="font-mono text-[#0073E6] bg-[#0073E6]/10 px-1 py-0.5 rounded">left = mid</code> instead of <code className="font-mono text-[#0073E6] bg-[#0073E6]/10 px-1 py-0.5 rounded">left = mid + 1</code>.
+                        Inspect lines 7–8: when <code className="font-mono text-[#0D6EFD] bg-[#0D6EFD]/10 px-1 py-0.5 rounded">arr[mid] &lt; target</code>, you assign <code className="font-mono text-[#0D6EFD] bg-[#0D6EFD]/10 px-1 py-0.5 rounded">left = mid</code> instead of <code className="font-mono text-[#0D6EFD] bg-[#0D6EFD]/10 px-1 py-0.5 rounded">left = mid + 1</code>.
                       </p>
                       <p className="text-[#666666] dark:text-[#94A3B8]">
                         When <code className="font-mono">right - left == 1</code>, integer division truncates <code className="font-mono">(left + right) // 2</code> back to <code className="font-mono">left</code>. Because the range never shrinks, the loop continues indefinitely.
@@ -231,14 +231,14 @@ export function AxelWorkspaceSection() {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 rounded-xl bg-[#FDFDFC] dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#1E2638] text-xs">
+                  <div className="flex items-center justify-between p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#1E2638] text-xs">
                     <div className="flex items-center gap-2 text-[#222222] dark:text-[#D1D5DB] font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
                       <span>Student updated pointers • All 14 assertions passed in 3.8ms</span>
                     </div>
                     <Link
                       href="/practice"
-                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0073E6] hover:underline"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0D6EFD] hover:underline"
                     >
                       <span>Try POTD</span>
                       <ChevronRight className="w-3 h-3" />

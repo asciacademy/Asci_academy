@@ -37,8 +37,8 @@ const EXPLORE_ITEMS = [
     description: "Structured paths from beginner to advanced engineering.",
     preview: "12 Tracks • Fundamentals to Production",
     href: "/paths",
-    accent: "text-[#0073E6] dark:text-[#38BDF8]",
-    bg: "bg-[#0073E6]/10",
+    accent: "text-[#0D6EFD] dark:text-[#38BDF8]",
+    bg: "bg-[#0D6EFD]/10",
     badge: "Curriculum",
   },
   {
@@ -70,8 +70,8 @@ const EXPLORE_ITEMS = [
     description: "Get help understanding concepts, debugging, and learning with Axel.",
     preview: "Socratic Guidance • 24/7 Context",
     href: "/axel",
-    accent: "text-[#0073E6] dark:text-[#38BDF8]",
-    bg: "bg-[#0073E6]/10",
+    accent: "text-[#0D6EFD] dark:text-[#38BDF8]",
+    bg: "bg-[#0D6EFD]/10",
     badge: "Socratic Mentor",
   },
   {
@@ -103,12 +103,12 @@ export function ExploreGrid() {
     <section
       id="explore-asci"
       aria-label="Everything you need to grow as a developer"
-      className="py-16 sm:py-20 lg:py-24 bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
+      className="py-16 sm:py-20 lg:py-24 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
     >
       <Container size="standard">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-14 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
             <span>PLATFORM ECOSYSTEM</span>
           </div>
 
@@ -129,7 +129,7 @@ export function ExploreGrid() {
               <Link
                 key={item.id}
                 href={item.href}
-                className="group relative p-6 rounded-[16px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#0073E6]/40 dark:hover:border-[#38BDF8]/40 transition-all duration-200 shadow-[0_1px_3px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.05)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 flex flex-col justify-between"
+                className="group relative p-6 rounded-[16px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 dark:hover:border-[#38BDF8]/40 transition-all duration-200 shadow-[0_1px_3px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.05)] hover:-translate-y-1 motion-reduce:hover:translate-y-0 flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   {/* Top Bar: Icon + Category Badge */}
@@ -147,7 +147,7 @@ export function ExploreGrid() {
 
                   {/* Title & Description */}
                   <div className="space-y-1.5">
-                    <h3 className="font-sans font-bold text-[16.5px] text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+                    <h3 className="font-sans font-bold text-[16.5px] text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-[13px] text-[#666666] dark:text-[#94A3B8] leading-relaxed">
@@ -162,7 +162,7 @@ export function ExploreGrid() {
                 </div>
 
                 {/* Bottom Action */}
-                <div className="mt-5 pt-3.5 border-t border-[#F0F0EE] dark:border-[#1E2638] flex items-center justify-between text-xs font-semibold text-[#0073E6] dark:text-[#38BDF8] group-hover:text-[#005CB8]">
+                <div className="mt-5 pt-3.5 border-t border-[#F0F0EE] dark:border-[#1E2638] flex items-center justify-between text-xs font-semibold text-[#0D6EFD] dark:text-[#38BDF8] group-hover:text-[#0B5ED7]">
                   <span>Explore {item.title}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
                 </div>

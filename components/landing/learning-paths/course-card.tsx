@@ -58,8 +58,8 @@ export function CourseCard({ course, onSelect, isSelected = false }: CourseCardP
         "hover:-translate-y-[3px] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)]",
         "motion-reduce:hover:translate-y-0 motion-reduce:transition-none",
         isSelected
-          ? "border-[#0073E6] ring-2 ring-[#0073E6]/20 bg-[#F0F7FF]/20 dark:bg-[#141C2B]"
-          : "border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#0073E6]/40 dark:hover:border-[#38BDF8]/40"
+          ? "border-[#0D6EFD] ring-2 ring-[#0D6EFD]/20 bg-[#F0F7FF]/20 dark:bg-[#141C2B]"
+          : "border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 dark:hover:border-[#38BDF8]/40"
       )}
     >
       <div className="p-4 sm:p-5 space-y-3.5">
@@ -78,14 +78,14 @@ export function CourseCard({ course, onSelect, isSelected = false }: CourseCardP
             <span className="text-[#8A8A8A]">({reviewsCount})</span>
           </div>
 
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#0073E6] dark:text-[#38BDF8]">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#0D6EFD] dark:text-[#38BDF8]">
             {course.category}
           </span>
         </div>
 
         {/* 3. Title & 1-Line Description */}
         <div className="space-y-1.5">
-          <h3 className="font-sans font-bold text-[17px] sm:text-[18px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+          <h3 className="font-sans font-bold text-[17px] sm:text-[18px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
             {course.title}
           </h3>
           <p className="font-sans text-[13px] text-[#666666] dark:text-[#94A3B8] leading-relaxed line-clamp-2">
@@ -96,12 +96,12 @@ export function CourseCard({ course, onSelect, isSelected = false }: CourseCardP
         {/* 4. Curriculum Specs Strip (Modules · Projects · Learners) */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-[#8A8A8A] pt-1 border-t border-[#F0F0EE] dark:border-[#1E2638]">
           <span className="flex items-center gap-1">
-            <BookOpen className="w-3 h-3 text-[#0073E6] dark:text-[#38BDF8]" />
+            <BookOpen className="w-3 h-3 text-[#0D6EFD] dark:text-[#38BDF8]" />
             {modulesCount} Modules
           </span>
           <span className="text-[#D8D8D4] dark:text-[#333]">•</span>
           <span className="flex items-center gap-1">
-            <Layers className="w-3 h-3 text-[#0073E6] dark:text-[#38BDF8]" />
+            <Layers className="w-3 h-3 text-[#0D6EFD] dark:text-[#38BDF8]" />
             {projectsCount} Capstones
           </span>
           <span className="text-[#D8D8D4] dark:text-[#333]">•</span>
@@ -113,14 +113,14 @@ export function CourseCard({ course, onSelect, isSelected = false }: CourseCardP
       </div>
 
       {/* 5. Footer: Level & CodeChef Enrol Now CTA */}
-      <div className="px-4 sm:px-5 py-3.5 bg-[#FDFDFC] dark:bg-[#0E131D] border-t border-[#E7E7E3] dark:border-[#232D3F] flex items-center justify-between text-xs font-mono">
+      <div className="px-4 sm:px-5 py-3.5 bg-[#FFFFFF] dark:bg-[#0E131D] border-t border-[#E7E7E3] dark:border-[#232D3F] flex items-center justify-between text-xs font-mono">
         <span className="px-2 py-0.5 rounded-[4px] bg-[#F7F7F5] dark:bg-[#181818] border border-[#E7E7E3] dark:border-[#262626] text-[#666666] dark:text-[#94A3B8]">
           {course.level} · {course.duration}
         </span>
 
         <Link
           href={course.href}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#151515] dark:bg-[#EDEDED] text-[#FDFDFC] dark:text-[#111111] font-sans font-semibold text-[12.5px] hover:bg-[#0073E6] dark:hover:bg-[#38BDF8] dark:hover:text-[#0B0E14] transition-colors shadow-xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#151515] dark:bg-[#EDEDED] text-[#FFFFFF] dark:text-[#111111] font-sans font-semibold text-[12.5px] hover:bg-[#0D6EFD] dark:hover:bg-[#38BDF8] dark:hover:text-[#0B0E14] transition-colors shadow-xs"
         >
           <span>Enrol now</span>
           <ArrowRight className="w-3.5 h-3.5 transform transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />

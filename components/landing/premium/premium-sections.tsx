@@ -19,14 +19,14 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const
 const PARTNERS = ["Google", "Amazon", "Microsoft", "NVIDIA", "OpenAI", "Meta"]
 
 const PATHWAYS = [
-  { label: "Internships", href: "/internships", icon: Briefcase, desc: "Verified student roles", tint: "bg-[#F2F8FE] text-[#0073E6]" },
+  { label: "Internships", href: "/internships", icon: Briefcase, desc: "Verified student roles", tint: "bg-[#F2F8FE] text-[#0D6EFD]" },
   { label: "Jobs", href: "/jobs", icon: Building2, desc: "Full-time engineering", tint: "bg-[#FEF9F5] text-[#FA801C]" },
   { label: "Competitions", href: "/competitions", icon: Trophy, desc: "Hackathons & contests", tint: "bg-[#FFF8DE] text-[#B38600]" },
   { label: "Courses", href: "/courses", icon: BookOpen, desc: "47 engineering tracks", tint: "bg-[#F2F8FE] text-[#1C4980]" },
   { label: "Practice", href: "/dsa", icon: Code2, desc: "DSA arena & POTD", tint: "bg-[#F3FBF6] text-[#05C165]" },
   { label: "Mentorships", href: "/community", icon: Users, desc: "1:1 engineer guidance", tint: "bg-[#FEF9F9] text-[#D63500]" },
   { label: "Scholarships", href: "/opportunities", icon: GraduationCap, desc: "Funding & grants", tint: "bg-[#F6F8FA] text-[#383838]" },
-  { label: "Certificates", href: "/certificates", icon: Award, desc: "Verifiable credentials", tint: "bg-[#F2F8FE] text-[#0073E6]" },
+  { label: "Certificates", href: "/certificates", icon: Award, desc: "Verifiable credentials", tint: "bg-[#F2F8FE] text-[#0D6EFD]" },
 ]
 
 const CHAPTERS = [
@@ -107,7 +107,7 @@ export function PathwayGrid() {
           </div>
           <Link
             href="/discover"
-            className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#0073E6] hover:text-[#005CB8]"
+            className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D6EFD] hover:text-[#0B5ED7]"
           >
             View all
             <ArrowRight className="w-3.5 h-3.5" />
@@ -127,12 +127,12 @@ export function PathwayGrid() {
               >
                 <Link
                   href={item.href}
-                  className="group flex flex-col h-full rounded-2xl border border-[#E2E2E2] bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(28,73,128,0.08)] hover:border-[#0073E6]/30"
+                  className="group flex flex-col h-full rounded-2xl border border-[#E2E2E2] bg-white p-4 sm:p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(28,73,128,0.08)] hover:border-[#0D6EFD]/30"
                 >
                   <span className={`w-11 h-11 rounded-xl flex items-center justify-center ${item.tint}`}>
                     <Icon className="w-5 h-5" />
                   </span>
-                  <span className="mt-3 text-[14px] sm:text-[15px] font-bold text-[#1C1C1C] group-hover:text-[#0073E6] transition-colors">
+                  <span className="mt-3 text-[14px] sm:text-[15px] font-bold text-[#1C1C1C] group-hover:text-[#0D6EFD] transition-colors">
                     {item.label}
                   </span>
                   <span className="mt-1 text-[12px] sm:text-[13px] text-[#727272] leading-snug">
@@ -154,7 +154,7 @@ export function WorkflowChapters() {
     <section className="w-full bg-white border-b border-[#E2E2E2] py-14 sm:py-20">
       <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10 sm:mb-12">
-          <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0073E6] mb-2">
+          <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0D6EFD] mb-2">
             How ASCI works
           </p>
           <h2 className="font-[family-name:var(--font-plus-jakarta)] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#112C4D] leading-[1.15]">
@@ -170,9 +170,9 @@ export function WorkflowChapters() {
               whileInView={{ opacity: 1, transform: "translateY(0px)" }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, ease: EASE_OUT, delay: reduce ? 0 : i * 0.05 }}
-              className="relative rounded-2xl border border-[#E2E2E2] bg-[#F8FBFE] p-6 sm:p-7 hover:bg-white hover:border-[#0073E6]/25 transition-[background-color,border-color,transform] duration-200 ease-out hover:-translate-y-0.5"
+              className="relative rounded-2xl border border-[#E2E2E2] bg-[#F8FBFE] p-6 sm:p-7 hover:bg-white hover:border-[#0D6EFD]/25 transition-[background-color,border-color,transform] duration-200 ease-out hover:-translate-y-0.5"
             >
-              <span className="font-[family-name:var(--font-plus-jakarta)] text-sm font-bold text-[#0073E6]">
+              <span className="font-[family-name:var(--font-plus-jakarta)] text-sm font-bold text-[#0D6EFD]">
                 {ch.n}
               </span>
               <h3 className="mt-2 text-xl font-bold tracking-tight text-[#112C4D]">
@@ -183,7 +183,7 @@ export function WorkflowChapters() {
               </p>
               <Link
                 href={ch.href}
-                className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0073E6] hover:text-[#005CB8]"
+                className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0D6EFD] hover:text-[#0B5ED7]"
               >
                 {ch.cta}
                 <ArrowRight className="w-3.5 h-3.5" />

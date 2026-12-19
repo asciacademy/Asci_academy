@@ -48,14 +48,14 @@ export function LandingCredentialsSection() {
       id: "raft-consensus",
       title: "Raft Consensus",
       level: "Capstone Verified",
-      color: "bg-[#0073E6]",
+      color: "bg-[#0D6EFD]",
       desc: "Distributed leader election & WAL replication",
     },
     {
       id: "big-o-telemetry",
       title: "Big-O Invariants",
       level: "Top 5% Talent Pass",
-      color: "bg-[#0073E6]",
+      color: "bg-[#0D6EFD]",
       desc: "Sub-25ms algorithmic invariant verification",
     },
     {
@@ -108,16 +108,16 @@ export function LandingCredentialsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* Left 8 Cols: Premium Certificate Canvas */}
-          <div className="lg:col-span-8 bg-[#FAF7F2] rounded-3xl border-2 border-[#0073E6]/40 p-6 sm:p-10 lg:p-12 shadow-[0_16px_50px_rgba(0,0,0,0.06)] relative overflow-hidden select-none">
+          <div className="lg:col-span-8 bg-[#FAF7F2] rounded-3xl border-2 border-[#0D6EFD]/40 p-6 sm:p-10 lg:p-12 shadow-[0_16px_50px_rgba(0,0,0,0.06)] relative overflow-hidden select-none">
             
             {/* Subtle Security Guilloche Pattern & Watermark Background */}
             <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#1C49C2_1px,transparent_1px)] [background-size:16px_16px]" />
-            <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-[#0073E6]/10 blur-2xl pointer-events-none" />
+            <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-[#0D6EFD]/10 blur-2xl pointer-events-none" />
 
             <div className="relative z-10 space-y-8">
               
               {/* Certificate Top Header */}
-              <div className="flex items-center justify-between pb-6 border-b border-[#0073E6]/30">
+              <div className="flex items-center justify-between pb-6 border-b border-[#0D6EFD]/30">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#1C49C2] text-white flex items-center justify-center font-mono font-extrabold text-lg shadow-xs">
                     A
@@ -132,7 +132,7 @@ export function LandingCredentialsSection() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0073E6]/20 border border-[#0073E6]/40 text-[#854D0E] font-mono text-[11px] font-bold">
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D6EFD]/20 border border-[#0D6EFD]/40 text-[#854D0E] font-mono text-[11px] font-bold">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Verified Credential</span>
                 </div>
@@ -179,7 +179,7 @@ export function LandingCredentialsSection() {
               </div>
 
               {/* Certificate Bottom Strip: ID, Date, Verification QR */}
-              <div className="pt-6 border-t border-[#0073E6]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="pt-6 border-t border-[#0D6EFD]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 
                 {/* Meta details */}
                 <div className="space-y-1 text-xs font-mono">
@@ -191,7 +191,7 @@ export function LandingCredentialsSection() {
                     <span className="text-[#64748B]">Issue Date:</span>
                     <strong className="text-[#0F172A]">OCTOBER 24, 2026</strong>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-[#0073E6]">
+                  <div className="flex items-center gap-2 text-[11px] text-[#0D6EFD]">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Cryptographic Signature Valid</span>
                   </div>
@@ -199,7 +199,7 @@ export function LandingCredentialsSection() {
 
                 {/* Verification QR Representation */}
                 <div className="flex items-center gap-3 shrink-0">
-                  <div className="p-2 rounded-xl bg-white border border-[#0073E6]/40 shadow-2xs flex flex-col items-center justify-center">
+                  <div className="p-2 rounded-xl bg-white border border-[#0D6EFD]/40 shadow-2xs flex flex-col items-center justify-center">
                     {/* Stylized QR Box */}
                     <div className="w-16 h-16 bg-[#0F172A] rounded-lg p-1.5 flex flex-col justify-between">
                       <div className="flex justify-between">
@@ -248,7 +248,7 @@ export function LandingCredentialsSection() {
                     onClick={handleCopyHash}
                     className="text-[#1C49C2] hover:underline flex items-center gap-1 cursor-pointer font-bold"
                   >
-                    {copied ? <Check className="w-3 h-3 text-[#0073E6]" /> : <Copy className="w-3 h-3" />}
+                    {copied ? <Check className="w-3 h-3 text-[#0D6EFD]" /> : <Copy className="w-3 h-3" />}
                     <span>{copied ? "Copied" : "Copy"}</span>
                   </button>
                 </div>
@@ -261,7 +261,7 @@ export function LandingCredentialsSection() {
               <button
                 onClick={handleVerify}
                 disabled={isVerifying}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1C49C2] hover:bg-[#0073E6] text-white text-xs font-bold transition-all shadow-[0_2px_12px_rgba(28,73,194,0.22)] active:scale-95 cursor-pointer disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1C49C2] hover:bg-[#0D6EFD] text-white text-xs font-bold transition-all shadow-[0_2px_12px_rgba(28,73,194,0.22)] active:scale-95 cursor-pointer disabled:opacity-50"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>{isVerifying ? "Verifying Telemetry..." : "Verify Credential"}</span>
@@ -269,7 +269,7 @@ export function LandingCredentialsSection() {
 
               {verifiedState && (
                 <div className="p-3 rounded-xl bg-[#DEEDFC] border border-[#C5D9F2] flex items-start gap-2 text-xs text-[#005BB5]">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD] shrink-0 mt-0.5" />
                   <span>
                     Cryptographically valid • Verified on ASCI Public Registry with 42/42 test invariants confirmed.
                   </span>

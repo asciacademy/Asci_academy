@@ -60,8 +60,8 @@ export function CredentialVerificationSection() {
         {/* ================================================================ */}
         <div className="max-w-[760px] 2xl:max-w-[840px] mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#0073E6]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#0073E6]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0D6EFD]" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#0D6EFD]">
               VERIFIED CREDENTIALS
             </span>
           </div>
@@ -88,7 +88,7 @@ export function CredentialVerificationSection() {
               "shadow-[0_1px_3px_0_rgba(11,14,20,0.04)] dark:shadow-none",
               "transition-all duration-300 ease-out",
               "hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.25)]",
-              "hover:-translate-y-0.5 hover:border-[#0073E6]/40 dark:hover:border-[#0073E6]/40",
+              "hover:-translate-y-0.5 hover:border-[#0D6EFD]/40 dark:hover:border-[#0D6EFD]/40",
               "overflow-hidden select-none"
             )}
           >
@@ -101,7 +101,7 @@ export function CredentialVerificationSection() {
             {/* Credential Header: ASCI Academy + Engineering Credential */}
             <div className="flex flex-col sm:flex-row sm:items-start justify-between pb-6 sm:pb-7 mb-6 sm:mb-8 border-b border-[#E2E8F0] dark:border-[#232D3F] gap-4">
               <div>
-                <div className="font-mono text-[11px] sm:text-[11.5px] uppercase tracking-[0.14em] font-bold text-[#0073E6] mb-1">
+                <div className="font-mono text-[11px] sm:text-[11.5px] uppercase tracking-[0.14em] font-bold text-[#0D6EFD] mb-1">
                   ASCI ACADEMY
                 </div>
                 <div className="font-display text-[22px] sm:text-[25px] md:text-[28px] text-[#0B0E14] dark:text-[#F8FAFC] tracking-[-0.01em]">
@@ -112,7 +112,7 @@ export function CredentialVerificationSection() {
               {/* Cryptographic Seal & Verification Pip (Subtle Gold Accent) */}
               <div className="flex items-center gap-2.5 font-mono text-[11px] text-[#475569] dark:text-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0B0E14] px-3 py-1.5 rounded-[6px] border border-[#E2E8F0] dark:border-[#232D3F] self-start sm:self-auto">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
-                <ShieldCheck className="w-3.5 h-3.5 text-[#0073E6]" aria-hidden="true" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0D6EFD]" aria-hidden="true" />
                 <span className="font-semibold text-[#0B0E14] dark:text-[#F8FAFC] [font-feature-settings:'tnum'_1]">
                   SHA-256 Audited
                 </span>
@@ -142,7 +142,7 @@ export function CredentialVerificationSection() {
                 {/* Skill 1: Python */}
                 <div className="flex items-center justify-between p-2.5 sm:p-3 rounded-[6px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F]">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#0073E6] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 size={15} className="text-[#0D6EFD] shrink-0" aria-hidden="true" />
                     <span className="font-ui text-[13.5px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC]">
                       Python
                     </span>
@@ -155,7 +155,7 @@ export function CredentialVerificationSection() {
                 {/* Skill 2: DSA */}
                 <div className="flex items-center justify-between p-2.5 sm:p-3 rounded-[6px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F]">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#0073E6] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 size={15} className="text-[#0D6EFD] shrink-0" aria-hidden="true" />
                     <span className="font-ui text-[13.5px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC]">
                       DSA
                     </span>
@@ -168,7 +168,7 @@ export function CredentialVerificationSection() {
                 {/* Skill 3: Backend */}
                 <div className="flex items-center justify-between p-2.5 sm:p-3 rounded-[6px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F]">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#0073E6] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 size={15} className="text-[#0D6EFD] shrink-0" aria-hidden="true" />
                     <span className="font-ui text-[13.5px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC]">
                       Backend
                     </span>
@@ -181,7 +181,7 @@ export function CredentialVerificationSection() {
                 {/* Skill 4: System Design */}
                 <div className="flex items-center justify-between p-2.5 sm:p-3 rounded-[6px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F]">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 size={15} className="text-[#0073E6] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 size={15} className="text-[#0D6EFD] shrink-0" aria-hidden="true" />
                     <span className="font-ui text-[13.5px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC]">
                       System Design
                     </span>
@@ -214,7 +214,7 @@ export function CredentialVerificationSection() {
               <div className="space-y-1.5 sm:text-right">
                 <div className="truncate">
                   <span className="text-[#475569] dark:text-[#94A3B8]">Verification: </span>
-                  <span className="text-[#0073E6] font-semibold [font-feature-settings:'tnum'_1]">
+                  <span className="text-[#0D6EFD] font-semibold [font-feature-settings:'tnum'_1]">
                     0x7e3fa4...91a4b8
                   </span>
                 </div>
@@ -225,7 +225,7 @@ export function CredentialVerificationSection() {
                     aria-haspopup="dialog"
                     aria-expanded={isVerifying}
                     onClick={() => setIsVerifying(true)}
-                    className="inline-flex items-center gap-1 font-ui text-[12.5px] font-semibold text-[#0073E6] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] rounded py-2 min-h-[44px]"
+                    className="inline-flex items-center gap-1 font-ui text-[12.5px] font-semibold text-[#0D6EFD] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD] rounded py-2 min-h-[44px]"
                     aria-label="Verify credential on cryptographic registry"
                   >
                     <span>Verify Credential</span>
@@ -253,17 +253,17 @@ export function CredentialVerificationSection() {
               <button
                 type="button"
                 onClick={() => setIsVerifying(false)}
-                className="absolute top-3 right-3 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[6px] text-[#64748B] hover:text-[#0B0E14] dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] transition-colors"
+                className="absolute top-3 right-3 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[6px] text-[#64748B] hover:text-[#0B0E14] dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD] transition-colors"
                 aria-label="Close verification modal"
               >
                 <X size={18} aria-hidden="true" />
               </button>
 
               <div className="flex items-center gap-2 mb-3">
-                <div className="p-1 rounded bg-[#0073E6]/10 text-[#0073E6]" aria-hidden="true">
+                <div className="p-1 rounded bg-[#0D6EFD]/10 text-[#0D6EFD]" aria-hidden="true">
                   <Lock size={14} />
                 </div>
-                <span className="font-mono text-[11px] font-semibold text-[#0073E6] uppercase tracking-wider">
+                <span className="font-mono text-[11px] font-semibold text-[#0D6EFD] uppercase tracking-wider">
                   CRYPTOGRAPHIC REGISTRY
                 </span>
               </div>
@@ -279,7 +279,7 @@ export function CredentialVerificationSection() {
               <div className="mt-4 p-3 rounded-[6px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F] space-y-2 font-mono text-[11px]">
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">Status:</span>
-                  <span className="font-bold text-[#0073E6] flex items-center gap-1">
+                  <span className="font-bold text-[#0D6EFD] flex items-center gap-1">
                     <Check size={12} aria-hidden="true" /> VALID &amp; ACTIVE
                   </span>
                 </div>
@@ -293,7 +293,7 @@ export function CredentialVerificationSection() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">Signature:</span>
-                  <span className="text-[#0073E6] truncate max-w-[220px]">0x7e3fa48c2d140e9...</span>
+                  <span className="text-[#0D6EFD] truncate max-w-[220px]">0x7e3fa48c2d140e9...</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#64748B]">Verified Date:</span>
@@ -305,14 +305,14 @@ export function CredentialVerificationSection() {
                 <button
                   type="button"
                   onClick={() => setIsVerifying(false)}
-                  className="min-h-[44px] px-4 py-2 rounded-[6px] border border-[#E2E8F0] dark:border-[#232D3F] text-[12px] font-mono text-[#64748B] hover:text-[#0B0E14] dark:hover:text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-[6px] border border-[#E2E8F0] dark:border-[#232D3F] text-[12px] font-mono text-[#64748B] hover:text-[#0B0E14] dark:hover:text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD] transition-colors"
                 >
                   Close
                 </button>
                 <Link
                   href="/verify"
                   onClick={() => setIsVerifying(false)}
-                  className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-[6px] bg-[#0073E6] hover:bg-[#1C49C2] text-white text-[12px] font-ui font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#111722] transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-[6px] bg-[#0D6EFD] hover:bg-[#1C49C2] text-white text-[12px] font-ui font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#111722] transition-colors"
                 >
                   Full Public Registry →
                 </Link>

@@ -119,10 +119,10 @@ export function LandingFeaturedLearning() {
           <div className="shrink-0">
             <Link
               href="/courses"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F2F3FF] text-[#0F172A] border border-[#E2E8F0] text-xs font-mono font-bold transition-all shadow-2xs hover:shadow-xs focus:outline-hidden focus:ring-2 focus:ring-[#0073E6]"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F2F3FF] text-[#0F172A] border border-[#E2E8F0] text-xs font-mono font-bold transition-all shadow-2xs hover:shadow-xs focus:outline-hidden focus:ring-2 focus:ring-[#0D6EFD]"
             >
               <span>Explore All 47 Syllabi</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#0073E6]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#0D6EFD]" />
             </Link>
           </div>
         </div>
@@ -133,7 +133,7 @@ export function LandingFeaturedLearning() {
             ================================================== */}
         <div className="relative rounded-2xl bg-[#FAF8FF] border-2 border-[#1C49C2] p-6 sm:p-8 lg:p-10 shadow-xs overflow-hidden transition-all duration-200 hover:shadow-md">
           {/* Subtle Dynamic Momentum Glow Watermark */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#0073E6]/6 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#0D6EFD]/6 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
@@ -149,14 +149,14 @@ export function LandingFeaturedLearning() {
                   Beginner
                 </span>
                 <span className="text-xs font-mono text-[#64748B] flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-[#0073E6]" />
+                  <Clock className="w-3.5 h-3.5 text-[#0D6EFD]" />
                   <span>14 weeks</span>
                 </span>
                 <span className="text-xs font-mono text-[#64748B] flex items-center gap-1">
-                  <BookOpen className="w-3.5 h-3.5 text-[#0073E6]" />
+                  <BookOpen className="w-3.5 h-3.5 text-[#0D6EFD]" />
                   <span>42 lessons</span>
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#0073E6]/15 text-[#0073E6] text-xs font-mono font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#0D6EFD]/15 text-[#0D6EFD] text-xs font-mono font-bold">
                   Projects included
                 </span>
               </div>
@@ -192,7 +192,7 @@ export function LandingFeaturedLearning() {
               <div className="pt-2">
                 <Link
                   href="/courses?featured=ai-foundations"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1C49C2] hover:bg-[#0073E6] text-white text-sm font-bold transition-all shadow-[0_2px_12px_rgba(28,73,194,0.22)] hover:shadow-[0_4px_18px_rgba(0,115,230,0.32)] active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-[#0073E6] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1C49C2] hover:bg-[#0D6EFD] text-white text-sm font-bold transition-all shadow-[0_2px_12px_rgba(28,73,194,0.22)] hover:shadow-[0_4px_18px_rgba(0,115,230,0.32)] active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-[#0D6EFD] cursor-pointer"
                 >
                   <span>Start Learning</span>
                   <ArrowRight className="w-4 h-4" />
@@ -204,7 +204,7 @@ export function LandingFeaturedLearning() {
             <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-white border border-[#E2E8F0] space-y-4 shadow-2xs">
               <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#0073E6]" />
+                  <Sparkles className="w-4 h-4 text-[#0D6EFD]" />
                   <span className="text-xs font-mono font-bold text-[#0F172A] uppercase">
                     Curriculum Milestones
                   </span>
@@ -227,7 +227,7 @@ export function LandingFeaturedLearning() {
                     className="p-2.5 rounded-xl bg-[#FAF8FF] border border-[#E2E8F0]/80 flex items-center justify-between"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
                       <span className="font-sans font-bold text-[#0F172A]">{m.name}</span>
                     </div>
                     <span className="text-[10px] font-mono text-[#64748B] shrink-0 ml-2">
@@ -238,7 +238,7 @@ export function LandingFeaturedLearning() {
               </div>
 
               <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-[#64748B] border-t border-[#E2E8F0]">
-                <span className="flex items-center gap-1 text-[#0073E6] font-bold">
+                <span className="flex items-center gap-1 text-[#0D6EFD] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>100% Compiler Backed</span>
                 </span>
@@ -259,7 +259,7 @@ export function LandingFeaturedLearning() {
             <span className="text-xs font-mono font-bold text-[#64748B] uppercase tracking-wider">
               Essential Foundations &amp; Specializations
             </span>
-            <span className="text-xs font-mono text-[#0073E6] font-semibold">
+            <span className="text-xs font-mono text-[#0D6EFD] font-semibold">
               6 Curated Syllabi
             </span>
           </div>
@@ -268,7 +268,7 @@ export function LandingFeaturedLearning() {
             {SECONDARY_COURSES.map((course) => (
               <div
                 key={course.id}
-                className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl p-6 bg-[#FAF8FF] border border-[#E2E8F0] shadow-2xs hover:shadow-xs hover:border-[#0073E6]/40 hover:bg-white transition-all duration-200 flex flex-col justify-between space-y-5 group"
+                className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl p-6 bg-[#FAF8FF] border border-[#E2E8F0] shadow-2xs hover:shadow-xs hover:border-[#0D6EFD]/40 hover:bg-white transition-all duration-200 flex flex-col justify-between space-y-5 group"
               >
                 {/* 1. COURSE TITLE */}
                 <div className="space-y-3">
@@ -295,7 +295,7 @@ export function LandingFeaturedLearning() {
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-[#0073E6]" />
+                      <Clock className="w-3 h-3 text-[#0D6EFD]" />
                       <span>{course.duration}</span>
                     </span>
                     <span>•</span>
@@ -316,13 +316,13 @@ export function LandingFeaturedLearning() {
 
                 {/* 5. ACTION */}
                 <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-[#0073E6] font-semibold">
+                  <span className="text-[11px] font-mono text-[#0D6EFD] font-semibold">
                     100% Free Access
                   </span>
 
                   <Link
                     href={course.href}
-                    className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#1C49C2] group-hover:text-[#0073E6] transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#1C49C2] group-hover:text-[#0D6EFD] transition-colors"
                   >
                     <span>Start Learning</span>
                     <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />

@@ -226,7 +226,7 @@ export function AiStudentHero() {
       </div>
 
       {/* Background Soft Glow Accents */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-[#0073E6]/10 dark:bg-[#0073E6]/15 blur-[120px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-[#0D6EFD]/10 dark:bg-[#0D6EFD]/15 blur-[120px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
 
@@ -234,14 +234,14 @@ export function AiStudentHero() {
             1. TOP HERO BADGE & HEADLINE
         ============================================================== */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0073E6]/30 bg-[#0073E6]/10 text-[#0073E6] dark:text-[#3B82F6] text-xs font-semibold shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#0D6EFD]/30 bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#3B82F6] text-xs font-semibold shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
             <span>Built for Students & Young Builders • The Modern Tech & AI Era</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight leading-[1.12]">
             Master AI, Build Real Apps &amp; Automate Everything with{" "}
-            <span className="text-[#0073E6] dark:text-[#38BDF8]">1-on-1 Mentorship.</span>
+            <span className="text-[#0D6EFD] dark:text-[#38BDF8]">1-on-1 Mentorship.</span>
           </h1>
 
           <p className="text-sm sm:text-base lg:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
@@ -252,7 +252,7 @@ export function AiStudentHero() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               href="/dashboard"
-              className="w-full sm:w-auto px-7 py-3 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-sm transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-7 py-3 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-sm transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
             >
               <span>Start Learning Free</span>
               <ArrowRight className="w-4 h-4" />
@@ -262,7 +262,7 @@ export function AiStudentHero() {
               href="#mentorship"
               className="w-full sm:w-auto px-6 py-3 rounded-[9px] border border-border dark:border-white/10 bg-card hover:bg-secondary dark:hover:bg-[#161D2B] text-foreground font-semibold text-sm transition-colors flex items-center justify-center gap-2"
             >
-              <Users className="w-4 h-4 text-[#0073E6]" />
+              <Users className="w-4 h-4 text-[#0D6EFD]" />
               <span>Explore Live Classes &amp; Mentorship</span>
             </a>
           </div>
@@ -303,7 +303,7 @@ export function AiStudentHero() {
                   onClick={() => setActiveTabId(domain.id)}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-[9px] text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#0073E6] text-white shadow-xs"
+                      ? "bg-[#0D6EFD] text-white shadow-xs"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/70 dark:hover:bg-white/5"
                   }`}
                 >
@@ -318,8 +318,8 @@ export function AiStudentHero() {
           <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Left: Domain Description & Project Showcase */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-[#0073E6]" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-[#0D6EFD]" />
                 <span>{currentDomain.tagline}</span>
               </div>
 
@@ -362,7 +362,7 @@ export function AiStudentHero() {
                   </div>
                 </div>
 
-                <span className="px-2 py-0.5 rounded-[6px] text-[10px] font-mono font-semibold bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/25 whitespace-nowrap">
+                <span className="px-2 py-0.5 rounded-[6px] text-[10px] font-mono font-semibold bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/25 whitespace-nowrap">
                   {currentDomain.projectPreview.badge}
                 </span>
               </div>
@@ -387,7 +387,7 @@ export function AiStudentHero() {
                     onClick={() => setViewMode("visual")}
                     className={`flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[10px] font-semibold transition-all cursor-pointer ${
                       viewMode === "visual"
-                        ? "bg-[#0073E6] text-white shadow-xs"
+                        ? "bg-[#0D6EFD] text-white shadow-xs"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -399,7 +399,7 @@ export function AiStudentHero() {
                     onClick={() => setViewMode("code")}
                     className={`flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[10px] font-semibold transition-all cursor-pointer ${
                       viewMode === "code"
-                        ? "bg-[#0073E6] text-white shadow-xs"
+                        ? "bg-[#0D6EFD] text-white shadow-xs"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -415,7 +415,7 @@ export function AiStudentHero() {
                   <HeroDomainVisualizer domainId={activeTabId} />
                 ) : (
                   <div className="p-4 space-y-2">
-                    <pre className="overflow-x-auto text-[11px] leading-relaxed text-slate-300 py-1 font-mono selection:bg-[#0073E6]/40 max-h-[250px] scrollbar-thin">
+                    <pre className="overflow-x-auto text-[11px] leading-relaxed text-slate-300 py-1 font-mono selection:bg-[#0D6EFD]/40 max-h-[250px] scrollbar-thin">
                       <code>{currentDomain.sampleCode}</code>
                     </pre>
                   </div>
@@ -425,7 +425,7 @@ export function AiStudentHero() {
               {/* Bottom Interactive Terminal Status */}
               <div className="p-3 bg-white/[0.02] border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400">
                 <span className="flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                  <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                   <span>Interactive Sandboxes &amp; Real-Time Execution</span>
                 </span>
                 <Link

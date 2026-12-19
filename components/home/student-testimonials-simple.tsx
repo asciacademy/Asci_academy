@@ -40,7 +40,7 @@ export function StudentTestimonialsSimple() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border dark:border-white/10 bg-secondary dark:bg-[#161D2B] text-xs font-mono font-semibold text-muted-foreground uppercase tracking-wider">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
             <span>Proven Student Outcomes</span>
           </div>
 
@@ -69,7 +69,7 @@ export function StudentTestimonialsSimple() {
                     ))}
                   </div>
 
-                  <span className="text-[10px] font-mono text-[#0073E6] font-semibold px-2 py-0.5 rounded-[6px] bg-[#0073E6]/10 border border-[#0073E6]/20">
+                  <span className="text-[10px] font-mono text-[#0D6EFD] font-semibold px-2 py-0.5 rounded-[6px] bg-[#0D6EFD]/10 border border-[#0D6EFD]/20">
                     {t.track}
                   </span>
                 </div>
@@ -86,7 +86,7 @@ export function StudentTestimonialsSimple() {
                   <span className="text-xs font-bold text-foreground">
                     {t.name}
                   </span>
-                  <span className="text-[11px] font-mono text-[#0073E6] dark:text-[#38BDF8] font-bold">
+                  <span className="text-[11px] font-mono text-[#0D6EFD] dark:text-[#38BDF8] font-bold">
                     {t.compensation}
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export function StudentTestimonialsSimple() {
                   {t.college}
                 </div>
 
-                <div className="text-[11px] font-medium text-[#0073E6] pt-0.5">
+                <div className="text-[11px] font-medium text-[#0D6EFD] pt-0.5">
                   {t.roleLanded}
                 </div>
               </div>

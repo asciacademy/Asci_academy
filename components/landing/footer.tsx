@@ -90,7 +90,7 @@ export function LandingFooter() {
           <Link
             href="/"
             aria-label="ASCI Academy home page"
-            className="inline-flex items-center gap-2.5 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+            className="inline-flex items-center gap-2.5 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
           >
             <AsciLogo size={22} showBadge={false} />
             <span className="font-ui font-bold text-[16px] text-[#0B0E14] dark:text-[#F8FAFC] tracking-[-0.01em]">
@@ -114,7 +114,7 @@ export function LandingFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="inline-block text-[#475569] dark:text-[#94A3B8] hover:text-[#0073E6] dark:hover:text-[#38BDF8] active:text-[#1C49C2] rounded-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+                      className="inline-block text-[#475569] dark:text-[#94A3B8] hover:text-[#0D6EFD] dark:hover:text-[#38BDF8] active:text-[#1C49C2] rounded-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                     >
                       {link.label}
                     </Link>
@@ -136,13 +136,13 @@ export function LandingFooter() {
           <div className="flex items-center gap-6">
             <Link
               href="/privacy"
-              className="py-1 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0073E6] dark:hover:text-[#38BDF8] active:text-[#1C49C2] rounded-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+              className="py-1 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0D6EFD] dark:hover:text-[#38BDF8] active:text-[#1C49C2] rounded-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="py-1 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0073E6] dark:hover:text-[#38BDF8] active:text-[#1C49C2] rounded-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+              className="py-1 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0D6EFD] dark:hover:text-[#38BDF8] active:text-[#1C49C2] rounded-[2px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             >
               Terms
             </Link>

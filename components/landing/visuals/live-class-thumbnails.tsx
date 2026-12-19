@@ -19,7 +19,7 @@ interface LiveClassThumbnailProps {
 /**
  * 16:9 Vector-crisp Live Class Visual Thumbnails
  * Custom visuals per topic (Browser/App for Web Dev, Agent/Graph for AI, Code for Python/Go, Algorithm for DSA).
- * Palette: Obsidian (#0B0E14), Pearl (#FDFDFC), Action Sapphire Blue (#0073E6), Soft Gold (#F59E0B). Zero Green.
+ * Palette: Obsidian (#0B0E14), Pearl (#FFFFFF), Action Sapphire Blue (#0D6EFD), Soft Gold (#F59E0B). Zero Green.
  */
 export function LiveClassThumbnail({ id, className = "", isLive = false }: LiveClassThumbnailProps) {
   switch (id) {
@@ -28,14 +28,14 @@ export function LiveClassThumbnail({ id, className = "", isLive = false }: LiveC
         <div className={`relative w-full aspect-video rounded-[10px] overflow-hidden bg-[#07090E] border border-[#232D3F] p-3 flex flex-col justify-between select-none ${className}`}>
           <div className="flex items-center justify-between text-[10px] font-mono">
             <span className="text-[#38BDF8] flex items-center gap-1">
-              <Terminal className="w-3 h-3 text-[#0073E6]" /> Full-Stack Studio
+              <Terminal className="w-3 h-3 text-[#0D6EFD]" /> Full-Stack Studio
             </span>
             <span className="text-[#94A3B8]">Next.js 15 App</span>
           </div>
 
           <div className="my-auto py-1 space-y-1">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0073E6] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#0D6EFD] animate-pulse" />
               <span className="text-[10px] font-mono text-[#EDEDED] font-semibold">Live Screen &amp; Code Sync</span>
             </div>
             <div className="text-[9px] font-mono text-[#64748B] pl-4">
@@ -44,7 +44,7 @@ export function LiveClassThumbnail({ id, className = "", isLive = false }: LiveC
           </div>
 
           <div className="flex items-center justify-between text-[9px] font-mono text-[#64748B] pt-1 border-t border-[#1E293B]">
-            <span className="text-[#0073E6] font-semibold">Hands-on Pairing</span>
+            <span className="text-[#0D6EFD] font-semibold">Hands-on Pairing</span>
             <span className="text-[#EDEDED]">Monday 7:00 PM</span>
           </div>
         </div>
@@ -61,7 +61,7 @@ export function LiveClassThumbnail({ id, className = "", isLive = false }: LiveC
           </div>
 
           <div className="my-auto py-1 flex items-center justify-around">
-            <div className="bg-[#141C2B] border border-[#0073E6]/40 px-2 py-1 rounded-[4px] text-center">
+            <div className="bg-[#141C2B] border border-[#0D6EFD]/40 px-2 py-1 rounded-[4px] text-center">
               <span className="text-[8px] font-mono text-[#38BDF8] block">State</span>
               <span className="text-[9px] font-mono text-[#EDEDED] font-bold">Graph</span>
             </div>
@@ -83,10 +83,10 @@ export function LiveClassThumbnail({ id, className = "", isLive = false }: LiveC
       return (
         <div className={`relative w-full aspect-video rounded-[10px] overflow-hidden bg-[#07090E] border border-[#232D3F] p-3 flex flex-col justify-between select-none ${className}`}>
           <div className="flex items-center justify-between text-[10px] font-mono">
-            <span className="text-[#0073E6] flex items-center gap-1">
-              <Radio className="w-3 h-3 text-[#0073E6] animate-pulse" /> Event Streams
+            <span className="text-[#0D6EFD] flex items-center gap-1">
+              <Radio className="w-3 h-3 text-[#0D6EFD] animate-pulse" /> Event Streams
             </span>
-            <span className="text-[#EDEDED] text-[9px] bg-[#0073E6]/20 px-1.5 py-0.5 rounded-[3px]">Go 1.22</span>
+            <span className="text-[#EDEDED] text-[9px] bg-[#0D6EFD]/20 px-1.5 py-0.5 rounded-[3px]">Go 1.22</span>
           </div>
 
           <div className="my-auto py-1 space-y-1">
@@ -108,7 +108,7 @@ export function LiveClassThumbnail({ id, className = "", isLive = false }: LiveC
         <div className={`relative w-full aspect-video rounded-[10px] overflow-hidden bg-[#07090E] border border-[#232D3F] p-3 flex flex-col justify-between select-none ${className}`}>
           <div className="flex items-center justify-between text-[10px] font-mono">
             <span className="text-[#38BDF8] flex items-center gap-1">
-              <Layers className="w-3 h-3 text-[#0073E6]" /> System Design
+              <Layers className="w-3 h-3 text-[#0D6EFD]" /> System Design
             </span>
             <span className="text-[#F59E0B]">100k QPS Clinic</span>
           </div>
@@ -148,7 +148,7 @@ export function LiveClassThumbnail({ id, className = "", isLive = false }: LiveC
           </div>
 
           <div className="my-auto py-1 flex items-center justify-around">
-            <span className="px-2 py-1 rounded-[4px] bg-[#0073E6]/20 border border-[#0073E6] text-[9px] font-mono text-[#38BDF8]">
+            <span className="px-2 py-1 rounded-[4px] bg-[#0D6EFD]/20 border border-[#0D6EFD] text-[9px] font-mono text-[#38BDF8]">
               Graph Node: 0
             </span>
             <span className="text-[#64748B] text-[9px]">→</span>

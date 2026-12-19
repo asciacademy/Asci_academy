@@ -39,7 +39,7 @@ export function RedesignHero() {
               className="text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] 2xl:text-[70px] font-black text-slate-900 dark:text-white tracking-[-0.035em] leading-[1.05]"
             >
               Level Up Your{" "}
-              <span className="bg-gradient-to-r from-[#0073E6] via-[#2563EB] to-[#38BDF8] dark:from-[#38BDF8] dark:via-[#60A5FA] dark:to-[#0073E6] bg-clip-text text-transparent drop-shadow-[0_4px_28px_rgba(0,115,230,0.28)]">
+              <span className="bg-gradient-to-r from-[#0D6EFD] via-[#2563EB] to-[#38BDF8] dark:from-[#38BDF8] dark:via-[#60A5FA] dark:to-[#0D6EFD] bg-clip-text text-transparent drop-shadow-[0_4px_28px_rgba(0,115,230,0.28)]">
                 Engineering
               </span>
             </motion.h1>
@@ -65,7 +65,7 @@ export function RedesignHero() {
                 {/* Primary CTA */}
                 <Link
                   href="/signup"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 rounded-full bg-[#0073E6] hover:bg-[#1C49C2] active:bg-[#0f3d99] text-white font-semibold text-sm sm:text-base shadow-[0_6px_20px_rgba(0,115,230,0.36)] hover:shadow-[0_10px_28px_rgba(0,115,230,0.48)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 group cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 rounded-full bg-[#0D6EFD] hover:bg-[#1C49C2] active:bg-[#0f3d99] text-white font-semibold text-sm sm:text-base shadow-[0_6px_20px_rgba(0,115,230,0.36)] hover:shadow-[0_10px_28px_rgba(0,115,230,0.48)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 group cursor-pointer"
                 >
                   <span>Get Started — It&apos;s Free</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
@@ -95,15 +95,15 @@ export function RedesignHero() {
             >
               <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6] dark:text-[#38BDF8]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8]" />
                   <span>Hands-on Learning</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6] dark:text-[#38BDF8]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8]" />
                   <span>No Credit Card Required</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6] dark:text-[#38BDF8]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8]" />
                   <span>Industry-focused Skills</span>
                 </div>
               </div>

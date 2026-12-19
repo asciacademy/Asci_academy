@@ -43,7 +43,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     shortLabel: "01. Learn",
     tagline: "Master foundational concepts through sandboxed clarity.",
     desc: "Short-form, 15-minute modular lessons engineered around a continuous loop: theory concept → real incident trace → live compiler experiment. No 40-hour passive video drag.",
-    color: "#0073E6",
+    color: "#0D6EFD",
     badge: "Interactive Curricula",
     link: "/courses",
     linkText: "Explore Courses & Syllabi",
@@ -81,7 +81,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     shortLabel: "03. Build",
     tagline: "Ship production-grade systems that stand out in engineering reviews.",
     desc: "Move past toy todo apps. Build distributed Raft key-value stores, autonomous AST refactoring agent pipelines, and lock-free order books with containerized integration tests.",
-    color: "#0073E6",
+    color: "#0D6EFD",
     badge: "Production Capstones",
     link: "#build",
     linkText: "View Featured Projects",
@@ -100,7 +100,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     shortLabel: "04. Compete",
     tagline: "Battle in national hackathons with collegiate teammate matchmaking.",
     desc: "Compete in ASCI National Engineering HackSprints with ₹15,00,000 cash grant pools. Automated teammate matchmaking pairs you with top student developers across IITs, BITS, and NITs.",
-    color: "#0073E6",
+    color: "#0D6EFD",
     badge: "₹15L Live Pool",
     link: "/competitions",
     linkText: "Join National HackSprint",
@@ -138,7 +138,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     shortLabel: "06. Opportunities",
     tagline: "Direct hiring pipelines that bypass the resume black hole.",
     desc: "Clear our 30-minute proctored DSA Diagnostic to earn the Top 5% Talent Pass. Skip HR resume filters and land direct first-round technical interviews at Google, Gravit, Razorpay, CRED, and Uber.",
-    color: "#0073E6",
+    color: "#0D6EFD",
     badge: "₹18L - ₹48L Roles",
     link: "#opportunities",
     linkText: "Browse Engineering Roles",
@@ -185,7 +185,7 @@ export function LandingJourneySection() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0073E6]/20 text-[#0073E6] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0D6EFD]/20 text-[#0D6EFD] text-xs font-mono font-bold uppercase tracking-wider">
             THE DYNAMIC MOMENTUM PATHWAY
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.15]">
@@ -206,9 +206,9 @@ export function LandingJourneySection() {
                   key={stage.id}
                   type="button"
                   onClick={() => setActiveStageId(stage.id)}
-                  className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2 cursor-pointer active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0073E6] outline-none ${
+                  className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2 cursor-pointer active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0D6EFD] outline-none ${
                     isActive
-                      ? "bg-[#0073E6] text-white shadow-xs"
+                      ? "bg-[#0D6EFD] text-white shadow-xs"
                       : "text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white hover:bg-[#F2F3FF] dark:hover:bg-slate-800"
                   }`}
                 >
@@ -241,7 +241,7 @@ export function LandingJourneySection() {
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-sm font-bold px-2.5 py-0.5 rounded-full bg-[#DEEDFC] dark:bg-[#0073E6]/20 text-[#0073E6]">
+                  <span className="font-mono text-sm font-bold px-2.5 py-0.5 rounded-full bg-[#DEEDFC] dark:bg-[#0D6EFD]/20 text-[#0D6EFD]">
                     STAGE {currentStage.step} OF 07
                   </span>
                   <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#F2F3FF] dark:bg-slate-800 text-[#475569] dark:text-slate-300 border border-[#E2E8F0] dark:border-slate-700">
@@ -260,8 +260,8 @@ export function LandingJourneySection() {
 
               {/* Tangible Deliverable Banner */}
               <div className="p-4 rounded-xl bg-[#F2F3FF]/70 dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700/60 space-y-1.5">
-                <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#0073E6]">
-                  <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+                <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#0D6EFD]">
+                  <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
                   <span>PROVABLE OUTPUT FROM THIS STAGE:</span>
                 </div>
                 <p className="text-xs text-[#0F172A] dark:text-slate-200 font-medium leading-relaxed pl-5">
@@ -290,7 +290,7 @@ export function LandingJourneySection() {
               <div className="pt-2">
                 <Link
                   href={currentStage.link}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0073E6] hover:bg-[#1C49C2] text-white text-xs sm:text-sm font-bold transition-all shadow-[0_2px_8px_rgba(0,115,230,0.25)] hover:shadow-[0_4px_14px_rgba(0,115,230,0.35)] active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0073E6] outline-none"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0D6EFD] hover:bg-[#1C49C2] text-white text-xs sm:text-sm font-bold transition-all shadow-[0_2px_8px_rgba(0,115,230,0.25)] hover:shadow-[0_4px_14px_rgba(0,115,230,0.35)] active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0D6EFD] outline-none"
                 >
                   <span>{currentStage.linkText}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -304,10 +304,10 @@ export function LandingJourneySection() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-[11px] text-slate-400">
                     <span className="flex items-center gap-1.5 text-white font-bold">
-                      <BookOpen className="w-4 h-4 text-[#0073E6]" />
+                      <BookOpen className="w-4 h-4 text-[#0D6EFD]" />
                       Lesson 3.2: Raft Term Transitions
                     </span>
-                    <span className="text-[#0073E6]">Sandboxed REPL Active</span>
+                    <span className="text-[#0D6EFD]">Sandboxed REPL Active</span>
                   </div>
                   <pre className="text-slate-300 text-[11px] leading-relaxed overflow-x-auto bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
                     <code>{`// 15-minute micro-lesson sandbox
@@ -327,7 +327,7 @@ func (rf *Raft) startElection() {
                   </pre>
                   <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400">
                     <span>Target Concept: Raft Quorum</span>
-                    <span className="text-[#0073E6] font-bold">O(1) Memory</span>
+                    <span className="text-[#0D6EFD] font-bold">O(1) Memory</span>
                   </div>
                 </div>
               )}
@@ -336,10 +336,10 @@ func (rf *Raft) startElection() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-[11px] text-slate-400">
                     <span className="flex items-center gap-1.5 text-white font-bold">
-                      <Terminal className="w-4 h-4 text-[#0073E6]" />
+                      <Terminal className="w-4 h-4 text-[#0D6EFD]" />
                       Striver A2Z #146: LRU Cache
                     </span>
-                    <span className="text-[#0073E6]">Passed (18ms)</span>
+                    <span className="text-[#0D6EFD]">Passed (18ms)</span>
                   </div>
                   <pre className="text-slate-300 text-[11px] leading-relaxed overflow-x-auto bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
                     <code>{`class LRUCache {
@@ -355,7 +355,7 @@ public:
                   </pre>
                   <div className="flex items-center justify-between pt-1 text-[11px]">
                     <span className="text-slate-400">Complexity: Time O(1) • Space O(N)</span>
-                    <span className="text-[#0073E6] font-bold">474/474 Automated Suites</span>
+                    <span className="text-[#0D6EFD] font-bold">474/474 Automated Suites</span>
                   </div>
                 </div>
               )}
@@ -364,10 +364,10 @@ public:
                 <div className="space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-[11px] text-slate-400">
                     <span className="flex items-center gap-1.5 text-white font-bold">
-                      <Layers className="w-4 h-4 text-[#0073E6]" />
+                      <Layers className="w-4 h-4 text-[#0D6EFD]" />
                       repo: autonomous-ast-refactor
                     </span>
-                    <span className="text-[#0073E6]">CI Build Passing</span>
+                    <span className="text-[#0D6EFD]">CI Build Passing</span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2 text-[11px]">
                     <div className="flex justify-between text-slate-300">
@@ -380,7 +380,7 @@ public:
                     </div>
                     <div className="flex justify-between text-slate-300">
                       <span>Staff Code Review Approval</span>
-                      <span className="text-[#0073E6]">Approved</span>
+                      <span className="text-[#0D6EFD]">Approved</span>
                     </div>
                   </div>
                   <div className="text-[10px] text-slate-400 italic">
@@ -393,7 +393,7 @@ public:
                 <div className="space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-[11px] text-slate-400">
                     <span className="flex items-center gap-1.5 text-white font-bold">
-                      <Trophy className="w-4 h-4 text-[#0073E6]" />
+                      <Trophy className="w-4 h-4 text-[#0D6EFD]" />
                       National HackSprint &apos;26 Arena
                     </span>
                     <span className="text-rose-400 font-bold">06d : 14h : 32s</span>
@@ -404,15 +404,15 @@ public:
                       <span className="text-[10px] text-slate-400">Prize Pool</span>
                     </div>
                     <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                      <span className="text-lg font-bold text-[#0073E6] block">28.4K</span>
+                      <span className="text-lg font-bold text-[#0D6EFD] block">28.4K</span>
                       <span className="text-[10px] text-slate-400">Coders</span>
                     </div>
                     <div className="p-3 rounded-xl bg-slate-900 border border-slate-800">
-                      <span className="text-lg font-bold text-[#0073E6] block">48</span>
+                      <span className="text-lg font-bold text-[#0D6EFD] block">48</span>
                       <span className="text-[10px] text-slate-400">Sponsors</span>
                     </div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#0073E6]/10 border border-[#0073E6]/30 text-[11px] text-[#0073E6] text-center font-bold">
+                  <div className="p-2.5 rounded-xl bg-[#0D6EFD]/10 border border-[#0D6EFD]/30 text-[11px] text-[#0D6EFD] text-center font-bold">
                     Automated Matchmaking active across IITs, BITS, and NITs
                   </div>
                 </div>
@@ -448,10 +448,10 @@ public:
                 <div className="space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-800 text-[11px] text-slate-400">
                     <span className="flex items-center gap-1.5 text-white font-bold">
-                      <Briefcase className="w-4 h-4 text-[#0073E6]" />
+                      <Briefcase className="w-4 h-4 text-[#0D6EFD]" />
                       Direct Placement Gateway
                     </span>
-                    <span className="text-[#0073E6]">Top 5% Pass Active</span>
+                    <span className="text-[#0D6EFD]">Top 5% Pass Active</span>
                   </div>
                   <div className="space-y-2 text-[11px]">
                     {[
@@ -467,7 +467,7 @@ public:
                           <span className="text-white font-bold block">{j.company}</span>
                           <span className="text-slate-400 text-[10px]">{j.role}</span>
                         </div>
-                        <span className="font-mono text-[#0073E6] font-bold text-xs">{j.ctc}</span>
+                        <span className="font-mono text-[#0D6EFD] font-bold text-xs">{j.ctc}</span>
                       </div>
                     ))}
                   </div>
@@ -484,7 +484,7 @@ public:
                       <TrendingUp className="w-4 h-4 text-[#F59E0B]" />
                       Engineering Readiness Index
                     </span>
-                    <span className="text-[#0073E6] font-bold">82% Verified</span>
+                    <span className="text-[#0D6EFD] font-bold">82% Verified</span>
                   </div>
                   <div className="space-y-2 text-[11px]">
                     <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">

@@ -20,7 +20,7 @@ export function AsciBadge({
 }: AsciBadgeProps) {
   const variantStyles = {
     blue: "bg-[#F1F6FF] text-[#146EF5] border-[#DBEAFE]",
-    orange: "bg-[#FFF2EB] text-[#F05A00] border-[#FED7AA]",
+    orange: "bg-[#EFF6FF] text-[#0D6EFD] border-[#BFDBFE]",
     neutral: "bg-[#F8FAFC] text-[#64748B] border-[#E5E7EB]",
     dark: "bg-[#111827] text-white border-[#1F2937]",
     success: "bg-[#F1F6FF] text-[#146EF5] border-[#DBEAFE]",
@@ -29,7 +29,7 @@ export function AsciBadge({
 
   const dotColors = {
     blue: "bg-[#146EF5]",
-    orange: "bg-[#F05A00]",
+    orange: "bg-[#0D6EFD]",
     neutral: "bg-[#64748B]",
     dark: "bg-[#146EF5]",
     success: "bg-[#146EF5]",

@@ -18,7 +18,7 @@ import { EditorialFooter } from "./editorial-footer"
 export function EditorialLandingPage() {
   return (
     <LenisProvider>
-      <div className="min-h-screen bg-[#FAFAF8] dark:bg-[#111827] text-[#111827] dark:text-[#F3F4F6] font-sans antialiased selection:bg-[#F97316]/25 selection:text-[#F97316] overflow-x-hidden">
+      <div className="min-h-screen bg-[#F5F9FF] dark:bg-[#111827] text-[#111827] dark:text-[#F3F4F6] font-sans antialiased selection:bg-[#F97316]/25 selection:text-[#F97316] overflow-x-hidden">
         {/* Navigation */}
         <EditorialNav />
 

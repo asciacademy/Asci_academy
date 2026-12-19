@@ -96,7 +96,7 @@ export function AsciLandingPage({
   }
 
   return (
-    <div className="min-h-screen w-full bg-white dark:bg-[#0B0E14] text-slate-900 dark:text-white flex flex-col justify-between selection:bg-[#0073E6] selection:text-white dark:selection:bg-[#0073E6] dark:selection:text-white font-sans antialiased transition-colors duration-150">
+    <div className="min-h-screen w-full bg-white dark:bg-[#0B0E14] text-slate-900 dark:text-white flex flex-col justify-between selection:bg-[#0D6EFD] selection:text-white dark:selection:bg-[#0D6EFD] dark:selection:text-white font-sans antialiased transition-colors duration-150">
       {/* 0. Accessible Skip-to-Content Link */}
       <SkipToContent />
 

@@ -19,9 +19,9 @@ const TIER_COLORS: Record<ProgressionTier, { bg: string; text: string; border: s
     border: "border-[#E7E7E3] dark:border-[#262626]",
   },
   FOUNDATION: {
-    bg: "bg-[#0073E6]/10",
-    text: "text-[#0073E6] dark:text-[#38BDF8]",
-    border: "border-[#0073E6]/25",
+    bg: "bg-[#0D6EFD]/10",
+    text: "text-[#0D6EFD] dark:text-[#38BDF8]",
+    border: "border-[#0D6EFD]/25",
   },
   PRACTICE: {
     bg: "bg-[#F7F7F5] dark:bg-[#181818]",
@@ -34,14 +34,14 @@ const TIER_COLORS: Record<ProgressionTier, { bg: string; text: string; border: s
     border: "border-[#F59E0B]/30",
   },
   ADVANCED: {
-    bg: "bg-[#0073E6]/10",
-    text: "text-[#0073E6] dark:text-[#38BDF8]",
-    border: "border-[#0073E6]/25",
+    bg: "bg-[#0D6EFD]/10",
+    text: "text-[#0D6EFD] dark:text-[#38BDF8]",
+    border: "border-[#0D6EFD]/25",
   },
   CAREER: {
-    bg: "bg-[#0073E6]/10",
-    text: "text-[#0073E6] dark:text-[#38BDF8]",
-    border: "border-[#0073E6]/30",
+    bg: "bg-[#0D6EFD]/10",
+    text: "text-[#0D6EFD] dark:text-[#38BDF8]",
+    border: "border-[#0D6EFD]/30",
   },
 }
 
@@ -92,7 +92,7 @@ export function EditorialProgressionRail({
 
         {/* Horizontal Progressive Drawing Path Line */}
         <motion.div
-          className="hidden md:block absolute top-[26px] left-6 right-6 h-[2px] bg-gradient-to-r from-[#0073E6] via-[#1C49C2] to-[#F59E0B] z-0 origin-left"
+          className="hidden md:block absolute top-[26px] left-6 right-6 h-[2px] bg-gradient-to-r from-[#0D6EFD] via-[#1C49C2] to-[#F59E0B] z-0 origin-left"
           initial={false}
           animate={{ scaleX: prefersReduced ? 1 : progressFraction }}
           transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
@@ -113,12 +113,12 @@ export function EditorialProgressionRail({
                 aria-selected={isActive}
                 className={cn(
                   "group relative p-3 sm:p-4 rounded-[14px] text-left transition-all duration-200 cursor-pointer select-none",
-                  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                  "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                   isActive
                     ? "bg-white dark:bg-[#161D2B] border-2 border-[#151515] dark:border-[#EDEDED] shadow-[0_4px_16px_rgba(0,0,0,0.06)] -translate-y-0.5"
                     : isCompleted
-                    ? "bg-white dark:bg-[#111722] border border-[#0073E6]/30 dark:border-[#0073E6]/40 hover:-translate-y-0.5"
-                    : "bg-[#FDFDFC] dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#D8D8D3] dark:hover:border-[#334155] hover:-translate-y-0.5"
+                    ? "bg-white dark:bg-[#111722] border border-[#0D6EFD]/30 dark:border-[#0D6EFD]/40 hover:-translate-y-0.5"
+                    : "bg-[#FFFFFF] dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#D8D8D3] dark:hover:border-[#334155] hover:-translate-y-0.5"
                 )}
               >
                 {/* Node Step Pin */}
@@ -127,13 +127,13 @@ export function EditorialProgressionRail({
                     className={cn(
                       "w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-mono font-semibold transition-all",
                       isActive
-                        ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] ring-2 ring-[#0073E6]/30 scale-110"
+                        ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] ring-2 ring-[#0D6EFD]/30 scale-110"
                         : isCompleted
-                        ? "bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-[#0073E6]/30"
+                        ? "bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-[#0D6EFD]/30"
                         : "bg-[#F7F7F5] dark:bg-[#181818] text-[#8A8A8A] group-hover:text-[#151515] border border-[#E7E7E3] dark:border-[#262626]"
                     )}
                   >
-                    {isCompleted ? <Check className="w-3 h-3 text-[#0073E6] dark:text-[#38BDF8]" /> : `0${idx + 1}`}
+                    {isCompleted ? <Check className="w-3 h-3 text-[#0D6EFD] dark:text-[#38BDF8]" /> : `0${idx + 1}`}
                   </span>
 
                   <span
@@ -149,7 +149,7 @@ export function EditorialProgressionRail({
                 </div>
 
                 {/* Stage Title */}
-                <div className="font-sans font-bold text-[15px] sm:text-[16px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+                <div className="font-sans font-bold text-[15px] sm:text-[16px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
                   {stage.title}
                 </div>
 

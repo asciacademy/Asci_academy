@@ -30,13 +30,16 @@ const FAQ_ITEMS = [
 
 export function HomeFaq() {
   return (
-    <div className="divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)]">
+    <div className="space-y-3">
       {FAQ_ITEMS.map((item) => (
-        <details key={item.q} className="group py-1">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left text-[15px] font-medium text-[var(--ds-text)] transition-colors hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] [&::-webkit-details-marker]:hidden">
+        <details
+          key={item.q}
+          className="group rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-canvas)] px-5 py-1 transition-colors open:border-[#93C5FD] open:bg-[var(--ds-surface)]"
+        >
+          <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left text-[15px] font-semibold text-[var(--ds-heading)] transition-colors hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] [&::-webkit-details-marker]:hidden">
             <span>{item.q}</span>
             <ChevronDown
-              className="h-4 w-4 shrink-0 text-[var(--ds-text-muted)] transition-transform duration-150 group-open:rotate-180"
+              className="h-4 w-4 shrink-0 text-[var(--ds-primary)] transition-transform duration-150 group-open:rotate-180"
               aria-hidden="true"
             />
           </summary>

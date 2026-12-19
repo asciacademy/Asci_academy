@@ -10,7 +10,7 @@ export function LandingCareerSection() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0073E6]/20 text-[#0073E6] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0D6EFD]/20 text-[#0D6EFD] text-xs font-mono font-bold uppercase tracking-wider">
             PLACEMENT OPERATING SYSTEM
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.15]">
@@ -39,7 +39,7 @@ export function LandingCareerSection() {
                 <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#64748B] dark:text-slate-400">
                   <span>{p.step}</span>
                   {idx === 5 ? (
-                    <span className="text-[#0073E6]">★ HIRED</span>
+                    <span className="text-[#0D6EFD]">★ HIRED</span>
                   ) : (
                     <span>→</span>
                   )}
@@ -84,13 +84,13 @@ export function LandingCareerSection() {
             ].map((tool) => (
               <div
                 key={tool.title}
-                className="p-5 rounded-2xl bg-[#FBF9F8] dark:bg-slate-900/60 border border-[#E2E8F0] dark:border-slate-800 space-y-2 hover:border-[#0073E6] transition-colors"
+                className="p-5 rounded-2xl bg-[#FBF9F8] dark:bg-slate-900/60 border border-[#E2E8F0] dark:border-slate-800 space-y-2 hover:border-[#0D6EFD] transition-colors"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-sm text-[#0F172A] dark:text-white">
                     {tool.title}
                   </h3>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#DEEDFC] dark:bg-[#0073E6]/20 text-[#0073E6]">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#DEEDFC] dark:bg-[#0D6EFD]/20 text-[#0D6EFD]">
                     {tool.tag}
                   </span>
                 </div>
@@ -114,7 +114,7 @@ export function LandingCareerSection() {
                     Arjun Mehta (IIT Madras)
                   </span>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#0073E6]/20 text-[#0073E6] text-xs font-bold">
+                <span className="px-2.5 py-1 rounded-full bg-[#0D6EFD]/20 text-[#0D6EFD] text-xs font-bold">
                   Top 5% Talent Verified
                 </span>
               </div>
@@ -126,7 +126,7 @@ export function LandingCareerSection() {
                     Overall Career Readiness Index
                   </span>
                   <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-4xl sm:text-5xl font-black text-[#0073E6]">
+                    <span className="text-4xl sm:text-5xl font-black text-[#0D6EFD]">
                       82%
                     </span>
                     <span className="text-xs text-slate-400">
@@ -135,7 +135,7 @@ export function LandingCareerSection() {
                   </div>
                 </div>
 
-                <div className="w-14 h-14 rounded-2xl bg-[#0073E6]/20 border border-[#0073E6]/40 flex items-center justify-center text-[#0073E6]">
+                <div className="w-14 h-14 rounded-2xl bg-[#0D6EFD]/20 border border-[#0D6EFD]/40 flex items-center justify-center text-[#0D6EFD]">
                   <TrendingUp className="w-7 h-7" />
                 </div>
               </div>
@@ -147,8 +147,8 @@ export function LandingCareerSection() {
                 </span>
 
                 {[
-                  { name: "Distributed Backend", score: 84, color: "bg-[#0073E6]" },
-                  { name: "Data Structures & Algos", score: 78, color: "bg-[#0073E6]" },
+                  { name: "Distributed Backend", score: 84, color: "bg-[#0D6EFD]" },
+                  { name: "Data Structures & Algos", score: 78, color: "bg-[#0D6EFD]" },
                   { name: "AI & Agent Systems", score: 71, color: "bg-[#9333EA]" },
                   { name: "System Design & SRE", score: 63, color: "bg-[#F59E0B]" },
                 ].map((s) => (
@@ -171,11 +171,11 @@ export function LandingCareerSection() {
                   <span className="text-[10px] text-slate-400">Projects</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <span className="text-xl font-bold text-[#0073E6] block">142</span>
+                  <span className="text-xl font-bold text-[#0D6EFD] block">142</span>
                   <span className="text-[10px] text-slate-400">Challenges</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                  <span className="text-xl font-bold text-[#0073E6] block">8</span>
+                  <span className="text-xl font-bold text-[#0D6EFD] block">8</span>
                   <span className="text-[10px] text-slate-400">Interviews</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">

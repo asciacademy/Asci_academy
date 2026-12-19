@@ -10,7 +10,7 @@ import { FinalCtaSection } from "@/components/landing/final-cta-section"
 
 export function StudentEcosystemHome() {
   return (
-    <div className="w-full selection:bg-[#F05A00]/15 selection:text-[#171717]">
+    <div className="w-full selection:bg-[#0D6EFD]/15 selection:text-[#0F172A]">
       <HeroSection />
       <LandingLearningPathsSection />
       <LandingFeaturedCoursesSection />

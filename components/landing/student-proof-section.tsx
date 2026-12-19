@@ -140,7 +140,7 @@ export function LandingStudentProofSection() {
                 key={proof.id}
                 onClick={() => setSelectedProof(idx)}
                 aria-pressed={isSelected}
-                className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6] focus-visible:ring-offset-2 ${
+                className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:ring-offset-2 ${
                   isSelected
                     ? "bg-[#FAF8FF] border-[#1C49C2] shadow-sm ring-2 ring-[#1C49C2]/15"
                     : "bg-white hover:bg-[#FAF8FF] border-[#E2E8F0] hover:border-[#CBD5E1]"
@@ -197,7 +197,7 @@ export function LandingStudentProofSection() {
                   <h3 className="text-base sm:text-lg font-bold text-[#0F172A]">
                     {currentProof.studentName}
                   </h3>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0073E6]/15 text-[#0073E6]">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#0D6EFD]/15 text-[#0D6EFD]">
                     Verified Outcome
                   </span>
                 </div>
@@ -237,7 +237,7 @@ export function LandingStudentProofSection() {
               <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF8FF] border border-[#DEEDFC] space-y-3 font-mono text-xs">
                 <div className="flex items-center justify-between text-[#64748B] text-[11px] pb-2 border-b border-[#DEEDFC]">
                   <span className="font-bold text-[#1C49C2] flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <Layers className="w-3.5 h-3.5 text-[#0D6EFD]" />
                     Architecture Blueprint
                   </span>
                   <span>Open Repository</span>
@@ -247,7 +247,7 @@ export function LandingStudentProofSection() {
                 </div>
                 <div className="flex items-center justify-between text-[11px] text-[#64748B]">
                   <span>GitHub Source: {currentProof.githubLinkText}</span>
-                  <span className="text-[#0073E6] font-bold">48 Tests Green</span>
+                  <span className="text-[#0D6EFD] font-bold">48 Tests Green</span>
                 </div>
               </div>
 
@@ -265,13 +265,13 @@ export function LandingStudentProofSection() {
                   </div>
                   <div className="p-3 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs">
                     <span className="text-[10px] text-[#94A3B8] block">Chaos Suite</span>
-                    <span className="font-bold text-[#0073E6] text-xs leading-tight block mt-0.5">
+                    <span className="font-bold text-[#0D6EFD] text-xs leading-tight block mt-0.5">
                       {currentProof.projectTelemetry.testsPassed}
                     </span>
                   </div>
                   <div className="p-3 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs">
                     <span className="text-[10px] text-[#94A3B8] block">Throughput</span>
-                    <span className="font-bold text-[#0073E6] text-xs leading-tight block mt-0.5">
+                    <span className="font-bold text-[#0D6EFD] text-xs leading-tight block mt-0.5">
                       {currentProof.projectTelemetry.performanceMetric}
                     </span>
                   </div>
@@ -299,10 +299,10 @@ export function LandingStudentProofSection() {
               <div className="p-4 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs space-y-3 font-mono text-xs">
                 <div className="flex items-center justify-between text-[11px] text-[#64748B] pb-2 border-b border-[#F1F5F9]">
                   <span className="flex items-center gap-1.5 font-bold text-[#0F172A]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#0D6EFD]" />
                     Verified Credential
                   </span>
-                  <span className="text-[#0073E6]">Active &amp; Public</span>
+                  <span className="text-[#0D6EFD]">Active &amp; Public</span>
                 </div>
 
                 <div className="space-y-1">
@@ -327,7 +327,7 @@ export function LandingStudentProofSection() {
               {/* Action Button */}
               <Link
                 href="/projects"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1C49C2] hover:bg-[#0073E6] text-white text-xs font-bold transition-all shadow-xs active:scale-95 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1C49C2] hover:bg-[#0D6EFD] text-white text-xs font-bold transition-all shadow-xs active:scale-95 cursor-pointer"
               >
                 <span>Explore Student Projects Repository</span>
                 <ArrowRight className="w-3.5 h-3.5" />

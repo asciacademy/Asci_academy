@@ -19,7 +19,7 @@ export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement> {
  * ============================================================================
  * Deterministic progress metric.
  * - Track: Pearl border / Obsidian surface
- * - Fill: Action Sapphire (#0073E6)
+ * - Fill: Action Sapphire (#0D6EFD)
  * - JetBrains Mono tabular percentage display
  */
 export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(

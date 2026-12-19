@@ -264,7 +264,7 @@ export function PracticeCompilerSection() {
               {/* Checklist */}
               <div className="space-y-3.5 pt-2">
                 <div className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-5 h-5 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                   </div>
                   <div>
@@ -278,7 +278,7 @@ export function PracticeCompilerSection() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-5 h-5 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                   </div>
                   <div>
@@ -379,7 +379,7 @@ export function PracticeCompilerSection() {
                         "inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[6px] text-xs font-mono font-semibold transition-all cursor-pointer shadow-xs",
                         isRunning
                           ? "bg-[#1C49C2] text-white opacity-80 cursor-wait"
-                          : "bg-[#0073E6] hover:bg-[#1C49C2] text-white active:scale-95"
+                          : "bg-[#0D6EFD] hover:bg-[#1C49C2] text-white active:scale-95"
                       )}
                     >
                       <Play className={cn("w-3.5 h-3.5 fill-current", isRunning && "animate-spin")} />

@@ -18,8 +18,8 @@ export function TrendingTicker() {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 shrink-0">
           <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F05A00] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F05A00]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0D6EFD] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0D6EFD]" />
           </span>
           <span className="text-[11px] font-extrabold uppercase tracking-widest text-gray-500 dark:text-gray-400">
             TRENDING RIGHT NOW
@@ -43,7 +43,7 @@ export function TrendingTicker() {
 
         <Link
           href="/discover"
-          className="hidden lg:inline-flex items-center gap-1 text-xs font-bold text-[#1C49C2] dark:text-[#F05A00] hover:underline shrink-0"
+          className="hidden lg:inline-flex items-center gap-1 text-xs font-bold text-[#1C49C2] dark:text-[#0D6EFD] hover:underline shrink-0"
         >
           <span>View All Signals</span>
           <ArrowRight className="w-3 h-3" />

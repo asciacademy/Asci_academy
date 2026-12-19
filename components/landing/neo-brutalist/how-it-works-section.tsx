@@ -229,7 +229,7 @@ export function BrutalistHowItWorksSection() {
               <span>TS / MONOSPACE</span>
             </div>
 
-            <pre className="mt-4 font-mono text-[12px] sm:text-[13px] leading-[1.6] text-[#E5E7EB] overflow-x-auto p-3 bg-[#171717] border border-white/10 min-h-[160px]">
+            <pre className="mt-4 font-mono text-[12px] sm:text-[13px] leading-[1.6] text-[#E5E7EB] overflow-x-auto p-3 bg-[#0F172A] border border-white/10 min-h-[160px]">
               <code>{currentStage.codePreview}</code>
             </pre>
 

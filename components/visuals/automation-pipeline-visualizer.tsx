@@ -142,12 +142,12 @@ export function AutomationPipelineVisualizer() {
           >
             <div className="flex items-center justify-between text-[10px] text-slate-400 mb-2">
               <span className="font-bold text-[#38BDF8] uppercase">AI Reasoning Core</span>
-              <span className="px-1.5 py-0.5 rounded bg-[#0073E6]/20 text-[#38BDF8] border border-[#0073E6]/30">
+              <span className="px-1.5 py-0.5 rounded bg-[#0D6EFD]/20 text-[#38BDF8] border border-[#0D6EFD]/30">
                 Claude 3.7 Sonnet
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-[9px] bg-[#0073E6]/20 text-[#38BDF8] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-[9px] bg-[#0D6EFD]/20 text-[#38BDF8] flex items-center justify-center shrink-0">
                 <Cpu className="w-4 h-4" />
               </div>
               <div>

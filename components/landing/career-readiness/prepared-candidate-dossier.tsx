@@ -42,7 +42,7 @@ export function PreparedCandidateDossier() {
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E7E7E3] dark:border-[#232D3F]">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.06em] text-[#0073E6] font-semibold mb-1">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.06em] text-[#0D6EFD] font-semibold mb-1">
               <UserCheck className="w-3.5 h-3.5" />
               <span>The Opportunity Benchmark</span>
             </div>
@@ -51,7 +51,7 @@ export function PreparedCandidateDossier() {
             </h3>
           </div>
 
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-[#0073E6]/25 text-xs font-mono font-semibold self-start sm:self-auto">
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-[#0D6EFD]/25 text-xs font-mono font-semibold self-start sm:self-auto">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#F59E0B]" />
             <span>Market-Ready Evidence</span>
           </div>
@@ -76,10 +76,10 @@ export function PreparedCandidateDossier() {
       {/* 2. The 5 Evidence Pillars Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Pillar 1: Verified Skills */}
-        <div className="p-5 rounded-[14px] bg-[#FDFDFC] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
+        <div className="p-5 rounded-[14px] bg-[#FFFFFF] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-[#8A8A8A]">
             <span className="uppercase tracking-wider font-semibold">01. Skills</span>
-            <span className="text-[#0073E6] dark:text-[#38BDF8]">Benchmark Passed</span>
+            <span className="text-[#0D6EFD] dark:text-[#38BDF8]">Benchmark Passed</span>
           </div>
           <h4 className="font-sans font-bold text-[16px] text-[#151515] dark:text-[#EDEDED]">
             Objective Technical Competency
@@ -97,10 +97,10 @@ export function PreparedCandidateDossier() {
         </div>
 
         {/* Pillar 2: Production Projects */}
-        <div className="p-5 rounded-[14px] bg-[#FDFDFC] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
+        <div className="p-5 rounded-[14px] bg-[#FFFFFF] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-[#8A8A8A]">
             <span className="uppercase tracking-wider font-semibold">02. Projects</span>
-            <span className="text-[#0073E6] dark:text-[#38BDF8] flex items-center gap-1 font-semibold">
+            <span className="text-[#0D6EFD] dark:text-[#38BDF8] flex items-center gap-1 font-semibold">
               <CheckCircle2 className="w-3 h-3 text-[#F59E0B]" /> CI Passing
             </span>
           </div>
@@ -114,7 +114,7 @@ export function PreparedCandidateDossier() {
                   {proj.title}
                 </div>
                 <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-[#8A8A8A]">
-                  <FolderGit2 className="w-3 h-3 text-[#0073E6] dark:text-[#38BDF8]" />
+                  <FolderGit2 className="w-3 h-3 text-[#0D6EFD] dark:text-[#38BDF8]" />
                   <span>{proj.repoUrl}</span>
                 </div>
               </div>
@@ -123,7 +123,7 @@ export function PreparedCandidateDossier() {
         </div>
 
         {/* Pillar 3: Public Portfolio */}
-        <div className="p-5 rounded-[14px] bg-[#FDFDFC] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
+        <div className="p-5 rounded-[14px] bg-[#FFFFFF] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-[#8A8A8A]">
             <span className="uppercase tracking-wider font-semibold">03. Portfolio</span>
             <span className="text-[#F59E0B]">Live Web Domain</span>
@@ -140,7 +140,7 @@ export function PreparedCandidateDossier() {
             </div>
             <div className="flex items-center justify-between">
               <span>Lighthouse Score:</span>
-              <span className="font-mono text-[#0073E6] dark:text-[#38BDF8] font-bold">
+              <span className="font-mono text-[#0D6EFD] dark:text-[#38BDF8] font-bold">
                 {data.portfolioDetails.lighthouseScore}/100 Performance
               </span>
             </div>
@@ -154,10 +154,10 @@ export function PreparedCandidateDossier() {
         </div>
 
         {/* Pillar 4: ATS-Optimized Resume */}
-        <div className="p-5 rounded-[14px] bg-[#FDFDFC] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
+        <div className="p-5 rounded-[14px] bg-[#FFFFFF] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3">
           <div className="flex items-center justify-between text-xs font-mono text-[#8A8A8A]">
             <span className="uppercase tracking-wider font-semibold">04. Resume</span>
-            <span className="text-[#0073E6] dark:text-[#38BDF8]">94% ATS Match</span>
+            <span className="text-[#0D6EFD] dark:text-[#38BDF8]">94% ATS Match</span>
           </div>
           <h4 className="font-sans font-bold text-[16px] text-[#151515] dark:text-[#EDEDED]">
             Metric-Backed Impact Resume
@@ -173,16 +173,16 @@ export function PreparedCandidateDossier() {
             </div>
             <div className="flex items-center justify-between">
               <span>Keyword Scored:</span>
-              <span className="font-mono text-[#0073E6] dark:text-[#38BDF8] font-bold">No Parsing Errors</span>
+              <span className="font-mono text-[#0D6EFD] dark:text-[#38BDF8] font-bold">No Parsing Errors</span>
             </div>
           </div>
         </div>
 
         {/* Pillar 5: Interview Readiness */}
-        <div className="p-5 rounded-[14px] bg-[#FDFDFC] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3 md:col-span-2 lg:col-span-2">
+        <div className="p-5 rounded-[14px] bg-[#FFFFFF] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-3 md:col-span-2 lg:col-span-2">
           <div className="flex items-center justify-between text-xs font-mono text-[#8A8A8A]">
             <span className="uppercase tracking-wider font-semibold">05. Interview Readiness</span>
-            <span className="text-[#0073E6] dark:text-[#38BDF8] font-semibold">Screened &amp; Defended</span>
+            <span className="text-[#0D6EFD] dark:text-[#38BDF8] font-semibold">Screened &amp; Defended</span>
           </div>
           <h4 className="font-sans font-bold text-[16px] text-[#151515] dark:text-[#EDEDED]">
             Bar-Raiser Simulation Pass

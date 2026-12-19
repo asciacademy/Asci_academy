@@ -31,8 +31,8 @@ const QUICK_ACTIONS: QuickActionItem[] = [
     href: "/courses",
     icon: PlayCircle,
     badge: "In Progress",
-    accentColor: "text-[#0073E6]",
-    badgeBg: "bg-[#0073E6]/10 text-[#0073E6]",
+    accentColor: "text-[#0D6EFD]",
+    badgeBg: "bg-[#0D6EFD]/10 text-[#0D6EFD]",
   },
   {
     id: "courses",
@@ -51,8 +51,8 @@ const QUICK_ACTIONS: QuickActionItem[] = [
     href: "/dsa",
     icon: Terminal,
     badge: "474 Problems",
-    accentColor: "text-[#0073E6]",
-    badgeBg: "bg-[#0073E6]/15 text-[#0073E6]",
+    accentColor: "text-[#0D6EFD]",
+    badgeBg: "bg-[#0D6EFD]/15 text-[#0D6EFD]",
   },
   {
     id: "projects",
@@ -81,8 +81,8 @@ const QUICK_ACTIONS: QuickActionItem[] = [
     href: "/career",
     icon: Briefcase,
     badge: "Fast-Track",
-    accentColor: "text-[#0073E6]",
-    badgeBg: "bg-[#DEEDFC] text-[#0073E6]",
+    accentColor: "text-[#0D6EFD]",
+    badgeBg: "bg-[#DEEDFC] text-[#0D6EFD]",
   },
 ]
 
@@ -94,7 +94,7 @@ export function LandingQuickActions() {
         {/* Compact Utility Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-[#E2E8F0]/80">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#0073E6]" />
+            <span className="w-2 h-2 rounded-full bg-[#0D6EFD]" />
             <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#0F172A]">
               Start with what you need.
             </h2>
@@ -112,7 +112,7 @@ export function LandingQuickActions() {
               <Link
                 key={action.id}
                 href={action.href}
-                className="group p-3.5 rounded-2xl bg-[#FAF8FF] hover:bg-white border border-[#E2E8F0] hover:border-[#0073E6] transition-all duration-150 flex flex-col justify-between shadow-2xs hover:shadow-xs active:scale-[0.98] cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6] focus-visible:ring-offset-2"
+                className="group p-3.5 rounded-2xl bg-[#FAF8FF] hover:bg-white border border-[#E2E8F0] hover:border-[#0D6EFD] transition-all duration-150 flex flex-col justify-between shadow-2xs hover:shadow-xs active:scale-[0.98] cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:ring-offset-2"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -136,7 +136,7 @@ export function LandingQuickActions() {
                   </div>
                 </div>
 
-                <div className="pt-2 mt-2 border-t border-[#E2E8F0]/60 flex items-center justify-between text-[11px] font-mono text-[#64748B] group-hover:text-[#0073E6] transition-colors">
+                <div className="pt-2 mt-2 border-t border-[#E2E8F0]/60 flex items-center justify-between text-[11px] font-mono text-[#64748B] group-hover:text-[#0D6EFD] transition-colors">
                   <span>Open</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>

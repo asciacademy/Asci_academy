@@ -94,12 +94,12 @@ export function EcosystemNav() {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#1C49C2] to-[#F05A00] flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#1C49C2] to-[#0D6EFD] flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:scale-105 transition-transform">
             ▲
           </div>
           <div className="flex flex-col">
             <span className="font-black text-base sm:text-lg tracking-tight text-gray-900 dark:text-white leading-none">
-              ASCI<span className="text-[#F05A00]">.</span>
+              ASCI<span className="text-[#0D6EFD]">.</span>
             </span>
             <span className="text-[9px] font-mono font-bold tracking-widest text-gray-400 uppercase">
               CAREER ECOSYSTEM
@@ -136,11 +136,11 @@ export function EcosystemNav() {
                       >
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-bold text-gray-900 dark:text-white group-hover:text-[#1C49C2] dark:group-hover:text-[#F05A00]">
+                            <span className="text-xs font-bold text-gray-900 dark:text-white group-hover:text-[#1C49C2] dark:group-hover:text-[#0D6EFD]">
                               {item.name}
                             </span>
                             {item.badge && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#F05A00]/15 text-[#F05A00]">
+                              <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#0D6EFD]/15 text-[#0D6EFD]">
                                 {item.badge}
                               </span>
                             )}
@@ -149,7 +149,7 @@ export function EcosystemNav() {
                             {item.desc}
                           </span>
                         </div>
-                        <ArrowRight className="w-3 h-3 text-gray-400 group-hover:text-[#1C49C2] dark:group-hover:text-[#F05A00] group-hover:translate-x-0.5 transition-all mt-1 opacity-0 group-hover:opacity-100" />
+                        <ArrowRight className="w-3 h-3 text-gray-400 group-hover:text-[#1C49C2] dark:group-hover:text-[#0D6EFD] group-hover:translate-x-0.5 transition-all mt-1 opacity-0 group-hover:opacity-100" />
                       </Link>
                     ))}
                   </div>
@@ -177,13 +177,13 @@ export function EcosystemNav() {
             title="Notifications"
           >
             <Bell className="w-4 h-4" />
-            <span className="w-2 h-2 rounded-full bg-[#F05A00] absolute top-1.5 right-1.5" />
+            <span className="w-2 h-2 rounded-full bg-[#0D6EFD] absolute top-1.5 right-1.5" />
           </Link>
 
           {/* Sign In CTA */}
           <Link
             href="/login"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-gray-700 dark:text-gray-200 hover:text-[#1C49C2] dark:hover:text-[#F05A00] px-3 py-2"
+            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-gray-700 dark:text-gray-200 hover:text-[#1C49C2] dark:hover:text-[#0D6EFD] px-3 py-2"
           >
             Sign In
           </Link>
@@ -191,7 +191,7 @@ export function EcosystemNav() {
           {/* Get Started / Join CTA */}
           <Link
             href="/signup"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#F05A00] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#0D6EFD] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all"
           >
             <span>Explore Jobs</span>
             <ArrowRight className="w-3 h-3" />
@@ -241,7 +241,7 @@ export function EcosystemNav() {
             <Link
               href="/signup"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 text-center py-2 text-xs font-bold bg-[#1C49C2] dark:bg-[#F05A00] text-white rounded-xl"
+              className="flex-1 text-center py-2 text-xs font-bold bg-[#1C49C2] dark:bg-[#0D6EFD] text-white rounded-xl"
             >
               Get Started
             </Link>

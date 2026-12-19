@@ -347,8 +347,8 @@ export function ProHero() {
           ============================================================== */}
           <div className="lg:col-span-6 space-y-6">
             {/* Unstop Sapphire Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2F8FE] dark:bg-[#0073E6]/15 border border-[#DEEDFC] dark:border-[#0073E6]/30 text-[#0073E6] dark:text-[#60A5FA] font-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2F8FE] dark:bg-[#0D6EFD]/15 border border-[#DEEDFC] dark:border-[#0D6EFD]/30 text-[#0D6EFD] dark:text-[#60A5FA] font-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] animate-pulse" />
               <span>THE DEVELOPER SKILLS &amp; CONTEST PLATFORM</span>
             </div>
 
@@ -356,7 +356,7 @@ export function ProHero() {
             <h1 className="text-[36px] sm:text-[48px] lg:text-[56px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#112C4D] dark:text-white font-sans">
               Master Computer Science.<br />
               Solve Hard Problems.<br />
-              <span className="text-[#0073E6] dark:text-[#60A5FA]">
+              <span className="text-[#0D6EFD] dark:text-[#60A5FA]">
                 Get Hired by Top Engineering Teams.
               </span>
             </h1>
@@ -370,7 +370,7 @@ export function ProHero() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/dsa"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-sm transition-all shadow-card hover:shadow-card-hover active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-sm transition-all shadow-card hover:shadow-card-hover active:scale-[0.98] cursor-pointer"
               >
                 <span>Start Practice Arena</span>
                 <ArrowRight className="h-4 w-4" />
@@ -386,9 +386,9 @@ export function ProHero() {
 
               <Link
                 href="/practice"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 text-xs font-mono font-semibold text-[#555555] dark:text-[#94A3B8] hover:text-[#0073E6] dark:hover:text-white transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 text-xs font-mono font-semibold text-[#555555] dark:text-[#94A3B8] hover:text-[#0D6EFD] dark:hover:text-white transition-colors"
               >
-                <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                 <span>Online Compiler IDE</span>
               </Link>
             </div>
@@ -404,11 +404,11 @@ export function ProHero() {
                 <div className="text-[11px] font-mono text-[#727272] dark:text-[#94A3B8] uppercase tracking-wider mt-0.5">Live Compiler</div>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-bold font-mono text-[#0073E6] dark:text-[#60A5FA]">Div 1-4</div>
+                <div className="text-xl sm:text-2xl font-bold font-mono text-[#0D6EFD] dark:text-[#60A5FA]">Div 1-4</div>
                 <div className="text-[11px] font-mono text-[#727272] dark:text-[#94A3B8] uppercase tracking-wider mt-0.5">Rated Contests</div>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-bold font-mono text-[#0073E6] dark:text-[#60A5FA]">100%</div>
+                <div className="text-xl sm:text-2xl font-bold font-mono text-[#0D6EFD] dark:text-[#60A5FA]">100%</div>
                 <div className="text-[11px] font-mono text-[#727272] dark:text-[#94A3B8] uppercase tracking-wider mt-0.5">Proof-of-Skill</div>
               </div>
             </div>
@@ -439,7 +439,7 @@ export function ProHero() {
                         onClick={() => setSelectedLanguage(lang)}
                         className={`px-2 py-1 rounded-[4px] text-[11px] font-semibold uppercase transition-all ${
                           selectedLanguage === lang
-                            ? "bg-[#0073E6] text-white shadow-xs"
+                            ? "bg-[#0D6EFD] text-white shadow-xs"
                             : "text-[#94A3B8] hover:text-[#EDEDED]"
                         }`}
                       >
@@ -453,7 +453,7 @@ export function ProHero() {
                 <select
                   value={selectedProblemId}
                   onChange={(e) => setSelectedProblemId(e.target.value)}
-                  className="bg-[#0A0F1D] border border-[#1E293B] text-white text-[11px] rounded-[6px] px-2.5 py-1 focus:outline-none focus:border-[#0073E6] cursor-pointer"
+                  className="bg-[#0A0F1D] border border-[#1E293B] text-white text-[11px] rounded-[6px] px-2.5 py-1 focus:outline-none focus:border-[#0D6EFD] cursor-pointer"
                 >
                   {PROBLEMS.map((prob) => (
                     <option key={prob.id} value={prob.id}>
@@ -550,7 +550,7 @@ export function ProHero() {
               {/* Execution Controls & Telemetry Bar */}
               <div className="bg-[#111C33] border-t border-[#1E293B] px-4 py-2.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-[11px] text-[#94A3B8]">
-                  <span className="w-2 h-2 rounded-full bg-[#0073E6]" />
+                  <span className="w-2 h-2 rounded-full bg-[#0D6EFD]" />
                   <span>Compiler: <strong className="text-white">{selectedLanguage.toUpperCase()} Engine</strong></span>
                 </div>
 
@@ -562,12 +562,12 @@ export function ProHero() {
                   >
                     {isRunning ? (
                       <>
-                        <div className="w-3 h-3 border-2 border-[#0073E6] border-t-transparent rounded-full animate-spin" />
+                        <div className="w-3 h-3 border-2 border-[#0D6EFD] border-t-transparent rounded-full animate-spin" />
                         <span>Compiling...</span>
                       </>
                     ) : (
                       <>
-                        <Play className="w-3.5 h-3.5 text-[#0073E6] fill-[#0073E6]" />
+                        <Play className="w-3.5 h-3.5 text-[#0D6EFD] fill-[#0D6EFD]" />
                         <span>Run Code</span>
                       </>
                     )}
@@ -575,7 +575,7 @@ export function ProHero() {
 
                   <Link
                     href={`/dsa`}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[7px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-xs transition-colors cursor-pointer active:scale-[0.98]"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[7px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-xs transition-colors cursor-pointer active:scale-[0.98]"
                   >
                     <span>Full Arena</span>
                     <ArrowRight className="w-3 h-3" />

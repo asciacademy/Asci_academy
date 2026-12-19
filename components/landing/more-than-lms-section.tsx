@@ -125,7 +125,7 @@ export function MoreThanLmsSection() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E6E6E3] dark:border-[#232D3F] overflow-hidden transition-colors"
+      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E2E8F0] dark:border-[#232D3F] overflow-hidden transition-colors"
     >
       {/* Subtle Engineering Drawing Blueprint Grid */}
       <TechnicalGrid opacity="opacity-[0.25]" coordinateLabel="SYS:PHIL-01 // TRANSFORMATION MATRIX" showCoordinates />
@@ -141,9 +141,9 @@ export function MoreThanLmsSection() {
             accent="orange"
           />
 
-          <h2 className="font-ui font-extrabold text-3xl sm:text-4xl lg:text-[46px] leading-[1.08] text-[#171717] dark:text-white tracking-tight">
+          <h2 className="font-ui font-extrabold text-3xl sm:text-4xl lg:text-[46px] leading-[1.08] text-[#0F172A] dark:text-white tracking-tight">
             <span>More than </span>
-            <span className="text-[#0073E6]">just an LMS.</span>
+            <span className="text-[#0D6EFD]">just an LMS.</span>
           </h2>
 
           <p className="mt-3 text-sm sm:text-base text-[#667085] dark:text-[#94A3B8] font-sans leading-relaxed max-w-[700px]">
@@ -157,19 +157,19 @@ export function MoreThanLmsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* LEFT: Passive Learning Loop (4 cols) */}
-          <div className="editorial-left lg:col-span-4 p-6 sm:p-7 rounded-3xl bg-[#FAFAF8] dark:bg-[#111722] border border-[#E6E6E3] dark:border-[#232D3F] space-y-5">
-            <div className="pb-3 border-b border-[#E6E6E3] dark:border-[#232D3F]">
+          <div className="editorial-left lg:col-span-4 p-6 sm:p-7 rounded-3xl bg-[#F5F9FF] dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] space-y-5">
+            <div className="pb-3 border-b border-[#E2E8F0] dark:border-[#232D3F]">
               <span className="font-mono text-xs font-bold text-[#8C95A6] uppercase tracking-wider block">
                 TRADITIONAL PLATFORMS
               </span>
-              <h3 className="font-ui font-extrabold text-lg text-[#171717] dark:text-white mt-1">
+              <h3 className="font-ui font-extrabold text-lg text-[#0F172A] dark:text-white mt-1">
                 PASSIVE LEARNING
               </h3>
             </div>
 
             <div className="space-y-4 font-mono text-xs text-[#667085] dark:text-[#94A3B8]">
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2333] border border-[#E6E6E3] dark:border-[#232D3F]">
-                <div className="font-bold text-[#171717] dark:text-white">Watch</div>
+              <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2333] border border-[#E2E8F0] dark:border-[#232D3F]">
+                <div className="font-bold text-[#0F172A] dark:text-white">Watch</div>
                 <div className="text-[11px] mt-0.5 text-[#8C95A6]">Passive lecture videos &amp; slides</div>
               </div>
 
@@ -177,8 +177,8 @@ export function MoreThanLmsSection() {
                 <ArrowDown className="w-4 h-4" />
               </div>
 
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2333] border border-[#E6E6E3] dark:border-[#232D3F]">
-                <div className="font-bold text-[#171717] dark:text-white">Quiz</div>
+              <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2333] border border-[#E2E8F0] dark:border-[#232D3F]">
+                <div className="font-bold text-[#0F172A] dark:text-white">Quiz</div>
                 <div className="text-[11px] mt-0.5 text-[#8C95A6]">Multiple-choice memory tests</div>
               </div>
 
@@ -186,30 +186,30 @@ export function MoreThanLmsSection() {
                 <ArrowDown className="w-4 h-4" />
               </div>
 
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2333] border border-[#E6E6E3] dark:border-[#232D3F]">
-                <div className="font-bold text-[#171717] dark:text-white">Certificate</div>
+              <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2333] border border-[#E2E8F0] dark:border-[#232D3F]">
+                <div className="font-bold text-[#0F172A] dark:text-white">Certificate</div>
                 <div className="text-[11px] mt-0.5 text-[#8C95A6]">PDF badge without proof-of-work</div>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#E6E6E3] dark:border-[#232D3F] text-[11px] font-mono text-[#8C95A6]">
+            <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#232D3F] text-[11px] font-mono text-[#8C95A6]">
               Result: Zero verifiable GitHub artifacts
             </div>
           </div>
 
           {/* RIGHT: ASCI 5-Stage Active Engineering Progression (8 cols) */}
-          <div className="editorial-right lg:col-span-8 p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0D1117] border-2 border-[#F05A00]/40 dark:border-[#F05A00]/50 shadow-md space-y-4">
-            <div className="pb-3 border-b border-[#E6E6E3] dark:border-[#232D3F] flex items-center justify-between">
+          <div className="editorial-right lg:col-span-8 p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0D1117] border-2 border-[#0D6EFD]/40 dark:border-[#0D6EFD]/50 shadow-md space-y-4">
+            <div className="pb-3 border-b border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between">
               <div>
-                <span className="font-mono text-xs font-bold text-[#F05A00] uppercase tracking-wider block">
+                <span className="font-mono text-xs font-bold text-[#0D6EFD] uppercase tracking-wider block">
                   THE ASCI DIFFERENCE
                 </span>
-                <h3 className="font-ui font-extrabold text-xl text-[#171717] dark:text-white mt-0.5">
+                <h3 className="font-ui font-extrabold text-xl text-[#0F172A] dark:text-white mt-0.5">
                   ACTIVE ENGINEERING ECOSYSTEM
                 </h3>
               </div>
 
-              <span className="font-mono text-xs text-[#0073E6] bg-[#0073E6]/10 px-3 py-1 rounded-full font-bold">
+              <span className="font-mono text-xs text-[#0D6EFD] bg-[#0D6EFD]/10 px-3 py-1 rounded-full font-bold">
                 STAGE 0{activeStep + 1} ACTIVE
               </span>
             </div>
@@ -225,19 +225,19 @@ export function MoreThanLmsSection() {
                     onClick={() => setActiveStep(idx)}
                     className={`p-4 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                       isActive
-                        ? "bg-[#FFF2EB] dark:bg-[#1A1F2C] border-[#F05A00] shadow-xs"
-                        : "bg-[#FAFAF8] dark:bg-[#111722] border-[#E6E6E3] dark:border-[#232D3F] hover:border-[#D0D0CB]"
+                        ? "bg-[#EFF6FF] dark:bg-[#1A1F2C] border-[#0D6EFD] shadow-xs"
+                        : "bg-[#F5F9FF] dark:bg-[#111722] border-[#E2E8F0] dark:border-[#232D3F] hover:border-[#CBD5E1]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <span className={`font-mono text-xs font-bold px-2 py-1 rounded ${
-                        isActive ? "bg-[#F05A00] text-white" : "bg-white dark:bg-[#1E293B] text-[#667085] dark:text-[#94A3B8]"
+                        isActive ? "bg-[#0D6EFD] text-white" : "bg-white dark:bg-[#1E293B] text-[#667085] dark:text-[#94A3B8]"
                       }`}>
                         {item.num}
                       </span>
                       <AppleGlassIcon icon={item.iconComponent} variant={item.appleVariant} size="sm" />
                       <div>
-                        <div className="font-ui font-extrabold text-base text-[#171717] dark:text-white">
+                        <div className="font-ui font-extrabold text-base text-[#0F172A] dark:text-white">
                           {item.verb}
                         </div>
                         <div className="text-xs text-[#667085] dark:text-[#94A3B8]">
@@ -246,7 +246,7 @@ export function MoreThanLmsSection() {
                       </div>
                     </div>
 
-                    <div className="font-mono text-[11px] text-[#0073E6] bg-white dark:bg-[#1E293B] px-3 py-1 rounded-lg border border-[#E6E6E3] dark:border-[#232D3F] self-start sm:self-auto shrink-0">
+                    <div className="font-mono text-[11px] text-[#0D6EFD] bg-white dark:bg-[#1E293B] px-3 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#232D3F] self-start sm:self-auto shrink-0">
                       {item.tag}
                     </div>
                   </div>
@@ -254,13 +254,13 @@ export function MoreThanLmsSection() {
               })}
             </div>
 
-            <div className="pt-3 border-t border-[#E6E6E3] dark:border-[#232D3F] flex items-center justify-between text-xs font-mono">
+            <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between text-xs font-mono">
               <span className="text-[#667085] dark:text-[#94A3B8]">
                 Proven outcome: Direct recruiter screening pass rates
               </span>
               <Link
                 href="/courses"
-                className="font-ui font-bold text-[#F05A00] hover:underline flex items-center gap-1"
+                className="font-ui font-bold text-[#0D6EFD] hover:underline flex items-center gap-1"
               >
                 <span>Experience ASCI</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -7,12 +7,12 @@ import { SparkStar } from "./doodle-library"
 
 export function EditorialFooter() {
   return (
-    <footer className="bg-[#FAFAF8] dark:bg-[#111827] border-t border-[#E6E6E3] dark:border-white/10 py-16 px-4 sm:px-6 lg:px-8 font-sans text-xs">
+    <footer className="bg-[#F5F9FF] dark:bg-[#111827] border-t border-[#E2E8F0] dark:border-white/10 py-16 px-4 sm:px-6 lg:px-8 font-sans text-xs">
       <div className="max-w-[1240px] mx-auto grid grid-cols-2 md:grid-cols-5 gap-8">
         {/* Brand Colophon (2 cols) */}
         <div className="col-span-2 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="relative w-8 h-8 rounded-lg bg-white dark:bg-[#161C26] p-1 flex items-center justify-center border border-[#E6E6E3] dark:border-white/20 overflow-hidden">
+            <div className="relative w-8 h-8 rounded-lg bg-white dark:bg-[#161C26] p-1 flex items-center justify-center border border-[#E2E8F0] dark:border-white/20 overflow-hidden">
               <Image
                 src="/images/asci-logo.png"
                 alt="ASCI Academy Logo"
@@ -23,7 +23,7 @@ export function EditorialFooter() {
             </div>
             <div className="flex items-center gap-1.5">
               <span className="font-sans font-bold text-lg tracking-tight text-[#111827] dark:text-white">
-                ASCI<span className="text-[#F05A00]">.</span>
+                ASCI<span className="text-[#0D6EFD]">.</span>
               </span>
               <span className="text-[11px] font-semibold tracking-wider uppercase text-[#667085] dark:text-gray-400">
                 ACADEMY

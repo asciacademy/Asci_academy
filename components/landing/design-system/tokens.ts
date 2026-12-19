@@ -6,7 +6,7 @@
  * Strict architectural tokens based on:
  * - Light-first interface (#FFFFFF, #FAFAFA, #F7F7F7)
  * - ASCI Orange accent (#FF6A00, hover #E85D00)
- * - Semantic text (#171717, #404040, #737373)
+ * - Semantic text (#0F172A, #404040, #737373)
  * - Subtle borders (#E5E5E5, #EEEEEE)
  * - Modern sans-serif (Inter / Geist) + JetBrains Mono for technical metadata
  * - 1280–1320px centralized container system
@@ -22,7 +22,7 @@ export const COLOR_TOKENS = {
   card: "#FFFFFF",
 
   // Text & Ink
-  primaryText: "#171717",
+  primaryText: "#0F172A",
   secondaryText: "#404040",
   mutedText: "#737373",
 
@@ -236,13 +236,13 @@ export const BORDER_TOKENS = {
     default: "#E2E8F0",  // Pearl Border
     subtle: "#F1F5F9",
     strong: "#CBD5E1",
-    action: "#0073E6",
+    action: "#0D6EFD",
   },
   dark: {
     default: "#232D3F",  // Obsidian Border
     subtle: "#18212F",
     strong: "#334155",
-    action: "#0073E6",
+    action: "#0D6EFD",
   },
 } as const
 

@@ -26,7 +26,7 @@ interface CareerPreviewProps {
 /**
  * High-Density Career UI Previews
  * Visual demonstration of real career preparation: Resume, Interview UI, Portfolio, Opportunity Match.
- * Palette: Obsidian (#0B0E14), Pearl (#FDFDFC), Action Sapphire Blue (#0073E6), Soft Gold (#F59E0B). Zero Green.
+ * Palette: Obsidian (#0B0E14), Pearl (#FFFFFF), Action Sapphire Blue (#0D6EFD), Soft Gold (#F59E0B). Zero Green.
  */
 export function CareerPreview({ id, className = "" }: CareerPreviewProps) {
   switch (id) {
@@ -66,7 +66,7 @@ export function CareerPreview({ id, className = "" }: CareerPreviewProps) {
         <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#07090E] border border-[#232D3F] p-3 flex flex-col justify-between select-none ${className}`}>
           <div className="flex items-center justify-between border-b border-[#1E293B] pb-1.5 text-[10px] font-mono">
             <span className="text-[#EDEDED] font-semibold flex items-center gap-1.5">
-              <Terminal className="w-3 h-3 text-[#0073E6]" /> Technical Interview Simulator
+              <Terminal className="w-3 h-3 text-[#0D6EFD]" /> Technical Interview Simulator
             </span>
             <span className="text-[#38BDF8] flex items-center gap-1">
               <Clock className="w-2.5 h-2.5" /> 42:15 Left
@@ -85,7 +85,7 @@ export function CareerPreview({ id, className = "" }: CareerPreviewProps) {
 
           <div className="flex items-center justify-between text-[9px] font-mono text-[#64748B] pt-1 border-t border-[#1E293B]">
             <span>Algorithm + System Design</span>
-            <span className="text-[#0073E6] font-semibold">Live Mock Ready</span>
+            <span className="text-[#0D6EFD] font-semibold">Live Mock Ready</span>
           </div>
         </div>
       )
@@ -123,7 +123,7 @@ export function CareerPreview({ id, className = "" }: CareerPreviewProps) {
         <div className={`relative w-full aspect-video rounded-[12px] overflow-hidden bg-[#07090E] border border-[#232D3F] p-3 flex flex-col justify-between select-none ${className}`}>
           <div className="flex items-center justify-between border-b border-[#1E293B] pb-1.5 text-[10px] font-mono">
             <span className="text-[#EDEDED] font-semibold flex items-center gap-1.5">
-              <Briefcase className="w-3 h-3 text-[#0073E6]" /> Merit Opportunity Board
+              <Briefcase className="w-3 h-3 text-[#0D6EFD]" /> Merit Opportunity Board
             </span>
             <span className="text-[#38BDF8]">Direct Referrals</span>
           </div>
@@ -134,7 +134,7 @@ export function CareerPreview({ id, className = "" }: CareerPreviewProps) {
                 <div className="text-[#EDEDED] font-semibold">Distributed Systems Intern</div>
                 <div className="text-[#64748B]">Go · Docker · WebSocket</div>
               </div>
-              <span className="bg-[#0073E6]/20 text-[#38BDF8] px-1.5 py-0.5 rounded-[3px]">
+              <span className="bg-[#0D6EFD]/20 text-[#38BDF8] px-1.5 py-0.5 rounded-[3px]">
                 Skill Matched
               </span>
             </div>

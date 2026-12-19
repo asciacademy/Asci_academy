@@ -57,11 +57,11 @@ export function StitchLandingFAQ() {
     <section
       id="faq"
       aria-label="Frequently Asked Questions"
-      className="py-16 sm:py-20 lg:py-24 bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
+      className="py-16 sm:py-20 lg:py-24 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
     >
       <div className="max-w-[800px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>STUDENT FAQ</span>
           </div>
@@ -86,14 +86,14 @@ export function StitchLandingFAQ() {
                 <button
                   type="button"
                   onClick={() => toggleItem(idx)}
-                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                   aria-expanded={isOpen}
                 >
                   <span className="text-sm sm:text-[15px] font-bold font-sans text-[#151515] dark:text-[#EDEDED]">
                     {item.q}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#0073E6] dark:text-[#38BDF8] shrink-0 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8] shrink-0 transition-transform duration-200 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />

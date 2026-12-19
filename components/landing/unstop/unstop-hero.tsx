@@ -24,8 +24,8 @@ const BANNERS = [
     subtitle: "Verified roles from startups to FAANG-track teams. Apply with one ASCI profile.",
     cta: "Explore Internships",
     href: "/internships",
-    tone: "from-[#0073E6] via-[#005CB8] to-[#1C4980]",
-    accent: "bg-white text-[#0073E6]",
+    tone: "from-[#0D6EFD] via-[#0B5ED7] to-[#1C4980]",
+    accent: "bg-white text-[#0D6EFD]",
     icon: Briefcase,
   },
   {
@@ -35,7 +35,7 @@ const BANNERS = [
     subtitle: "Interactive visualizers, A2Z sheet, and Axel AI hints — interview-ready practice.",
     cta: "Open Practice Arena",
     href: "/dsa",
-    tone: "from-[#112C4D] via-[#1C4980] to-[#0073E6]",
+    tone: "from-[#112C4D] via-[#1C4980] to-[#0D6EFD]",
     accent: "bg-[#05C165] text-white",
     icon: Code2,
   },
@@ -141,12 +141,12 @@ export function UnstopHero() {
         {/* Brand positioning row under banner */}
         <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
           <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#0073E6] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0D6EFD] mb-2">
               Student talent ecosystem
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1C4980] leading-tight">
               Engineer your future with{" "}
-              <span className="text-[#0073E6]">ASCI Academy</span>
+              <span className="text-[#0D6EFD]">ASCI Academy</span>
             </h2>
             <p className="mt-2 text-sm sm:text-[15px] text-[#727272] max-w-2xl leading-relaxed">
               Learn engineering, practice DSA, compete in hackathons, and land verified internships & jobs — one profile across the full talent pipeline.
@@ -171,7 +171,7 @@ export function UnstopHero() {
           href="/axel"
           className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-[#DEEDFC] bg-gradient-to-r from-[#F2F8FE] to-white p-4 sm:p-5 hover:shadow-[0_6px_16px_rgba(0,0,0,0.06)] transition-shadow"
         >
-          <div className="w-11 h-11 rounded-xl bg-[#0073E6] text-white flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#0D6EFD] text-white flex items-center justify-center shrink-0">
             <Sparkles className="w-5 h-5" />
           </div>
           <div className="flex-1 min-w-0">
@@ -185,7 +185,7 @@ export function UnstopHero() {
               Socratic coding help, study plans, and interview prep — without spoiling answers.
             </p>
           </div>
-          <span className="inline-flex items-center text-[13px] font-semibold text-[#0073E6]">
+          <span className="inline-flex items-center text-[13px] font-semibold text-[#0D6EFD]">
             Summon Axel
             <ArrowRight className="w-4 h-4 ml-1" />
           </span>

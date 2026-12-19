@@ -72,7 +72,7 @@ export function CommunitySection() {
     <section
       id="community"
       aria-label="Community & Faculty"
-      className="relative py-16 sm:py-24 lg:py-28 bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
     >
       <Container size="standard">
         <motion.div
@@ -117,13 +117,13 @@ export function CommunitySection() {
               onClick={() => setActiveTab("activities")}
               className={cn(
                 "flex items-center gap-2 px-4 py-2.5 rounded-[10px] text-[13.5px] font-sans font-medium transition-all duration-150 cursor-pointer shrink-0 border",
-                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                 activeTab === "activities"
-                  ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+                  ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
                   : "bg-[#F7F7F5] dark:bg-[#111722] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED] border-[#E7E7E3] dark:border-[#232D3F]"
               )}
             >
-              <Radio className={cn("w-4 h-4", activeTab === "activities" ? "text-[#F59E0B]" : "text-[#0073E6]")} />
+              <Radio className={cn("w-4 h-4", activeTab === "activities" ? "text-[#F59E0B]" : "text-[#0D6EFD]")} />
               <span>Collective Engineering (7 Modalities)</span>
             </button>
 
@@ -136,13 +136,13 @@ export function CommunitySection() {
               onClick={() => setActiveTab("instructors")}
               className={cn(
                 "flex items-center gap-2 px-4 py-2.5 rounded-[10px] text-[13.5px] font-sans font-medium transition-all duration-150 cursor-pointer shrink-0 border",
-                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                 activeTab === "instructors"
-                  ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+                  ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
                   : "bg-[#F7F7F5] dark:bg-[#111722] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED] border-[#E7E7E3] dark:border-[#232D3F]"
               )}
             >
-              <Users className={cn("w-4 h-4", activeTab === "instructors" ? "text-[#F59E0B]" : "text-[#0073E6]")} />
+              <Users className={cn("w-4 h-4", activeTab === "instructors" ? "text-[#F59E0B]" : "text-[#0D6EFD]")} />
               <span>Core Faculty &amp; Instructors</span>
             </button>
 
@@ -155,13 +155,13 @@ export function CommunitySection() {
               onClick={() => setActiveTab("student_work")}
               className={cn(
                 "flex items-center gap-2 px-4 py-2.5 rounded-[10px] text-[13.5px] font-sans font-medium transition-all duration-150 cursor-pointer shrink-0 border",
-                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                 activeTab === "student_work"
-                  ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+                  ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
                   : "bg-[#F7F7F5] dark:bg-[#111722] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED] border-[#E7E7E3] dark:border-[#232D3F]"
               )}
             >
-              <FolderGit2 className={cn("w-4 h-4", activeTab === "student_work" ? "text-[#F59E0B]" : "text-[#0073E6]")} />
+              <FolderGit2 className={cn("w-4 h-4", activeTab === "student_work" ? "text-[#F59E0B]" : "text-[#0D6EFD]")} />
               <span>Student Repositories &amp; Proofs</span>
             </button>
 
@@ -174,13 +174,13 @@ export function CommunitySection() {
               onClick={() => setActiveTab("events")}
               className={cn(
                 "flex items-center gap-2 px-4 py-2.5 rounded-[10px] text-[13.5px] font-sans font-medium transition-all duration-150 cursor-pointer shrink-0 border",
-                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                 activeTab === "events"
-                  ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+                  ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
                   : "bg-[#F7F7F5] dark:bg-[#111722] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED] border-[#E7E7E3] dark:border-[#232D3F]"
               )}
             >
-              <Calendar className={cn("w-4 h-4", activeTab === "events" ? "text-[#F59E0B]" : "text-[#0073E6]")} />
+              <Calendar className={cn("w-4 h-4", activeTab === "events" ? "text-[#F59E0B]" : "text-[#0D6EFD]")} />
               <span>Peer Jams &amp; Hackathons</span>
             </button>
 
@@ -193,13 +193,13 @@ export function CommunitySection() {
               onClick={() => setActiveTab("trust_proof")}
               className={cn(
                 "flex items-center gap-2 px-4 py-2.5 rounded-[10px] text-[13.5px] font-sans font-medium transition-all duration-150 cursor-pointer shrink-0 border",
-                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                 activeTab === "trust_proof"
-                  ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+                  ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
                   : "bg-[#F7F7F5] dark:bg-[#111722] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED] border-[#E7E7E3] dark:border-[#232D3F]"
               )}
             >
-              <ShieldCheck className={cn("w-4 h-4", activeTab === "trust_proof" ? "text-[#F59E0B]" : "text-[#0073E6]")} />
+              <ShieldCheck className={cn("w-4 h-4", activeTab === "trust_proof" ? "text-[#F59E0B]" : "text-[#0D6EFD]")} />
               <span>Trust &amp; Verification Standards</span>
             </button>
           </motion.div>

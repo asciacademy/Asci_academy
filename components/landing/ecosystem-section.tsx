@@ -16,10 +16,10 @@ const MODULES = [
       <div className="p-3 rounded-xl bg-[#F6F3F2] dark:bg-slate-800 text-xs space-y-1.5 font-mono">
         <div className="flex justify-between text-[#64748B] dark:text-slate-400">
           <span>Java 21 LTS Masterclass</span>
-          <span className="text-[#0073E6] font-bold">Mod 3/8</span>
+          <span className="text-[#0D6EFD] font-bold">Mod 3/8</span>
         </div>
         <div className="w-full h-1.5 rounded-full bg-white dark:bg-slate-700 overflow-hidden">
-          <div className="h-full bg-[#0073E6] w-[65%]" />
+          <div className="h-full bg-[#0D6EFD] w-[65%]" />
         </div>
       </div>
     ),
@@ -35,7 +35,7 @@ const MODULES = [
       <div className="p-3 rounded-xl bg-[#0F172A] text-slate-200 text-xs font-mono space-y-1">
         <div className="flex justify-between text-[11px] text-slate-400">
           <span>TwoPointer.java</span>
-          <span className="text-[#0073E6]">Passed (18ms)</span>
+          <span className="text-[#0D6EFD]">Passed (18ms)</span>
         </div>
         <div className="text-[11px] text-slate-300">
           left, right := 0, len(nums)-1
@@ -54,7 +54,7 @@ const MODULES = [
       <div className="p-3 rounded-xl bg-[#F6F3F2] dark:bg-slate-800 text-xs space-y-1.5">
         <div className="flex items-center justify-between font-bold text-[#0F172A] dark:text-white">
           <span>Raft Distributed Store</span>
-          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#0073E6]/15 text-[#0073E6] font-mono">Verified Repo</span>
+          <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#0D6EFD]/15 text-[#0D6EFD] font-mono">Verified Repo</span>
         </div>
         <p className="text-[11px] text-[#64748B] dark:text-slate-400">Go • Split-Brain Tolerance • Docker</p>
       </div>
@@ -68,9 +68,9 @@ const MODULES = [
     href: "/competitions",
     badge: "₹15L Live Pool",
     preview: (
-      <div className="p-3 rounded-xl bg-gradient-to-r from-[#0073E6]/10 to-[#1C49C2]/15 border border-[#0073E6]/20 text-xs space-y-1">
+      <div className="p-3 rounded-xl bg-gradient-to-r from-[#0D6EFD]/10 to-[#1C49C2]/15 border border-[#0D6EFD]/20 text-xs space-y-1">
         <div className="flex justify-between items-center">
-          <span className="font-bold text-[#0073E6]">National HackSprint &apos;26</span>
+          <span className="font-bold text-[#0D6EFD]">National HackSprint &apos;26</span>
           <span className="text-[10px] text-[#E11D48] font-bold font-mono">06d : 14h</span>
         </div>
         <p className="text-[11px] text-[#64748B] dark:text-slate-400">28,450+ Coders Registered</p>
@@ -88,7 +88,7 @@ const MODULES = [
       <div className="p-3 rounded-xl bg-[#F6F3F2] dark:bg-slate-800 text-xs space-y-1">
         <div className="flex justify-between items-center">
           <span className="font-bold text-[#0F172A] dark:text-white">Career Readiness Score</span>
-          <span className="font-bold text-[#0073E6] font-mono">82%</span>
+          <span className="font-bold text-[#0D6EFD] font-mono">82%</span>
         </div>
         <p className="text-[11px] text-[#64748B] dark:text-slate-400">FAANG ATS Resume Score: 94%</p>
       </div>
@@ -103,9 +103,9 @@ const MODULES = [
     badge: "ISO/IEC 17024",
     preview: (
       <div className="p-3 rounded-xl bg-[#F6F3F2] dark:bg-slate-800 text-xs font-mono space-y-1">
-        <div className="flex justify-between text-[11px] text-[#0073E6] font-bold">
+        <div className="flex justify-between text-[11px] text-[#0D6EFD] font-bold">
           <span>GRV-ASCI-2026-X89F</span>
-          <span className="text-[#0073E6]">Confirmed</span>
+          <span className="text-[#0D6EFD]">Confirmed</span>
         </div>
         <p className="text-[10px] text-[#64748B] dark:text-slate-400">Block #18,924,102 (QR Verifiable)</p>
       </div>
@@ -121,7 +121,7 @@ export function LandingEcosystemSection() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0073E6]/20 text-[#0073E6] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0D6EFD]/20 text-[#0D6EFD] text-xs font-mono font-bold uppercase tracking-wider">
             UNIFIED TALENT PLATFORM
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.15]">
@@ -143,13 +143,13 @@ export function LandingEcosystemSection() {
                 onMouseLeave={() => setHoveredId(null)}
                 className={`rounded-3xl p-6 sm:p-7 bg-white dark:bg-slate-900 border transition-all duration-200 flex flex-col justify-between ${
                   isHovered
-                    ? "border-[#0073E6] shadow-[0_8px_24px_rgba(0,115,230,0.08)] -translate-y-1"
+                    ? "border-[#0D6EFD] shadow-[0_8px_24px_rgba(0,115,230,0.08)] -translate-y-1"
                     : "border-[#E2E8F0] dark:border-slate-800 shadow-2xs"
                 }`}
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-extrabold tracking-wider text-[#0073E6]">
+                    <span className="font-mono text-xs font-extrabold tracking-wider text-[#0D6EFD]">
                       {m.title}
                     </span>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F6F3F2] dark:bg-slate-800 text-[#0F172A] dark:text-slate-300 font-mono font-bold">
@@ -175,7 +175,7 @@ export function LandingEcosystemSection() {
                 <div className="pt-5 mt-4 border-t border-[#E2E8F0] dark:border-slate-800 flex items-center justify-between">
                   <Link
                     href={m.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0073E6] hover:text-[#1C49C2] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D6EFD] hover:text-[#1C49C2] transition-colors"
                   >
                     <span>Open {m.title.toLowerCase()}</span>
                     <ArrowRight className="w-3.5 h-3.5" />

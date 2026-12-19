@@ -105,7 +105,7 @@ export function LearningPathPipeline() {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Question */}
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-[11px] font-mono font-bold tracking-widest text-[#1C49C2] dark:text-[#F05A00] uppercase block mb-1">
+          <span className="text-[11px] font-mono font-bold tracking-widest text-[#1C49C2] dark:text-[#0D6EFD] uppercase block mb-1">
             CAREER-FIRST DISCOVERY
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight">
@@ -128,8 +128,8 @@ export function LearningPathPipeline() {
                 onClick={() => setSelectedRole(roleId)}
                 className={`px-4 sm:px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold tracking-wider transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#1C49C2] text-white shadow-md dark:bg-[#F05A00]"
-                    : "bg-white dark:bg-[#151A24] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700/80 hover:border-[#1C49C2] dark:hover:border-[#F05A00]"
+                    ? "bg-[#1C49C2] text-white shadow-md dark:bg-[#0D6EFD]"
+                    : "bg-white dark:bg-[#151A24] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700/80 hover:border-[#1C49C2] dark:hover:border-[#0D6EFD]"
                 }`}
               >
                 [ {track.roleTitle} ]
@@ -142,7 +142,7 @@ export function LearningPathPipeline() {
         <div className="bg-white dark:bg-[#121620] rounded-2xl border border-gray-200 dark:border-gray-800 p-5 sm:p-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-[#1C49C2] dark:text-[#F05A00] uppercase">
+              <span className="text-xs font-mono font-bold text-[#1C49C2] dark:text-[#0D6EFD] uppercase">
                 TARGET TRACK:
               </span>
               <span className="text-base sm:text-lg font-black text-gray-900 dark:text-white">
@@ -166,7 +166,7 @@ export function LearningPathPipeline() {
 
             <Link
               href={`/paths/${selectedRole === "ai" ? "ai-engineer" : "full-stack-developer"}`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#F05A00] dark:hover:bg-[#D44F00] text-white transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#0D6EFD] dark:hover:bg-[#D44F00] text-white transition-all shadow-sm"
             >
               <span>Enroll Full Track</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -180,7 +180,7 @@ export function LearningPathPipeline() {
             {currentTrack.pipeline.map((step, index) => (
               <div
                 key={step.step}
-                className="group relative flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-4 rounded-xl bg-white dark:bg-[#121620] border border-gray-200/90 dark:border-gray-800 hover:border-[#1C49C2] dark:hover:border-[#F05A00] transition-all"
+                className="group relative flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-4 rounded-xl bg-white dark:bg-[#121620] border border-gray-200/90 dark:border-gray-800 hover:border-[#1C49C2] dark:hover:border-[#0D6EFD] transition-all"
               >
                 {/* Step Number & Title */}
                 <div className="flex items-center gap-3 min-w-[280px]">
@@ -188,7 +188,7 @@ export function LearningPathPipeline() {
                     {step.step}
                   </span>
                   <div>
-                    <h4 className="text-sm font-extrabold text-gray-900 dark:text-white group-hover:text-[#1C49C2] dark:group-hover:text-[#F05A00] transition-colors">
+                    <h4 className="text-sm font-extrabold text-gray-900 dark:text-white group-hover:text-[#1C49C2] dark:group-hover:text-[#0D6EFD] transition-colors">
                       {step.title}
                     </h4>
                     <span className="text-[11px] text-gray-500 dark:text-gray-400">
@@ -209,7 +209,7 @@ export function LearningPathPipeline() {
                         step.progress === 100
                           ? "bg-emerald-500"
                           : step.progress > 0
-                          ? "bg-[#1C49C2] dark:bg-[#F05A00]"
+                          ? "bg-[#1C49C2] dark:bg-[#0D6EFD]"
                           : "bg-transparent"
                       }`}
                       style={{ width: `${step.progress}%` }}

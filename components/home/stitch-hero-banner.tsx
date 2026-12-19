@@ -17,14 +17,14 @@ export function StitchHeroBanner() {
     <section className="relative w-full rounded-3xl bg-card dark:bg-[#0B0E14] p-6 sm:p-8 lg:p-10 shadow-xs overflow-hidden border border-border dark:border-white/10">
       {/* Decorative radial gradients */}
       <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 -left-20 w-80 h-80 rounded-full bg-[#0073E6]/15 dark:bg-[#0073E6]/10 blur-2xl pointer-events-none" />
+      <div className="absolute top-1/2 -left-20 w-80 h-80 rounded-full bg-[#0D6EFD]/15 dark:bg-[#0D6EFD]/10 blur-2xl pointer-events-none" />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left Column: Copy & Actions */}
         <div className="lg:col-span-7 space-y-4 sm:space-y-5">
           {/* Access Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 dark:bg-primary/15 text-primary border border-primary/20">
-            <Zap className="w-3.5 h-3.5 text-[#0073E6]" />
+            <Zap className="w-3.5 h-3.5 text-[#0D6EFD]" />
             <span className="text-xs sm:text-sm font-semibold tracking-wide">
               {isAuthenticated && isOnboarded
                 ? `Personalized Path: ${targetRole} • 47+ Tracks & 157 Modules`
@@ -35,7 +35,7 @@ export function StitchHeroBanner() {
           {/* Main Headline */}
           <h1 className="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl text-foreground tracking-tight leading-tight">
             Engineer Your Future with{" "}
-            <span className="text-primary dark:text-[#0073E6] inline-block">ASCI Academy</span>
+            <span className="text-primary dark:text-[#0D6EFD] inline-block">ASCI Academy</span>
           </h1>
 
           {/* Subtitle */}
@@ -47,7 +47,7 @@ export function StitchHeroBanner() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href="/courses"
-              className="px-6 sm:px-7 py-3 rounded-full bg-primary hover:bg-primary-hover text-white dark:bg-[#0073E6] dark:hover:bg-[#005CB8] dark:text-white text-xs sm:text-sm font-semibold transition-all shadow-xs active:scale-95 flex items-center gap-2"
+              className="px-6 sm:px-7 py-3 rounded-full bg-primary hover:bg-primary-hover text-white dark:bg-[#0D6EFD] dark:hover:bg-[#0B5ED7] dark:text-white text-xs sm:text-sm font-semibold transition-all shadow-xs active:scale-95 flex items-center gap-2"
             >
               <span>Explore All Tracks</span>
               <ArrowRight className="w-4 h-4" />
@@ -119,7 +119,7 @@ export function StitchHeroBanner() {
 
         {/* Stat 3 */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0073E6]/10 border border-[#0073E6]/25 flex items-center justify-center text-[#0073E6] font-bold shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#0D6EFD]/10 border border-[#0D6EFD]/25 flex items-center justify-center text-[#0D6EFD] font-bold shrink-0">
             <Trophy className="w-5 h-5 text-[#F2B705]" />
           </div>
           <div>

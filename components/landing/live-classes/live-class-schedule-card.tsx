@@ -77,8 +77,8 @@ export function LiveClassScheduleCard({
   const statusBadge = () => {
     if (isLive) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/25 animate-pulse motion-reduce:animate-none">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/25 animate-pulse motion-reduce:animate-none">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
           LIVE NOW
         </span>
       )
@@ -150,7 +150,7 @@ export function LiveClassScheduleCard({
             <span className="text-[#8A8A8A] hidden sm:inline">{session.topic}</span>
           </div>
 
-          <h4 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors truncate">
+          <h4 className="font-sans font-semibold text-[16px] sm:text-[17px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors truncate">
             {session.title}
           </h4>
 
@@ -173,7 +173,7 @@ export function LiveClassScheduleCard({
 
         {/* Right: Quick Action Button */}
         <div className="flex items-center gap-2 self-end sm:self-center shrink-0 pt-2 sm:pt-0">
-          <span className="text-[13px] font-sans font-medium text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] flex items-center gap-1 transition-colors">
+          <span className="text-[13px] font-sans font-medium text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] flex items-center gap-1 transition-colors">
             <span>{isLive ? "Enter Studio" : "View Session"}</span>
             <ChevronRight className="w-4 h-4 text-[#8A8A8A] group-hover:translate-x-0.5 transition-transform" />
           </span>

@@ -117,7 +117,7 @@ export function FaqSection() {
 
               <Link
                 href="/community"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[#1C49C2] dark:text-blue-400 hover:text-[#0073E6] transition-colors group cursor-pointer"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#1C49C2] dark:text-blue-400 hover:text-[#0D6EFD] transition-colors group cursor-pointer"
               >
                 <span>Join Engineering Community</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />

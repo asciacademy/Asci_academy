@@ -52,7 +52,7 @@ export function AiLearningCompanionSection() {
     <section
       id="ai-companion"
       aria-label="AI Learning Companion"
-      className="relative py-16 sm:py-24 lg:py-28 bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] overflow-hidden"
     >
       <Container size="standard">
         <motion.div

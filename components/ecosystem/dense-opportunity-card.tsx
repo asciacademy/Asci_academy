@@ -33,7 +33,7 @@ export function DenseOpportunityCard({ opp }: { opp: DenseOpportunity }) {
   const href = `/opportunities/${opp.slug || opp.id}`
 
   return (
-    <div className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-[#12161E] border border-gray-200 dark:border-gray-800 hover:border-[#1C49C2] dark:hover:border-[#F05A00] hover:shadow-lg transition-all duration-200">
+    <div className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-[#12161E] border border-gray-200 dark:border-gray-800 hover:border-[#1C49C2] dark:hover:border-[#0D6EFD] hover:shadow-lg transition-all duration-200">
       <div>
         {/* Top Company Row */}
         <div className="flex items-center justify-between gap-3 mb-3.5">
@@ -61,7 +61,7 @@ export function DenseOpportunityCard({ opp }: { opp: DenseOpportunity }) {
         </div>
 
         {/* Opportunity Title & Tagline */}
-        <h3 className="text-base font-extrabold text-gray-900 dark:text-white group-hover:text-[#1C49C2] dark:group-hover:text-[#F05A00] transition-colors leading-snug line-clamp-1">
+        <h3 className="text-base font-extrabold text-gray-900 dark:text-white group-hover:text-[#1C49C2] dark:group-hover:text-[#0D6EFD] transition-colors leading-snug line-clamp-1">
           {opp.title}
         </h3>
         <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2 leading-relaxed">
@@ -85,7 +85,7 @@ export function DenseOpportunityCard({ opp }: { opp: DenseOpportunity }) {
       <div className="mt-5 pt-3.5 border-t border-gray-100 dark:border-gray-800/80">
         <div className="flex items-center justify-between gap-2 text-xs mb-3">
           <div className="flex items-center gap-1.5 font-bold text-gray-900 dark:text-gray-100">
-            <Trophy className="w-3.5 h-3.5 text-[#F05A00]" />
+            <Trophy className="w-3.5 h-3.5 text-[#0D6EFD]" />
             <span>{opp.reward}</span>
           </div>
 
@@ -97,7 +97,7 @@ export function DenseOpportunityCard({ opp }: { opp: DenseOpportunity }) {
 
         <Link
           href={href}
-          className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#F05A00] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all group-hover:shadow-md"
+          className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#0D6EFD] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all group-hover:shadow-md"
         >
           <span>VIEW OPPORTUNITY</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />

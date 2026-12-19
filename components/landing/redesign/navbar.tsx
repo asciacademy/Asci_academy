@@ -124,7 +124,7 @@ export function RedesignNavbar({ onSearchClick, user }: NavbarProps) {
             {user ? (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center justify-center h-9 px-4 rounded-full text-xs font-bold text-white bg-[#0073E6] hover:bg-[#1C49C2] shadow-xs hover:shadow-md transition-all active:scale-[0.98]"
+                className="inline-flex items-center justify-center h-9 px-4 rounded-full text-xs font-bold text-white bg-[#0D6EFD] hover:bg-[#1C49C2] shadow-xs hover:shadow-md transition-all active:scale-[0.98]"
               >
                 Dashboard
               </Link>
@@ -139,7 +139,7 @@ export function RedesignNavbar({ onSearchClick, user }: NavbarProps) {
 
                 <Link
                   href={signupHref}
-                  className="inline-flex items-center justify-center h-9 px-4 rounded-full text-xs font-bold text-white bg-[#0073E6] hover:bg-[#1C49C2] shadow-xs hover:shadow-md transition-all active:scale-[0.98]"
+                  className="inline-flex items-center justify-center h-9 px-4 rounded-full text-xs font-bold text-white bg-[#0D6EFD] hover:bg-[#1C49C2] shadow-xs hover:shadow-md transition-all active:scale-[0.98]"
                 >
                   Get Started
                 </Link>
@@ -180,7 +180,7 @@ export function RedesignNavbar({ onSearchClick, user }: NavbarProps) {
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full h-10 flex items-center justify-center text-sm font-bold text-white bg-[#0073E6] hover:bg-[#1C49C2] rounded-xl shadow-xs transition-colors"
+                  className="w-full h-10 flex items-center justify-center text-sm font-bold text-white bg-[#0D6EFD] hover:bg-[#1C49C2] rounded-xl shadow-xs transition-colors"
                 >
                   Go to Dashboard
                 </Link>
@@ -196,7 +196,7 @@ export function RedesignNavbar({ onSearchClick, user }: NavbarProps) {
                   <Link
                     href={signupHref}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="w-full h-10 flex items-center justify-center text-sm font-bold text-white bg-[#0073E6] hover:bg-[#1C49C2] rounded-xl shadow-xs transition-colors"
+                    className="w-full h-10 flex items-center justify-center text-sm font-bold text-white bg-[#0D6EFD] hover:bg-[#1C49C2] rounded-xl shadow-xs transition-colors"
                   >
                     Get Started
                   </Link>

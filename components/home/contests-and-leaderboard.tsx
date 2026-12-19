@@ -57,7 +57,7 @@ export function ContestsAndLeaderboard() {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider mb-1">
             <Trophy className="w-3.5 h-3.5" />
             <span>COMPETE &amp; CLIMB LEADERBOARDS</span>
           </div>
@@ -83,25 +83,25 @@ export function ContestsAndLeaderboard() {
             <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-[#1C1C1C] dark:text-white">
               Upcoming &amp; Live Contests
             </h3>
-            <Link href="/competitions" className="text-xs font-mono text-[#0073E6] hover:underline">
+            <Link href="/competitions" className="text-xs font-mono text-[#0D6EFD] hover:underline">
               View Calendar
             </Link>
           </div>
 
           {/* Contest Card 1 (Live Now) */}
-          <div className="p-5 rounded-[14px] border border-[#DEEDFC] dark:border-[#0073E6]/30 bg-white dark:bg-[#111722] shadow-card hover:shadow-card-hover transition-all relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#0073E6]/5 rounded-full blur-2xl pointer-events-none" />
+          <div className="p-5 rounded-[14px] border border-[#DEEDFC] dark:border-[#0D6EFD]/30 bg-white dark:bg-[#111722] shadow-card hover:shadow-card-hover transition-all relative overflow-hidden group">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#0D6EFD]/5 rounded-full blur-2xl pointer-events-none" />
             
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F2F8FE] dark:bg-[#0073E6]/20 border border-[#DEEDFC] dark:border-[#0073E6]/40 text-[#0073E6] font-mono text-[10px] font-bold uppercase">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] animate-ping" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F2F8FE] dark:bg-[#0D6EFD]/20 border border-[#DEEDFC] dark:border-[#0D6EFD]/40 text-[#0D6EFD] font-mono text-[10px] font-bold uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] animate-ping" />
                     LIVE NOW
                   </span>
                   <span className="text-[11px] font-mono text-[#64748B]">Round 184</span>
                 </div>
-                <h4 className="text-base sm:text-lg font-bold text-[#1C1C1C] dark:text-white font-sans group-hover:text-[#0073E6] transition-colors">
+                <h4 className="text-base sm:text-lg font-bold text-[#1C1C1C] dark:text-white font-sans group-hover:text-[#0D6EFD] transition-colors">
                   ASCI Starters Round 184 (Rated for Div 2, 3, 4)
                 </h4>
                 <p className="text-xs text-[#555555] dark:text-[#94A3B8] leading-relaxed">
@@ -113,8 +113,8 @@ export function ContestsAndLeaderboard() {
             <div className="pt-4 mt-4 border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-4 text-xs font-mono text-[#64748B] dark:text-[#94A3B8]">
                 <div className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#0073E6]" />
-                  <span>Ends in: <strong className="text-[#0073E6] dark:text-[#60A5FA]">02h 45m</strong></span>
+                  <Clock className="w-3.5 h-3.5 text-[#0D6EFD]" />
+                  <span>Ends in: <strong className="text-[#0D6EFD] dark:text-[#60A5FA]">02h 45m</strong></span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5 text-[#64748B]" />
@@ -124,7 +124,7 @@ export function ContestsAndLeaderboard() {
 
               <Link
                 href="/competitions"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-xs transition-colors shadow-xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-xs transition-colors shadow-xs"
               >
                 <span>Enter Contest</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -133,16 +133,16 @@ export function ContestsAndLeaderboard() {
           </div>
 
           {/* Contest Card 2 (Upcoming Weekend) */}
-          <div className="p-5 rounded-[14px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] shadow-card hover:shadow-card-hover group hover:border-[#0073E6]/40 transition-all">
+          <div className="p-5 rounded-[14px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] shadow-card hover:shadow-card-hover group hover:border-[#0D6EFD]/40 transition-all">
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-[#F6F8FA] dark:bg-[#0B131F] border border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8] font-mono text-[10px] font-semibold">
                     STARTS SUN, 8:00 PM IST
                   </span>
-                  <span className="text-[11px] font-mono text-[#0073E6] font-semibold">Rated for All Divisions</span>
+                  <span className="text-[11px] font-mono text-[#0D6EFD] font-semibold">Rated for All Divisions</span>
                 </div>
-                <h4 className="text-base sm:text-lg font-bold text-[#1C1C1C] dark:text-white font-sans group-hover:text-[#0073E6] transition-colors">
+                <h4 className="text-base sm:text-lg font-bold text-[#1C1C1C] dark:text-white font-sans group-hover:text-[#0D6EFD] transition-colors">
                   ASCI Grand Prix: Fall Invitational 2026
                 </h4>
                 <p className="text-xs text-[#555555] dark:text-[#94A3B8] leading-relaxed">
@@ -165,7 +165,7 @@ export function ContestsAndLeaderboard() {
 
               <Link
                 href="/competitions"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#F2F8FE] dark:bg-[#0073E6]/10 border border-[#DEEDFC] dark:border-[#0073E6]/25 text-[#0073E6] dark:text-[#60A5FA] font-semibold text-xs hover:bg-[#0073E6] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#F2F8FE] dark:bg-[#0D6EFD]/10 border border-[#DEEDFC] dark:border-[#0D6EFD]/25 text-[#0D6EFD] dark:text-[#60A5FA] font-semibold text-xs hover:bg-[#0D6EFD] hover:text-white transition-colors"
               >
                 <span>Register Free</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -199,7 +199,7 @@ export function ContestsAndLeaderboard() {
                   onClick={() => setActiveDivision(div.id as DivisionKey)}
                   className={`py-2 text-center transition-colors cursor-pointer ${
                     activeDivision === div.id
-                      ? "bg-white dark:bg-[#111722] text-[#0073E6] font-bold border-b-2 border-[#0073E6]"
+                      ? "bg-white dark:bg-[#111722] text-[#0D6EFD] font-bold border-b-2 border-[#0D6EFD]"
                       : "text-[#64748B] hover:text-[#1C1C1C] dark:hover:text-white"
                   }`}
                 >
@@ -246,7 +246,7 @@ export function ContestsAndLeaderboard() {
                   </div>
 
                   <div className="text-right">
-                    <div className="text-xs font-mono font-bold text-[#0073E6] dark:text-[#60A5FA]">
+                    <div className="text-xs font-mono font-bold text-[#0D6EFD] dark:text-[#60A5FA]">
                       {user.rating}
                     </div>
                     <div className="flex items-center justify-end gap-0.5 text-[9px] text-[#94A3B8]">
@@ -263,7 +263,7 @@ export function ContestsAndLeaderboard() {
             <div className="p-3 bg-[#F6F8FA] dark:bg-[#0B131F] border-t border-[#E2E8F0] dark:border-[#1E293B] text-center">
               <Link
                 href="/community"
-                className="text-xs font-mono font-semibold text-[#0073E6] hover:underline"
+                className="text-xs font-mono font-semibold text-[#0D6EFD] hover:underline"
               >
                 View Full Global Rating Standings →
               </Link>

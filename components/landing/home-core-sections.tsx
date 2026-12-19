@@ -7,16 +7,16 @@ import { LEARNING_PATHS } from "@/lib/learning-paths-data"
 import { AppleGlassIcon, AppleGradientVariant, AppleIconName } from "@/components/landing/primitives/apple-glass-icon"
 
 const container = "mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8"
-const sectionBase = "border-b border-[#E6E6E3] py-14 dark:border-[#232D3F] sm:py-16 lg:py-20"
-const sectionTitle = "text-3xl font-bold tracking-[-0.025em] text-[#171717] dark:text-white sm:text-4xl"
+const sectionBase = "border-b border-[#E2E8F0] py-14 dark:border-[#232D3F] sm:py-16 lg:py-20"
+const sectionTitle = "text-3xl font-bold tracking-[-0.025em] text-[#0F172A] dark:text-white sm:text-4xl"
 const sectionCopy = "mt-3 max-w-2xl text-base leading-7 text-[#667085] dark:text-[#A7B0BF]"
 const cardBase =
-  "group relative flex flex-col justify-between rounded-2xl border border-[#E6E6E3] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#D0D0CB] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F05A00]/50 dark:border-[#232D3F] dark:bg-[#111722] dark:hover:border-[#38455B]"
+  "group relative flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#CBD5E1] hover:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]/50 dark:border-[#232D3F] dark:bg-[#111722] dark:hover:border-[#38455B]"
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   return (
     <div className="mb-8 max-w-3xl sm:mb-10">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#B74400] dark:text-[#FF9B6A]">{eyebrow}</p>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#0952BD] dark:text-[#60A5FA]">{eyebrow}</p>
       <h2 className={sectionTitle}>{title}</h2>
       <p className={sectionCopy}>{description}</p>
     </div>
@@ -74,16 +74,16 @@ export function LandingLearningPathsSection() {
                     <AppleGlassIcon name={iconName} variant={pathVariant} size="sm" />
                     <ArrowRight
                       aria-hidden="true"
-                      className="mt-1 h-4 w-4 text-[#8C95A6] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#B74400] dark:group-hover:text-[#FF9B6A]"
+                      className="mt-1 h-4 w-4 text-[#8C95A6] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#0952BD] dark:group-hover:text-[#60A5FA]"
                     />
                   </div>
-                  <h3 className="text-lg font-semibold text-[#171717] dark:text-white">{path.title}</h3>
+                  <h3 className="text-lg font-semibold text-[#0F172A] dark:text-white">{path.title}</h3>
                   <p className="mt-1 text-sm leading-6 text-[#667085] dark:text-[#A7B0BF]">{path.description}</p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {path.skills.slice(0, 3).map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-md border border-[#E6E6E3] bg-[#FAFAF8] px-2 py-0.5 text-xs text-[#4B5563] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#D1D5DB]"
+                        className="rounded-md border border-[#E2E8F0] bg-[#F5F9FF] px-2 py-0.5 text-xs text-[#4B5563] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#D1D5DB]"
                       >
                         {skill}
                       </span>
@@ -96,7 +96,7 @@ export function LandingLearningPathsSection() {
         </div>
         <Link
           href="/paths"
-          className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#171717] underline decoration-[#D0D0CB] underline-offset-4 transition-colors hover:text-[#B74400] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F05A00]/50 dark:text-white dark:decoration-[#4B5563] dark:hover:text-[#FF9B6A]"
+          className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0F172A] underline decoration-[#CBD5E1] underline-offset-4 transition-colors hover:text-[#0952BD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]/50 dark:text-white dark:decoration-[#4B5563] dark:hover:text-[#60A5FA]"
         >
           View all learning paths <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>
@@ -118,7 +118,7 @@ export function LandingFeaturedCoursesSection() {
   const courses = CURRICULUM_COURSES.slice(0, 4)
 
   return (
-    <section id="courses" className={`${sectionBase} bg-[#FAFAF8] dark:bg-[#0D1117]`}>
+    <section id="courses" className={`${sectionBase} bg-[#F5F9FF] dark:bg-[#0D1117]`}>
       <div className={container}>
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <SectionHeading
@@ -128,7 +128,7 @@ export function LandingFeaturedCoursesSection() {
           />
           <Link
             href="/courses"
-            className="mb-8 inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#171717] underline decoration-[#D0D0CB] underline-offset-4 transition-colors hover:text-[#B74400] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F05A00]/50 dark:text-white dark:decoration-[#4B5563] dark:hover:text-[#FF9B6A] sm:mb-10"
+            className="mb-8 inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#0F172A] underline decoration-[#CBD5E1] underline-offset-4 transition-colors hover:text-[#0952BD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]/50 dark:text-white dark:decoration-[#4B5563] dark:hover:text-[#60A5FA] sm:mb-10"
           >
             Browse all courses <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
@@ -142,20 +142,20 @@ export function LandingFeaturedCoursesSection() {
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <AppleGlassIcon name={iconName} variant={courseVariant} size="sm" />
                   <div className="flex items-center gap-1.5">
-                    <span className="rounded-md border border-[#E6E6E3] bg-[#FAFAF8] px-2 py-0.5 text-[11px] font-medium text-[#4B5563] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#D1D5DB]">
+                    <span className="rounded-md border border-[#E2E8F0] bg-[#F5F9FF] px-2 py-0.5 text-[11px] font-medium text-[#4B5563] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#D1D5DB]">
                       {course.category}
                     </span>
                     <span className="font-mono text-xs text-[#667085] dark:text-[#A7B0BF]">{course.level}</span>
                   </div>
                 </div>
-                <h3 className="text-lg font-semibold leading-6 text-[#171717] dark:text-white">{course.title}</h3>
+                <h3 className="text-lg font-semibold leading-6 text-[#0F172A] dark:text-white">{course.title}</h3>
                 <p className="mt-2 line-clamp-3 text-sm leading-6 text-[#667085] dark:text-[#A7B0BF]">{course.description}</p>
                 {course.tools?.length > 0 && (
                   <p className="mt-4 line-clamp-1 font-mono text-xs text-[#667085] dark:text-[#A7B0BF]">Tools: {course.tools.slice(0, 3).join(" · ")}</p>
                 )}
                 <Link
                   href={`/courses/${course.slug}`}
-                  className="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-semibold text-[#171717] transition-colors hover:text-[#B74400] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F05A00]/50 dark:text-white dark:hover:text-[#FF9B6A]"
+                  className="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-semibold text-[#0F172A] transition-colors hover:text-[#0952BD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]/50 dark:text-white dark:hover:text-[#60A5FA]"
                 >
                   View course <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
@@ -206,9 +206,9 @@ export function LandingBuildSection() {
             <Link key={title} href={href} className={`${cardBase} flex min-h-[160px] items-start gap-4`}>
               <AppleGlassIcon name={iconName} variant={variant} size="md" className="shrink-0" />
               <div className="flex flex-1 flex-col">
-                <span className="block text-lg font-semibold text-[#171717] dark:text-white">{title}</span>
+                <span className="block text-lg font-semibold text-[#0F172A] dark:text-white">{title}</span>
                 <span className="mt-1 block text-sm leading-6 text-[#667085] dark:text-[#A7B0BF]">{description}</span>
-                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#B74400] dark:text-[#FF9B6A]">
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#0952BD] dark:text-[#60A5FA]">
                   Open <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </span>
               </div>
@@ -253,7 +253,7 @@ const careerDestinations = [
 
 export function LandingCareerSection() {
   return (
-    <section id="career" className={`${sectionBase} bg-[#FAFAF8] dark:bg-[#0D1117]`}>
+    <section id="career" className={`${sectionBase} bg-[#F5F9FF] dark:bg-[#0D1117]`}>
       <div className={container}>
         <SectionHeading
           eyebrow="Career ecosystem"
@@ -266,14 +266,14 @@ export function LandingCareerSection() {
               <div className="mb-4">
                 <AppleGlassIcon name={iconName} variant={variant} size="md" />
               </div>
-              <h3 className="text-base font-semibold text-[#171717] dark:text-white">{title}</h3>
+              <h3 className="text-base font-semibold text-[#0F172A] dark:text-white">{title}</h3>
               <p className="mt-1 text-sm leading-6 text-[#667085] dark:text-[#A7B0BF]">{description}</p>
             </Link>
           ))}
         </div>
         <Link
           href="/career"
-          className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#171717] underline decoration-[#D0D0CB] underline-offset-4 transition-colors hover:text-[#B74400] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F05A00]/50 dark:text-white dark:decoration-[#4B5563] dark:hover:text-[#FF9B6A]"
+          className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0F172A] underline decoration-[#CBD5E1] underline-offset-4 transition-colors hover:text-[#0952BD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]/50 dark:text-white dark:decoration-[#4B5563] dark:hover:text-[#60A5FA]"
         >
           Visit the career hub <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>
@@ -321,7 +321,7 @@ export function LandingTrustSection() {
               <div className="mb-4">
                 <AppleGlassIcon name={iconName} variant={variant} size="md" />
               </div>
-              <h3 className="text-base font-semibold text-[#171717] dark:text-white">{title}</h3>
+              <h3 className="text-base font-semibold text-[#0F172A] dark:text-white">{title}</h3>
               <p className="mt-1 text-sm leading-6 text-[#667085] dark:text-[#A7B0BF]">{description}</p>
             </Link>
           ))}

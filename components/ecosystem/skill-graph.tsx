@@ -100,7 +100,7 @@ export function SkillGraph() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#1C49C2]/10 dark:bg-[#F05A00]/10 text-[#1C49C2] dark:text-[#F05A00] mb-2 border border-[#1C49C2]/20 dark:border-[#F05A00]/20">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#1C49C2]/10 dark:bg-[#0D6EFD]/10 text-[#1C49C2] dark:text-[#0D6EFD] mb-2 border border-[#1C49C2]/20 dark:border-[#0D6EFD]/20">
               <Sparkles className="w-3.5 h-3.5" />
               <span>SIGNATURE ASCI CAPABILITY GRAPH</span>
             </div>
@@ -117,8 +117,8 @@ export function SkillGraph() {
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
               Mastered
             </span>
-            <span className="flex items-center gap-1.5 text-[#1C49C2] dark:text-[#F05A00]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#1C49C2] dark:bg-[#F05A00] animate-pulse" />
+            <span className="flex items-center gap-1.5 text-[#1C49C2] dark:text-[#0D6EFD]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#1C49C2] dark:bg-[#0D6EFD] animate-pulse" />
               In Progress
             </span>
             <span className="flex items-center gap-1.5 text-amber-500">
@@ -137,7 +137,7 @@ export function SkillGraph() {
           {/* LEFT: SVG Visual DAG Graph */}
           <div className="lg:col-span-7 rounded-2xl bg-gray-50/70 dark:bg-[#121620] border border-gray-200 dark:border-gray-800 p-6 sm:p-8 relative min-h-[460px] flex items-center justify-center overflow-hidden">
             {/* Grid Pattern Background */}
-            <div className="absolute inset-0 bg-[radial-gradient(#1C49C2_1px,transparent_1px)] dark:bg-[radial-gradient(#F05A00_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(#1C49C2_1px,transparent_1px)] dark:bg-[radial-gradient(#0D6EFD_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none" />
 
             {/* SVG Connecting Edges */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
@@ -148,7 +148,7 @@ export function SkillGraph() {
                 </linearGradient>
                 <linearGradient id="edge-target" x1="0%" y1="100%" x2="0%" y2="0%">
                   <stop offset="0%" stopColor="#1C49C2" />
-                  <stop offset="100%" stopColor="#F05A00" />
+                  <stop offset="100%" stopColor="#0D6EFD" />
                 </linearGradient>
               </defs>
 
@@ -175,7 +175,7 @@ export function SkillGraph() {
 
                 const nodeStatusStyles = {
                   mastered: "bg-emerald-500 text-white shadow-[0_0_15px_rgba(16,185,129,0.35)] border-emerald-400",
-                  in_progress: "bg-[#1C49C2] dark:bg-[#F05A00] text-white shadow-[0_0_20px_rgba(28,73,194,0.4)] border-white animate-pulse",
+                  in_progress: "bg-[#1C49C2] dark:bg-[#0D6EFD] text-white shadow-[0_0_20px_rgba(28,73,194,0.4)] border-white animate-pulse",
                   next_up: "bg-amber-500 text-white border-amber-300 shadow-md",
                   locked: "bg-gray-200 dark:bg-gray-800 text-gray-500 border-gray-300 dark:border-gray-700",
                 }[node.status]
@@ -191,7 +191,7 @@ export function SkillGraph() {
                   >
                     <div
                       className={`px-3 py-1.5 rounded-xl border-2 flex items-center gap-2 font-mono font-bold text-xs tracking-wider transition-all ${nodeStatusStyles} ${
-                        isSelected ? "ring-4 ring-[#1C49C2]/30 dark:ring-[#F05A00]/40" : ""
+                        isSelected ? "ring-4 ring-[#1C49C2]/30 dark:ring-[#0D6EFD]/40" : ""
                       }`}
                     >
                       {node.status === "mastered" ? (
@@ -228,7 +228,7 @@ export function SkillGraph() {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-2xl font-black text-[#1C49C2] dark:text-[#F05A00]">
+                  <span className="text-2xl font-black text-[#1C49C2] dark:text-[#0D6EFD]">
                     {selectedNode.progress}%
                   </span>
                   <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-widest">
@@ -243,7 +243,7 @@ export function SkillGraph() {
                   className={`h-full rounded-full transition-all duration-500 ${
                     selectedNode.status === "mastered"
                       ? "bg-emerald-500"
-                      : "bg-[#1C49C2] dark:bg-[#F05A00]"
+                      : "bg-[#1C49C2] dark:bg-[#0D6EFD]"
                   }`}
                   style={{ width: `${selectedNode.progress}%` }}
                 />
@@ -264,7 +264,7 @@ export function SkillGraph() {
                       key={proj}
                       className="flex items-center gap-2 text-xs font-semibold text-gray-800 dark:text-gray-200 bg-gray-50 dark:bg-gray-800/60 px-3 py-1.5 rounded-lg border border-gray-200/60 dark:border-gray-700"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1C49C2] dark:bg-[#F05A00]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1C49C2] dark:bg-[#0D6EFD]" />
                       <span>{proj}</span>
                     </div>
                   ))}
@@ -296,7 +296,7 @@ export function SkillGraph() {
               </span>
               <button
                 type="button"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#F05A00] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#0D6EFD] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all"
               >
                 <span>Launch Practice Lab</span>
                 <ArrowRight className="w-3.5 h-3.5" />

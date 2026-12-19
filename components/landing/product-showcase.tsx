@@ -22,7 +22,7 @@ export function LandingProductShowcase() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0073E6]/20 text-[#0073E6] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0D6EFD]/20 text-[#0D6EFD] text-xs font-mono font-bold uppercase tracking-wider">
             STAGE 01 — PRODUCT EXPERIENCE
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.15]">
@@ -51,7 +51,7 @@ export function LandingProductShowcase() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-mono text-[#0073E6] font-semibold bg-[#0073E6]/15 px-2 py-0.5 rounded-full">
+              <span className="text-[11px] font-mono text-[#0D6EFD] font-semibold bg-[#0D6EFD]/15 px-2 py-0.5 rounded-full">
                 Lesson 3 of 8 (Active Lab)
               </span>
             </div>
@@ -62,7 +62,7 @@ export function LandingProductShowcase() {
             {/* Left: Concept & Socratic Challenge (4 cols) */}
             <div className="lg:col-span-4 p-6 border-b lg:border-b-0 lg:border-r border-slate-800 space-y-5 bg-slate-900/40">
               <div className="space-y-2">
-                <span className="text-[11px] font-mono text-[#0073E6] font-bold uppercase">
+                <span className="text-[11px] font-mono text-[#0D6EFD] font-bold uppercase">
                   Interactive Concept
                 </span>
                 <h3 className="text-lg font-bold text-white leading-snug">
@@ -80,23 +80,23 @@ export function LandingProductShowcase() {
                 </span>
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-800/60 text-slate-300">
-                    <Check className="w-3.5 h-3.5 text-[#0073E6] shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-[#0D6EFD] shrink-0" />
                     <span>Initialize memory segment with cache-line padding</span>
                   </div>
                   <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-800/60 text-slate-300">
-                    <Check className="w-3.5 h-3.5 text-[#0073E6] shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-[#0D6EFD] shrink-0" />
                     <span>Implement atomic head and tail pointers</span>
                   </div>
-                  <div className="flex items-center gap-2 p-2 rounded-xl bg-[#0073E6]/15 border border-[#0073E6]/30 text-white font-medium">
-                    <span className="w-2 h-2 rounded-full bg-[#0073E6] animate-pulse shrink-0" />
+                  <div className="flex items-center gap-2 p-2 rounded-xl bg-[#0D6EFD]/15 border border-[#0D6EFD]/30 text-white font-medium">
+                    <span className="w-2 h-2 rounded-full bg-[#0D6EFD] animate-pulse shrink-0" />
                     <span>Verify ring wrap-around without buffer overflow</span>
                   </div>
                 </div>
               </div>
 
               {/* Axel AI Socratic Hint Box */}
-              <div className="p-3.5 rounded-2xl bg-[#0073E6]/10 border border-[#0073E6]/25 space-y-2 text-xs">
-                <div className="flex items-center gap-2 text-[#0073E6] font-bold">
+              <div className="p-3.5 rounded-2xl bg-[#0D6EFD]/10 border border-[#0D6EFD]/25 space-y-2 text-xs">
+                <div className="flex items-center gap-2 text-[#0D6EFD] font-bold">
                   <Bot className="w-4 h-4" />
                   <span>Axel Socratic Note</span>
                 </div>
@@ -147,7 +147,7 @@ impl<T> LockFreeQueue<T> {
                   type="button"
                   onClick={handleBenchmark}
                   disabled={isBenchmarking}
-                  className="px-4 py-2 rounded-full bg-[#0073E6] hover:bg-[#1C49C2] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0073E6] outline-none"
+                  className="px-4 py-2 rounded-full bg-[#0D6EFD] hover:bg-[#1C49C2] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0D6EFD] outline-none"
                 >
                   <Play className={`w-3.5 h-3.5 fill-current ${isBenchmarking ? "animate-spin" : ""}`} />
                   <span>{isBenchmarking ? "Benchmarking..." : codeTested ? "Re-run Benchmark" : "Execute Benchmark"}</span>
@@ -165,7 +165,7 @@ impl<T> LockFreeQueue<T> {
                 <div className="space-y-3">
                   <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
                     <span className="text-[10px] text-slate-400 block">Throughput</span>
-                    <span className="text-lg font-black font-mono text-[#0073E6]">
+                    <span className="text-lg font-black font-mono text-[#0D6EFD]">
                       {codeTested ? "2,480,192 ops/s" : isBenchmarking ? "Measuring..." : "--"}
                     </span>
                     <span className="text-[10px] text-slate-400">Zero mutex contention</span>
@@ -176,12 +176,12 @@ impl<T> LockFreeQueue<T> {
                     <span className="text-lg font-black font-mono text-white">
                       {codeTested ? "0.04%" : isBenchmarking ? "Measuring..." : "--"}
                     </span>
-                    <span className="text-[10px] text-[#0073E6]">Hardware prefetch aligned</span>
+                    <span className="text-[10px] text-[#0D6EFD]">Hardware prefetch aligned</span>
                   </div>
 
                   <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
                     <span className="text-[10px] text-slate-400 block">Thread Safety</span>
-                    <span className="text-xs font-bold text-[#0073E6] flex items-center gap-1 mt-1">
+                    <span className="text-xs font-bold text-[#0D6EFD] flex items-center gap-1 mt-1">
                       <Check className="w-3.5 h-3.5" />
                       Zero Race Conditions
                     </span>

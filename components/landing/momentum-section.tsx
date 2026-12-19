@@ -32,9 +32,9 @@ export function LandingMomentumSection() {
 
   const SKILLS = [
     { name: "Python", pct: 92, filled: 10, total: 10, color: "bg-[#1C49C2]", tag: "Mastery" },
-    { name: "DSA", pct: 54, filled: 6, total: 10, color: "bg-[#0073E6]", tag: "In-Progress" },
+    { name: "DSA", pct: 54, filled: 6, total: 10, color: "bg-[#0D6EFD]", tag: "In-Progress" },
     { name: "ML", pct: 71, filled: 7, total: 10, color: "bg-[#1C49C2]", tag: "Proficient" },
-    { name: "LLMs", pct: 48, filled: 5, total: 10, color: "bg-[#0073E6]", tag: "Focus Area" },
+    { name: "LLMs", pct: 48, filled: 5, total: 10, color: "bg-[#0D6EFD]", tag: "Focus Area" },
   ]
 
   return (
@@ -62,7 +62,7 @@ export function LandingMomentumSection() {
           <div className="shrink-0">
             <Link
               href="/courses"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#F2F3FF] text-[#0F172A] border border-[#E2E8F0] text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6] focus-visible:ring-offset-2"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#F2F3FF] text-[#0F172A] border border-[#E2E8F0] text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:ring-offset-2"
             >
               <span>Explore Curriculum Tracks</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -117,7 +117,7 @@ export function LandingMomentumSection() {
                 </div>
                 <div className="w-full h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#1C49C2] to-[#0073E6] rounded-full"
+                    className="h-full bg-gradient-to-r from-[#1C49C2] to-[#0D6EFD] rounded-full"
                     style={{ width: "92%" }}
                   />
                 </div>
@@ -296,7 +296,7 @@ export function LandingMomentumSection() {
               <div className="p-4 rounded-2xl bg-gradient-to-br from-[#FAF8FF] to-[#DEEDFC]/50 border border-[#DEEDFC] space-y-3 text-center sm:text-left">
                 <div className="flex items-center gap-3">
                   {/* Subtle, refined badge emblem — not a cartoon sticker */}
-                  <div className="w-12 h-12 rounded-xl bg-[#0F172A] border-2 border-[#0073E6] text-[#0073E6] flex items-center justify-center shadow-xs shrink-0 font-mono font-bold text-xs">
+                  <div className="w-12 h-12 rounded-xl bg-[#0F172A] border-2 border-[#0D6EFD] text-[#0D6EFD] flex items-center justify-center shadow-xs shrink-0 font-mono font-bold text-xs">
                     <Award className="w-6 h-6 text-[#F2B705]" />
                   </div>
                   <div>
@@ -306,7 +306,7 @@ export function LandingMomentumSection() {
                     <h4 className="text-xs font-bold text-[#0F172A] leading-tight">
                       Advanced AI badge
                     </h4>
-                    <span className="text-[10px] font-mono text-[#0073E6] font-semibold">
+                    <span className="text-[10px] font-mono text-[#0D6EFD] font-semibold">
                       Unlocks Tier-1 Partner Fast-Track
                     </span>
                   </div>
@@ -331,7 +331,7 @@ export function LandingMomentumSection() {
             <div className="space-y-2 pt-2">
               <Link
                 href="/courses#llm-foundations"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1C49C2] hover:bg-[#0073E6] text-white text-xs font-bold transition-all shadow-[0_2px_12px_rgba(28,73,194,0.2)] hover:shadow-[0_4px_16px_rgba(0,115,230,0.3)] active:scale-95 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1C49C2] hover:bg-[#0D6EFD] text-white text-xs font-bold transition-all shadow-[0_2px_12px_rgba(28,73,194,0.2)] hover:shadow-[0_4px_16px_rgba(0,115,230,0.3)] active:scale-95 cursor-pointer"
               >
                 <span>Continue Toward 2,000 XP</span>
                 <ArrowRight className="w-3.5 h-3.5" />

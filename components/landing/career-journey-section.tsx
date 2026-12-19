@@ -179,7 +179,7 @@ export function LandingCareerJourneySection() {
             
             {/* Filled Progress Arc based on selected stage */}
             <div
-              className="hidden lg:block absolute top-1/2 left-6 -translate-y-1/2 h-1 bg-gradient-to-r from-[#1C49C2] via-[#0073E6] to-[#0073E6] transition-all duration-500 z-0"
+              className="hidden lg:block absolute top-1/2 left-6 -translate-y-1/2 h-1 bg-gradient-to-r from-[#1C49C2] via-[#0D6EFD] to-[#0D6EFD] transition-all duration-500 z-0"
               style={{
                 width: `${(activeStageIndex / (JOURNEY_STAGES.length - 1)) * 92}%`,
               }}
@@ -209,7 +209,7 @@ export function LandingCareerJourneySection() {
                           isActive
                             ? "bg-[#1C49C2] text-white shadow-xs"
                             : isPast
-                            ? "bg-[#0073E6] text-white"
+                            ? "bg-[#0D6EFD] text-white"
                             : "bg-[#F2F3FF] text-[#64748B]"
                         }`}
                       >
@@ -275,7 +275,7 @@ export function LandingCareerJourneySection() {
                 {/* Deliverable Callout */}
                 <div className="p-4 rounded-xl bg-[#FAF8FF] border border-[#DEEDFC] space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#1C49C2]">
-                    <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
                     <span>Concrete Milestone Deliverable:</span>
                   </div>
                   <p className="text-xs sm:text-sm text-[#0F172A] font-medium leading-relaxed">
@@ -286,7 +286,7 @@ export function LandingCareerJourneySection() {
                 {/* Pipeline Continuum Indicator */}
                 <div className="pt-2 flex items-center justify-between text-xs text-[#64748B] border-t border-[#E2E8F0]">
                   <div className="flex items-center gap-2 font-mono">
-                    <span className="w-2 h-2 rounded-full bg-[#0073E6]" />
+                    <span className="w-2 h-2 rounded-full bg-[#0D6EFD]" />
                     <span>Ecosystem link: {activeStage.ecosystemConnection}</span>
                   </div>
 
@@ -332,7 +332,7 @@ export function LandingCareerJourneySection() {
                 <div className="p-4 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs space-y-2.5 font-mono text-xs">
                   <div className="flex items-center justify-between text-[11px] text-[#64748B] border-b border-[#E2E8F0] pb-2">
                     <span>STAGE_PIPELINE_VALIDATOR</span>
-                    <span className="text-[#0073E6] font-bold">STATUS: OK</span>
+                    <span className="text-[#0D6EFD] font-bold">STATUS: OK</span>
                   </div>
                   <div className="space-y-1.5 text-[11px] text-[#475569]">
                     <div className="flex items-center justify-between">
@@ -345,7 +345,7 @@ export function LandingCareerJourneySection() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span>• Proof Output</span>
-                      <span className="font-semibold text-[#0073E6]">Cryptographic Signature</span>
+                      <span className="font-semibold text-[#0D6EFD]">Cryptographic Signature</span>
                     </div>
                   </div>
                 </div>
@@ -364,7 +364,7 @@ export function LandingCareerJourneySection() {
                         ? "#opportunities"
                         : "/courses"
                     }
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1C49C2] hover:bg-[#0073E6] text-white text-xs font-bold transition-all shadow-xs active:scale-95 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1C49C2] hover:bg-[#0D6EFD] text-white text-xs font-bold transition-all shadow-xs active:scale-95 cursor-pointer"
                   >
                     <span>Experience {activeStage.name} in ASCI</span>
                     <ArrowRight className="w-3.5 h-3.5" />

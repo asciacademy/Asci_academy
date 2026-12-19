@@ -30,7 +30,7 @@ export function LandingCompeteSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0073E6]/20 text-[#0073E6] text-xs font-mono font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0D6EFD]/20 text-[#0D6EFD] text-xs font-mono font-bold uppercase tracking-wider">
               STAGE 04 — NATIONAL HACKATHONS
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.15]">
@@ -44,7 +44,7 @@ export function LandingCompeteSection() {
           <div className="shrink-0">
             <Link
               href="/competitions"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0073E6] hover:bg-[#1C49C2] text-white text-xs font-bold transition-all shadow-xs active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0073E6] outline-none"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0D6EFD] hover:bg-[#1C49C2] text-white text-xs font-bold transition-all shadow-xs active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0D6EFD] outline-none"
             >
               <span>Explore All 12 Hackathons</span>
               <ArrowRight className="w-4 h-4" />
@@ -53,15 +53,15 @@ export function LandingCompeteSection() {
         </div>
 
         {/* Featured HackSprint Spotlight Banner */}
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-[#0073E6]/30 shadow-[0_12px_40px_rgba(28,73,194,0.06)] p-7 sm:p-10 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#0073E6]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-[#0D6EFD]/30 shadow-[0_12px_40px_rgba(28,73,194,0.06)] p-7 sm:p-10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#0D6EFD]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             {/* Left Hackathon Info (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-full bg-[#0073E6]/15 text-[#0073E6] text-xs font-mono font-bold flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#0073E6] animate-ping" />
+                <span className="px-3 py-1 rounded-full bg-[#0D6EFD]/15 text-[#0D6EFD] text-xs font-mono font-bold flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#0D6EFD] animate-ping" />
                   Live Registration Open
                 </span>
                 <span className="text-xs text-[#64748B] dark:text-slate-400 font-mono">
@@ -84,7 +84,7 @@ export function LandingCompeteSection() {
                   <span className="text-[10px] text-[#64748B] dark:text-slate-400 uppercase block font-semibold">
                     Prize Pool
                   </span>
-                  <span className="text-lg font-black text-[#0073E6]">
+                  <span className="text-lg font-black text-[#0D6EFD]">
                     ₹15,00,000
                   </span>
                 </div>
@@ -100,7 +100,7 @@ export function LandingCompeteSection() {
                   <span className="text-[10px] text-[#64748B] dark:text-slate-400 uppercase block font-semibold">
                     Registered
                   </span>
-                  <span className="text-lg font-bold text-[#0073E6]">
+                  <span className="text-lg font-bold text-[#0D6EFD]">
                     28,450+
                   </span>
                 </div>
@@ -157,7 +157,7 @@ export function LandingCompeteSection() {
                     <span className="text-[10px] text-[#64748B] uppercase">Mins</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700">
-                    <span className="text-2xl sm:text-3xl font-black text-[#0073E6] block">
+                    <span className="text-2xl sm:text-3xl font-black text-[#0D6EFD] block">
                       {timeLeft.seconds}
                     </span>
                     <span className="text-[10px] text-[#64748B] uppercase">Secs</span>
@@ -169,7 +169,7 @@ export function LandingCompeteSection() {
               <div className="space-y-2.5 pt-2">
                 <Link
                   href="/competitions"
-                  className="w-full py-3 rounded-full bg-[#0073E6] hover:bg-[#1C49C2] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                  className="w-full py-3 rounded-full bg-[#0D6EFD] hover:bg-[#1C49C2] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 >
                   <span>Register Squad Free</span>
                   <ArrowRight className="w-4 h-4" />

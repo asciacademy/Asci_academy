@@ -81,7 +81,7 @@ function OpportunityCard({
   href = "/career",
 }: OpportunityCardProps) {
   return (
-    <div className="group relative flex flex-col justify-between rounded-[8px] p-4 sm:p-5 bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] hover:border-[#0073E6]/60 dark:hover:border-[#0073E6]/60 shadow-[0_1px_2px_0_rgba(11,14,20,0.03)] dark:shadow-none transition-colors">
+    <div className="group relative flex flex-col justify-between rounded-[8px] p-4 sm:p-5 bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] hover:border-[#0D6EFD]/60 dark:hover:border-[#0D6EFD]/60 shadow-[0_1px_2px_0_rgba(11,14,20,0.03)] dark:shadow-none transition-colors">
       <div>
         {/* Top: Neutral Company Logo & Employment Type */}
         <div className="flex items-center justify-between gap-3 mb-3">
@@ -108,7 +108,7 @@ function OpportunityCard({
         </div>
 
         {/* Role Title */}
-        <h4 className="font-ui text-[16px] sm:text-[17px] font-bold text-[#0B0E14] dark:text-[#F8FAFC] tracking-[-0.015em] group-hover:text-[#0073E6] transition-colors leading-snug">
+        <h4 className="font-ui text-[16px] sm:text-[17px] font-bold text-[#0B0E14] dark:text-[#F8FAFC] tracking-[-0.015em] group-hover:text-[#0D6EFD] transition-colors leading-snug">
           {role}
         </h4>
 
@@ -152,7 +152,7 @@ function OpportunityCard({
         <Link
           href={href}
           aria-label={`View Opportunity for ${role} at ${company}`}
-          className="inline-flex items-center gap-1.5 font-ui text-[12.5px] font-semibold text-[#0073E6] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] active:translate-y-[1px] transition-all min-h-[44px] px-2 -mr-2 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+          className="inline-flex items-center gap-1.5 font-ui text-[12.5px] font-semibold text-[#0D6EFD] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] active:translate-y-[1px] transition-all min-h-[44px] px-2 -mr-2 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
         >
           <span>View Opportunity</span>
           <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -192,8 +192,8 @@ export function CareerPipelineSection() {
         {/* ================================================================ */}
         <div className="max-w-[780px] 2xl:max-w-[860px] mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#0073E6]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#0073E6]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0D6EFD]" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#0D6EFD]">
               CAREER ECOSYSTEM
             </span>
           </div>
@@ -214,7 +214,7 @@ export function CareerPipelineSection() {
         {/* ================================================================ */}
         <div className="rounded-[10px] border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-[#111722] p-5 sm:p-7 md:p-8 mb-12 sm:mb-16">
           <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#E2E8F0] dark:border-[#232D3F]">
-            <span className="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-[#0073E6]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-[#0D6EFD]">
               THE ENGINEERING JOURNEY
             </span>
             <span className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
@@ -228,7 +228,7 @@ export function CareerPipelineSection() {
               <div key={step.label} className="relative flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="w-6 h-6 rounded-full bg-[#0073E6]/10 text-[#0073E6] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 border border-[#0073E6]/20">
+                    <span className="w-6 h-6 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 border border-[#0D6EFD]/20">
                       {step.number}
                     </span>
                     <span className="font-mono text-[13px] font-bold text-[#0B0E14] dark:text-[#F8FAFC] tracking-wider">
@@ -253,7 +253,7 @@ export function CareerPipelineSection() {
           <div className="md:hidden relative pl-6 border-l-2 border-[#E2E8F0] dark:border-[#232D3F] ml-3.5 space-y-6 my-2">
             {JOURNEY_STEPS.map((step, idx) => (
               <div key={step.label} className="relative">
-                <span className="absolute -left-[37px] top-0 w-6 h-6 rounded-full bg-white dark:bg-[#111722] text-[#0073E6] font-mono text-[10.5px] font-bold flex items-center justify-center border-2 border-[#0073E6] shadow-sm" aria-hidden="true">
+                <span className="absolute -left-[37px] top-0 w-6 h-6 rounded-full bg-white dark:bg-[#111722] text-[#0D6EFD] font-mono text-[10.5px] font-bold flex items-center justify-center border-2 border-[#0D6EFD] shadow-sm" aria-hidden="true">
                   {step.number}
                 </span>
                 <div>
@@ -298,7 +298,7 @@ export function CareerPipelineSection() {
                     <span className="font-ui font-bold text-[15px] sm:text-[16px] text-[#0B0E14] dark:text-[#F8FAFC]">
                       Rohan Nair
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono bg-[#0073E6]/10 text-[#0073E6] px-2 py-0.5 rounded-[4px] border border-[#0073E6]/20 font-semibold">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono bg-[#0D6EFD]/10 text-[#0D6EFD] px-2 py-0.5 rounded-[4px] border border-[#0D6EFD]/20 font-semibold">
                       <ShieldCheck size={11} aria-hidden="true" />
                       <span>Verified Profile</span>
                     </span>
@@ -313,7 +313,7 @@ export function CareerPipelineSection() {
                 <div className="text-[#0B0E14] dark:text-[#F8FAFC] font-semibold">
                   ID: ASCI-SYS-8914
                 </div>
-                <div className="text-[10px] text-[#0073E6]">SHA-256 Verified</div>
+                <div className="text-[10px] text-[#0D6EFD]">SHA-256 Verified</div>
               </div>
             </div>
 
@@ -325,7 +325,7 @@ export function CareerPipelineSection() {
                   <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#64748B] dark:text-[#94A3B8]">
                     1. AUDITED SKILLS
                   </span>
-                  <span className="font-mono text-[10px] text-[#0073E6] font-semibold">
+                  <span className="font-mono text-[10px] text-[#0D6EFD] font-semibold">
                     Automated Test Verified
                   </span>
                 </div>
@@ -333,19 +333,19 @@ export function CareerPipelineSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-[11px]">
                   <div className="p-2.5 rounded-[6px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between">
                     <span className="text-[#0B0E14] dark:text-[#F8FAFC]">Go &amp; Concurrency</span>
-                    <span className="text-[#0073E6] font-semibold">Level 4 (Advanced)</span>
+                    <span className="text-[#0D6EFD] font-semibold">Level 4 (Advanced)</span>
                   </div>
                   <div className="p-2.5 rounded-[6px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between">
                     <span className="text-[#0B0E14] dark:text-[#F8FAFC]">Raft Consensus Protocol</span>
-                    <span className="text-[#0073E6] font-semibold">Verified Spec</span>
+                    <span className="text-[#0D6EFD] font-semibold">Verified Spec</span>
                   </div>
                   <div className="p-2.5 rounded-[6px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between">
                     <span className="text-[#0B0E14] dark:text-[#F8FAFC]">Data Structures (Graphs/Trees)</span>
-                    <span className="text-[#0073E6] font-semibold">474 Katas Solved</span>
+                    <span className="text-[#0D6EFD] font-semibold">474 Katas Solved</span>
                   </div>
                   <div className="p-2.5 rounded-[6px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between">
                     <span className="text-[#0B0E14] dark:text-[#F8FAFC]">Distributed Caching &amp; LRU</span>
-                    <span className="text-[#0073E6] font-semibold">P99 Sub-Millisecond</span>
+                    <span className="text-[#0D6EFD] font-semibold">P99 Sub-Millisecond</span>
                   </div>
                 </div>
               </div>
@@ -376,7 +376,7 @@ export function CareerPipelineSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="View Distributed Key-Value Store repository on GitHub"
-                      className="font-mono text-[11px] text-[#0073E6] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] flex items-center gap-1 shrink-0 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] py-1"
+                      className="font-mono text-[11px] text-[#0D6EFD] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] flex items-center gap-1 shrink-0 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD] py-1"
                     >
                       <span>github.com/rohan/raft-kv</span>
                       <ExternalLink size={11} aria-hidden="true" />
@@ -397,7 +397,7 @@ export function CareerPipelineSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="View Non-Blocking WebSocket Event Broker repository on GitHub"
-                      className="font-mono text-[11px] text-[#0073E6] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] flex items-center gap-1 shrink-0 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] py-1"
+                      className="font-mono text-[11px] text-[#0D6EFD] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] flex items-center gap-1 shrink-0 rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD] py-1"
                     >
                       <span>github.com/rohan/ws-broker</span>
                       <ExternalLink size={11} aria-hidden="true" />
@@ -423,7 +423,7 @@ export function CareerPipelineSection() {
                         <div className="font-mono text-[10px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 truncate">
                           SHA: 0x89f4b...c2d140e
                         </div>
-                        <div className="font-mono text-[10px] text-[#0073E6] mt-1 font-semibold">
+                        <div className="font-mono text-[10px] text-[#0D6EFD] mt-1 font-semibold">
                           Tamper-Evident Ledger
                         </div>
                       </div>
@@ -443,7 +443,7 @@ export function CareerPipelineSection() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-[#64748B] dark:text-[#94A3B8]">Automated Tests:</span>
-                      <span className="font-bold text-[#0073E6] [font-feature-settings:'tnum'_1]">38 / 38 Passing</span>
+                      <span className="font-bold text-[#0D6EFD] [font-feature-settings:'tnum'_1]">38 / 38 Passing</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-[#64748B] dark:text-[#94A3B8]">Code Review:</span>
@@ -460,7 +460,7 @@ export function CareerPipelineSection() {
               <Link
                 href="/verify"
                 aria-label="Inspect public verification endpoint for rohan-nair"
-                className="text-[#0073E6] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] font-semibold underline underline-offset-2 rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+                className="text-[#0D6EFD] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] font-semibold underline underline-offset-2 rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
               >
                 asci.academy/u/rohan-nair
               </Link>
@@ -477,7 +477,7 @@ export function CareerPipelineSection() {
               </span>
               <Link
                 href="/career"
-                className="text-[11px] font-mono font-semibold text-[#0073E6] hover:text-[#1C49C2] dark:hover:text-[#38BDF8]"
+                className="text-[11px] font-mono font-semibold text-[#0D6EFD] hover:text-[#1C49C2] dark:hover:text-[#38BDF8]"
               >
                 Explore Ecosystem →
               </Link>
@@ -527,7 +527,7 @@ export function CareerPipelineSection() {
 
             {/* Explanatory Policy Callout */}
             <div className="p-4 rounded-[8px] bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] text-[12px] font-ui text-[#475569] dark:text-[#94A3B8] leading-[1.6]">
-              <div className="font-mono text-[10px] uppercase font-bold text-[#0073E6] mb-1">
+              <div className="font-mono text-[10px] uppercase font-bold text-[#0D6EFD] mb-1">
                 EVIDENCE-FIRST RECRUITING
               </div>
               ASCI candidates do not send unverified claims. They submit cryptographically audited

@@ -178,7 +178,7 @@ export function StudentCapstones() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border dark:border-white/10 bg-secondary dark:bg-[#161D2B] text-xs font-mono font-semibold text-muted-foreground uppercase tracking-wider">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
             <span>Real Student Portfolios</span>
           </div>
 
@@ -206,7 +206,7 @@ export function StudentCapstones() {
               onClick={() => setActiveFilter(tab.id as FilterType)}
               className={`px-3.5 py-1.5 rounded-[8px] text-xs font-semibold transition-all cursor-pointer ${
                 activeFilter === tab.id
-                  ? "bg-[#0073E6] text-white shadow-xs"
+                  ? "bg-[#0D6EFD] text-white shadow-xs"
                   : "bg-secondary dark:bg-[#121824] text-muted-foreground hover:text-foreground hover:bg-secondary/80"
               }`}
             >
@@ -227,7 +227,7 @@ export function StudentCapstones() {
                 <div className="space-y-3.5">
                   {/* Category Pill & Key Metric */}
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[10px] font-mono font-bold bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/20">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] text-[10px] font-mono font-bold bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20">
                       <Icon className="w-3 h-3" />
                       <span>{project.categoryLabel}</span>
                     </span>
@@ -239,7 +239,7 @@ export function StudentCapstones() {
 
                   {/* Title & Tagline */}
                   <div>
-                    <h3 className="text-base font-bold text-foreground group-hover:text-[#0073E6] transition-colors leading-snug">
+                    <h3 className="text-base font-bold text-foreground group-hover:text-[#0D6EFD] transition-colors leading-snug">
                       {project.title}
                     </h3>
                     <p className="text-[11px] font-mono text-muted-foreground mt-0.5">
@@ -268,7 +268,7 @@ export function StudentCapstones() {
                   <button
                     type="button"
                     onClick={() => setSimulatingId(simulatingId === project.id ? null : project.id)}
-                    className="w-full mt-2 py-2 px-3 rounded-[8px] bg-secondary/80 dark:bg-white/5 hover:bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-border/80 dark:border-white/10 hover:border-[#0073E6]/30 text-[11px] font-mono font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                    className="w-full mt-2 py-2 px-3 rounded-[8px] bg-secondary/80 dark:bg-white/5 hover:bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-border/80 dark:border-white/10 hover:border-[#0D6EFD]/30 text-[11px] font-mono font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     <span>{simulatingId === project.id ? "Close Sandbox" : "Run Live Simulation"}</span>
@@ -313,7 +313,7 @@ export function StudentCapstones() {
                 <div className="pt-4 border-t border-border/60 dark:border-white/5 flex items-center justify-between gap-3">
 
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="w-7 h-7 rounded-full bg-secondary dark:bg-[#161D2B] text-[#0073E6] font-bold text-xs flex items-center justify-center shrink-0 border border-border dark:border-white/10">
+                    <div className="w-7 h-7 rounded-full bg-secondary dark:bg-[#161D2B] text-[#0D6EFD] font-bold text-xs flex items-center justify-center shrink-0 border border-border dark:border-white/10">
                       {project.studentAuthor.avatarInitials}
                     </div>
                     <div className="min-w-0">
@@ -331,7 +331,7 @@ export function StudentCapstones() {
                     className="p-1.5 rounded-[8px] hover:bg-secondary dark:hover:bg-white/10 text-muted-foreground hover:text-foreground transition-colors shrink-0"
                     title="View Project Blueprint"
                   >
-                    <ArrowRight className="w-4 h-4 text-[#0073E6]" />
+                    <ArrowRight className="w-4 h-4 text-[#0D6EFD]" />
                   </Link>
                 </div>
               </div>

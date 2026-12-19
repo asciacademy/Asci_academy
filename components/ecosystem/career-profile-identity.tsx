@@ -10,7 +10,7 @@ export function CareerProfileIdentity() {
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center max-w-xl mx-auto mb-8">
-          <span className="text-[11px] font-mono font-bold tracking-widest text-[#1C49C2] dark:text-[#F05A00] uppercase block mb-1">
+          <span className="text-[11px] font-mono font-bold tracking-widest text-[#1C49C2] dark:text-[#0D6EFD] uppercase block mb-1">
             VERIFIED PROOF OF WORK
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">
@@ -26,7 +26,7 @@ export function CareerProfileIdentity() {
           {/* Top Identity Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-200 dark:border-gray-800">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#1C49C2] to-[#F05A00] text-white flex items-center justify-center font-black text-2xl shadow-md">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#1C49C2] to-[#0D6EFD] text-white flex items-center justify-center font-black text-2xl shadow-md">
                 T
               </div>
               <div>
@@ -39,7 +39,7 @@ export function CareerProfileIdentity() {
                     VERIFIED
                   </span>
                 </div>
-                <span className="text-xs font-mono font-bold text-[#1C49C2] dark:text-[#F05A00] uppercase tracking-wider block mt-0.5">
+                <span className="text-xs font-mono font-bold text-[#1C49C2] dark:text-[#0D6EFD] uppercase tracking-wider block mt-0.5">
                   AI / ML ENGINEER
                 </span>
               </div>
@@ -76,7 +76,7 @@ export function CareerProfileIdentity() {
               </a>
               <Link
                 href="/profile"
-                className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#F05A00] dark:hover:bg-[#D44F00] text-white shadow-sm"
+                className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#0D6EFD] dark:hover:bg-[#D44F00] text-white shadow-sm"
               >
                 <span>Edit Profile</span>
                 <ExternalLink className="w-3 h-3" />
@@ -111,17 +111,17 @@ export function CareerProfileIdentity() {
               <div className="p-4 rounded-xl bg-white dark:bg-[#1A202C] border border-gray-200/80 dark:border-gray-700 space-y-2">
                 <div className="flex justify-between text-xs font-bold">
                   <span className="text-gray-900 dark:text-white">ML Engineering Track</span>
-                  <span className="font-mono text-[#1C49C2] dark:text-[#F05A00]">72%</span>
+                  <span className="font-mono text-[#1C49C2] dark:text-[#0D6EFD]">72%</span>
                 </div>
                 <div className="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#1C49C2] dark:bg-[#F05A00] rounded-full w-[72%]" />
+                  <div className="h-full bg-[#1C49C2] dark:bg-[#0D6EFD] rounded-full w-[72%]" />
                 </div>
               </div>
 
               <div className="p-4 rounded-xl bg-white dark:bg-[#1A202C] border border-gray-200/80 dark:border-gray-700 space-y-2">
                 <div className="flex justify-between text-xs font-bold">
                   <span className="text-gray-900 dark:text-white">LLM &amp; Agents Engineering</span>
-                  <span className="font-mono text-[#1C49C2] dark:text-[#F05A00]">45%</span>
+                  <span className="font-mono text-[#1C49C2] dark:text-[#0D6EFD]">45%</span>
                 </div>
                 <div className="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                   <div className="h-full bg-purple-500 rounded-full w-[45%]" />

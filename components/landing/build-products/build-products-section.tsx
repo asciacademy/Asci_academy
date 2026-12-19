@@ -138,7 +138,7 @@ export function BuildProductsSection({ initialCategory = "All" }: BuildProductsS
                   "px-3.5 py-1.5 rounded-[8px] text-[13px] font-sans font-medium whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0",
                   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#151515] dark:focus-visible:ring-[#EDEDED]",
                   selectedCategory === "All"
-                    ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+                    ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
                     : "bg-white dark:bg-[#181818] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED] border border-[#E7E7E3] dark:border-[#262626]"
                 )}
               >
@@ -158,7 +158,7 @@ export function BuildProductsSection({ initialCategory = "All" }: BuildProductsS
                       "px-3.5 py-1.5 rounded-[8px] text-[13px] font-sans font-medium whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0 capitalize",
                       "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#151515] dark:focus-visible:ring-[#EDEDED]",
                       isSelected
-                        ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+                        ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
                         : "bg-white dark:bg-[#181818] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED] border border-[#E7E7E3] dark:border-[#262626]"
                     )}
                   >

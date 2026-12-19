@@ -151,7 +151,7 @@ export function LiveClassesSection({
     <section
       id="live-classes"
       aria-label="Live Classes"
-      className="relative py-16 sm:py-24 lg:py-28 bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
     >
       <Container size="standard">
         {/* 1. Standard Section Header */}
@@ -191,9 +191,9 @@ export function LiveClassesSection({
                   onClick={() => setActiveFilter(filter)}
                   className={cn(
                     "px-3.5 py-1.5 rounded-[8px] text-[13px] font-sans font-medium whitespace-nowrap transition-all duration-150 cursor-pointer shrink-0 border",
-                    "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                    "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                     isActive
-                      ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                      ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
                       : "bg-[#F7F7F5] dark:bg-[#111722] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED] border-[#E7E7E3] dark:border-[#232D3F]"
                   )}
                 >
@@ -235,7 +235,7 @@ export function LiveClassesSection({
                       scaleY: prefersReduced ? 1 : smoothProgress,
                       originY: 0,
                     }}
-                    className="absolute left-1.5 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#0073E6] via-[#1C49C2] to-[#F59E0B] z-10 rounded-full"
+                    className="absolute left-1.5 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#0D6EFD] via-[#1C49C2] to-[#F59E0B] z-10 rounded-full"
                     aria-hidden="true"
                   />
 
@@ -250,7 +250,7 @@ export function LiveClassesSection({
                             isSelected
                               ? "border-[#F59E0B] ring-2 ring-[#F59E0B]/40 scale-125 shadow-[0_0_8px_rgba(245,158,11,0.5)]"
                               : session.status === "live"
-                              ? "border-[#0073E6] ring-2 ring-[#0073E6]/30 animate-pulse"
+                              ? "border-[#0D6EFD] ring-2 ring-[#0D6EFD]/30 animate-pulse"
                               : "border-[#8A8A8A] group-hover:border-[#151515]"
                           )}
                           aria-hidden="true"

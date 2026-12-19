@@ -134,7 +134,7 @@ export function CourseCardFeatured({
   const courseHref = course.slug === "dsa" ? "/dsa" : "/courses"
 
   return (
-    <div className="group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#0F131B] border border-slate-200/90 dark:border-white/10 hover:border-[#F05A00]/60 transition-all duration-200 shadow-xs hover:shadow-md">
+    <div className="group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#0F131B] border border-slate-200/90 dark:border-white/10 hover:border-[#0D6EFD]/60 transition-all duration-200 shadow-xs hover:shadow-md">
       <div>
         <div className="flex items-center justify-between gap-2 mb-3.5">
           <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold uppercase bg-neutral-100 dark:bg-white/5 text-neutral-800 dark:text-neutral-200 border border-slate-200/70 dark:border-white/10">
@@ -147,7 +147,7 @@ export function CourseCardFeatured({
           )}
         </div>
 
-        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#F05A00] transition-colors">
+        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#0D6EFD] transition-colors">
           <Link href={courseHref}>
             {course.title}
           </Link>
@@ -164,7 +164,7 @@ export function CourseCardFeatured({
             </div>
             <div className="w-full h-1.5 bg-slate-100 dark:bg-white/5 rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#F05A00] rounded-full transition-all duration-300"
+                className="h-full bg-[#0D6EFD] rounded-full transition-all duration-300"
                 style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
               />
             </div>
@@ -190,7 +190,7 @@ export function CourseCardFeatured({
 
         <Link
           href={courseHref}
-          className="inline-flex items-center gap-1 font-semibold text-[#F05A00] hover:underline"
+          className="inline-flex items-center gap-1 font-semibold text-[#0D6EFD] hover:underline"
         >
           <span>{typeof progress === "number" && progress > 0 ? "Continue" : "Start"}</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ export function CourseCardStandard({
   const courseHref = course.slug === "dsa" ? "/dsa" : "/courses"
 
   return (
-    <div className="group flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#F05A00]/50 transition-all duration-200 shadow-2xs hover:shadow-xs">
+    <div className="group flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#0D6EFD]/50 transition-all duration-200 shadow-2xs hover:shadow-xs">
       <div>
         <div className="flex items-center justify-between gap-2 mb-2.5">
           <span className="text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400">
@@ -223,7 +223,7 @@ export function CourseCardStandard({
           )}
         </div>
 
-        <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#F05A00] transition-colors">
+        <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#0D6EFD] transition-colors">
           <Link href={courseHref}>
             {course.title}
           </Link>
@@ -237,7 +237,7 @@ export function CourseCardStandard({
           <div className="mt-3">
             <div className="w-full h-1 bg-slate-100 dark:bg-white/5 rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#F05A00] rounded-full"
+                className="h-full bg-[#0D6EFD] rounded-full"
                 style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
               />
             </div>
@@ -253,7 +253,7 @@ export function CourseCardStandard({
 
         <Link
           href={courseHref}
-          className="inline-flex items-center gap-1 font-semibold text-[#F05A00] hover:underline"
+          className="inline-flex items-center gap-1 font-semibold text-[#0D6EFD] hover:underline"
         >
           <span>View</span>
           <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -276,7 +276,7 @@ export function CourseCardCompact({
       className="group flex items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all text-xs"
     >
       <div className="min-w-0 pr-3">
-        <div className="font-bold text-slate-900 dark:text-white truncate group-hover:text-[#F05A00] transition-colors">
+        <div className="font-bold text-slate-900 dark:text-white truncate group-hover:text-[#0D6EFD] transition-colors">
           {course.title}
         </div>
         <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -322,7 +322,7 @@ export function TrendingCourses({ courses, userEnrollments = {} }: TrendingCours
 
           <Link
             href="/courses"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F05A00] hover:text-[#d95100] transition-colors shrink-0 group"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D6EFD] hover:text-[#d95100] transition-colors shrink-0 group"
           >
             <span>Explore All Courses</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -341,7 +341,7 @@ export function TrendingCourses({ courses, userEnrollments = {} }: TrendingCours
                 className={cn(
                   "px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer select-none",
                   isActive
-                    ? "bg-[#F05A00] text-white shadow-2xs"
+                    ? "bg-[#0D6EFD] text-white shadow-2xs"
                     : "bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/10 hover:bg-slate-200/70 dark:hover:bg-white/10"
                 )}
               >

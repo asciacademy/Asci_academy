@@ -51,28 +51,28 @@ export function StatsBand() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full py-14 sm:py-18 bg-[#FAFAF8] dark:bg-[#0B0E14] border-b border-[#E6E6E3] dark:border-[#232D3F] overflow-hidden transition-colors"
+      className="relative w-full py-14 sm:py-18 bg-[#F5F9FF] dark:bg-[#0B0E14] border-b border-[#E2E8F0] dark:border-[#232D3F] overflow-hidden transition-colors"
     >
-      <SparkleStar color="#0073E6" size={18} className="top-6 left-[4%] hidden lg:block opacity-60" />
-      <SparkleStar color="#F05A00" size={16} className="bottom-6 right-[4%] hidden lg:block opacity-60" />
+      <SparkleStar color="#0D6EFD" size={18} className="top-6 left-[4%] hidden lg:block opacity-60" />
+      <SparkleStar color="#0D6EFD" size={16} className="bottom-6 right-[4%] hidden lg:block opacity-60" />
 
       <div className="max-w-[1240px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
           {stats.map((item, idx) => (
             <div
               key={idx}
-              className="stat-item bg-white dark:bg-[#111722] rounded-2xl p-5 border border-[#E6E6E3] dark:border-[#232D3F] shadow-xs hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+              className="stat-item bg-white dark:bg-[#111722] rounded-2xl p-5 border border-[#E2E8F0] dark:border-[#232D3F] shadow-xs hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-lg">{item.emoji}</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0073E6]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0D6EFD]" />
               </div>
 
               <div>
-                <div className="font-ui font-extrabold text-2xl sm:text-3xl lg:text-[36px] text-[#171717] dark:text-white tracking-tight leading-none mb-1.5">
+                <div className="font-ui font-extrabold text-2xl sm:text-3xl lg:text-[36px] text-[#0F172A] dark:text-white tracking-tight leading-none mb-1.5">
                   <CountUpNumber target={item.target} suffix={item.suffix} />
                 </div>
-                <div className="font-ui font-bold text-xs sm:text-sm text-[#0073E6] mb-0.5">
+                <div className="font-ui font-bold text-xs sm:text-sm text-[#0D6EFD] mb-0.5">
                   {item.label}
                 </div>
                 <div className="font-ui text-[11px] text-[#667085] dark:text-[#94A3B8] truncate">

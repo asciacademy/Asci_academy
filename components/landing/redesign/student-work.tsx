@@ -56,7 +56,7 @@ export function StudentWorkAndOutcomes({ testimonials = [] }: StudentWorkAndOutc
               </p>
 
               <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/5 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-blue-50 text-[#0073E6] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/60 dark:border-white/10 flex items-center justify-center font-mono text-xs font-bold shrink-0">
+                <div className="w-9 h-9 rounded-full bg-blue-50 text-[#0D6EFD] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/60 dark:border-white/10 flex items-center justify-center font-mono text-xs font-bold shrink-0">
                   {t.avatar || t.name.substring(0, 2).toUpperCase()}
                 </div>
                 <div>

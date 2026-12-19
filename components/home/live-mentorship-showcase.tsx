@@ -70,7 +70,7 @@ export function LiveMentorshipShowcase() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border dark:border-white/10 bg-secondary dark:bg-[#161D2B] text-xs font-mono font-semibold text-muted-foreground uppercase tracking-wider">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
             <span>Human-Led Engineering Education</span>
           </div>
 
@@ -100,7 +100,7 @@ export function LiveMentorshipShowcase() {
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <div className="w-9 h-9 rounded-[10px] bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-[10px] bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center">
                         <Icon className="w-4 h-4" />
                       </div>
                       <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-[6px] bg-secondary dark:bg-[#161D2B] text-foreground border border-border dark:border-white/5">
@@ -143,7 +143,7 @@ export function LiveMentorshipShowcase() {
 
               {/* Mentor Identity */}
               <div className="p-3 rounded-[10px] bg-secondary/50 dark:bg-[#161D2B]/80 border border-border/60 dark:border-white/5 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#0073E6] text-white flex items-center justify-center font-bold text-sm shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#0D6EFD] text-white flex items-center justify-center font-bold text-sm shrink-0">
                   AV
                 </div>
                 <div className="min-w-0">
@@ -159,7 +159,7 @@ export function LiveMentorshipShowcase() {
               {/* Date & Time */}
               <div className="space-y-2 text-xs">
                 <div className="flex items-center gap-2 text-foreground font-medium">
-                  <Calendar className="w-4 h-4 text-[#0073E6]" />
+                  <Calendar className="w-4 h-4 text-[#0D6EFD]" />
                   <span>{UPCOMING_WORKSHOP.dateTime}</span>
                 </div>
 
@@ -173,7 +173,7 @@ export function LiveMentorshipShowcase() {
                 {/* Capacity Progress Bar */}
                 <div className="w-full h-1.5 rounded-full bg-secondary dark:bg-[#1E2638] overflow-hidden">
                   <div
-                    className="h-full bg-[#0073E6] rounded-full transition-all duration-300"
+                    className="h-full bg-[#0D6EFD] rounded-full transition-all duration-300"
                     style={{ width: `${((UPCOMING_WORKSHOP.totalCapacity - UPCOMING_WORKSHOP.seatsLeft) / UPCOMING_WORKSHOP.totalCapacity) * 100}%` }}
                   />
                 </div>
@@ -200,7 +200,7 @@ export function LiveMentorshipShowcase() {
                 className={`w-full py-3 rounded-[9px] text-xs font-semibold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer ${
                   reserved
                     ? "bg-emerald-600 hover:bg-emerald-500 text-white"
-                    : "bg-[#0073E6] hover:bg-[#005CB8] text-white"
+                    : "bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white"
                 }`}
               >
                 {reserved ? (

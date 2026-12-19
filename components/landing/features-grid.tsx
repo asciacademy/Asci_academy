@@ -37,7 +37,7 @@ export const CORE_FEATURES: FeatureItem[] = [
     title: "AI Mentor Support",
     description: "Get instant Socratic hints, step-by-step reasoning, and debugging guidance from Axel without copy-paste spoon-feeding.",
     pill: "24/7 Socratic Guidance",
-    icon: <Bot className="w-5 h-5 text-[#0073E6] dark:text-[#38BDF8]" />,
+    icon: <Bot className="w-5 h-5 text-[#0D6EFD] dark:text-[#38BDF8]" />,
     accentColor: "blue",
     actionLabel: "Ask AI Mentor",
     href: "#ai-companion",
@@ -57,7 +57,7 @@ export const CORE_FEATURES: FeatureItem[] = [
     title: "In-Browser Sandbox & Compiler",
     description: "Zero local installation required. Compile and execute TypeScript, Python, Go, and Rust in a low-latency edge runtime.",
     pill: "Edge Runtime • 30+ Techs",
-    icon: <Terminal className="w-5 h-5 text-[#0073E6] dark:text-[#38BDF8]" />,
+    icon: <Terminal className="w-5 h-5 text-[#0D6EFD] dark:text-[#38BDF8]" />,
     accentColor: "blue",
     actionLabel: "Explore Compiler",
     href: "#compiler-playground",
@@ -77,7 +77,7 @@ export const CORE_FEATURES: FeatureItem[] = [
     title: "Production Project Blueprints",
     description: "Build full-stack SaaS, autonomous AI agents, and high-concurrency event streams with public GitHub pull requests.",
     pill: "Verified Pull Requests",
-    icon: <Boxes className="w-5 h-5 text-[#0073E6] dark:text-[#38BDF8]" />,
+    icon: <Boxes className="w-5 h-5 text-[#0D6EFD] dark:text-[#38BDF8]" />,
     accentColor: "blue",
     actionLabel: "Inspect Projects",
     href: "#build-products",
@@ -104,7 +104,7 @@ export const CORE_FEATURES: FeatureItem[] = [
  * Clean, scannable, visual 3x2 grid with recognizable icons, compact 2-sentence
  * descriptions, benefit tags, and direct micro-action links.
  * 
- * Palette: Obsidian (#0B0E14), Pearl (#FDFDFC), Action Sapphire (#0073E6), Soft Gold (#F59E0B).
+ * Palette: Obsidian (#0B0E14), Pearl (#FFFFFF), Action Sapphire (#0D6EFD), Soft Gold (#F59E0B).
  * Zero green tokens. Strict reduced-motion compliance.
  */
 export function FeaturesGrid() {
@@ -132,7 +132,7 @@ export function FeaturesGrid() {
     <section
       id="features-matrix"
       aria-label="Core Platform Features"
-      className="relative py-16 sm:py-24 bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
+      className="relative py-16 sm:py-24 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
     >
       <Container size="standard">
         <motion.div
@@ -168,7 +168,7 @@ export function FeaturesGrid() {
                   key={feature.id}
                   className={cn(
                     "group relative flex flex-col justify-between p-6 sm:p-7 rounded-[16px] bg-white dark:bg-[#111722] border transition-all duration-200 select-none",
-                    "border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#0073E6]/40 dark:hover:border-[#38BDF8]/40",
+                    "border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 dark:hover:border-[#38BDF8]/40",
                     "hover:-translate-y-[3px] hover:shadow-[0_10px_28px_rgba(0,0,0,0.06)]",
                     "motion-reduce:hover:translate-y-0 motion-reduce:transition-none"
                   )}
@@ -181,7 +181,7 @@ export function FeaturesGrid() {
                           "w-10 h-10 rounded-[10px] flex items-center justify-center transition-transform group-hover:scale-105 motion-reduce:transform-none",
                           isGold
                             ? "bg-[#F59E0B]/10 border border-[#F59E0B]/20"
-                            : "bg-[#0073E6]/10 border border-[#0073E6]/20"
+                            : "bg-[#0D6EFD]/10 border border-[#0D6EFD]/20"
                         )}
                       >
                         {feature.icon}
@@ -194,7 +194,7 @@ export function FeaturesGrid() {
 
                     {/* Title & Description */}
                     <div className="space-y-2">
-                      <h3 className="font-sans font-bold text-[18px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+                      <h3 className="font-sans font-bold text-[18px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
                         {feature.title}
                       </h3>
                       <p className="font-sans text-[13.5px] text-[#666666] dark:text-[#94A3B8] leading-relaxed">
@@ -207,7 +207,7 @@ export function FeaturesGrid() {
                   <div className="pt-6 mt-4 border-t border-[#F0F0EE] dark:border-[#1E2638]">
                     <Link
                       href={feature.href}
-                      className="inline-flex items-center gap-1.5 font-sans font-semibold text-[13px] text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors"
+                      className="inline-flex items-center gap-1.5 font-sans font-semibold text-[13px] text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors"
                     >
                       <span>{feature.actionLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5 transform transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />

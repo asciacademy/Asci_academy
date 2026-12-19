@@ -75,7 +75,7 @@ export function ExploreAsci() {
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-200/60 dark:border-white/5 flex items-center justify-between text-xs font-semibold text-[#1C4980] dark:text-blue-400 group-hover:text-[#0073E6] transition-colors">
+                <div className="mt-5 pt-4 border-t border-slate-200/60 dark:border-white/5 flex items-center justify-between text-xs font-semibold text-[#1C4980] dark:text-blue-400 group-hover:text-[#0D6EFD] transition-colors">
                   <span>{card.action}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </div>

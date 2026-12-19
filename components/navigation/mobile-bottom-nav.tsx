@@ -43,8 +43,8 @@ export function MobileBottomNav() {
   const pathname = usePathname()
   const { user, profile } = useAuthSafe()
 
-  // Mobile bottom nav is strictly for authenticated users inside the portal
-  if (!user || !pathname || pathname === "/") {
+  // Mobile bottom nav yields on /, /dashboard* (which renders DashboardShell's role-aware bottom nav), and unauthenticated pages
+  if (!user || !pathname || pathname === "/" || pathname.startsWith("/dashboard")) {
     return null
   }
 
@@ -106,10 +106,12 @@ export function MobileBottomNav() {
   ]
 
   return (
-    <nav
-      aria-label="Mobile Bottom Navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 border-t border-border backdrop-blur-xl px-2 py-1 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] select-none"
-    >
+    <>
+      <div className="h-16 md:hidden" aria-hidden="true" />
+      <nav
+        aria-label="Mobile Bottom Navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--ds-border)] bg-[var(--ds-surface)]/95 px-2 py-1 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] backdrop-blur-md select-none"
+      >
       <div className="flex items-center justify-around max-w-md mx-auto">
         {navItems.map((item) => {
           const Icon = item.icon
@@ -120,18 +122,18 @@ export function MobileBottomNav() {
               key={item.id}
                href={item.href}
                aria-current={active ? "page" : undefined}
-              className={`flex-1 flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl text-[10px] font-medium transition-colors ${
+              className={`flex-1 flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl text-[10.5px] transition-colors ${
                 active
-                   ? "text-[#0073E6] dark:text-blue-300 font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "text-[var(--ds-primary)] font-bold"
+                  : "text-[var(--ds-text-muted)] font-medium hover:text-[var(--ds-heading)]"
               }`}
             >
               {item.id === "profile" && avatarUrl ? (
                 <div
                   className={`size-5 mb-0.5 rounded-full overflow-hidden border transition-transform ${
                     active
-                      ? "border-primary ring-2 ring-primary/20 scale-105"
-                      : "border-border/80"
+                      ? "border-[var(--ds-primary)] ring-2 ring-[var(--ds-primary)]/20 scale-105"
+                      : "border-[var(--ds-border)]"
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -145,21 +147,21 @@ export function MobileBottomNav() {
               ) : (
                 <Icon
                   className={`size-5 mb-0.5 transition-all ${
-                    active ? "text-[#0073E6] dark:text-blue-300 stroke-[2.2]" : "text-muted-foreground"
+                    active ? "text-[var(--ds-primary)] stroke-[2.2]" : "text-[var(--ds-text-muted)]"
                   }`}
                 />
               )}
 
               <span className="truncate max-w-[64px] tracking-tight">{item.label}</span>
 
-              {/* Subtle active ASCI indicator dot */}
               {active && (
-                  <span className="size-1 rounded-full bg-[#0073E6] mt-0.5" />
+                <span className="mt-0.5 size-1.5 rounded-full bg-[var(--ds-highlight)]" />
               )}
             </Link>
           )
         })}
       </div>
     </nav>
+    </>
   )
 }

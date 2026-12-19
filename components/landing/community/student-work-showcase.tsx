@@ -28,7 +28,7 @@ export function StudentWorkShowcase() {
           </p>
         </div>
 
-        <span className="text-xs font-mono text-[#0073E6] dark:text-[#38BDF8] px-3 py-1 rounded-[6px] bg-[#0073E6]/10 border border-[#0073E6]/20 self-start sm:self-auto shrink-0 flex items-center gap-1.5">
+        <span className="text-xs font-mono text-[#0D6EFD] dark:text-[#38BDF8] px-3 py-1 rounded-[6px] bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 self-start sm:self-auto shrink-0 flex items-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-[#F59E0B]" />
           Public GitHub Repositories
         </span>
@@ -47,7 +47,7 @@ export function StudentWorkShowcase() {
                   {work.track}
                 </span>
 
-                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-[5px] bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-[#0073E6]/25">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-[5px] bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-[#0D6EFD]/25">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#F59E0B]" />
                   {work.verificationType}
                 </span>
@@ -72,7 +72,7 @@ export function StudentWorkShowcase() {
               <div className="p-3.5 rounded-[10px] bg-[#F7F7F5] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-2 text-xs font-mono">
                 <div className="flex items-center justify-between text-[#151515] dark:text-[#EDEDED]">
                   <span className="text-[#8A8A8A]">Test Suite:</span>
-                  <span className="font-semibold text-[#0073E6] dark:text-[#38BDF8]">{work.telemetry.testsPassed}</span>
+                  <span className="font-semibold text-[#0D6EFD] dark:text-[#38BDF8]">{work.telemetry.testsPassed}</span>
                 </div>
                 <div className="flex items-center justify-between text-[#151515] dark:text-[#EDEDED]">
                   <span className="text-[#8A8A8A]">Volume:</span>
@@ -108,9 +108,9 @@ export function StudentWorkShowcase() {
                 href={work.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#151515] dark:text-[#EDEDED] hover:text-[#0073E6] dark:hover:text-[#38BDF8] flex items-center gap-1.5 font-medium transition-colors"
+                className="text-[#151515] dark:text-[#EDEDED] hover:text-[#0D6EFD] dark:hover:text-[#38BDF8] flex items-center gap-1.5 font-medium transition-colors"
               >
-                <FolderGit2 className="w-3.5 h-3.5 text-[#0073E6] dark:text-[#38BDF8]" />
+                <FolderGit2 className="w-3.5 h-3.5 text-[#0D6EFD] dark:text-[#38BDF8]" />
                 <span>Inspect Repository</span>
               </Link>
 
@@ -119,7 +119,7 @@ export function StudentWorkShowcase() {
                   href={work.liveDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0073E6] dark:text-[#38BDF8] hover:underline flex items-center gap-1 font-medium"
+                  className="text-[#0D6EFD] dark:text-[#38BDF8] hover:underline flex items-center gap-1 font-medium"
                 >
                   <span>Live Sandbox</span>
                   <ExternalLink className="w-3 h-3" />

@@ -149,14 +149,14 @@ export const MOTION_CLASSES = {
     "transition-all duration-150 ease-out select-none cursor-pointer",
     "hover:-translate-y-[1px]",
     "active:scale-[0.98]",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0E14]"
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0E14]"
   ),
 
   // Card: Hover translateY(-2px), subtle border transition, arrow translateX(4px)
   card: cn(
     "group transition-all duration-200 ease-out",
     "hover:-translate-y-[2px]",
-    "hover:border-[#0073E6]/60 dark:hover:border-[#0073E6]/60"
+    "hover:border-[#0D6EFD]/60 dark:hover:border-[#0D6EFD]/60"
   ),
 
   // Arrow inside Card: translateX(4px)

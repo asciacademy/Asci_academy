@@ -32,8 +32,8 @@ const DOMAIN_CARDS = [
     sampleProject: "Autonomous Bug-Fixing & Testing Agent",
     href: "/courses",
     icon: Bot,
-    accentBorder: "group-hover:border-[#0073E6]/60",
-    iconBg: "bg-[#0073E6]/10 text-[#0073E6]",
+    accentBorder: "group-hover:border-[#0D6EFD]/60",
+    iconBg: "bg-[#0D6EFD]/10 text-[#0D6EFD]",
   },
   {
     id: "aiml",
@@ -100,15 +100,15 @@ const DOMAIN_CARDS = [
     title: "Live Classes & 1-on-1 Mentorship",
     subtitle: "Weekly Interactive Labs & Senior Mentors",
     badge: "Personal Growth",
-    badgeColor: "bg-[#0073E6]/10 text-[#0073E6] border-[#0073E6]/20",
+    badgeColor: "bg-[#0D6EFD]/10 text-[#0D6EFD] border-[#0D6EFD]/20",
     description:
       "Never get stuck staring at a compiler error alone. Attend weekly live interactive classes, book 1-on-1 private mentor calls, get comprehensive code reviews, and build a resume that gets you hired.",
     skills: ["Weekly Hands-On Live Labs", "1-on-1 Code & Architecture Reviews", "Personal Career Roadmap", "Mock Interviews & Job Referrals"],
     sampleProject: "1-on-1 Mentor Pairing & Career Sprint",
     href: "#mentorship",
     icon: Users,
-    accentBorder: "group-hover:border-[#0073E6]/60",
-    iconBg: "bg-[#0073E6]/10 text-[#0073E6]",
+    accentBorder: "group-hover:border-[#0D6EFD]/60",
+    iconBg: "bg-[#0D6EFD]/10 text-[#0D6EFD]",
   },
 ]
 
@@ -119,7 +119,7 @@ export function AiDomainsGrid() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border dark:border-white/10 bg-secondary dark:bg-[#161D2B] text-xs font-mono font-semibold text-muted-foreground uppercase tracking-wider">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
             <span>Structured Domains for the AI Era</span>
           </div>
 
@@ -155,7 +155,7 @@ export function AiDomainsGrid() {
 
                   {/* Title & Subtitle */}
                   <div>
-                    <h3 className="text-lg font-bold text-foreground group-hover:text-[#0073E6] transition-colors">
+                    <h3 className="text-lg font-bold text-foreground group-hover:text-[#0D6EFD] transition-colors">
                       {card.title}
                     </h3>
                     <p className="text-xs text-muted-foreground font-mono mt-0.5">
@@ -194,7 +194,7 @@ export function AiDomainsGrid() {
 
                   <Link
                     href={card.href}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0073E6] hover:text-[#005CB8] shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D6EFD] hover:text-[#0B5ED7] shrink-0"
                   >
                     <span>View Track</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />

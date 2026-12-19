@@ -43,7 +43,7 @@ export function TrustStrip() {
   }, [prefersReduced])
 
   return (
-    <section ref={sectionRef} className="w-full py-4.5 sm:py-5.5 bg-white dark:bg-[#0B0E14] border-y border-[#E6E6E3] dark:border-[#232D3F] overflow-hidden transition-colors">
+    <section ref={sectionRef} className="w-full py-4.5 sm:py-5.5 bg-white dark:bg-[#0B0E14] border-y border-[#E2E8F0] dark:border-[#232D3F] overflow-hidden transition-colors">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           {/* Clean Label */}
@@ -51,7 +51,7 @@ export function TrustStrip() {
             <span className="font-mono text-[11px] sm:text-[12px] font-bold tracking-wider text-[#667085] dark:text-[#94A3B8] uppercase">
               BUILT FOR ASPIRING ENGINEERS
             </span>
-            <SparkleStar color="#F05A00" size={14} className="hidden sm:inline-block" />
+            <SparkleStar color="#0D6EFD" size={14} className="hidden sm:inline-block" />
           </div>
 
           {/* Muted Monochrome Logos with GSAP Entrance & Micro-interaction */}

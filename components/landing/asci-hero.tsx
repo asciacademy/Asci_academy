@@ -61,7 +61,7 @@ export function AsciHero() {
   return (
     <section
       aria-label="Overview"
-      className="relative overflow-hidden bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-18 lg:pb-24"
+      className="relative overflow-hidden bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-18 lg:pb-24"
     >
       {/* Subtle architectural grid pattern */}
       <div
@@ -71,7 +71,7 @@ export function AsciHero() {
 
       {/* Atmospheric ambient glows */}
       <div
-        className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-gradient-to-br from-[#0073E6]/10 via-[#1C49C2]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-gradient-to-br from-[#0D6EFD]/10 via-[#1C49C2]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10"
         aria-hidden="true"
       />
       <div
@@ -95,7 +95,7 @@ export function AsciHero() {
             <motion.div variants={itemVariants} className="space-y-2.5">
               <h1 className="font-sans font-extrabold text-[36px] xs:text-[42px] sm:text-[48px] lg:text-[52px] xl:text-[58px] leading-[1.06] tracking-[-0.035em] text-[#151515] dark:text-[#EDEDED]">
                 Learn. Practice. Build.
-                <span className="block text-[#0073E6] dark:text-[#38BDF8]">
+                <span className="block text-[#0D6EFD] dark:text-[#38BDF8]">
                   Get Career-Ready.
                 </span>
               </h1>
@@ -171,11 +171,11 @@ export function AsciHero() {
               className="pt-4 border-t border-[#E7E7E3] dark:border-[#232D3F] flex flex-wrap items-center gap-y-2 gap-x-6 text-[12.5px] font-sans text-[#666666] dark:text-[#94A3B8]"
             >
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0073E6] dark:text-[#38BDF8]" />
+                <CheckCircle2 className="w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8]" />
                 <span className="font-medium text-[#151515] dark:text-[#EDEDED]">100% Practical &amp; Portfolio Driven</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#0073E6] dark:text-[#38BDF8]" />
+                <ShieldCheck className="w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8]" />
                 <span className="font-medium text-[#151515] dark:text-[#EDEDED]">Cryptographic Proof-of-Work</span>
               </div>
             </motion.div>

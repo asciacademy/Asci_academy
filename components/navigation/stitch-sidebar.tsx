@@ -73,7 +73,7 @@ export function StitchSidebar({ className = "", onClose }: StitchSidebarProps) {
       href: "/competitions",
       icon: Trophy,
       badge: "Live",
-      badgeClass: "bg-[#0073E6] text-white font-semibold",
+      badgeClass: "bg-[#0D6EFD] text-white font-semibold",
       active: pathname.startsWith("/competitions") || pathname.startsWith("/challenges"),
     },
     {
@@ -87,7 +87,7 @@ export function StitchSidebar({ className = "", onClose }: StitchSidebarProps) {
       href: "/axel",
       icon: Sparkles,
       badge: "Mentor",
-      badgeClass: "bg-[#DCEBFE] text-[#0073E6] border border-[#BFDCF9] dark:border-white/10 font-semibold",
+      badgeClass: "bg-[#DCEBFE] text-[#0D6EFD] border border-[#BFDCF9] dark:border-white/10 font-semibold",
       active: pathname.startsWith("/axel"),
     },
   ]
@@ -133,15 +133,15 @@ export function StitchSidebar({ className = "", onClose }: StitchSidebarProps) {
                   onClick={onClose}
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all duration-150 text-[13px] ${
                     isActive
-                      ? "bg-[#DCEBFE] text-[#0073E6] dark:bg-[#161D2B] dark:text-white font-semibold"
-                      : "text-[#383838] dark:text-neutral-400 hover:bg-[#F2F8FE] dark:hover:bg-[#161D2B] hover:text-[#0073E6]"
+                      ? "bg-[#DCEBFE] text-[#0D6EFD] dark:bg-[#161D2B] dark:text-white font-semibold"
+                      : "text-[#383838] dark:text-neutral-400 hover:bg-[#F2F8FE] dark:hover:bg-[#161D2B] hover:text-[#0D6EFD]"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
                         isActive
-                          ? "text-[#0073E6] dark:text-white"
+                          ? "text-[#0D6EFD] dark:text-white"
                           : "text-[#727272]"
                       }`}
                     />
@@ -154,7 +154,7 @@ export function StitchSidebar({ className = "", onClose }: StitchSidebarProps) {
                     <span
                       className={`text-[10.5px] px-2 py-0.5 rounded-full font-mono ${
                         isActive
-                          ? "bg-white text-[#0073E6] dark:bg-white/10 dark:text-white font-bold"
+                          ? "bg-white text-[#0D6EFD] dark:bg-white/10 dark:text-white font-bold"
                           : "bg-[#F2F8FE] dark:bg-[#161D2B] text-[#727272] border border-[#E2E2E2] dark:border-white/10"
                       }`}
                     >
@@ -166,7 +166,7 @@ export function StitchSidebar({ className = "", onClose }: StitchSidebarProps) {
                     <span
                       className={`text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider ${
                         isActive
-                          ? "bg-[#0073E6] text-white"
+                          ? "bg-[#0D6EFD] text-white"
                           : item.badgeClass
                       }`}
                     >
@@ -189,7 +189,7 @@ export function StitchSidebar({ className = "", onClose }: StitchSidebarProps) {
                 {streakCount} Days Streak
               </span>
             </div>
-            <span className="text-xs font-mono font-bold text-[#0073E6]">
+            <span className="text-xs font-mono font-bold text-[#0D6EFD]">
               +{streakCount * 10} XP
             </span>
           </div>
@@ -201,7 +201,7 @@ export function StitchSidebar({ className = "", onClose }: StitchSidebarProps) {
             className="w-full flex items-center justify-between px-3.5 py-2 rounded-full bg-white dark:bg-[#161D2B] hover:bg-[#F2F8FE] dark:hover:bg-[#232D3F] text-[#727272] hover:text-[#1F1F1F] transition-colors border border-[#E2E2E2] dark:border-white/10 text-left cursor-pointer"
           >
             <div className="flex items-center gap-2">
-              <Search className="w-3.5 h-3.5 text-[#0073E6]" />
+              <Search className="w-3.5 h-3.5 text-[#0D6EFD]" />
               <span className="text-xs font-medium">Quick Search</span>
             </div>
             <kbd className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#F2F8FE] dark:bg-[#0B0E14] text-[#174073] dark:text-neutral-400 font-mono border border-[#E2E2E2] dark:border-white/10">
@@ -213,7 +213,7 @@ export function StitchSidebar({ className = "", onClose }: StitchSidebarProps) {
           <Link
             href="/settings"
             onClick={onClose}
-            className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-[#727272] hover:bg-[#F2F8FE] dark:hover:bg-[#161D2B] hover:text-[#0073E6] transition-colors text-xs font-medium"
+            className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-[#727272] hover:bg-[#F2F8FE] dark:hover:bg-[#161D2B] hover:text-[#0D6EFD] transition-colors text-xs font-medium"
           >
             <Settings className="w-3.5 h-3.5" />
             <span>Workspace Settings</span>

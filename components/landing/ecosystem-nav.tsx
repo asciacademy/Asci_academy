@@ -100,7 +100,7 @@ export function EcosystemNav() {
   }, [prefersReduced])
 
   return (
-    <section className="w-full py-5 sm:py-6 bg-[#FAFAF8] dark:bg-[#0B0E14] border-b border-[#E6E6E3] dark:border-[#232D3F] transition-colors">
+    <section className="w-full py-5 sm:py-6 bg-[#F5F9FF] dark:bg-[#0B0E14] border-b border-[#E2E8F0] dark:border-[#232D3F] transition-colors">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <div
           ref={dockRef}
@@ -113,19 +113,19 @@ export function EcosystemNav() {
             >
               <Link
                 href={item.href}
-                className="h-full p-3.5 rounded-2xl border border-[#E6E6E3] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#F05A00]/50 hover:shadow-[0_8px_20px_rgba(240,90,0,0.08)] hover:-translate-y-1 active:translate-y-0 transition-all duration-200 flex flex-col justify-between"
+                className="h-full p-3.5 rounded-2xl border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/50 hover:shadow-[0_8px_20px_rgba(240,90,0,0.08)] hover:-translate-y-1 active:translate-y-0 transition-all duration-200 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between mb-2.5">
                   <AppleGlassIcon icon={item.iconComponent} variant={item.appleVariant} size="sm" />
                   <div className="flex items-center gap-1">
-                    <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#FAFAF8] dark:bg-[#1C2433] text-[#64748B] dark:text-[#94A3B8] border border-[#E6E6E3] dark:border-[#232D3F] group-hover:border-[#F05A00]/30 group-hover:text-[#F05A00] transition-colors">
+                    <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#F5F9FF] dark:bg-[#1C2433] text-[#64748B] dark:text-[#94A3B8] border border-[#E2E8F0] dark:border-[#232D3F] group-hover:border-[#0D6EFD]/30 group-hover:text-[#0D6EFD] transition-colors">
                       {item.badge}
                     </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#F05A00] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#0D6EFD] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
                 <div>
-                  <div className="text-[13px] font-sans font-bold text-[#171717] dark:text-white group-hover:text-[#F05A00] transition-colors">
+                  <div className="text-[13px] font-sans font-bold text-[#0F172A] dark:text-white group-hover:text-[#0D6EFD] transition-colors">
                     {item.title}
                   </div>
                   <div className="text-[11px] text-[#667085] dark:text-[#94A3B8] truncate font-sans mt-0.5">

@@ -180,7 +180,7 @@ export const LandingButton = forwardRef<HTMLButtonElement, LandingButtonProps>(
     if (variant === "dark") baseClass = ASCI_STYLES.buttonDark
     if (variant === "icon") {
       baseClass =
-        "w-9 h-9 rounded-[9px] bg-[#FDFDFC] hover:bg-[#F7F7F5] text-[#151515] border border-[#E7E7E3] flex items-center justify-center transition-all duration-150 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+        "w-9 h-9 rounded-[9px] bg-[#FFFFFF] hover:bg-[#F7F7F5] text-[#151515] border border-[#E7E7E3] flex items-center justify-center transition-all duration-150 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
     }
 
     const content = (
@@ -336,7 +336,7 @@ export function LandingTabs({ tabs, activeTab, onChange, className = "" }: Landi
             {tab.badge && (
               <span
                 className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
-                  isActive ? "bg-[#151515] text-[#FDFDFC]" : "bg-[#E7E7E3] text-[#666666]"
+                  isActive ? "bg-[#151515] text-[#FFFFFF]" : "bg-[#E7E7E3] text-[#666666]"
                 }`}
               >
                 {tab.badge}
@@ -373,7 +373,7 @@ export function LandingProgress({
 export function LandingAvatar({ text = "A", className = "" }: { text?: string; className?: string }) {
   return (
     <div
-      className={`w-8 h-8 rounded-[8px] bg-[#151515] text-[#FDFDFC] flex items-center justify-center font-mono font-medium text-[12px] shrink-0 border border-[#262626] ${className}`}
+      className={`w-8 h-8 rounded-[8px] bg-[#151515] text-[#FFFFFF] flex items-center justify-center font-mono font-medium text-[12px] shrink-0 border border-[#262626] ${className}`}
     >
       {text}
     </div>
@@ -383,7 +383,7 @@ export function LandingAvatar({ text = "A", className = "" }: { text?: string; c
 export function LandingLogo({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`inline-flex items-center gap-2.5 group cursor-pointer ${className}`}>
-      <div className="w-8 h-8 rounded-[8px] bg-[#151515] flex items-center justify-center text-[#FDFDFC] font-mono font-bold text-[13px] border border-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.1)]">
+      <div className="w-8 h-8 rounded-[8px] bg-[#151515] flex items-center justify-center text-[#FFFFFF] font-mono font-bold text-[13px] border border-[#262626] shadow-[0_1px_2px_rgba(0,0,0,0.1)]">
         A
       </div>
       <div className="flex flex-col">
@@ -450,7 +450,7 @@ export function AsciCodeTerminal({
           <span className="text-[10px] font-mono uppercase tracking-wider text-[#8A8A8A] px-1.5 py-0.5 rounded-[4px] bg-[#262626]">
             {language}
           </span>
-          <div className="w-2 h-2 rounded-full bg-[#0073E6]" />
+          <div className="w-2 h-2 rounded-full bg-[#0D6EFD]" />
         </div>
       </div>
       <pre className="p-4 sm:p-5 text-[12.5px] leading-[1.65] font-mono text-[#EDEDED] overflow-x-auto selection:bg-[#F59E0B] selection:text-[#151515]">
@@ -514,7 +514,7 @@ export function LandingOpportunityCard({
 
       <div className="pt-4 border-t border-[#E7E7E3] flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-[11.5px] font-mono text-[#151515]">
-          <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6]" />
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD]" />
           <span>Verified Role</span>
         </div>
 

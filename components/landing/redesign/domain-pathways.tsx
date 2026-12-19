@@ -131,7 +131,7 @@ export function ExploreByDomainPathways({ courses = [] }: ExploreByDomainPathway
 
           <Link
             href="/courses"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0073E6] hover:text-[#1C49C2] dark:text-[#38BDF8] dark:hover:text-blue-300 transition-colors shrink-0 group"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D6EFD] hover:text-[#1C49C2] dark:text-[#38BDF8] dark:hover:text-blue-300 transition-colors shrink-0 group"
           >
             <span>Browse All Courses</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -144,7 +144,7 @@ export function ExploreByDomainPathways({ courses = [] }: ExploreByDomainPathway
             <Link
               key={pathway.id}
               href={pathway.href}
-              className="group flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#0073E6]/50 dark:hover:border-[#0073E6]/60 transition-all duration-200 shadow-2xs hover:shadow-md hover:-translate-y-0.5"
+              className="group flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#0D6EFD]/50 dark:hover:border-[#0D6EFD]/60 transition-all duration-200 shadow-2xs hover:shadow-md hover:-translate-y-0.5"
             >
               <div>
                 {/* Image Container */}
@@ -185,7 +185,7 @@ export function ExploreByDomainPathways({ courses = [] }: ExploreByDomainPathway
                 <span className="font-mono text-slate-500 dark:text-slate-400 font-medium">
                   {pathway.subtitle}
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#0073E6] dark:text-[#38BDF8] group-hover:translate-x-0.5 transition-transform">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#0D6EFD] dark:text-[#38BDF8] group-hover:translate-x-0.5 transition-transform">
                   <span>Explore</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>

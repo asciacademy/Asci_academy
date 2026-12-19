@@ -28,7 +28,7 @@ export function PotdStreakBanner() {
                 Problem of the Day (POTD)
               </span>
               <span className="text-[#94A3B8] text-xs font-mono">•</span>
-              <span className="text-xs font-mono text-[#0073E6] dark:text-[#60A5FA] font-semibold">
+              <span className="text-xs font-mono text-[#0D6EFD] dark:text-[#60A5FA] font-semibold">
                 +75 XP &amp; Contest Rating Shield
               </span>
             </div>
@@ -71,7 +71,7 @@ export function PotdStreakBanner() {
             {/* Weekly Habit Dots */}
             <div className="space-y-1.5 text-left lg:text-right">
               <div className="text-[11px] font-mono text-[#64748B] dark:text-[#94A3B8] flex items-center lg:justify-end gap-1.5">
-                <Calendar className="w-3 h-3 text-[#0073E6]" />
+                <Calendar className="w-3 h-3 text-[#0D6EFD]" />
                 <span>This Week&apos;s Consistency</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -80,9 +80,9 @@ export function PotdStreakBanner() {
                     <div
                       className={`w-6 h-6 rounded-[6px] flex items-center justify-center text-[10px] font-mono font-bold transition-all ${
                         isDone
-                          ? "bg-[#0073E6] text-white shadow-xs"
+                          ? "bg-[#0D6EFD] text-white shadow-xs"
                           : idx === 6
-                          ? "border border-[#0073E6]/60 bg-[#F2F8FE] text-[#0073E6] animate-pulse"
+                          ? "border border-[#0D6EFD]/60 bg-[#F2F8FE] text-[#0D6EFD] animate-pulse"
                           : "bg-[#F6F8FA] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] text-[#94A3B8]"
                       }`}
                     >
@@ -97,7 +97,7 @@ export function PotdStreakBanner() {
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <Link
                 href="/dsa"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-xs sm:text-sm transition-all shadow-card active:scale-[0.98] cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-xs sm:text-sm transition-all shadow-card active:scale-[0.98] cursor-pointer"
               >
                 <span>Solve Today&apos;s POTD</span>
                 <ArrowRight className="w-4 h-4" />

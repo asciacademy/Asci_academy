@@ -14,7 +14,7 @@ import { EcosystemTransformation } from "./ecosystem-transformation"
 
 export function EcosystemHomePage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0B0E14] text-gray-950 dark:text-gray-100 font-sans antialiased selection:bg-[#F05A00]/20 selection:text-[#F05A00]">
+    <div className="min-h-screen bg-white dark:bg-[#0B0E14] text-gray-950 dark:text-gray-100 font-sans antialiased selection:bg-[#0D6EFD]/20 selection:text-[#0D6EFD]">
       {/* 01. NAVIGATION matching Section 3 */}
       <EcosystemNav />
 
@@ -49,7 +49,7 @@ export function EcosystemHomePage() {
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-5 gap-8 text-xs">
           <div className="col-span-2 space-y-3">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#1C49C2] to-[#F05A00] flex items-center justify-center text-white font-bold text-xs">
+              <span className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#1C49C2] to-[#0D6EFD] flex items-center justify-center text-white font-bold text-xs">
                 ▲
               </span>
               <span className="font-black text-sm tracking-tight text-gray-900 dark:text-white">
@@ -69,11 +69,11 @@ export function EcosystemHomePage() {
               LEARN
             </h4>
             <ul className="space-y-2 text-gray-600 dark:text-gray-400">
-              <li><Link href="/courses" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Courses</Link></li>
-              <li><Link href="/paths" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Learning Paths</Link></li>
-              <li><Link href="/paths/ai-engineer" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">AI &amp; ML</Link></li>
-              <li><Link href="/dsa" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">A2Z DSA Sheet</Link></li>
-              <li><Link href="/programs/system-design" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">System Design</Link></li>
+              <li><Link href="/courses" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Courses</Link></li>
+              <li><Link href="/paths" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Learning Paths</Link></li>
+              <li><Link href="/paths/ai-engineer" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">AI &amp; ML</Link></li>
+              <li><Link href="/dsa" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">A2Z DSA Sheet</Link></li>
+              <li><Link href="/programs/system-design" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">System Design</Link></li>
             </ul>
           </div>
 
@@ -82,11 +82,11 @@ export function EcosystemHomePage() {
               COMPETE &amp; BUILD
             </h4>
             <ul className="space-y-2 text-gray-600 dark:text-gray-400">
-              <li><Link href="/competitions" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Hackathons</Link></li>
-              <li><Link href="/challenges" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Challenges</Link></li>
-              <li><Link href="/projects" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Projects</Link></li>
-              <li><Link href="/practice" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Compiler Arena</Link></li>
-              <li><Link href="/portfolio" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Portfolio</Link></li>
+              <li><Link href="/competitions" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Hackathons</Link></li>
+              <li><Link href="/challenges" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Challenges</Link></li>
+              <li><Link href="/projects" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Projects</Link></li>
+              <li><Link href="/practice" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Compiler Arena</Link></li>
+              <li><Link href="/portfolio" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Portfolio</Link></li>
             </ul>
           </div>
 
@@ -95,11 +95,11 @@ export function EcosystemHomePage() {
               CAREER
             </h4>
             <ul className="space-y-2 text-gray-600 dark:text-gray-400">
-              <li><Link href="/jobs" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Engineering Jobs</Link></li>
-              <li><Link href="/internships" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Internships</Link></li>
-              <li><Link href="/career" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Career Tracks</Link></li>
-              <li><Link href="/resume" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">ATS Optimizer</Link></li>
-              <li><Link href="/profile" className="hover:text-[#1C49C2] dark:hover:text-[#F05A00]">Career Identity</Link></li>
+              <li><Link href="/jobs" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Engineering Jobs</Link></li>
+              <li><Link href="/internships" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Internships</Link></li>
+              <li><Link href="/career" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Career Tracks</Link></li>
+              <li><Link href="/resume" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">ATS Optimizer</Link></li>
+              <li><Link href="/profile" className="hover:text-[#1C49C2] dark:hover:text-[#0D6EFD]">Career Identity</Link></li>
             </ul>
           </div>
         </div>

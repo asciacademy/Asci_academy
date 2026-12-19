@@ -174,7 +174,7 @@ export function LandingSimulationLearningSection() {
             =================================================================== */}
         <div className="max-w-3xl space-y-2">
           <div className="inline-flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0073E6] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
+            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0D6EFD] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
               SIMULATION-FIRST LEARNING
             </span>
           </div>
@@ -196,7 +196,7 @@ export function LandingSimulationLearningSection() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#E2E2E2] dark:border-[#232D3F]">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-md bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white font-mono text-[10.5px] font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-md bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white font-mono text-[10.5px] font-bold uppercase tracking-wider">
                   01 // ALGORITHMS &amp; DATA STRUCTURES
                 </span>
                 <span className="font-mono text-[11.5px] text-[#727272] dark:text-[#727272]">Interactive Step-Through</span>
@@ -221,7 +221,7 @@ export function LandingSimulationLearningSection() {
                     onClick={() => setAlgoTab(tab.id as AlgorithmType)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-mono transition-all cursor-pointer ${
                       algoTab === tab.id
-                        ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white shadow-xs font-bold border border-[#0073E6]/40"
+                        ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white shadow-xs font-bold border border-[#0D6EFD]/40"
                         : "text-[#727272] dark:text-[#727272] hover:text-[#1F1F1F] dark:hover:text-[#FFFFFF]"
                     }`}
                   >
@@ -240,7 +240,7 @@ export function LandingSimulationLearningSection() {
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-[#1F1F1F] dark:text-[#0073E6] uppercase">
+                    <span className="text-[11px] font-mono font-bold text-[#1F1F1F] dark:text-[#0D6EFD] uppercase">
                       Binary Search // Halves the search space
                     </span>
                     <p className="text-[13px] text-[#383838] dark:text-[#D1D5DB]">
@@ -252,7 +252,7 @@ export function LandingSimulationLearningSection() {
                     <button
                       onClick={() => setSearchStep((prev) => Math.min(prev + 1, 2))}
                       disabled={searchStep >= 2}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white text-[12px] font-semibold disabled:opacity-40 transition-all cursor-pointer shadow-2xs border border-[#0073E6]/30"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white text-[12px] font-semibold disabled:opacity-40 transition-all cursor-pointer shadow-2xs border border-[#0D6EFD]/30"
                     >
                       <Play className="w-3 h-3 fill-current" />
                       <span>Next Step</span>
@@ -279,8 +279,8 @@ export function LandingSimulationLearningSection() {
                       }}
                       className={`px-2.5 py-0.5 rounded-md border transition-all cursor-pointer ${
                         searchTarget === num
-                          ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white border-[#0073E6] font-bold shadow-2xs"
-                          : "bg-[#FFFFFF] dark:bg-[#111722] text-[#383838] dark:text-[#D1D5DB] border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0073E6]/60"
+                          ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white border-[#0D6EFD] font-bold shadow-2xs"
+                          : "bg-[#FFFFFF] dark:bg-[#111722] text-[#383838] dark:text-[#D1D5DB] border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0D6EFD]/60"
                       }`}
                     >
                       target = {num}
@@ -307,7 +307,7 @@ export function LandingSimulationLearningSection() {
                         <div key={idx} className="flex flex-col items-center space-y-1">
                           <div className="h-4 font-mono text-[10.5px] font-bold">
                             {isMid ? (
-                              <span className="text-[#0073E6] font-bold">MID</span>
+                              <span className="text-[#0D6EFD] font-bold">MID</span>
                             ) : isLeft && isRight ? (
                               <span className="text-[#1F1F1F] dark:text-[#FFFFFF]">L=R</span>
                             ) : isLeft ? (
@@ -320,9 +320,9 @@ export function LandingSimulationLearningSection() {
                           <div
                             className={`w-full h-11 rounded-lg border flex flex-col items-center justify-center font-mono font-bold transition-all duration-200 ${
                               isFound
-                                ? "bg-[#0073E6] border-[#0073E6] text-white shadow-xs scale-105"
+                                ? "bg-[#0D6EFD] border-[#0D6EFD] text-white shadow-xs scale-105"
                                 : isMid
-                                ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0073E6] text-[#1F1F1F] dark:text-[#0073E6] scale-105 ring-1 ring-[#0073E6]/40"
+                                ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0D6EFD] text-[#1F1F1F] dark:text-[#0D6EFD] scale-105 ring-1 ring-[#0D6EFD]/40"
                                 : inRange
                                 ? "bg-white dark:bg-[#111722] border-[#E2E2E2] dark:border-[#232D3F] text-[#1F1F1F] dark:text-[#FFFFFF]"
                                 : "bg-[#E2E2E2]/50 dark:bg-[#0B0E14]/40 border-[#E2E2E2]/60 dark:border-[#232D3F]/40 text-[#727272] opacity-40"
@@ -340,10 +340,10 @@ export function LandingSimulationLearningSection() {
                   {/* Terminal Log */}
                   <div className="p-3 rounded-lg bg-[#07090E] text-[#E2E8F0] font-mono text-[11.5px] flex flex-wrap items-center justify-between gap-2 border border-[#232D3F]">
                     <div className="flex items-center gap-2">
-                      <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                      <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                       <span>{currentSearch.text}</span>
                     </div>
-                    <span className="text-[#0073E6] dark:text-[#38bdf8] text-[10.5px] font-semibold">
+                    <span className="text-[#0D6EFD] dark:text-[#38bdf8] text-[10.5px] font-semibold">
                       Window: {Math.max(1, currentSearch.r - currentSearch.l + 1)} elements
                     </span>
                   </div>
@@ -356,7 +356,7 @@ export function LandingSimulationLearningSection() {
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-[#1F1F1F] dark:text-[#0073E6] uppercase">
+                    <span className="text-[11px] font-mono font-bold text-[#1F1F1F] dark:text-[#0D6EFD] uppercase">
                       QuickSort Partitioning // Divide and Conquer
                     </span>
                     <p className="text-[13px] text-[#383838] dark:text-[#D1D5DB]">
@@ -368,7 +368,7 @@ export function LandingSimulationLearningSection() {
                     <button
                       onClick={() => setSortStep((prev) => Math.min(prev + 1, 2))}
                       disabled={sortStep >= 2}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white text-[12px] font-semibold disabled:opacity-40 transition-all cursor-pointer shadow-2xs border border-[#0073E6]/30"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white text-[12px] font-semibold disabled:opacity-40 transition-all cursor-pointer shadow-2xs border border-[#0D6EFD]/30"
                     >
                       <Play className="w-3 h-3 fill-current" />
                       <span>Partition Step</span>
@@ -404,9 +404,9 @@ export function LandingSimulationLearningSection() {
                             style={{ height: `${heightPercent}%` }}
                             className={`w-full rounded-t-md transition-colors ${
                               isPivot
-                                ? "bg-[#0073E6]"
+                                ? "bg-[#0D6EFD]"
                                 : sortStep === 2
-                                ? "bg-[#0073E6]"
+                                ? "bg-[#0D6EFD]"
                                 : "bg-[#0B0E14] dark:bg-[#161D2B]"
                             }`}
                           />
@@ -420,10 +420,10 @@ export function LandingSimulationLearningSection() {
 
                   <div className="p-3 rounded-lg bg-[#07090E] text-[#E2E8F0] font-mono text-[11.5px] flex items-center justify-between border border-[#232D3F]">
                     <div className="flex items-center gap-2">
-                      <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                      <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                       <span>{sortStages[sortStep].desc}</span>
                     </div>
-                    <span className="text-[#0073E6] dark:text-[#38bdf8] text-[10.5px] font-semibold">O(N log N) Avg</span>
+                    <span className="text-[#0D6EFD] dark:text-[#38bdf8] text-[10.5px] font-semibold">O(N log N) Avg</span>
                   </div>
                 </div>
               </div>
@@ -434,7 +434,7 @@ export function LandingSimulationLearningSection() {
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-[#1F1F1F] dark:text-[#0073E6] uppercase">
+                    <span className="text-[11px] font-mono font-bold text-[#1F1F1F] dark:text-[#0D6EFD] uppercase">
                       Breadth-First Search (BFS) // Shortest Path
                     </span>
                     <p className="text-[13px] text-[#383838] dark:text-[#D1D5DB]">
@@ -446,7 +446,7 @@ export function LandingSimulationLearningSection() {
                     <button
                       onClick={() => setGraphStep((prev) => Math.min(prev + 1, 3))}
                       disabled={graphStep >= 3}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white text-[12px] font-semibold disabled:opacity-40 transition-all cursor-pointer shadow-2xs border border-[#0073E6]/30"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white text-[12px] font-semibold disabled:opacity-40 transition-all cursor-pointer shadow-2xs border border-[#0D6EFD]/30"
                     >
                       <Play className="w-3 h-3 fill-current" />
                       <span>Expand Wave</span>
@@ -484,7 +484,7 @@ export function LandingSimulationLearningSection() {
                             y1={fromNode.y}
                             x2={toNode.x}
                             y2={toNode.y}
-                            stroke={isTraversed ? "#0073E6" : "#CBD5E1"}
+                            stroke={isTraversed ? "#0D6EFD" : "#CBD5E1"}
                             strokeWidth={isTraversed ? 2.5 : 1.5}
                             strokeDasharray={isTraversed ? "none" : "3 3"}
                             className="transition-all duration-300"
@@ -502,8 +502,8 @@ export function LandingSimulationLearningSection() {
                               cx={node.x}
                               cy={node.y}
                               r={16}
-                              fill={isCurrent ? "#0B0E14" : isVisited ? "#0073E6" : "#FFFFFF"}
-                              stroke={isCurrent ? "#0073E6" : isVisited ? "#0073E6" : "#E2E2E2"}
+                              fill={isCurrent ? "#0B0E14" : isVisited ? "#0D6EFD" : "#FFFFFF"}
+                              stroke={isCurrent ? "#0D6EFD" : isVisited ? "#0D6EFD" : "#E2E2E2"}
                               strokeWidth={2}
                               className="transition-all duration-300"
                             />
@@ -526,10 +526,10 @@ export function LandingSimulationLearningSection() {
 
                   <div className="p-3 rounded-lg bg-[#07090E] text-[#E2E8F0] font-mono text-[11.5px] flex flex-wrap items-center justify-between gap-2 border border-[#232D3F]">
                     <div className="flex items-center gap-2">
-                      <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                      <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                       <span>{graphStepsData[graphStep].desc}</span>
                     </div>
-                    <span className="text-[#0073E6] text-[10.5px] font-semibold">
+                    <span className="text-[#0D6EFD] text-[10.5px] font-semibold">
                       Queue: [{graphStepsData[graphStep].queue.join(", ")}]
                     </span>
                   </div>
@@ -542,7 +542,7 @@ export function LandingSimulationLearningSection() {
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-[#1F1F1F] dark:text-[#0073E6] uppercase">
+                    <span className="text-[11px] font-mono font-bold text-[#1F1F1F] dark:text-[#0D6EFD] uppercase">
                       Balanced Trees // AVL Left-Right Rotation
                     </span>
                     <p className="text-[13px] text-[#383838] dark:text-[#D1D5DB]">
@@ -552,7 +552,7 @@ export function LandingSimulationLearningSection() {
 
                   <button
                     onClick={() => setTreeBalanced((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white text-[12px] font-semibold transition-all cursor-pointer shadow-2xs border border-[#0073E6]/30"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white text-[12px] font-semibold transition-all cursor-pointer shadow-2xs border border-[#0D6EFD]/30"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>{treeBalanced ? "Unbalance (Insert 25)" : "Perform AVL Rotation"}</span>
@@ -567,7 +567,7 @@ export function LandingSimulationLearningSection() {
                         ? "Tree Status: Balanced (Height = 2, Depth = O(log N))"
                         : "Tree Status: Right-Heavy Imbalance (Height = 3, Left-Right Rotation Required)"}
                     </span>
-                    <span className={treeBalanced ? "text-[#0073E6] dark:text-[#38bdf8] font-bold" : "text-[#B91C1C] font-bold"}>
+                    <span className={treeBalanced ? "text-[#0D6EFD] dark:text-[#38bdf8] font-bold" : "text-[#B91C1C] font-bold"}>
                       {treeBalanced ? "Balanced (BF = 0)" : "Imbalanced (BF = +2)"}
                     </span>
                   </div>
@@ -576,10 +576,10 @@ export function LandingSimulationLearningSection() {
                     <svg viewBox="0 0 340 120" className="w-full max-w-[320px] h-[110px] overflow-visible">
                       {treeBalanced ? (
                         <g>
-                          <line x1={170} y1={25} x2={100} y2={85} stroke="#0073E6" strokeWidth={2} />
-                          <line x1={170} y1={25} x2={240} y2={85} stroke="#0073E6" strokeWidth={2} />
+                          <line x1={170} y1={25} x2={100} y2={85} stroke="#0D6EFD" strokeWidth={2} />
+                          <line x1={170} y1={25} x2={240} y2={85} stroke="#0D6EFD" strokeWidth={2} />
                           
-                          <circle cx={170} cy={25} r={16} fill="#0073E6" stroke="#0073E6" strokeWidth={2} />
+                          <circle cx={170} cy={25} r={16} fill="#0D6EFD" stroke="#0D6EFD" strokeWidth={2} />
                           <text x={170} y={29} textAnchor="middle" fill="#FFFFFF" fontSize={11} fontFamily="monospace" fontWeight="bold">25</text>
 
                           <circle cx={100} cy={85} r={14} fill="#0B0E14" />
@@ -608,7 +608,7 @@ export function LandingSimulationLearningSection() {
 
                   <div className="p-3 rounded-lg bg-[#07090E] text-[#E2E8F0] font-mono text-[11.5px] flex items-center justify-between border border-[#232D3F]">
                     <div className="flex items-center gap-2">
-                      <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                      <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                       <span>
                         {treeBalanced
                           ? "Right rotation completed. Node 25 promoted to root. Max lookup cost capped at 2 hops."
@@ -630,7 +630,7 @@ export function LandingSimulationLearningSection() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#E2E2E2] dark:border-[#232D3F]">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-md bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white font-mono text-[10.5px] font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-md bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white font-mono text-[10.5px] font-bold uppercase tracking-wider">
                   02 // SYSTEMS ARCHITECTURE
                 </span>
                 <span className="font-mono text-[11.5px] text-[#727272] dark:text-[#727272]">Animated Request Paths</span>
@@ -647,8 +647,8 @@ export function LandingSimulationLearningSection() {
                 disabled={isSystemActive}
                 className={`px-3 py-1.5 rounded-lg text-[12px] font-mono font-semibold transition-all cursor-pointer shadow-2xs border ${
                   systemRequestMode === "read-cache" && isSystemActive
-                    ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white ring-2 ring-[#0073E6]/40 border-[#0073E6]"
-                    : "bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white border-[#0073E6]/30 disabled:opacity-50"
+                    ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white ring-2 ring-[#0D6EFD]/40 border-[#0D6EFD]"
+                    : "bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white border-[#0D6EFD]/30 disabled:opacity-50"
                 }`}
               >
                 Send GET (Cache Fast-Path)
@@ -658,7 +658,7 @@ export function LandingSimulationLearningSection() {
                 disabled={isSystemActive}
                 className={`px-3 py-1.5 rounded-lg border text-[12px] font-mono font-medium transition-all cursor-pointer ${
                   systemRequestMode === "write-queue" && isSystemActive
-                    ? "bg-[#FFFFFF] dark:bg-[#07090E] text-[#1F1F1F] dark:text-[#0073E6] border-[#0073E6] font-bold"
+                    ? "bg-[#FFFFFF] dark:bg-[#07090E] text-[#1F1F1F] dark:text-[#0D6EFD] border-[#0D6EFD] font-bold"
                     : "bg-[#FFFFFF] dark:bg-[#111722] border-[#E2E2E2] dark:border-[#232D3F] text-[#1F1F1F] dark:text-[#FFFFFF] hover:bg-[#F2F8FE] disabled:opacity-50"
                 }`}
               >
@@ -701,7 +701,7 @@ export function LandingSimulationLearningSection() {
                     key={i}
                     className={`p-2.5 rounded-lg border transition-all text-center space-y-0.5 ${
                       isActive
-                        ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0073E6] text-[#1F1F1F] dark:text-[#FFFFFF] font-semibold ring-1 ring-[#0073E6]/40 scale-102"
+                        ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0D6EFD] text-[#1F1F1F] dark:text-[#FFFFFF] font-semibold ring-1 ring-[#0D6EFD]/40 scale-102"
                         : "bg-white dark:bg-[#111722] border-[#E2E2E2] dark:border-[#232D3F] text-[#727272] dark:text-[#727272]"
                     }`}
                   >
@@ -716,7 +716,7 @@ export function LandingSimulationLearningSection() {
             {/* Live Telemetry Bar */}
             <div className="p-3 rounded-lg bg-[#07090E] text-[#E2E8F0] font-mono text-[11.5px] flex flex-wrap items-center justify-between gap-2 border border-[#232D3F]">
               <div className="flex items-center gap-2">
-                <span className={`w-2 h-2 rounded-full ${isSystemActive ? "bg-[#0073E6] animate-ping" : "bg-[#0073E6]"}`} />
+                <span className={`w-2 h-2 rounded-full ${isSystemActive ? "bg-[#0D6EFD] animate-ping" : "bg-[#0D6EFD]"}`} />
                 <span>
                   {systemRequestMode === "read-cache"
                     ? "GET /api/v1/sessions/current → Cache HIT in 1.8ms • Avoided DB thread lock contention."
@@ -737,7 +737,7 @@ export function LandingSimulationLearningSection() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#E2E2E2] dark:border-[#232D3F]">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-md bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white font-mono text-[10.5px] font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-md bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white font-mono text-[10.5px] font-bold uppercase tracking-wider">
                   03 // AI INFERENCE PIPELINE
                 </span>
                 <span className="font-mono text-[11.5px] text-[#727272] dark:text-[#727272]">Vector Cosine Space &amp; Grounding</span>
@@ -751,9 +751,9 @@ export function LandingSimulationLearningSection() {
             <button
               onClick={handleRunAiSim}
               disabled={isAiRunning}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white text-[12px] font-mono font-semibold disabled:opacity-50 transition-all cursor-pointer shrink-0 shadow-2xs border border-[#0073E6]/30"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0B0E14] hover:bg-[#111722] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white text-[12px] font-mono font-semibold disabled:opacity-50 transition-all cursor-pointer shrink-0 shadow-2xs border border-[#0D6EFD]/30"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#0073E6] dark:text-[#1F1F1F]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#0D6EFD] dark:text-[#1F1F1F]" />
               <span>{isAiRunning ? "Tracing Vectors..." : "Run AI Pipeline"}</span>
             </button>
           </div>
@@ -770,8 +770,8 @@ export function LandingSimulationLearningSection() {
                 }}
                 className={`px-2.5 py-1 rounded-md border transition-all cursor-pointer ${
                   selectedAiQuery.id === item.id
-                    ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white border-[#0073E6] font-bold shadow-2xs"
-                    : "bg-[#FFFFFF] dark:bg-[#111722] text-[#383838] dark:text-[#D1D5DB] border-[#E2E8F0] dark:border-[#232D3F] hover:border-[#0073E6]/60"
+                    ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white border-[#0D6EFD] font-bold shadow-2xs"
+                    : "bg-[#FFFFFF] dark:bg-[#111722] text-[#383838] dark:text-[#D1D5DB] border-[#E2E8F0] dark:border-[#232D3F] hover:border-[#0D6EFD]/60"
                 }`}
               >
                 {item.label}
@@ -804,9 +804,9 @@ export function LandingSimulationLearningSection() {
                     key={st.num}
                     className={`p-3 rounded-lg border transition-all text-center space-y-0.5 ${
                       isCurrent
-                        ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0073E6] text-[#1F1F1F] dark:text-[#FFFFFF] font-semibold ring-1 ring-[#0073E6]/40 scale-102"
+                        ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0D6EFD] text-[#1F1F1F] dark:text-[#FFFFFF] font-semibold ring-1 ring-[#0D6EFD]/40 scale-102"
                         : isDone
-                        ? "bg-[#111722]/30 border-[#0073E6] text-[#0073E6] dark:text-[#38bdf8]"
+                        ? "bg-[#111722]/30 border-[#0D6EFD] text-[#0D6EFD] dark:text-[#38bdf8]"
                         : "bg-white dark:bg-[#111722] border-[#E2E8F0] dark:border-[#232D3F] text-[#727272] dark:text-[#727272]"
                     }`}
                   >
@@ -822,17 +822,17 @@ export function LandingSimulationLearningSection() {
             <div className="p-3.5 rounded-lg bg-[#07090E] text-[#E2E8F0] font-mono text-[11.5px] space-y-2 border border-[#232D3F]">
               <div className="flex flex-wrap items-center justify-between text-[#727272] pb-1.5 border-b border-[#232D3F] text-[10.5px] gap-2">
                 <span>Prompt: &quot;{selectedAiQuery.query}&quot;</span>
-                <span className="text-[#0073E6] dark:text-[#38bdf8] font-semibold">{selectedAiQuery.similarity}</span>
+                <span className="text-[#0D6EFD] dark:text-[#38bdf8] font-semibold">{selectedAiQuery.similarity}</span>
               </div>
 
               <div className="space-y-1 text-[#D1D5DB] text-[11px] leading-relaxed">
                 <div>
-                  &gt; Vector Embedding: <span className="text-[#0073E6]">{selectedAiQuery.vectorSample}</span>
+                  &gt; Vector Embedding: <span className="text-[#0D6EFD]">{selectedAiQuery.vectorSample}</span>
                 </div>
                 <div>
                   &gt; Grounded Excerpt: <span className="text-[#FFFFFF] italic">{selectedAiQuery.docSnippet}</span>
                 </div>
-                <div className="pt-1 text-[#0073E6] dark:text-[#38bdf8] leading-relaxed border-t border-[#232D3F]">
+                <div className="pt-1 text-[#0D6EFD] dark:text-[#38bdf8] leading-relaxed border-t border-[#232D3F]">
                   &gt; {selectedAiQuery.response}
                 </div>
               </div>

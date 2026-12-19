@@ -101,7 +101,7 @@ export function CapabilitiesMatrix({ initialCapabilityId = "ai-tutor" }: Capabil
                       className={cn(
                         "w-8 h-8 rounded-[8px] flex items-center justify-center transition-colors",
                         isSelected
-                          ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111]"
+                          ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111]"
                           : "bg-white dark:bg-[#181818] text-[#666666] dark:text-[#94A3B8] border border-[#E7E7E3] dark:border-[#262626]"
                       )}
                     >
@@ -117,7 +117,7 @@ export function CapabilitiesMatrix({ initialCapabilityId = "ai-tutor" }: Capabil
                     </div>
                   </div>
 
-                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-[4px] bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-[#0073E6]/20 shrink-0">
+                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-[4px] bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-[#0D6EFD]/20 shrink-0">
                     {cap.impactLabel}
                   </span>
                 </div>
@@ -149,7 +149,7 @@ export function CapabilitiesMatrix({ initialCapabilityId = "ai-tutor" }: Capabil
                     </span>
                   </div>
 
-                  <span className="text-xs font-mono font-semibold text-[#0073E6] flex items-center gap-1">
+                  <span className="text-xs font-mono font-semibold text-[#0D6EFD] flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Non-Generative Co-Pilot</span>
                   </span>
@@ -167,7 +167,7 @@ export function CapabilitiesMatrix({ initialCapabilityId = "ai-tutor" }: Capabil
               {/* Student Query Box */}
               <div className="p-4 rounded-[12px] bg-[#F7F7F5] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-1.5">
                 <div className="text-[11px] font-mono uppercase tracking-[0.06em] text-[#8A8A8A] font-semibold flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
                   <span>Student Technical Query:</span>
                 </div>
                 <div className="text-[13.5px] font-mono text-[#151515] dark:text-[#EDEDED] leading-snug">
@@ -182,7 +182,7 @@ export function CapabilitiesMatrix({ initialCapabilityId = "ai-tutor" }: Capabil
                     <Terminal className="w-3.5 h-3.5 text-[#F59E0B]" />
                     <span>Socratic Response</span>
                   </div>
-                  <span className="text-[10.5px] text-[#0073E6] font-mono">First-Principles Guidance</span>
+                  <span className="text-[10.5px] text-[#0D6EFD] font-mono">First-Principles Guidance</span>
                 </div>
 
                 <div className="p-4 font-mono text-[12px] leading-relaxed text-[#EDEDED] space-y-3 overflow-x-auto">

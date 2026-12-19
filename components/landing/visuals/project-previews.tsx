@@ -30,7 +30,7 @@ interface ProjectPreviewProps {
  * 16:10 Realistic Project UI Previews
  * Meets the 70% visual / 30% text standard.
  * Real interfaces that make visitors immediately think: "Students build things like this."
- * Palette: Obsidian (#0B0E14), Pearl (#FDFDFC), Action Sapphire Blue (#0073E6), Soft Gold (#F59E0B). Zero Green.
+ * Palette: Obsidian (#0B0E14), Pearl (#FFFFFF), Action Sapphire Blue (#0D6EFD), Soft Gold (#F59E0B). Zero Green.
  */
 export function ProjectPreview({ id, className = "" }: ProjectPreviewProps) {
   switch (id) {
@@ -40,10 +40,10 @@ export function ProjectPreview({ id, className = "" }: ProjectPreviewProps) {
           {/* App Header */}
           <div className="flex items-center justify-between border-b border-[#1E293B] pb-2 text-[10px] font-mono">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0073E6] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#0D6EFD] animate-pulse" />
               <span className="text-[#EDEDED] font-semibold">AI Resume Analyzer</span>
             </div>
-            <span className="text-[#38BDF8] bg-[#0073E6]/10 px-1.5 py-0.5 rounded-[4px]">
+            <span className="text-[#38BDF8] bg-[#0D6EFD]/10 px-1.5 py-0.5 rounded-[4px]">
               ATS Engine v2.4
             </span>
           </div>
@@ -60,7 +60,7 @@ export function ProjectPreview({ id, className = "" }: ProjectPreviewProps) {
               <div className="h-1.5 w-4/5 bg-[#1E293B] rounded-full" />
               <div className="h-1.5 w-3/4 bg-[#1E293B] rounded-full" />
               <div className="pt-1 flex flex-wrap gap-1">
-                <span className="text-[7px] font-mono text-[#38BDF8] bg-[#0073E6]/20 px-1 rounded-[2px]">FastAPI</span>
+                <span className="text-[7px] font-mono text-[#38BDF8] bg-[#0D6EFD]/20 px-1 rounded-[2px]">FastAPI</span>
                 <span className="text-[7px] font-mono text-[#F59E0B] bg-[#F59E0B]/20 px-1 rounded-[2px]">Docker</span>
               </div>
             </div>
@@ -104,7 +104,7 @@ export function ProjectPreview({ id, className = "" }: ProjectPreviewProps) {
           {/* Header */}
           <div className="flex items-center justify-between border-b border-[#1E293B] pb-2 text-[10px] font-mono">
             <div className="flex items-center gap-2">
-              <Activity className="w-3.5 h-3.5 text-[#0073E6]" />
+              <Activity className="w-3.5 h-3.5 text-[#0D6EFD]" />
               <span className="text-[#EDEDED] font-semibold">Distributed Stream Telemetry</span>
             </div>
             <span className="text-[#38BDF8] font-mono text-[9px]">24.2k req/s</span>
@@ -131,13 +131,13 @@ export function ProjectPreview({ id, className = "" }: ProjectPreviewProps) {
             <div className="bg-[#0B0E14] p-2 rounded-[6px] border border-[#1E293B] flex items-center justify-between">
               <span className="text-[8px] font-mono text-[#64748B]">Throughput (60s)</span>
               <div className="flex items-end gap-1 h-5">
-                <span className="w-1.5 h-2 bg-[#0073E6] rounded-xs" />
-                <span className="w-1.5 h-3 bg-[#0073E6] rounded-xs" />
-                <span className="w-1.5 h-2 bg-[#0073E6] rounded-xs" />
+                <span className="w-1.5 h-2 bg-[#0D6EFD] rounded-xs" />
+                <span className="w-1.5 h-3 bg-[#0D6EFD] rounded-xs" />
+                <span className="w-1.5 h-2 bg-[#0D6EFD] rounded-xs" />
                 <span className="w-1.5 h-4 bg-[#38BDF8] rounded-xs" />
                 <span className="w-1.5 h-5 bg-[#F59E0B] rounded-xs" />
-                <span className="w-1.5 h-4 bg-[#0073E6] rounded-xs" />
-                <span className="w-1.5 h-3 bg-[#0073E6] rounded-xs" />
+                <span className="w-1.5 h-4 bg-[#0D6EFD] rounded-xs" />
+                <span className="w-1.5 h-3 bg-[#0D6EFD] rounded-xs" />
               </div>
             </div>
           </div>
@@ -165,19 +165,19 @@ export function ProjectPreview({ id, className = "" }: ProjectPreviewProps) {
           {/* Storefront Layout */}
           <div className="grid grid-cols-12 gap-2 my-auto py-1 items-center">
             <div className="col-span-7 bg-[#141C2B] rounded-[8px] p-2 border border-[#1E293B] space-y-1">
-              <div className="w-12 h-2 bg-[#0073E6] rounded-full" />
+              <div className="w-12 h-2 bg-[#0D6EFD] rounded-full" />
               <div className="text-[10px] font-mono text-[#EDEDED] font-semibold">Mechanical Keyboards</div>
               <div className="text-[8px] font-mono text-[#94A3B8]">Optimistic cart mutations with server actions</div>
               <div className="flex justify-between items-center pt-1">
                 <span className="text-[9px] font-mono text-[#F59E0B] font-bold">$189.00</span>
-                <span className="text-[7.5px] font-mono bg-[#0073E6] text-white px-1.5 py-0.5 rounded-[3px]">Add</span>
+                <span className="text-[7.5px] font-mono bg-[#0D6EFD] text-white px-1.5 py-0.5 rounded-[3px]">Add</span>
               </div>
             </div>
 
             <div className="col-span-5 bg-[#0B0E14] rounded-[8px] p-2 border border-[#1E293B] space-y-1 text-center">
               <div className="text-[8px] font-mono text-[#64748B]">Cart Subtotal</div>
               <div className="text-[12px] font-mono font-bold text-[#EDEDED]">$378.00</div>
-              <div className="w-full bg-[#0073E6] text-white text-[8px] font-mono py-1 rounded-[3px]">
+              <div className="w-full bg-[#0D6EFD] text-white text-[8px] font-mono py-1 rounded-[3px]">
                 Instant Checkout
               </div>
             </div>
@@ -200,7 +200,7 @@ export function ProjectPreview({ id, className = "" }: ProjectPreviewProps) {
               <Terminal className="w-3.5 h-3.5 text-[#F59E0B]" />
               <span className="text-[#EDEDED] font-semibold">Autonomous Agent Sandbox</span>
             </div>
-            <span className="text-[#0073E6] text-[9px]">Docker Isolation</span>
+            <span className="text-[#0D6EFD] text-[9px]">Docker Isolation</span>
           </div>
 
           {/* Agent Visual Nodes */}
@@ -231,7 +231,7 @@ export function ProjectPreview({ id, className = "" }: ProjectPreviewProps) {
         <div className={`relative w-full aspect-[16/10] rounded-[12px] overflow-hidden bg-[#07090E] border border-[#232D3F] p-3.5 flex flex-col justify-between select-none ${className}`}>
           <div className="flex items-center justify-between border-b border-[#1E293B] pb-2 text-[10px] font-mono">
             <div className="flex items-center gap-2">
-              <GitPullRequest className="w-3.5 h-3.5 text-[#0073E6]" />
+              <GitPullRequest className="w-3.5 h-3.5 text-[#0D6EFD]" />
               <span className="text-[#EDEDED] font-semibold">Developer Proof Engine</span>
             </div>
             <span className="text-[#38BDF8] text-[9px]">Verified Repos</span>
@@ -243,7 +243,7 @@ export function ProjectPreview({ id, className = "" }: ProjectPreviewProps) {
                 <div className="text-[8px] font-mono text-[#64748B]">Verified Pull Requests</div>
                 <div className="text-[12px] font-mono font-bold text-[#EDEDED]">18 Production PRs</div>
               </div>
-              <div className="text-[9px] font-mono text-[#38BDF8] bg-[#0073E6]/10 px-2 py-1 rounded-[4px]">
+              <div className="text-[9px] font-mono text-[#38BDF8] bg-[#0D6EFD]/10 px-2 py-1 rounded-[4px]">
                 100% CI Green
               </div>
             </div>

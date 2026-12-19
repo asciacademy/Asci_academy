@@ -8,10 +8,10 @@ import React from "react"
  * ============================================================================
  * Subtle engineering drawing aesthetic:
  * - 8px / 16px rhythm
- * - Thin structural lines (1px neutral #E6E6E3)
+ * - Thin structural lines (1px neutral #E2E8F0)
  * - Corner registration marks (+)
  * - Monospace coordinate annotations
- * - ZERO green tokens (ASCI Orange #F05A00 + Sapphire Blue #0073E6)
+ * - ZERO green tokens (ASCI Orange #0D6EFD + Sapphire Blue #0D6EFD)
  */
 
 export function TechnicalGrid({
@@ -32,7 +32,7 @@ export function TechnicalGrid({
     >
       {/* 24px/48px Engineering blueprint grid */}
       <svg
-        className="w-full h-full text-[#E6E6E3] dark:text-[#1F293D]"
+        className="w-full h-full text-[#E2E8F0] dark:text-[#1F293D]"
         xmlns="http://www.w3.org/2000/svg"
         width="100%"
         height="100%"
@@ -48,7 +48,7 @@ export function TechnicalGrid({
       {/* Coordinate & System annotation watermark */}
       {showCoordinates && (
         <div className="absolute top-3 right-4 font-mono text-[9px] uppercase tracking-wider text-[#98A2B3] dark:text-[#64748B] flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]/60" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]/60" />
           <span>{coordinateLabel}</span>
         </div>
       )}
@@ -73,14 +73,14 @@ export function SectionHeaderTag({
   accent?: "orange" | "blue"
   className?: string
 }) {
-  const dotColor = accent === "orange" ? "bg-[#F05A00]" : "bg-[#0073E6]"
-  const textColor = accent === "orange" ? "text-[#F05A00]" : "text-[#0073E6]"
+  const dotColor = accent === "orange" ? "bg-[#0D6EFD]" : "bg-[#0D6EFD]"
+  const textColor = accent === "orange" ? "text-[#0D6EFD]" : "text-[#0D6EFD]"
 
   return (
     <div className={`flex items-center gap-2 mb-3.5 ${className}`}>
-      <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white dark:bg-[#111722] border border-[#E6E6E3] dark:border-[#232D3F] shadow-3xs font-mono text-[11px]">
+      <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] shadow-3xs font-mono text-[11px]">
         <span className={`w-1.5 h-1.5 rounded-full ${dotColor} animate-pulse`} />
-        <span className="font-bold text-[#171717] dark:text-white">{number}</span>
+        <span className="font-bold text-[#0F172A] dark:text-white">{number}</span>
         <span className="text-[#98A2B3]">/</span>
         <span className={`font-semibold tracking-wider uppercase ${textColor}`}>{label}</span>
       </div>

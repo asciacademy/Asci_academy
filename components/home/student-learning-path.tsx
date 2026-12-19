@@ -92,7 +92,7 @@ export function StudentLearningPath() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border dark:border-white/10 bg-secondary dark:bg-[#161D2B] text-xs font-mono font-semibold text-muted-foreground uppercase tracking-wider">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
             <span>Zero-to-Hired Curriculum</span>
           </div>
 
@@ -117,14 +117,14 @@ export function StudentLearningPath() {
                   onClick={() => setActiveStepIdx(idx)}
                   className={`w-full text-left p-4 rounded-[12px] border transition-all duration-200 cursor-pointer flex items-start gap-3.5 ${
                     isSelected
-                      ? "bg-card dark:bg-[#141A26] border-[#0073E6] shadow-sm ring-1 ring-[#0073E6]/30"
+                      ? "bg-card dark:bg-[#141A26] border-[#0D6EFD] shadow-sm ring-1 ring-[#0D6EFD]/30"
                       : "bg-secondary/40 dark:bg-[#101520]/70 border-border/80 dark:border-white/5 hover:border-border hover:bg-secondary/70"
                   }`}
                 >
                   <div
                     className={`w-8 h-8 rounded-[8px] flex items-center justify-center font-mono font-bold text-xs shrink-0 ${
                       isSelected
-                        ? "bg-[#0073E6] text-white"
+                        ? "bg-[#0D6EFD] text-white"
                         : "bg-secondary dark:bg-[#161D2B] text-muted-foreground"
                     }`}
                   >
@@ -133,11 +133,11 @@ export function StudentLearningPath() {
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1 mb-0.5">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#0073E6] font-semibold">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#0D6EFD] font-semibold">
                         {step.phase}
                       </span>
                       {isSelected && (
-                        <span className="w-2 h-2 rounded-full bg-[#0073E6] animate-pulse shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-[#0D6EFD] animate-pulse shrink-0" />
                       )}
                     </div>
 
@@ -159,7 +159,7 @@ export function StudentLearningPath() {
             {/* Step Header */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border/60 dark:border-white/10">
               <div className="space-y-0.5">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#0073E6] font-bold">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#0D6EFD] font-bold">
                   Step {currentStep.stepNumber} • {currentStep.phase}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
@@ -211,7 +211,7 @@ export function StudentLearningPath() {
 
               <Link
                 href="/courses"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white text-xs font-semibold shadow-xs transition-all active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white text-xs font-semibold shadow-xs transition-all active:scale-[0.98]"
               >
                 <span>Enroll in this Phase</span>
                 <ArrowRight className="w-3.5 h-3.5" />

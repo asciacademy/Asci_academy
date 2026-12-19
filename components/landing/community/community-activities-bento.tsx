@@ -69,8 +69,8 @@ export function CommunityActivitiesBento() {
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] text-xs font-mono text-[#0073E6] dark:text-[#38BDF8]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] dark:bg-[#38BDF8] animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] text-xs font-mono text-[#0D6EFD] dark:text-[#38BDF8]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] dark:bg-[#38BDF8] animate-pulse" />
             Synchronous Cohort Rhythm
           </span>
         </div>
@@ -96,7 +96,7 @@ export function CommunityActivitiesBento() {
               className={cn(
                 "flex items-center gap-2 px-3.5 py-2 rounded-[8px] text-[13px] font-sans font-medium transition-all duration-150 cursor-pointer shrink-0 border",
                 isSelected
-                  ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+                  ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] border-[#151515] dark:border-[#EDEDED] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
                   : "bg-white dark:bg-[#111722] text-[#666666] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED] border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#D8D8D3] dark:hover:border-[#334155]"
               )}
             >
@@ -104,7 +104,7 @@ export function CommunityActivitiesBento() {
                 className={cn(
                   "w-3.5 h-3.5",
                   isSelected
-                    ? "text-[#F59E0B] dark:text-[#0073E6]"
+                    ? "text-[#F59E0B] dark:text-[#0D6EFD]"
                     : "text-[#8A8A8A]"
                 )}
               />
@@ -120,13 +120,13 @@ export function CommunityActivitiesBento() {
         <div className="lg:col-span-7 p-6 sm:p-7 rounded-[16px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] flex flex-col justify-between space-y-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)] relative overflow-hidden">
           {/* Subtle Sapphire Background Glow */}
           <div
-            className="absolute top-0 right-0 w-64 h-64 bg-[#0073E6]/5 dark:bg-[#0073E6]/10 blur-3xl pointer-events-none -z-0"
+            className="absolute top-0 right-0 w-64 h-64 bg-[#0D6EFD]/5 dark:bg-[#0D6EFD]/10 blur-3xl pointer-events-none -z-0"
             aria-hidden="true"
           />
 
           <div className="relative z-10 space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2.5 py-1 rounded-[5px] bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-[#0073E6]/20">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2.5 py-1 rounded-[5px] bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-[#0D6EFD]/20">
                 <Sparkles className="w-3 h-3 text-[#F59E0B]" />
                 {selectedModality.badge}
               </span>
@@ -152,7 +152,7 @@ export function CommunityActivitiesBento() {
               <ul className="space-y-2">
                 {selectedModality.keyPoints.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-[13px] text-[#151515] dark:text-[#EDEDED] font-sans">
-                    <CheckCircle2 className="w-4 h-4 text-[#0073E6] dark:text-[#38BDF8] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8] shrink-0 mt-0.5" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -166,7 +166,7 @@ export function CommunityActivitiesBento() {
               <span className="text-[#8A8A8A]">Format:</span>
               <span className="text-[#151515] dark:text-[#EDEDED] font-medium">{selectedModality.format}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[#0073E6] dark:text-[#38BDF8]">
+            <div className="flex items-center gap-1.5 text-[#0D6EFD] dark:text-[#38BDF8]">
               <Code2 className="w-3.5 h-3.5" />
               <span className="truncate max-w-[260px]">{selectedModality.sampleArtifact}</span>
             </div>
@@ -182,18 +182,18 @@ export function CommunityActivitiesBento() {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedId(item.id)}
-                className="text-left p-4 sm:p-4.5 rounded-[12px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#0073E6]/40 dark:hover:border-[#0073E6]/60 transition-all duration-150 group cursor-pointer flex flex-col justify-between space-y-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
+                className="text-left p-4 sm:p-4.5 rounded-[12px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 dark:hover:border-[#0D6EFD]/60 transition-all duration-150 group cursor-pointer flex flex-col justify-between space-y-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-[6px] bg-[#F7F7F5] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] flex items-center justify-center text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+                    <div className="w-7 h-7 rounded-[6px] bg-[#F7F7F5] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] flex items-center justify-center text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <span className="font-sans font-bold text-[14px] text-[#151515] dark:text-[#EDEDED]">
                       {item.title}
                     </span>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#8A8A8A] group-hover:text-[#0073E6] group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#8A8A8A] group-hover:text-[#0D6EFD] group-hover:translate-x-0.5 transition-all shrink-0" />
                 </div>
 
                 <p className="text-[12.5px] leading-relaxed text-[#666666] dark:text-[#94A3B8] font-sans line-clamp-2">
@@ -202,7 +202,7 @@ export function CommunityActivitiesBento() {
 
                 <div className="flex items-center justify-between text-[11px] font-mono text-[#8A8A8A] pt-1 border-t border-[#E7E7E3]/60 dark:border-[#232D3F]/60">
                   <span>{item.rhythm}</span>
-                  <span className="text-[#0073E6] dark:text-[#38BDF8]">View details →</span>
+                  <span className="text-[#0D6EFD] dark:text-[#38BDF8]">View details →</span>
                 </div>
               </button>
             )

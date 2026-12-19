@@ -86,8 +86,8 @@ export function AxelGuidanceSection() {
           {/* ============================================================ */}
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0073E6]" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#0073E6]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#0D6EFD]" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#0D6EFD]">
                 DIAGNOSTIC GUIDANCE
               </span>
             </div>
@@ -104,15 +104,15 @@ export function AxelGuidanceSection() {
 
             <div className="space-y-3 pt-2 font-ui text-[13.5px] sm:text-[14px] text-[#475569] dark:text-[#94A3B8]">
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 size={16} className="text-[#0073E6] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 size={16} className="text-[#0D6EFD] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Identifies recurring boundary-condition mistakes across your submissions.</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 size={16} className="text-[#0073E6] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 size={16} className="text-[#0D6EFD] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Recommends interactive simulations before you attempt complex production capstones.</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 size={16} className="text-[#0073E6] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 size={16} className="text-[#0D6EFD] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Schedules targeted invariant reviews to ensure permanent algorithmic retention.</span>
               </div>
             </div>
@@ -126,7 +126,7 @@ export function AxelGuidanceSection() {
               {/* Header with small spark icon & subtle Sapphire accent */}
               <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#E2E8F0] dark:border-[#232D3F]">
                 <div className="flex items-center gap-2">
-                  <div className="p-1 rounded-[4px] bg-[#0073E6]/10 text-[#0073E6] border border-[#0073E6]/20" aria-hidden="true">
+                  <div className="p-1 rounded-[4px] bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20" aria-hidden="true">
                     <Sparkles size={14} />
                   </div>
                   <span className="font-mono text-[13px] font-bold tracking-wider uppercase text-[#0B0E14] dark:text-[#F8FAFC]">
@@ -139,7 +139,7 @@ export function AxelGuidanceSection() {
                   type="button"
                   onClick={handleCycleRecommendation}
                   aria-label="Cycle to next diagnostic recommendation"
-                  className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0073E6] flex items-center gap-1.5 transition-colors select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6] rounded-[4px] px-2 py-1 min-h-[44px]"
+                  className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0D6EFD] flex items-center gap-1.5 transition-colors select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD] rounded-[4px] px-2 py-1 min-h-[44px]"
                   title="Simulate next telemetry event"
                 >
                   <RefreshCw size={12} className={cn("transition-transform duration-200", isChanging && "rotate-180")} aria-hidden="true" />
@@ -177,7 +177,7 @@ export function AxelGuidanceSection() {
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] block mb-1">
                     Recommended:
                   </span>
-                  <div className="font-ui text-[14.5px] font-semibold text-[#0073E6]">
+                  <div className="font-ui text-[14.5px] font-semibold text-[#0D6EFD]">
                     {activeRec.recommended}
                   </div>
                 </div>
@@ -204,9 +204,9 @@ export function AxelGuidanceSection() {
                   aria-label={`Start recommended ${activeRec.recommended}`}
                   className={cn(
                     "w-full min-h-[46px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[6px]",
-                    "bg-[#0073E6] hover:bg-[#1C49C2] active:translate-y-[1px] text-white font-ui text-[13.5px] font-semibold",
+                    "bg-[#0D6EFD] hover:bg-[#1C49C2] active:translate-y-[1px] text-white font-ui text-[13.5px] font-semibold",
                     "shadow-sm transition-all select-none cursor-pointer",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                   )}
                 >
                   <span>Start</span>

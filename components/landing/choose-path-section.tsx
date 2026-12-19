@@ -58,7 +58,7 @@ export function ChoosePathSection() {
       courseCount: "12 Courses",
       duration: "14 Weeks",
       difficulty: "Advanced",
-      icon: <Cpu className="w-5 h-5 text-[#0073E6]" />,
+      icon: <Cpu className="w-5 h-5 text-[#0D6EFD]" />,
       iconComponent: Cpu,
       appleVariant: "swift-orange",
       motif: "TENSOR",
@@ -75,7 +75,7 @@ export function ChoosePathSection() {
       courseCount: "14 Courses",
       duration: "12 Weeks",
       difficulty: "Intermediate",
-      icon: <Layout className="w-5 h-5 text-[#0073E6]" />,
+      icon: <Layout className="w-5 h-5 text-[#0D6EFD]" />,
       iconComponent: Layout,
       appleVariant: "xcode-blue",
       motif: "SSR/RSC",
@@ -92,7 +92,7 @@ export function ChoosePathSection() {
       courseCount: "10 Courses",
       duration: "14 Weeks",
       difficulty: "Intermediate",
-      icon: <Database className="w-5 h-5 text-[#0073E6]" />,
+      icon: <Database className="w-5 h-5 text-[#0D6EFD]" />,
       iconComponent: Database,
       appleVariant: "metal-purple",
       motif: "PIPELINE",
@@ -109,7 +109,7 @@ export function ChoosePathSection() {
       courseCount: "11 Courses",
       duration: "12 Weeks",
       difficulty: "Advanced",
-      icon: <Server className="w-5 h-5 text-[#0073E6]" />,
+      icon: <Server className="w-5 h-5 text-[#0D6EFD]" />,
       iconComponent: Server,
       appleVariant: "testflight-cyan",
       motif: "MICROSERVICE",
@@ -126,7 +126,7 @@ export function ChoosePathSection() {
       courseCount: "8 Courses",
       duration: "10 Weeks",
       difficulty: "Advanced",
-      icon: <ShieldCheck className="w-5 h-5 text-[#0073E6]" />,
+      icon: <ShieldCheck className="w-5 h-5 text-[#0D6EFD]" />,
       iconComponent: ShieldCheck,
       appleVariant: "music-rose",
       motif: "DEFENSE",
@@ -143,7 +143,7 @@ export function ChoosePathSection() {
       courseCount: "9 Courses",
       duration: "8 Weeks",
       difficulty: "Advanced",
-      icon: <Network className="w-5 h-5 text-[#0073E6]" />,
+      icon: <Network className="w-5 h-5 text-[#0D6EFD]" />,
       iconComponent: Network,
       appleVariant: "safari-teal",
       motif: "CONSENSUS",
@@ -178,7 +178,7 @@ export function ChoosePathSection() {
     <section
       id="learning-paths"
       ref={sectionRef}
-      className="relative w-full py-16 sm:py-20 lg:py-24 bg-white dark:bg-[#0B0E14] border-b border-[#E6E6E3] dark:border-[#232D3F] transition-colors overflow-hidden"
+      className="relative w-full py-16 sm:py-20 lg:py-24 bg-white dark:bg-[#0B0E14] border-b border-[#E2E8F0] dark:border-[#232D3F] transition-colors overflow-hidden"
     >
       {/* Subtle Engineering Drawing Blueprint Grid */}
       <TechnicalGrid opacity="opacity-[0.25]" />
@@ -198,10 +198,10 @@ export function ChoosePathSection() {
             <div className="flex items-center gap-2 mb-2 font-mono text-xs text-[#667085] dark:text-[#94A3B8]">
               <span>CURRICULUM BLUEPRINTS</span>
               <span>•</span>
-              <span className="font-semibold text-[#171717] dark:text-white">What do you want to become?</span>
+              <span className="font-semibold text-[#0F172A] dark:text-white">What do you want to become?</span>
             </div>
 
-            <h2 className="font-ui font-extrabold text-3xl sm:text-4xl lg:text-[46px] leading-[1.08] text-[#171717] dark:text-white tracking-tight">
+            <h2 className="font-ui font-extrabold text-3xl sm:text-4xl lg:text-[46px] leading-[1.08] text-[#0F172A] dark:text-white tracking-tight">
               WHAT DO YOU WANT TO BUILD?
             </h2>
 
@@ -212,7 +212,7 @@ export function ChoosePathSection() {
 
           <Link
             href="/paths"
-            className="group inline-flex items-center gap-2 text-sm font-sans font-semibold text-[#171717] dark:text-white hover:text-[#F05A00] dark:hover:text-[#F05A00] transition-colors shrink-0"
+            className="group inline-flex items-center gap-2 text-sm font-sans font-semibold text-[#0F172A] dark:text-white hover:text-[#0D6EFD] dark:hover:text-[#0D6EFD] transition-colors shrink-0"
           >
             <span>Compare all 6 paths</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -234,10 +234,10 @@ export function ChoosePathSection() {
                 onMouseLeave={() => setHoveredIdx(null)}
                 className={`group relative flex flex-col justify-between p-6 rounded-2xl border transition-all duration-300 ${
                   isHovered
-                    ? "bg-white dark:bg-[#141C2B] border-[#F05A00] shadow-[0_16px_36px_rgba(240,90,0,0.12)] scale-[1.02] z-20"
+                    ? "bg-white dark:bg-[#141C2B] border-[#0D6EFD] shadow-[0_16px_36px_rgba(240,90,0,0.12)] scale-[1.02] z-20"
                     : isOtherHovered
-                    ? "bg-[#FAFAF8]/70 dark:bg-[#101520]/70 border-[#E6E6E3] dark:border-[#232D3F] opacity-85"
-                    : "bg-[#FAFAF8] dark:bg-[#111722] border-[#E6E6E3] dark:border-[#232D3F] hover:border-[#F05A00]/50"
+                    ? "bg-[#F5F9FF]/70 dark:bg-[#101520]/70 border-[#E2E8F0] dark:border-[#232D3F] opacity-85"
+                    : "bg-[#F5F9FF] dark:bg-[#111722] border-[#E2E8F0] dark:border-[#232D3F] hover:border-[#0D6EFD]/50"
                 }`}
               >
                 <div>
@@ -246,8 +246,8 @@ export function ChoosePathSection() {
                     <div className="flex items-center gap-2">
                       <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded transition-colors ${
                         isHovered
-                          ? "bg-[#F05A00] text-white"
-                          : "bg-white dark:bg-[#1A2333] text-[#667085] dark:text-[#94A3B8] border border-[#E6E6E3] dark:border-[#232D3F]"
+                          ? "bg-[#0D6EFD] text-white"
+                          : "bg-white dark:bg-[#1A2333] text-[#667085] dark:text-[#94A3B8] border border-[#E2E8F0] dark:border-[#232D3F]"
                       }`}>
                         {p.num}
                       </span>
@@ -274,12 +274,12 @@ export function ChoosePathSection() {
                     <div className="space-y-0.5 pt-0.5">
                       <h3 className={`font-ui font-extrabold tracking-tight transition-all duration-200 ${
                         isHovered
-                          ? "text-2xl text-[#F05A00]"
-                          : "text-xl text-[#171717] dark:text-white group-hover:text-[#F05A00]"
+                          ? "text-2xl text-[#0D6EFD]"
+                          : "text-xl text-[#0F172A] dark:text-white group-hover:text-[#0D6EFD]"
                       }`}>
                         {p.title}
                       </h3>
-                      <div className="font-mono text-xs text-[#0073E6] font-medium">
+                      <div className="font-mono text-xs text-[#0D6EFD] font-medium">
                         {p.secondaryTitle}
                       </div>
                     </div>
@@ -295,7 +295,7 @@ export function ChoosePathSection() {
                     {p.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-[#1A2333] text-[#555555] dark:text-[#CBD5E1] border border-[#E6E6E3] dark:border-[#232D3F]"
+                        className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-[#1A2333] text-[#555555] dark:text-[#CBD5E1] border border-[#E2E8F0] dark:border-[#232D3F]"
                       >
                         {skill}
                       </span>
@@ -308,21 +308,21 @@ export function ChoosePathSection() {
                   }`}>
                     <div className="flex items-center justify-between text-[9px] text-[#64748B] mb-1">
                       <span># ARCHITECTURE SPEC</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] animate-pulse" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] animate-pulse" />
                     </div>
                     <div className="truncate">{p.techDiagram}</div>
                   </div>
                 </div>
 
                 {/* Bottom Action Bar */}
-                <div className="pt-4 border-t border-[#E6E6E3] dark:border-[#232D3F] flex items-center justify-between">
+                <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between">
                   <span className="text-xs font-mono text-[#8C95A6] dark:text-[#64748B] font-medium">
                     {p.difficulty}
                   </span>
 
                   <Link
                     href={p.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-ui font-bold text-[#171717] dark:text-white group-hover:text-[#F05A00] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-ui font-bold text-[#0F172A] dark:text-white group-hover:text-[#0D6EFD] transition-colors"
                   >
                     <span>Explore Track</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />

@@ -12,8 +12,8 @@ export function FinalCtaSection() {
 
       <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <div className="max-w-2xl">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#FF9B6A]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F05A00]" />
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#60A5FA]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0D6EFD]" />
             Your next step
           </div>
           <h2 className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl lg:text-5xl">
@@ -29,7 +29,7 @@ export function FinalCtaSection() {
         <div className="flex shrink-0 flex-wrap items-center gap-3.5">
           <Link
             href="/courses"
-            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F05A00] px-6 text-sm font-bold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#D94F00] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#0D6EFD] px-6 text-sm font-bold text-white shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#0B5ED7] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>Start Learning</span>
             <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />

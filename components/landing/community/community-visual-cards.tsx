@@ -34,7 +34,7 @@ const COMMUNITY_CARDS: CommunityCardItem[] = [
     actionLabel: "Solve Challenge",
     href: "/community/challenges",
     badgeText: "Live Challenge",
-    icon: <Code2 className="w-4 h-4 text-[#0073E6]" />,
+    icon: <Code2 className="w-4 h-4 text-[#0D6EFD]" />,
   },
   {
     id: "event",
@@ -70,7 +70,7 @@ export function CommunityVisualCards() {
       {COMMUNITY_CARDS.map((card) => (
         <div
           key={card.id}
-          className="group flex flex-col justify-between rounded-[14px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] p-4 transition-all duration-200 hover:-translate-y-1 hover:border-[#0073E6]/40 dark:hover:border-[#38BDF8]/40 hover:shadow-[0_6px_20px_rgba(0,0,0,0.04)] select-none"
+          className="group flex flex-col justify-between rounded-[14px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] p-4 transition-all duration-200 hover:-translate-y-1 hover:border-[#0D6EFD]/40 dark:hover:border-[#38BDF8]/40 hover:shadow-[0_6px_20px_rgba(0,0,0,0.04)] select-none"
         >
           <div className="space-y-3">
             {/* Visual Icon & Badge Bar */}
@@ -78,7 +78,7 @@ export function CommunityVisualCards() {
               <div className="w-8 h-8 rounded-[8px] bg-[#F7F7F5] dark:bg-[#181818] border border-[#E7E7E3] dark:border-[#262626] flex items-center justify-center">
                 {card.icon}
               </div>
-              <span className="text-[10px] font-mono font-medium text-[#0073E6] dark:text-[#38BDF8] bg-[#0073E6]/10 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-mono font-medium text-[#0D6EFD] dark:text-[#38BDF8] bg-[#0D6EFD]/10 px-2 py-0.5 rounded-full">
                 {card.badgeText}
               </span>
             </div>
@@ -88,7 +88,7 @@ export function CommunityVisualCards() {
               <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#8A8A8A]">
                 {card.category}
               </span>
-              <h4 className="font-sans font-bold text-[15px] sm:text-[16px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+              <h4 className="font-sans font-bold text-[15px] sm:text-[16px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
                 {card.title}
               </h4>
             </div>
@@ -103,7 +103,7 @@ export function CommunityVisualCards() {
           <div className="pt-3 mt-3 border-t border-[#E7E7E3] dark:border-[#232D3F]">
             <Link
               href={card.href}
-              className="inline-flex items-center gap-1 text-[12px] font-sans font-medium text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors"
+              className="inline-flex items-center gap-1 text-[12px] font-sans font-medium text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors"
             >
               <span>{card.actionLabel}</span>
               <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />

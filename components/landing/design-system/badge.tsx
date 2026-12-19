@@ -46,7 +46,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
         dot: "bg-[#64748B]",
       },
       sapphire: {
-        container: "bg-[#0073E6]/10 text-action-sapphire border border-[#0073E6]/25 font-semibold",
+        container: "bg-[#0D6EFD]/10 text-action-sapphire border border-[#0D6EFD]/25 font-semibold",
         dot: "bg-action-sapphire",
       },
       gold: {

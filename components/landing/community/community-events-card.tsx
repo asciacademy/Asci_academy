@@ -26,7 +26,7 @@ export function CommunityEventsCard() {
           </p>
         </div>
 
-        <span className="text-xs font-mono text-[#0073E6] dark:text-[#38BDF8] px-3 py-1 rounded-[6px] bg-[#0073E6]/10 border border-[#0073E6]/20 self-start sm:self-auto shrink-0 flex items-center gap-1.5">
+        <span className="text-xs font-mono text-[#0D6EFD] dark:text-[#38BDF8] px-3 py-1 rounded-[6px] bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 self-start sm:self-auto shrink-0 flex items-center gap-1.5">
           <Calendar className="w-3.5 h-3.5 text-[#F59E0B]" />
           Weekly Recurring Cadence
         </span>
@@ -41,7 +41,7 @@ export function CommunityEventsCard() {
             <div className="space-y-3">
               {/* Event Badge & Frequency */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-[5px] bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-[#0073E6]/20">
+                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-[5px] bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-[#0D6EFD]/20">
                   {evt.type}
                 </span>
 
@@ -73,8 +73,8 @@ export function CommunityEventsCard() {
 
               <div className="flex items-center justify-between text-[11px] text-[#8A8A8A]">
                 <span>{evt.format}</span>
-                <span className="text-[#0073E6] dark:text-[#38BDF8] font-semibold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] dark:bg-[#38BDF8]" />
+                <span className="text-[#0D6EFD] dark:text-[#38BDF8] font-semibold flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] dark:bg-[#38BDF8]" />
                   {evt.accessLevel}
                 </span>
               </div>
@@ -88,7 +88,7 @@ export function CommunityEventsCard() {
         <div className="space-y-1">
           <div className="font-semibold text-[#151515] dark:text-[#EDEDED] flex items-center gap-2">
             <span>Engineering Hub Channels:</span>
-            <span className="text-[#0073E6] dark:text-[#38BDF8]">Discord Server</span>
+            <span className="text-[#0D6EFD] dark:text-[#38BDF8]">Discord Server</span>
           </div>
           <div className="flex flex-wrap gap-2 text-[#666666] dark:text-[#94A3B8]">
             {COMMUNITY_LOGISTICS.discordHubChannels.map((channel) => (

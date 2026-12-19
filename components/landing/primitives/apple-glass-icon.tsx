@@ -77,11 +77,11 @@ interface AppleGlassIconProps {
 
 const GRADIENT_PRESETS: Record<AppleGradientVariant, { bg: string; iconColor: string }> = {
   "swift-orange": {
-    bg: "bg-gradient-to-br from-[#FF9500] via-[#F05A00] to-[#D94800]",
+    bg: "bg-gradient-to-br from-[#FF9500] via-[#0D6EFD] to-[#D94800]",
     iconColor: "text-white",
   },
   "xcode-blue": {
-    bg: "bg-gradient-to-br from-[#38BDF8] via-[#0073E6] to-[#0A58CA]",
+    bg: "bg-gradient-to-br from-[#38BDF8] via-[#0D6EFD] to-[#0A58CA]",
     iconColor: "text-white",
   },
   "metal-purple": {

@@ -68,7 +68,7 @@ export function AsciLearningModel() {
       <LandingContainer>
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-blue-50 text-[#0073E6] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/80 dark:border-white/10 mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-blue-50 text-[#0D6EFD] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/80 dark:border-white/10 mb-4">
             <span>The ASCI Learning Model</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.1]">
@@ -92,13 +92,13 @@ export function AsciLearningModel() {
                   <span className="text-xs font-mono font-semibold text-slate-400 dark:text-slate-500">
                     {area.number}
                   </span>
-                  <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-400 group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+                  <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-400 group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
 
                 <div className="flex items-baseline gap-2 mb-2">
-                  <h3 className="text-sm font-mono font-bold tracking-wider text-[#0073E6] dark:text-[#38BDF8]">
+                  <h3 className="text-sm font-mono font-bold tracking-wider text-[#0D6EFD] dark:text-[#38BDF8]">
                     {area.title}
                   </h3>
                   <span className="text-xs font-medium text-slate-400 dark:text-slate-500">·</span>
@@ -112,7 +112,7 @@ export function AsciLearningModel() {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/5 flex items-center gap-1 text-xs font-semibold text-[#0073E6] dark:text-[#38BDF8]">
+              <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/5 flex items-center gap-1 text-xs font-semibold text-[#0D6EFD] dark:text-[#38BDF8]">
                 <span>Explore {area.title.toLowerCase()}</span>
                 <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
               </div>

@@ -40,7 +40,7 @@ export function LearningProgressDashboard() {
           {/* Header Row: User Info & Streak */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-6">
             <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#1C4980] to-[#0073E6] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#1C4980] to-[#0D6EFD] text-white flex items-center justify-center font-bold text-sm shadow-xs">
                 AK
               </div>
               <div>
@@ -63,11 +63,11 @@ export function LearningProgressDashboard() {
                 <span className="font-bold">14 Days Streak</span>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 shadow-2xs">
-                <Layers className="w-3.5 h-3.5 text-[#0073E6]" />
+                <Layers className="w-3.5 h-3.5 text-[#0D6EFD]" />
                 <span className="font-bold">8/12 Capstones</span>
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 shadow-2xs">
-                <Award className="w-3.5 h-3.5 text-[#0073E6] dark:text-blue-400" />
+                <Award className="w-3.5 h-3.5 text-[#0D6EFD] dark:text-blue-400" />
                 <span className="font-bold">3 Verified</span>
               </div>
             </div>
@@ -89,7 +89,7 @@ export function LearningProgressDashboard() {
                 </div>
                 <div className="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-white/10 overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#1C4980] to-[#0073E6] rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-[#1C4980] to-[#0D6EFD] rounded-full transition-all duration-500"
                     style={{ width: "80%" }}
                   />
                 </div>

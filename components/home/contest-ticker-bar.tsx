@@ -43,9 +43,9 @@ export function ContestTickerBar() {
       <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
         {/* Left Side: Live Badge & Contest Title */}
         <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0073E6]/20 border border-[#0073E6]/40 text-[#60A5FA] font-mono text-[11px] font-bold uppercase tracking-wider">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] animate-ping" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0D6EFD]/20 border border-[#0D6EFD]/40 text-[#60A5FA] font-mono text-[11px] font-bold uppercase tracking-wider">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] animate-ping" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
             <span>LIVE CONTEST</span>
           </div>
 
@@ -75,7 +75,7 @@ export function ContestTickerBar() {
 
           <Link
             href="/competitions"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[8px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold font-sans text-xs transition-colors shadow-xs active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-[8px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold font-sans text-xs transition-colors shadow-xs active:scale-[0.98]"
           >
             <span>Enter Contest</span>
             <ArrowRight className="w-3.5 h-3.5" />

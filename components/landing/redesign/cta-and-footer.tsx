@@ -72,7 +72,7 @@ export function RedesignFooter() {
                   <span className="font-sans font-medium text-xl sm:text-2xl tracking-tight text-slate-200">
                     Academy
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] inline-block ml-0.5" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] inline-block ml-0.5" />
                 </div>
                 <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-slate-400">
                   Academy of Software Craft &amp; Intelligence
@@ -135,12 +135,12 @@ export function RedesignFooter() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="engineer@company.com"
                       required
-                      className="w-full h-10 pl-9 pr-3 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#0073E6] focus:ring-1 focus:ring-[#0073E6] transition-all font-mono"
+                      className="w-full h-10 pl-9 pr-3 rounded-xl bg-black/40 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#0D6EFD] focus:ring-1 focus:ring-[#0D6EFD] transition-all font-mono"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="h-10 px-4 rounded-xl bg-[#1C49C2] hover:bg-[#0073E6] text-white text-xs font-semibold shrink-0 transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="h-10 px-4 rounded-xl bg-[#1C49C2] hover:bg-[#0D6EFD] text-white text-xs font-semibold shrink-0 transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Subscribe</span>
                     <ArrowRight className="w-3.5 h-3.5" />

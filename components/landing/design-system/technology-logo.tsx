@@ -173,7 +173,7 @@ const TECH_REGISTRY: Record<TechnologyKey, TechnologyDefinition> = {
   },
   react: {
     label: "React UI Library",
-    officialColor: "#0073E6", // sapphire aligned with official tone
+    officialColor: "#0D6EFD", // sapphire aligned with official tone
     viewBox: "0 0 128 128",
     renderSvg: (hovered) => (
       <svg

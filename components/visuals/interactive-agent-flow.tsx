@@ -108,7 +108,7 @@ export function InteractiveAgentFlow() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border/60 dark:border-white/10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#0073E6] animate-pulse" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#0D6EFD] animate-pulse" />
             <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight">
               Interactive Multi-Agent Architecture Visualizer
             </h3>
@@ -124,7 +124,7 @@ export function InteractiveAgentFlow() {
             type="button"
             onClick={runSimulation}
             disabled={isPlaying}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] disabled:opacity-50 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
           >
             {isPlaying ? (
               <>
@@ -159,7 +159,7 @@ export function InteractiveAgentFlow() {
           {/* Animated Glowing Packet Beam */}
           {isPlaying && (
             <motion.div
-              className="h-full bg-gradient-to-r from-transparent via-[#0073E6] to-[#38BDF8] shadow-[0_0_12px_#0073E6]"
+              className="h-full bg-gradient-to-r from-transparent via-[#0D6EFD] to-[#38BDF8] shadow-[0_0_12px_#0D6EFD]"
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
               transition={{ duration: 4.8, ease: "linear" }}
@@ -173,7 +173,7 @@ export function InteractiveAgentFlow() {
           <div
             className={`p-4 rounded-[12px] border transition-all duration-300 flex flex-col justify-between space-y-3 ${
               currentStep === 1
-                ? "bg-[#0073E6]/10 border-[#0073E6] shadow-md ring-2 ring-[#0073E6]/20"
+                ? "bg-[#0D6EFD]/10 border-[#0D6EFD] shadow-md ring-2 ring-[#0D6EFD]/20"
                 : "bg-secondary/50 dark:bg-[#121824] border-border/80 dark:border-white/5"
             }`}
           >
@@ -183,13 +183,13 @@ export function InteractiveAgentFlow() {
               </span>
               <span
                 className={`w-2 h-2 rounded-full ${
-                  currentStep === 1 ? "bg-[#0073E6] animate-ping" : currentStep > 1 ? "bg-emerald-500" : "bg-neutral-600"
+                  currentStep === 1 ? "bg-[#0D6EFD] animate-ping" : currentStep > 1 ? "bg-emerald-500" : "bg-neutral-600"
                 }`}
               />
             </div>
 
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-[8px] bg-[#0073E6]/10 text-[#0073E6] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-[8px] bg-[#0D6EFD]/10 text-[#0D6EFD] flex items-center justify-center shrink-0">
                 <Terminal className="w-4 h-4" />
               </div>
               <div>
@@ -207,7 +207,7 @@ export function InteractiveAgentFlow() {
           <div
             className={`p-4 rounded-[12px] border transition-all duration-300 flex flex-col justify-between space-y-3 ${
               currentStep === 2
-                ? "bg-[#0073E6]/10 border-[#0073E6] shadow-md ring-2 ring-[#0073E6]/20"
+                ? "bg-[#0D6EFD]/10 border-[#0D6EFD] shadow-md ring-2 ring-[#0D6EFD]/20"
                 : "bg-secondary/50 dark:bg-[#121824] border-border/80 dark:border-white/5"
             }`}
           >
@@ -217,7 +217,7 @@ export function InteractiveAgentFlow() {
               </span>
               <span
                 className={`w-2 h-2 rounded-full ${
-                  currentStep === 2 ? "bg-[#0073E6] animate-ping" : currentStep > 2 ? "bg-emerald-500" : "bg-neutral-600"
+                  currentStep === 2 ? "bg-[#0D6EFD] animate-ping" : currentStep > 2 ? "bg-emerald-500" : "bg-neutral-600"
                 }`}
               />
             </div>
@@ -241,7 +241,7 @@ export function InteractiveAgentFlow() {
           <div
             className={`p-4 rounded-[12px] border transition-all duration-300 flex flex-col justify-between space-y-3 ${
               currentStep === 3
-                ? "bg-[#0073E6]/10 border-[#0073E6] shadow-md ring-2 ring-[#0073E6]/20"
+                ? "bg-[#0D6EFD]/10 border-[#0D6EFD] shadow-md ring-2 ring-[#0D6EFD]/20"
                 : "bg-secondary/50 dark:bg-[#121824] border-border/80 dark:border-white/5"
             }`}
           >
@@ -251,7 +251,7 @@ export function InteractiveAgentFlow() {
               </span>
               <span
                 className={`w-2 h-2 rounded-full ${
-                  currentStep === 3 ? "bg-[#0073E6] animate-ping" : currentStep > 3 ? "bg-emerald-500" : "bg-neutral-600"
+                  currentStep === 3 ? "bg-[#0D6EFD] animate-ping" : currentStep > 3 ? "bg-emerald-500" : "bg-neutral-600"
                 }`}
               />
             </div>
@@ -311,7 +311,7 @@ export function InteractiveAgentFlow() {
       <div className="p-4 rounded-[10px] bg-[#0B0E14] text-slate-100 font-mono text-xs border border-white/10 space-y-2">
         <div className="flex items-center justify-between text-[11px] text-slate-400 pb-2 border-b border-white/10">
           <div className="flex items-center gap-2">
-            <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+            <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
             <span>Agent Telemetry Output Stream</span>
           </div>
           <span className="text-[10px] font-mono text-emerald-400">
@@ -332,7 +332,7 @@ export function InteractiveAgentFlow() {
                 animate={{ opacity: 1, x: 0 }}
                 className="text-xs text-slate-300 leading-relaxed font-mono flex items-start gap-2"
               >
-                <span className="text-[#0073E6] shrink-0">›</span>
+                <span className="text-[#0D6EFD] shrink-0">›</span>
                 <span>{log}</span>
               </motion.div>
             ))

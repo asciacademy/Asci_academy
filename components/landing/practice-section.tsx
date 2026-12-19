@@ -52,7 +52,7 @@ export function LandingPracticeSection() {
           <div className="shrink-0">
             <Link
               href="/dsa"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#1C49C2] hover:bg-[#0073E6] text-white text-sm font-bold transition-all shadow-[0_2px_12px_rgba(28,73,194,0.22)] hover:shadow-[0_4px_18px_rgba(0,115,230,0.32)] active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-[#0073E6] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#1C49C2] hover:bg-[#0D6EFD] text-white text-sm font-bold transition-all shadow-[0_2px_12px_rgba(28,73,194,0.22)] hover:shadow-[0_4px_18px_rgba(0,115,230,0.32)] active:scale-95 focus:outline-hidden focus:ring-2 focus:ring-[#0D6EFD] cursor-pointer"
             >
               <span>Start Practicing</span>
               <ArrowRight className="w-4 h-4" />
@@ -94,13 +94,13 @@ export function LandingPracticeSection() {
                 disabled={isRunning}
                 className="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 active:scale-95 focus:outline-hidden"
               >
-                <Play className={`w-3 h-3 text-[#0073E6] fill-current ${isRunning ? "animate-spin" : ""}`} />
+                <Play className={`w-3 h-3 text-[#0D6EFD] fill-current ${isRunning ? "animate-spin" : ""}`} />
                 <span>{isRunning ? "Running..." : "Run"}</span>
               </button>
 
               <Link
                 href="/dsa"
-                className="px-4 py-1.5 rounded-lg bg-[#0073E6] hover:bg-[#1C49C2] text-white font-bold transition-all flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 focus:outline-hidden"
+                className="px-4 py-1.5 rounded-lg bg-[#0D6EFD] hover:bg-[#1C49C2] text-white font-bold transition-all flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 focus:outline-hidden"
               >
                 <span>Submit</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -112,7 +112,7 @@ export function LandingPracticeSection() {
           <div className="p-4 sm:p-6 bg-slate-950/80 border-b border-slate-800 overflow-x-auto">
             <div className="flex items-center justify-between text-slate-500 text-[11px] pb-3 border-b border-slate-850">
               <span className="flex items-center gap-2">
-                <Code2 className="w-3.5 h-3.5 text-[#0073E6]" />
+                <Code2 className="w-3.5 h-3.5 text-[#0D6EFD]" />
                 <span className="text-slate-300 font-semibold">twoSum.js</span>
                 <span>• JavaScript ES2024</span>
               </span>
@@ -162,7 +162,7 @@ export function LandingPracticeSection() {
 
                 <div className="flex items-center gap-1.5">
                   <span className="text-slate-500">Memory:</span>
-                  <span className="text-[#0073E6] font-bold">11.4 MB</span>
+                  <span className="text-[#0D6EFD] font-bold">11.4 MB</span>
                   <span className="text-[10px] text-slate-500">(Beats 88.6%)</span>
                 </div>
               </div>
@@ -180,7 +180,7 @@ export function LandingPracticeSection() {
                   onClick={() => setActiveTest(test.id)}
                   className={`p-3 rounded-xl border transition-all cursor-pointer ${
                     activeTest === test.id
-                      ? "bg-slate-800 border-[#0073E6]"
+                      ? "bg-slate-800 border-[#0D6EFD]"
                       : "bg-slate-950/60 border-slate-800 hover:border-slate-700"
                   }`}
                 >
@@ -202,7 +202,7 @@ export function LandingPracticeSection() {
               
               <Link
                 href="/dsa"
-                className="text-[#0073E6] hover:text-white transition-colors font-bold flex items-center gap-1"
+                className="text-[#0D6EFD] hover:text-white transition-colors font-bold flex items-center gap-1"
               >
                 <span>Browse all 474 algorithmic problems in Striver A2Z</span>
                 <ChevronRight className="w-3.5 h-3.5" />

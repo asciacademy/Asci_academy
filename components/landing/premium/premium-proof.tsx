@@ -36,7 +36,7 @@ const FEATURED: OpportunityCardData[] = [
     kind: "internship",
     href: "/internships",
     logoText: "SE",
-    logoColor: "#0073E6",
+    logoColor: "#0D6EFD",
     badge: "New",
     badgeTone: "new",
     deadline: "14 days left",
@@ -98,7 +98,7 @@ export function FeaturedRail() {
             <button
               type="button"
               onClick={() => scrollBy(-1)}
-              className="hidden sm:inline-flex w-9 h-9 items-center justify-center rounded-full border border-[#E2E2E2] bg-white text-[#727272] hover:text-[#0073E6] transition-colors active:scale-[0.96]"
+              className="hidden sm:inline-flex w-9 h-9 items-center justify-center rounded-full border border-[#E2E2E2] bg-white text-[#727272] hover:text-[#0D6EFD] transition-colors active:scale-[0.96]"
               aria-label="Scroll left"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -106,14 +106,14 @@ export function FeaturedRail() {
             <button
               type="button"
               onClick={() => scrollBy(1)}
-              className="hidden sm:inline-flex w-9 h-9 items-center justify-center rounded-full border border-[#E2E2E2] bg-white text-[#727272] hover:text-[#0073E6] transition-colors active:scale-[0.96]"
+              className="hidden sm:inline-flex w-9 h-9 items-center justify-center rounded-full border border-[#E2E2E2] bg-white text-[#727272] hover:text-[#0D6EFD] transition-colors active:scale-[0.96]"
               aria-label="Scroll right"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
             <Link
               href="/discover"
-              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0073E6]"
+              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D6EFD]"
             >
               Discover
               <ArrowRight className="w-3.5 h-3.5" />
@@ -157,7 +157,7 @@ export function SocialProof() {
             transition={{ duration: 0.45, ease: EASE_OUT }}
             className="lg:col-span-5"
           >
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0073E6] mb-2">
+            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0D6EFD] mb-2">
               Outcomes
             </p>
             <h2 className="font-[family-name:var(--font-plus-jakarta)] text-2xl sm:text-3xl font-bold tracking-tight text-[#112C4D] leading-tight">
@@ -185,7 +185,7 @@ export function SocialProof() {
             transition={{ duration: 0.45, ease: EASE_OUT, delay: reduce ? 0 : 0.08 }}
             className="lg:col-span-7 relative rounded-2xl border border-[#E2E2E2] bg-[#F8FBFE] p-7 sm:p-9"
           >
-            <Quote className="w-8 h-8 text-[#0073E6]/30 mb-4" />
+            <Quote className="w-8 h-8 text-[#0D6EFD]/30 mb-4" />
             <p className="text-lg sm:text-xl font-medium leading-relaxed text-[#112C4D] tracking-tight">
               “ASCI connected my DSA practice to a live hackathon and an internship interview in the same month. The arena and opportunity rails finally felt like one product.”
             </p>
@@ -215,7 +215,7 @@ export function PremiumFinalCta() {
           whileInView={{ opacity: 1, transform: "translateY(0px)" }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: EASE_OUT }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#112C4D] via-[#1C4980] to-[#0073E6] px-7 py-12 sm:px-12 sm:py-14 text-center text-white"
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#112C4D] via-[#1C4980] to-[#0D6EFD] px-7 py-12 sm:px-12 sm:py-14 text-center text-white"
         >
           <div className="absolute -top-20 right-0 w-72 h-72 rounded-full bg-white/10 blur-3xl pointer-events-none" />
           <div className="relative z-10 max-w-2xl mx-auto">

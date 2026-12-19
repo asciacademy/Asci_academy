@@ -71,7 +71,7 @@ export function AxelMentorShowcase() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider mb-1">
             <Cpu className="w-3.5 h-3.5" />
             <span>STATIC ANALYSIS &amp; RUNTIME TRACING</span>
           </div>
@@ -95,8 +95,8 @@ export function AxelMentorShowcase() {
             onClick={() => setSelectedScenario(s)}
             className={`px-3 py-2 rounded-[8px] whitespace-nowrap transition-all cursor-pointer font-sans font-medium ${
               selectedScenario.id === s.id
-                ? "bg-[#0073E6] text-white font-semibold shadow-xs"
-                : "bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0073E6] dark:hover:text-white"
+                ? "bg-[#0D6EFD] text-white font-semibold shadow-xs"
+                : "bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0D6EFD] dark:hover:text-white"
             }`}
           >
             {s.title}
@@ -146,11 +146,11 @@ export function AxelMentorShowcase() {
 
           {/* Engine Telemetry Analysis */}
           <div className="flex items-start gap-3">
-            <div className="w-7 h-7 rounded-[6px] bg-[#0073E6] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 shadow-xs">
+            <div className="w-7 h-7 rounded-[6px] bg-[#0D6EFD] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 shadow-xs">
               <Cpu className="w-3.5 h-3.5" />
             </div>
             <div className="space-y-3 max-w-xl text-[#EDEDED]">
-              <div className="p-3.5 rounded-[8px] bg-[#0E1726] border border-[#0073E6]/30 space-y-2">
+              <div className="p-3.5 rounded-[8px] bg-[#0E1726] border border-[#0D6EFD]/30 space-y-2">
                 <div className="text-[#60A5FA] font-bold flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>Asymptotic Bottleneck Identified</span>
@@ -170,7 +170,7 @@ export function AxelMentorShowcase() {
                   <span className="text-rose-400 font-semibold">Current: </span>
                   <span className="text-[#94A3B8]">{selectedScenario.complexityBefore}</span>
                 </div>
-                <div className="p-2 rounded-[6px] bg-[#0A0F1D] border border-[#0073E6]/40">
+                <div className="p-2 rounded-[6px] bg-[#0A0F1D] border border-[#0D6EFD]/40">
                   <span className="text-[#60A5FA] font-semibold">Optimized: </span>
                   <span className="text-white">{selectedScenario.complexityAfter}</span>
                 </div>
@@ -182,7 +182,7 @@ export function AxelMentorShowcase() {
         {/* Terminal Action Bar */}
         <div className="bg-[#111C33] border-t border-[#1E293B] px-4 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-[#94A3B8] flex-1">
-            <span className="text-[#0073E6] font-bold">&gt;</span>
+            <span className="text-[#0D6EFD] font-bold">&gt;</span>
             <span className="text-xs text-[#94A3B8]">
               Automated invariant tracing is embedded in all 474 practice arena problems.
             </span>
@@ -190,7 +190,7 @@ export function AxelMentorShowcase() {
 
           <Link
             href="/dsa"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-xs transition-colors shrink-0 shadow-xs cursor-pointer font-sans"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-xs transition-colors shrink-0 shadow-xs cursor-pointer font-sans"
           >
             <span>Open Practice Arena</span>
             <ArrowRight className="w-3.5 h-3.5" />

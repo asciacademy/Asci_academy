@@ -109,7 +109,7 @@ export function FeaturedLiveSession({ session }: FeaturedLiveSessionProps) {
         </div>
 
         {/* 3. Instructor Profile Box */}
-        <div className="p-3.5 rounded-[12px] bg-[#FDFDFC] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-3.5 rounded-[12px] bg-[#FFFFFF] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Avatar
               initials={session.instructor.name.split(" ").map(n => n[0]).join("")}
@@ -128,7 +128,7 @@ export function FeaturedLiveSession({ session }: FeaturedLiveSessionProps) {
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#0073E6] bg-[#0073E6]/10 px-2.5 py-1 rounded-[7px] self-start sm:self-auto">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#0D6EFD] bg-[#0D6EFD]/10 px-2.5 py-1 rounded-[7px] self-start sm:self-auto">
             <Radio className="w-3 h-3 animate-pulse" />
             <span>Screen &amp; Code Sync Active</span>
           </div>
@@ -143,7 +143,7 @@ export function FeaturedLiveSession({ session }: FeaturedLiveSessionProps) {
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12.5px] text-[#151515] dark:text-[#EDEDED] font-sans">
               {session.agenda.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD] shrink-0 mt-0.5" />
                   <span className="leading-snug">{item}</span>
                 </li>
               ))}

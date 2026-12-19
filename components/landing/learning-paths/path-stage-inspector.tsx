@@ -46,7 +46,7 @@ export function PathStageInspector({ path, stage }: PathStageInspectorProps) {
           <div className="lg:col-span-7 space-y-5">
             {/* Stage Eyebrow & Index */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-[5px] bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111]">
+              <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-[5px] bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111]">
                 STEP 0{stage.stepIndex} OF {path.stages.length}
               </span>
               <Badge variant="accent">{stage.tier} TIER</Badge>
@@ -82,7 +82,7 @@ export function PathStageInspector({ path, stage }: PathStageInspectorProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {stage.skillsLearned.map((skill, i) => (
                   <div key={i} className="flex items-center gap-2 text-[13px] font-sans text-[#151515] dark:text-[#EDEDED]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD] shrink-0" />
                     <span>{skill}</span>
                   </div>
                 ))}
@@ -106,7 +106,7 @@ export function PathStageInspector({ path, stage }: PathStageInspectorProps) {
           </div>
 
           {/* Right Column (5 cols): Path Outcome & Capstone Summary */}
-          <div className="lg:col-span-5 p-5 sm:p-6 rounded-[14px] bg-[#FDFDFC] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-5">
+          <div className="lg:col-span-5 p-5 sm:p-6 rounded-[14px] bg-[#FFFFFF] dark:bg-[#0B0E14] border border-[#E7E7E3] dark:border-[#232D3F] space-y-5">
             <div className="flex items-center justify-between text-xs font-mono text-[#8A8A8A] pb-3 border-b border-[#E7E7E3] dark:border-[#232D3F]">
               <span className="uppercase tracking-[0.06em] font-semibold">Track Blueprint</span>
               <span className="flex items-center gap-1.5 text-[#151515] dark:text-[#EDEDED] font-bold">
@@ -117,7 +117,7 @@ export function PathStageInspector({ path, stage }: PathStageInspectorProps) {
 
             {/* Capstone Preview */}
             <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-mono text-[#0073E6] uppercase tracking-[0.06em] font-bold">
+              <div className="flex items-center gap-1.5 text-xs font-mono text-[#0D6EFD] uppercase tracking-[0.06em] font-bold">
                 <Layers className="w-3.5 h-3.5" />
                 <span>Capstone Project Outcome</span>
               </div>
@@ -139,7 +139,7 @@ export function PathStageInspector({ path, stage }: PathStageInspectorProps) {
                 {path.targetRoles.map((role) => (
                   <span
                     key={role}
-                    className="px-2.5 py-0.5 rounded-[5px] text-[11.5px] font-sans font-medium bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-[#0073E6]/20"
+                    className="px-2.5 py-0.5 rounded-[5px] text-[11.5px] font-sans font-medium bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-[#0D6EFD]/20"
                   >
                     {role}
                   </span>

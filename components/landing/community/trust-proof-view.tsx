@@ -48,15 +48,15 @@ export function TrustProofView() {
           </p>
         </div>
 
-        <span className="text-xs font-mono text-[#0073E6] dark:text-[#38BDF8] px-3 py-1 rounded-[6px] bg-[#0073E6]/10 border border-[#0073E6]/20 self-start sm:self-auto shrink-0 flex items-center gap-1.5">
+        <span className="text-xs font-mono text-[#0D6EFD] dark:text-[#38BDF8] px-3 py-1 rounded-[6px] bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 self-start sm:self-auto shrink-0 flex items-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-[#F59E0B]" />
           Zero-Fabrication Policy
         </span>
       </div>
 
       {/* 2. The Zero-Fabrication Pledge Banner */}
-      <div className="p-5 sm:p-6 rounded-[14px] bg-[#0073E6]/5 dark:bg-[#0073E6]/10 border border-[#0073E6]/20 space-y-3">
-        <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#0073E6] dark:text-[#38BDF8]">
+      <div className="p-5 sm:p-6 rounded-[14px] bg-[#0D6EFD]/5 dark:bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 space-y-3">
+        <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#0D6EFD] dark:text-[#38BDF8]">
           <AlertCircle className="w-4 h-4 text-[#F59E0B]" />
           <span>ASCI ACADEMY AUTHENTICITY COMMITMENT</span>
         </div>
@@ -81,7 +81,7 @@ export function TrustProofView() {
               className="p-5 sm:p-6 rounded-[14px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] flex flex-col justify-between space-y-4 shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
             >
               <div className="space-y-3">
-                <span className="inline-flex text-[10.5px] font-mono font-semibold px-2 py-0.5 rounded-[4px] bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-[#0073E6]/20">
+                <span className="inline-flex text-[10.5px] font-mono font-semibold px-2 py-0.5 rounded-[4px] bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-[#0D6EFD]/20">
                   {signal.standardAuthority}
                 </span>
 
@@ -101,7 +101,7 @@ export function TrustProofView() {
                   <ul className="space-y-1">
                     {signal.coreCompetencies.map((comp) => (
                       <li key={comp} className="flex items-center gap-2 text-[12px] text-[#151515] dark:text-[#EDEDED] font-sans">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6] dark:text-[#38BDF8] shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD] dark:text-[#38BDF8] shrink-0" />
                         <span>{comp}</span>
                       </li>
                     ))}
@@ -130,7 +130,7 @@ export function TrustProofView() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 rounded-[10px] bg-[#F7F7F5] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-2">
-            <div className="text-[11px] font-mono font-bold text-[#0073E6] dark:text-[#38BDF8]">GATE 01</div>
+            <div className="text-[11px] font-mono font-bold text-[#0D6EFD] dark:text-[#38BDF8]">GATE 01</div>
             <div className="font-sans font-semibold text-[14px] text-[#151515] dark:text-[#EDEDED]">AST &amp; Lint Audit</div>
             <p className="text-[12px] text-[#666666] dark:text-[#94A3B8] font-sans">
               Automated static analysis enforcing zero unreachable branches, strict typing, and zero unhandled errors.
@@ -138,7 +138,7 @@ export function TrustProofView() {
           </div>
 
           <div className="p-4 rounded-[10px] bg-[#F7F7F5] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-2">
-            <div className="text-[11px] font-mono font-bold text-[#0073E6] dark:text-[#38BDF8]">GATE 02</div>
+            <div className="text-[11px] font-mono font-bold text-[#0D6EFD] dark:text-[#38BDF8]">GATE 02</div>
             <div className="font-sans font-semibold text-[14px] text-[#151515] dark:text-[#EDEDED]">&gt;90% Test Coverage</div>
             <p className="text-[12px] text-[#666666] dark:text-[#94A3B8] font-sans">
               Unit, integration, and property-based regression suites validated automatically on GitHub Actions CI.
@@ -146,7 +146,7 @@ export function TrustProofView() {
           </div>
 
           <div className="p-4 rounded-[10px] bg-[#F7F7F5] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-2">
-            <div className="text-[11px] font-mono font-bold text-[#0073E6] dark:text-[#38BDF8]">GATE 03</div>
+            <div className="text-[11px] font-mono font-bold text-[#0D6EFD] dark:text-[#38BDF8]">GATE 03</div>
             <div className="font-sans font-semibold text-[14px] text-[#151515] dark:text-[#EDEDED]">Chaos &amp; Fault Tolerance</div>
             <p className="text-[12px] text-[#666666] dark:text-[#94A3B8] font-sans">
               Injecting artificial network dropouts and node churn to verify zero data loss and automated recovery.
@@ -154,7 +154,7 @@ export function TrustProofView() {
           </div>
 
           <div className="p-4 rounded-[10px] bg-[#F7F7F5] dark:bg-[#161D2B] border border-[#E7E7E3] dark:border-[#232D3F] space-y-2">
-            <div className="text-[11px] font-mono font-bold text-[#0073E6] dark:text-[#38BDF8]">GATE 04</div>
+            <div className="text-[11px] font-mono font-bold text-[#0D6EFD] dark:text-[#38BDF8]">GATE 04</div>
             <div className="font-sans font-semibold text-[14px] text-[#151515] dark:text-[#EDEDED]">Staff Oral Defense</div>
             <p className="text-[12px] text-[#666666] dark:text-[#94A3B8] font-sans">
               30-minute live probe with lead faculty where the student defends design trade-offs and scaling bottlenecks.
@@ -192,7 +192,7 @@ export function TrustProofView() {
                 <div className="text-[#666666] dark:text-[#94A3B8] font-sans">
                   {refl.role} • {refl.cohort}
                 </div>
-                <div className="text-[11px] font-mono text-[#0073E6] dark:text-[#38BDF8]">
+                <div className="text-[11px] font-mono text-[#0D6EFD] dark:text-[#38BDF8]">
                   Project: {refl.projectBuilt}
                 </div>
               </div>

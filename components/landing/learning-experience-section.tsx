@@ -135,7 +135,7 @@ export function LandingLearningExperienceSection() {
       <Container size="standard">
         {/* 1. Header */}
         <div className="max-w-3xl space-y-3 mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
             <span>METHODOLOGY</span>
           </div>
 
@@ -164,14 +164,14 @@ export function LandingLearningExperienceSection() {
                   onClick={() => setActiveStageIndex(idx)}
                   className={`w-full text-left p-4 rounded-[12px] transition-all cursor-pointer border flex items-start gap-3.5 select-none ${
                     isActive
-                      ? "bg-white dark:bg-[#111722] border-[#0073E6] dark:border-[#38BDF8] shadow-[0_2px_12px_rgba(0,115,230,0.08)]"
+                      ? "bg-white dark:bg-[#111722] border-[#0D6EFD] dark:border-[#38BDF8] shadow-[0_2px_12px_rgba(0,115,230,0.08)]"
                       : "bg-[#FFFFFF]/60 dark:bg-[#111722]/60 border-[#E7E7E3] dark:border-[#232D3F] hover:bg-white dark:hover:bg-[#111722] hover:border-[#D8D8D3]"
                   }`}
                 >
                   <div
                     className={`w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 text-xs font-mono font-bold ${
                       isActive
-                        ? "bg-[#0073E6] text-white"
+                        ? "bg-[#0D6EFD] text-white"
                         : "bg-[#F0F0EE] dark:bg-[#1E2638] text-[#666666] dark:text-[#94A3B8]"
                     }`}
                   >
@@ -184,7 +184,7 @@ export function LandingLearningExperienceSection() {
                         {stage.title}
                       </span>
                       {isActive && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] font-semibold">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] font-semibold">
                           Active
                         </span>
                       )}
@@ -211,7 +211,7 @@ export function LandingLearningExperienceSection() {
                 </span>
               </div>
 
-              <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8]">
+              <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8]">
                 {currentStage.badge}
               </span>
             </div>
@@ -253,7 +253,7 @@ export function LandingLearningExperienceSection() {
                 <button
                   type="button"
                   onClick={() => setActiveStageIndex((prev) => (prev + 1) % STAGES.length)}
-                  className="inline-flex items-center gap-1 font-semibold text-[#0073E6] dark:text-[#38BDF8] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#0D6EFD] dark:text-[#38BDF8] hover:underline cursor-pointer"
                 >
                   <span>Next Step</span>
                   <ArrowRight className="w-3.5 h-3.5" />

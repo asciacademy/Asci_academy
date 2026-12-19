@@ -7,10 +7,10 @@ import { SparkStar, EditorialStamp } from "./doodle-library"
 
 export function EditorialTransformationSection() {
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#FAFAF8] dark:bg-[#111827] border-b border-[#E6E6E3] dark:border-white/10" data-purpose="editorial-transformation-section">
+    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#F5F9FF] dark:bg-[#111827] border-b border-[#E2E8F0] dark:border-white/10" data-purpose="editorial-transformation-section">
       <div className="max-w-[1240px] mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-mono font-bold tracking-widest text-[#F05A00] uppercase block mb-1">
+          <span className="text-xs font-mono font-bold tracking-widest text-[#0D6EFD] uppercase block mb-1">
             THE CAREER ECOSYSTEM
           </span>
           <h2 className="text-3xl sm:text-5xl font-black text-[#111827] dark:text-white tracking-tight uppercase">
@@ -29,7 +29,7 @@ export function EditorialTransformationSection() {
               title: "COURSES",
               desc: "Clear foundations in Python, AI, DSA, and Web Development with interactive step-by-step lessons.",
               tag: "LEARN",
-              borderColor: "border-[#1C49C2] dark:border-[#0073E6]",
+              borderColor: "border-[#1C49C2] dark:border-[#0D6EFD]",
               href: "/courses",
             },
             {
@@ -45,7 +45,7 @@ export function EditorialTransformationSection() {
               title: "PROJECTS",
               desc: "Build real-world apps and production capstones connected directly to your GitHub portfolio.",
               tag: "BUILD",
-              borderColor: "border-[#F05A00]",
+              borderColor: "border-[#0D6EFD]",
               href: "/projects",
             },
             {
@@ -69,14 +69,14 @@ export function EditorialTransformationSection() {
                     {item.tag}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-[#111827] dark:text-white uppercase group-hover:text-[#F05A00] transition-colors">
+                <h3 className="text-xl font-bold text-[#111827] dark:text-white uppercase group-hover:text-[#0D6EFD] transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-xs text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
-              <div className="pt-4 mt-2 border-t border-[#E6E6E3] dark:border-white/10 flex items-center justify-between text-[11px] font-bold text-[#F05A00]">
+              <div className="pt-4 mt-2 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-[11px] font-bold text-[#0D6EFD]">
                 <span>EXPLORE {item.title}</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </div>

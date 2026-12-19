@@ -23,13 +23,13 @@ export function StudentPricingPlans() {
     <section
       id="pricing"
       aria-label="Student Pricing and Plans"
-      className="py-16 sm:py-24 bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
+      className="py-16 sm:py-24 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F]"
     >
       <Container size="standard">
         <div className="space-y-12 sm:space-y-14">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] text-xs font-mono font-bold uppercase tracking-wider">
               <span>TRANSPARENT PRICING</span>
             </div>
 
@@ -48,7 +48,7 @@ export function StudentPricingPlans() {
                 onClick={() => setIsYearly(false)}
                 className={`px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-all cursor-pointer ${
                   !isYearly
-                    ? "bg-white dark:bg-[#0073E6] text-[#151515] dark:text-white shadow-xs"
+                    ? "bg-white dark:bg-[#0D6EFD] text-[#151515] dark:text-white shadow-xs"
                     : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515]"
                 }`}
               >
@@ -59,7 +59,7 @@ export function StudentPricingPlans() {
                 onClick={() => setIsYearly(true)}
                 className={`px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                   isYearly
-                    ? "bg-white dark:bg-[#0073E6] text-[#151515] dark:text-white shadow-xs"
+                    ? "bg-white dark:bg-[#0D6EFD] text-[#151515] dark:text-white shadow-xs"
                     : "text-[#666666] dark:text-[#94A3B8] hover:text-[#151515]"
                 }`}
               >
@@ -104,7 +104,7 @@ export function StudentPricingPlans() {
                     "Axel AI basic Socratic debugging assistance",
                   ].map((feat) => (
                     <div key={feat} className="flex items-start gap-2.5 text-xs text-[#555555] dark:text-[#94A3B8]">
-                      <Check className="w-4 h-4 text-[#0073E6] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#0D6EFD] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -124,13 +124,13 @@ export function StudentPricingPlans() {
             </div>
 
             {/* 2. Pro Career Cohort */}
-            <div className="p-7 rounded-[16px] border-2 border-[#0073E6] dark:border-[#38BDF8] bg-white dark:bg-[#111722] flex flex-col justify-between space-y-6 shadow-[0_8px_30px_rgba(0,115,230,0.08)] relative">
+            <div className="p-7 rounded-[16px] border-2 border-[#0D6EFD] dark:border-[#38BDF8] bg-white dark:bg-[#111722] flex flex-col justify-between space-y-6 shadow-[0_8px_30px_rgba(0,115,230,0.08)] relative">
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#0073E6] dark:text-[#38BDF8] font-bold">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#0D6EFD] dark:text-[#38BDF8] font-bold">
                     Pro Career Cohort
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] font-bold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] font-bold">
                     MOST POPULAR
                   </span>
                 </div>
@@ -161,7 +161,7 @@ export function StudentPricingPlans() {
                     "Top 5% Talent Pass & direct referral to hiring partners",
                   ].map((feat) => (
                     <div key={feat} className="flex items-start gap-2.5 text-xs text-[#555555] dark:text-[#94A3B8]">
-                      <Check className="w-4 h-4 text-[#0073E6] dark:text-[#38BDF8] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8] shrink-0 mt-0.5" />
                       <span className={feat.startsWith("Everything") ? "font-semibold text-[#151515] dark:text-[#EDEDED]" : ""}>
                         {feat}
                       </span>

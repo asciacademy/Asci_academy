@@ -58,7 +58,7 @@ export function CapstoneProjectsRail() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider mb-1">
             <FolderGit2 className="w-3.5 h-3.5" />
             <span>BUILD SOMETHING REAL</span>
           </div>
@@ -71,7 +71,7 @@ export function CapstoneProjectsRail() {
         </div>
         <Link
           href="/projects"
-          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#0073E6] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#0D6EFD] hover:underline"
         >
           <span>View All 12 Guided Capstones</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -83,12 +83,12 @@ export function CapstoneProjectsRail() {
         {CAPSTONES.map((proj) => (
           <div
             key={proj.id}
-            className="p-5 sm:p-6 rounded-[14px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0073E6]/50 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between group"
+            className="p-5 sm:p-6 rounded-[14px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/50 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between group"
           >
             <div className="space-y-4">
               {/* Category + Level */}
               <div className="flex items-center justify-between text-[11px] font-mono">
-                <span className="text-[#0073E6] font-semibold">{proj.category}</span>
+                <span className="text-[#0D6EFD] font-semibold">{proj.category}</span>
                 <span className="px-2.5 py-0.5 rounded-full bg-[#F6F8FA] dark:bg-[#0B131F] border border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8]">
                   {proj.difficulty}
                 </span>
@@ -96,7 +96,7 @@ export function CapstoneProjectsRail() {
 
               {/* Title & Description */}
               <div>
-                <h3 className="font-bold text-base sm:text-lg text-[#1C1C1C] dark:text-white group-hover:text-[#0073E6] transition-colors font-sans">
+                <h3 className="font-bold text-base sm:text-lg text-[#1C1C1C] dark:text-white group-hover:text-[#0D6EFD] transition-colors font-sans">
                   {proj.title}
                 </h3>
                 <p className="text-xs text-[#555555] dark:text-[#94A3B8] mt-2 leading-relaxed">
@@ -125,7 +125,7 @@ export function CapstoneProjectsRail() {
 
               <Link
                 href={proj.href}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#F2F8FE] dark:bg-[#0073E6]/10 border border-[#DEEDFC] dark:border-[#0073E6]/25 text-xs font-semibold text-[#0073E6] dark:text-[#60A5FA] group-hover:bg-[#0073E6] group-hover:text-white group-hover:border-[#0073E6] transition-colors shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[#F2F8FE] dark:bg-[#0D6EFD]/10 border border-[#DEEDFC] dark:border-[#0D6EFD]/25 text-xs font-semibold text-[#0D6EFD] dark:text-[#60A5FA] group-hover:bg-[#0D6EFD] group-hover:text-white group-hover:border-[#0D6EFD] transition-colors shadow-xs"
               >
                 <span>Build Capstone</span>
                 <ArrowRight className="w-3.5 h-3.5" />

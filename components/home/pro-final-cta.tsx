@@ -9,11 +9,11 @@ export function ProFinalCta() {
     <section aria-label="Start Learning Call to Action" className="w-full pt-4 pb-6">
       <div className="rounded-[20px] border border-[#1C4980]/50 bg-[#112C4D] text-white p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
         {/* Subtle background glow with Unstop Blue */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#0073E6]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#0D6EFD]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6">
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0073E6]/20 border border-[#0073E6]/40 text-[#60A5FA] font-mono text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D6EFD]/20 border border-[#0D6EFD]/40 text-[#60A5FA] font-mono text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>JOIN THE 1% ENGINEERING COMMUNITY</span>
           </div>
@@ -33,7 +33,7 @@ export function ProFinalCta() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/signup"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-sm transition-all shadow-md active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-sm transition-all shadow-md active:scale-[0.98] cursor-pointer"
             >
               <span>Create Free Account</span>
               <ArrowRight className="h-4 w-4" />
@@ -55,7 +55,7 @@ export function ProFinalCta() {
               <span>100% Free Practice Tier</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#0073E6]" />
+              <CheckCircle2 className="w-4 h-4 text-[#0D6EFD]" />
               <span>Instant In-Browser Compiler</span>
             </div>
             <div className="flex items-center gap-1.5">

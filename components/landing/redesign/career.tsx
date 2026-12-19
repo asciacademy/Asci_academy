@@ -63,7 +63,7 @@ export function CareerSection({ jobs = [] }: CareerSectionProps) {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-blue-50 text-[#0073E6] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/80 dark:border-white/10 mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-blue-50 text-[#0D6EFD] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/80 dark:border-white/10 mb-3">
               <span>Direct Industry Placement</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]">
@@ -76,7 +76,7 @@ export function CareerSection({ jobs = [] }: CareerSectionProps) {
 
           <Link
             href="/career"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0073E6] hover:text-[#1C49C2] dark:text-[#38BDF8] dark:hover:text-blue-300 transition-colors shrink-0 group"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D6EFD] hover:text-[#1C49C2] dark:text-[#38BDF8] dark:hover:text-blue-300 transition-colors shrink-0 group"
           >
             <span>Career Portal</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -89,14 +89,14 @@ export function CareerSection({ jobs = [] }: CareerSectionProps) {
             <Link
               key={stage.name}
               href={stage.href}
-              className="group p-5 rounded-2xl bg-slate-50 dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#0073E6]/60 dark:hover:border-[#0073E6]/60 transition-all duration-200 shadow-2xs hover:shadow-xs flex flex-col justify-between"
+              className="group p-5 rounded-2xl bg-slate-50 dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#0D6EFD]/60 dark:hover:border-[#0D6EFD]/60 transition-all duration-200 shadow-2xs hover:shadow-xs flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="w-7 h-7 rounded-lg bg-blue-50 text-[#0073E6] dark:bg-white/5 dark:text-[#38BDF8] font-mono text-xs font-bold flex items-center justify-center border border-blue-200/80 dark:border-white/10">
+                  <span className="w-7 h-7 rounded-lg bg-blue-50 text-[#0D6EFD] dark:bg-white/5 dark:text-[#38BDF8] font-mono text-xs font-bold flex items-center justify-center border border-blue-200/80 dark:border-white/10">
                     {stage.step}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400 group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+                  <span className="text-[11px] font-mono text-slate-400 group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
                     Explore →
                   </span>
                 </div>
@@ -173,7 +173,7 @@ export function CareerSection({ jobs = [] }: CareerSectionProps) {
 
                     <Link
                       href={job.application_url || `/career/${job.id}`}
-                      className="font-semibold text-[#0073E6] dark:text-[#38BDF8]"
+                      className="font-semibold text-[#0D6EFD] dark:text-[#38BDF8]"
                     >
                       View Details →
                     </Link>

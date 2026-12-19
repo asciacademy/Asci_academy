@@ -29,8 +29,8 @@ const PILLARS: PillarItem[] = [
     icon: BookOpen,
     highlights: ["Interactive Code Sandboxes", "System Architecture Blueprints", "Interview Prep Kits"],
     accentBadge: "Beginner to Advanced",
-    iconBg: "bg-[#F2F8FE] dark:bg-[#0073E6]/15 border-[#DEEDFC] dark:border-[#0073E6]/30",
-    iconColor: "text-[#0073E6]",
+    iconBg: "bg-[#F2F8FE] dark:bg-[#0D6EFD]/15 border-[#DEEDFC] dark:border-[#0D6EFD]/30",
+    iconColor: "text-[#0D6EFD]",
   },
   {
     key: "practice",
@@ -79,7 +79,7 @@ export function CorePillarsGrid() {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider mb-1">
             <span>THE 4 DEVELOPER PILLARS</span>
           </div>
           <h2
@@ -101,7 +101,7 @@ export function CorePillarsGrid() {
           return (
             <div
               key={pillar.key}
-              className="group flex flex-col justify-between p-5 sm:p-6 rounded-[14px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0073E6]/60 shadow-card hover:shadow-card-hover transition-all"
+              className="group flex flex-col justify-between p-5 sm:p-6 rounded-[14px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/60 shadow-card hover:shadow-card-hover transition-all"
             >
               <div className="space-y-4">
                 {/* Top Row: Icon + Badge */}
@@ -116,10 +116,10 @@ export function CorePillarsGrid() {
 
                 {/* Eyebrow & Title */}
                 <div>
-                  <div className="text-[11px] font-mono font-bold text-[#0073E6] uppercase tracking-wider">
+                  <div className="text-[11px] font-mono font-bold text-[#0D6EFD] uppercase tracking-wider">
                     {pillar.eyebrow}
                   </div>
-                  <h3 className="text-lg font-bold text-[#1C1C1C] dark:text-white mt-1 group-hover:text-[#0073E6] transition-colors font-sans">
+                  <h3 className="text-lg font-bold text-[#1C1C1C] dark:text-white mt-1 group-hover:text-[#0D6EFD] transition-colors font-sans">
                     {pillar.title}
                   </h3>
                   <p className="text-xs text-[#555555] dark:text-[#94A3B8] mt-1.5 leading-relaxed font-sans">
@@ -131,7 +131,7 @@ export function CorePillarsGrid() {
                 <ul className="space-y-1.5 pt-2 border-t border-[#E2E8F0]/80 dark:border-[#1E293B] text-[11px] font-mono text-[#555555] dark:text-[#94A3B8]">
                   {pillar.highlights.map((item, idx) => (
                     <li key={idx} className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6] shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD] shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -146,7 +146,7 @@ export function CorePillarsGrid() {
 
                 <Link
                   href={pillar.href}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0073E6] group-hover:translate-x-0.5 transition-transform"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D6EFD] group-hover:translate-x-0.5 transition-transform"
                 >
                   <span>Explore</span>
                   <ArrowRight className="w-3.5 h-3.5" />

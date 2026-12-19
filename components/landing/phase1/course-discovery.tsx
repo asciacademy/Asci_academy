@@ -447,7 +447,7 @@ export function CourseCard({ course }: { course: CourseItem }) {
               )}
             </div>
             {discountPercent > 0 && (
-              <span className="text-[10px] font-semibold text-[#F05A00] font-mono tracking-tight mt-0.5">
+              <span className="text-[10px] font-semibold text-[#0D6EFD] font-mono tracking-tight mt-0.5">
                 {discountPercent}% OFF
               </span>
             )}

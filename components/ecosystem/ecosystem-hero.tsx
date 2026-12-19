@@ -16,15 +16,15 @@ export function EcosystemHero() {
           {/* Left Column: Core Value Proposition */}
           <div className="lg:col-span-7 text-left space-y-6">
             {/* Context Eyebrow matching prompt formula */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1C49C2]/10 dark:bg-[#F05A00]/10 border border-[#1C49C2]/20 dark:border-[#F05A00]/20 text-[11px] font-mono font-bold text-[#1C49C2] dark:text-[#F05A00] tracking-wider uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#F05A00] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1C49C2]/10 dark:bg-[#0D6EFD]/10 border border-[#1C49C2]/20 dark:border-[#0D6EFD]/20 text-[11px] font-mono font-bold text-[#1C49C2] dark:text-[#0D6EFD] tracking-wider uppercase">
+              <span className="w-2 h-2 rounded-full bg-[#0D6EFD] animate-pulse" />
               <span>THE ENGINEERING CAREER ECOSYSTEM</span>
             </div>
 
             {/* Massive Headline matching Section 2 */}
             <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-black text-gray-950 dark:text-white tracking-tight leading-[1.05]">
               BUILD THE SKILLS <br />
-              <span className="text-[#1C49C2] dark:text-[#F05A00]">THAT BUILD</span> YOUR CAREER.
+              <span className="text-[#1C49C2] dark:text-[#0D6EFD]">THAT BUILD</span> YOUR CAREER.
             </h1>
 
             {/* The 4-Stage Ecosystem Formula matching Section 1 & 2 */}
@@ -54,7 +54,7 @@ export function EcosystemHero() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#F05A00] dark:hover:bg-[#D44F00] text-white shadow-md hover:shadow-lg transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#0D6EFD] dark:hover:bg-[#D44F00] text-white shadow-md hover:shadow-lg transition-all"
               >
                 <span>[ Explore Courses ]</span>
                 <ArrowRight className="w-4 h-4" />
@@ -91,7 +91,7 @@ export function EcosystemHero() {
           {/* Right Column: 3D Axel Companion Presence with Live Engineering HUD */}
           <div className="lg:col-span-5 relative flex items-center justify-center">
             {/* Background Halo */}
-            <div className="absolute w-72 h-72 sm:w-80 sm:h-80 bg-gradient-to-tr from-[#1C49C2]/20 to-[#F05A00]/25 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute w-72 h-72 sm:w-80 sm:h-80 bg-gradient-to-tr from-[#1C49C2]/20 to-[#0D6EFD]/25 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative w-full max-w-md rounded-3xl bg-gray-50 dark:bg-[#121620] border-2 border-gray-200 dark:border-gray-800 p-6 shadow-xl overflow-hidden">
               {/* Axel Badge Header */}
@@ -102,7 +102,7 @@ export function EcosystemHero() {
                     AXEL_ENGINE // SENTRY 01
                   </span>
                 </div>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#F05A00]/15 text-[#F05A00]">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#0D6EFD]/15 text-[#0D6EFD]">
                   v2.6 LIVE
                 </span>
               </div>
@@ -120,7 +120,7 @@ export function EcosystemHero() {
               {/* Speech Bubble / Telemetry Pill */}
               <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1A202C] border border-gray-200 dark:border-gray-700 shadow-sm space-y-1.5">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-bold text-[#1C49C2] dark:text-[#F05A00]">
+                  <span className="font-bold text-[#1C49C2] dark:text-[#0D6EFD]">
                     &quot;Solve 1 challenge today → unlock Acme Labs AI Internship.&quot;
                   </span>
                 </div>

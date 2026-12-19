@@ -19,7 +19,7 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
  * ASCI ACADEMY AVATAR
  * ============================================================================
  * Authentic, restrained engineer monograms & portraits.
- * - Strict palette: Sapphire (#0073E6), Navy (#1C49C2), Obsidian (#0B0E14), Slate (#334155).
+ * - Strict palette: Sapphire (#0D6EFD), Navy (#1C49C2), Obsidian (#0B0E14), Slate (#334155).
  * - Sizes: xs (24px), sm (32px), md (40px), lg (48px), xl (56px).
  * - Fallback to clean 2-letter uppercase initials on image error.
  */

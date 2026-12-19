@@ -58,8 +58,8 @@ export function AsciFinalCta() {
           className="relative text-center space-y-6"
         >
           {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0073E6]/10 text-[#38BDF8] border border-[#0073E6]/25 text-xs font-semibold font-mono uppercase tracking-wider backdrop-blur-md">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] animate-pulse motion-reduce:animate-none" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D6EFD]/10 text-[#38BDF8] border border-[#0D6EFD]/25 text-xs font-semibold font-mono uppercase tracking-wider backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] animate-pulse motion-reduce:animate-none" />
             <span>Start building your future today.</span>
           </div>
 
@@ -107,7 +107,7 @@ export function AsciFinalCta() {
               size="lg"
               href="#live-classes"
               className="w-full sm:w-auto border-[#1E2638] bg-[#111722] hover:bg-[#161F2E] text-[#EDEDED]"
-              leftIcon={<Compass className="w-4 h-4 text-[#0073E6]" />}
+              leftIcon={<Compass className="w-4 h-4 text-[#0D6EFD]" />}
             >
               Explore Live Classes
             </Button>

@@ -81,7 +81,7 @@ export function UnstopFinalCta() {
     <section className="w-full bg-[#F6F8FA] border-b border-[#E2E2E2] py-12 sm:py-16">
       <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1C4980] via-[#163b6b] to-[#112C4D] p-8 sm:p-12 text-center text-white shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
-          <div className="absolute -top-16 right-0 w-64 h-64 rounded-full bg-[#0073E6]/30 blur-3xl pointer-events-none" />
+          <div className="absolute -top-16 right-0 w-64 h-64 rounded-full bg-[#0D6EFD]/30 blur-3xl pointer-events-none" />
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white/10 border border-white/20 mb-4">
               <ShieldCheck className="w-3.5 h-3.5 text-[#FFC700]" />

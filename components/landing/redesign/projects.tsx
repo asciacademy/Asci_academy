@@ -108,7 +108,7 @@ export function RealWorldProjects({ projects = REAL_WORLD_PROJECTS }: { projects
 
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F05A00] hover:text-[#d95100] transition-colors shrink-0 group"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D6EFD] hover:text-[#d95100] transition-colors shrink-0 group"
           >
             <span>Explore All Capstones</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -120,7 +120,7 @@ export function RealWorldProjects({ projects = REAL_WORLD_PROJECTS }: { projects
           {projects.map((project) => (
             <article
               key={project.id}
-              className="group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#F05A00]/60 transition-all duration-200 shadow-2xs hover:shadow-xs"
+              className="group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#0D6EFD]/60 transition-all duration-200 shadow-2xs hover:shadow-xs"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -132,7 +132,7 @@ export function RealWorldProjects({ projects = REAL_WORLD_PROJECTS }: { projects
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#F05A00] transition-colors">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#0D6EFD] transition-colors">
                   <Link href={project.href}>
                     {project.title}
                   </Link>
@@ -158,7 +158,7 @@ export function RealWorldProjects({ projects = REAL_WORLD_PROJECTS }: { projects
                 <span className="text-xs font-mono text-slate-400">Verified System</span>
                 <Link
                   href={project.href}
-                  className="inline-flex items-center gap-1 font-semibold text-[#F05A00] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#0D6EFD] hover:underline"
                 >
                   <span>{project.action}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -195,7 +195,7 @@ export function ProjectShowcase({ projects = GUIDED_PROJECTS }: ProjectShowcaseP
 
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F05A00] hover:text-[#d95100] transition-colors shrink-0 group"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D6EFD] hover:text-[#d95100] transition-colors shrink-0 group"
           >
             <span>Explore All Projects</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -213,7 +213,7 @@ export function ProjectShowcase({ projects = GUIDED_PROJECTS }: ProjectShowcaseP
               return (
                 <div
                   key={project.id}
-                  className="group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-slate-50 dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#F05A00]/60 transition-all duration-200 shadow-2xs hover:shadow-xs"
+                  className="group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-slate-50 dark:bg-[#0F131B] border border-slate-200/80 dark:border-white/10 hover:border-[#0D6EFD]/60 transition-all duration-200 shadow-2xs hover:shadow-xs"
                 >
                   <div>
                     {/* Meta Row */}
@@ -227,7 +227,7 @@ export function ProjectShowcase({ projects = GUIDED_PROJECTS }: ProjectShowcaseP
                     </div>
 
                     {/* Title & Tagline */}
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#F05A00] transition-colors">
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#0D6EFD] transition-colors">
                       <Link href={`/projects/${project.slug || project.id}`}>
                         {project.title}
                       </Link>
@@ -269,7 +269,7 @@ export function ProjectShowcase({ projects = GUIDED_PROJECTS }: ProjectShowcaseP
 
                     <Link
                       href={`/projects/${project.slug || project.id}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#F05A00] group-hover:translate-x-0.5 transition-transform"
+                      className="inline-flex items-center gap-1 font-semibold text-[#0D6EFD] group-hover:translate-x-0.5 transition-transform"
                     >
                       <span>View Specification</span>
                       <ArrowRight className="w-3.5 h-3.5" />

@@ -138,9 +138,9 @@ RESULT: 100% INVARIANT PASS — Skill Verified on Public Profile`,
 
 const ACTOR_STYLES = {
   student: {
-    bg: "bg-[#0073E6]/10",
-    text: "text-[#0073E6] dark:text-[#38BDF8]",
-    border: "border-[#0073E6]/25",
+    bg: "bg-[#0D6EFD]/10",
+    text: "text-[#0D6EFD] dark:text-[#38BDF8]",
+    border: "border-[#0D6EFD]/25",
   },
   ai: {
     bg: "bg-[#F59E0B]/10",
@@ -148,9 +148,9 @@ const ACTOR_STYLES = {
     border: "border-[#F59E0B]/25",
   },
   system: {
-    bg: "bg-[#0073E6]/10",
-    text: "text-[#0073E6] dark:text-[#38BDF8]",
-    border: "border-[#0073E6]/25",
+    bg: "bg-[#0D6EFD]/10",
+    text: "text-[#0D6EFD] dark:text-[#38BDF8]",
+    border: "border-[#0D6EFD]/25",
   },
 }
 
@@ -158,7 +158,7 @@ const STAGE_ICONS = [
   <HelpCircle key="1" className="w-4 h-4" />,
   <Sparkles key="2" className="w-4 h-4 text-[#F59E0B]" />,
   <Code2 key="3" className="w-4 h-4" />,
-  <FileCheck2 key="4" className="w-4 h-4 text-[#0073E6] dark:text-[#38BDF8]" />,
+  <FileCheck2 key="4" className="w-4 h-4 text-[#0D6EFD] dark:text-[#38BDF8]" />,
   <TrendingUp key="5" className="w-4 h-4 text-[#F59E0B]" />,
 ]
 
@@ -200,7 +200,7 @@ export function LearningLoopStepper({ initialStepIndex = 0 }: { initialStepIndex
       {/* 1. Header & Step Progression Summary */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E7E7E3] dark:border-[#232D3F]">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.06em] text-[#0073E6] font-semibold mb-1">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.06em] text-[#0D6EFD] font-semibold mb-1">
             <Zap className="w-3.5 h-3.5" />
             <span>Embedded Socratic Workflow</span>
           </div>
@@ -244,7 +244,7 @@ export function LearningLoopStepper({ initialStepIndex = 0 }: { initialStepIndex
 
           {/* Animated Connecting Path Line */}
           <motion.div
-            className="absolute top-1/2 -translate-y-1/2 left-8 right-8 h-[2px] bg-gradient-to-r from-[#0073E6] via-[#1C49C2] to-[#F59E0B] z-0 origin-left"
+            className="absolute top-1/2 -translate-y-1/2 left-8 right-8 h-[2px] bg-gradient-to-r from-[#0D6EFD] via-[#1C49C2] to-[#F59E0B] z-0 origin-left"
             initial={false}
             animate={{ scaleX: prefersReduced ? 1 : progressFraction }}
             transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
@@ -267,9 +267,9 @@ export function LearningLoopStepper({ initialStepIndex = 0 }: { initialStepIndex
                   className={cn(
                     "w-9 h-9 rounded-full flex items-center justify-center text-xs font-mono font-semibold transition-all duration-200",
                     isCurrent
-                      ? "bg-[#151515] text-[#FDFDFC] dark:bg-[#EDEDED] dark:text-[#111111] ring-4 ring-[#0073E6]/25 dark:ring-[#0073E6]/40 scale-110 shadow-sm"
+                      ? "bg-[#151515] text-[#FFFFFF] dark:bg-[#EDEDED] dark:text-[#111111] ring-4 ring-[#0D6EFD]/25 dark:ring-[#0D6EFD]/40 scale-110 shadow-sm"
                       : isCompleted
-                      ? "bg-[#0073E6] text-white border border-[#0073E6]"
+                      ? "bg-[#0D6EFD] text-white border border-[#0D6EFD]"
                       : "bg-[#F7F7F5] dark:bg-[#161D2B] text-[#8A8A8A] border border-[#E7E7E3] dark:border-[#232D3F] group-hover:border-[#151515] dark:group-hover:border-[#EDEDED]"
                   )}
                 >
@@ -356,13 +356,13 @@ export function LearningLoopStepper({ initialStepIndex = 0 }: { initialStepIndex
               <div className="flex items-center gap-2">
                 <div className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
                 <div className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
-                <div className="w-2.5 h-2.5 rounded-full bg-[#0073E6]" />
+                <div className="w-2.5 h-2.5 rounded-full bg-[#0D6EFD]" />
                 <span className="text-[#8A8A8A] ml-2 text-[11px]">
                   {currentStep.artifact.label}
                 </span>
               </div>
 
-              <span className="text-[10.5px] font-mono text-[#0073E6] dark:text-[#38BDF8] bg-[#0073E6]/10 px-2 py-0.5 rounded-[4px] border border-[#0073E6]/20">
+              <span className="text-[10.5px] font-mono text-[#0D6EFD] dark:text-[#38BDF8] bg-[#0D6EFD]/10 px-2 py-0.5 rounded-[4px] border border-[#0D6EFD]/20">
                 {currentStep.artifact.badge}
               </span>
             </div>
@@ -380,8 +380,8 @@ export function LearningLoopStepper({ initialStepIndex = 0 }: { initialStepIndex
             {/* Terminal Status Footer */}
             <div className="px-4 py-2 bg-[#0B0E14] border-t border-[#232D3F] text-[11px] font-mono text-[#8A8A8A] flex items-center justify-between">
               <span>Socratic Loop: Active</span>
-              <span className="text-[#0073E6] dark:text-[#38BDF8] flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] dark:bg-[#38BDF8]" />
+              <span className="text-[#0D6EFD] dark:text-[#38BDF8] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] dark:bg-[#38BDF8]" />
                 Synchronized
               </span>
             </div>

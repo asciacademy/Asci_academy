@@ -70,7 +70,7 @@ export function LandingExploreByGoal() {
                 key={goal.id}
                 href={goal.href}
                 onClick={() => setSelectedGoal(goal.id)}
-                className={`p-4 rounded-xl border text-left transition-all duration-150 flex flex-col justify-between gap-3 group focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0073E6] ${
+                className={`p-4 rounded-xl border text-left transition-all duration-150 flex flex-col justify-between gap-3 group focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#0D6EFD] ${
                   isSelected
                     ? "bg-[#F2F3FF] border-[#1C49C2] shadow-2xs"
                     : "bg-white border-[#E2E8F0] hover:border-[#1C49C2]/40 hover:bg-[#FAF8FF]"

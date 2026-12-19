@@ -17,7 +17,7 @@ import {
 export function EditorialHero() {
   return (
     <section
-      className="relative overflow-hidden bg-[#FAFAF8] dark:bg-[#111827] pt-8 pb-14 md:pt-14 md:pb-20 border-b border-[#E6E6E3] dark:border-white/10"
+      className="relative overflow-hidden bg-[#F5F9FF] dark:bg-[#111827] pt-8 pb-14 md:pt-14 md:pb-20 border-b border-[#E2E8F0] dark:border-white/10"
       data-purpose="editorial-hero"
     >
       {/* Organic Background Blobs */}
@@ -56,7 +56,7 @@ export function EditorialHero() {
 
           {/* Connected Ecosystem Formula Equation */}
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs sm:text-sm font-mono font-bold text-gray-800 dark:text-gray-200">
-            <span className="px-3 py-1 rounded-full bg-[#1C49C2]/10 text-[#1C49C2] dark:text-[#0073E6] border border-[#1C49C2]/20">
+            <span className="px-3 py-1 rounded-full bg-[#1C49C2]/10 text-[#1C49C2] dark:text-[#0D6EFD] border border-[#1C49C2]/20">
               Learn
             </span>
             <span className="text-gray-400">→</span>
@@ -80,12 +80,12 @@ export function EditorialHero() {
         </div>
 
         {/* Hero Sub-Row: Stats on Left + Dual Pill CTAs on Right */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 pb-10 border-t border-[#E6E6E3] dark:border-white/10 max-w-4xl mx-auto">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 pb-10 border-t border-[#E2E8F0] dark:border-white/10 max-w-4xl mx-auto">
           {/* Sub-stats Counter */}
           <div className="text-left text-xs font-mono tracking-tight space-y-0.5">
             <p className="text-gray-400 font-sans uppercase font-bold text-[10px]">With more than</p>
             <div className="flex items-center gap-4 text-gray-900 dark:text-white font-black text-xs sm:text-sm">
-              <span className="text-[#1C49C2] dark:text-[#0073E6]">5K+ ALUMNI</span>
+              <span className="text-[#1C49C2] dark:text-[#0D6EFD]">5K+ ALUMNI</span>
               <span className="text-gray-300 dark:text-gray-700">•</span>
               <span className="text-[#F97316]">474+ PROBLEMS</span>
               <span className="text-gray-300 dark:text-gray-700">•</span>

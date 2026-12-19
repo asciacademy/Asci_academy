@@ -146,7 +146,7 @@ export function RoleBasedMockTests() {
                     {test.time}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD]" />
                     {test.questions} Qs
                   </span>
                 </div>

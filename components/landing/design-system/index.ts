@@ -11,7 +11,7 @@
  * - Crisp Pearl: #F8FAFC
  * - White: #FFFFFF
  * - Pearl Border: #E2E8F0
- * - Action Sapphire: #0073E6
+ * - Action Sapphire: #0D6EFD
  * - Brand Sapphire Navy: #1C49C2
  * - Soft Sapphire: #F2F8FE
  * - Imperial Gold (Secondary Accent Only): #F59E0B

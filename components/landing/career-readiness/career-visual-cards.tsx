@@ -66,7 +66,7 @@ export function CareerVisualCards() {
       {CAREER_CARDS.map((card) => (
         <div
           key={card.id}
-          className="group flex flex-col justify-between rounded-[16px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] p-4 transition-all duration-200 hover:-translate-y-1 hover:border-[#0073E6]/40 dark:hover:border-[#38BDF8]/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.04)] select-none"
+          className="group flex flex-col justify-between rounded-[16px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] p-4 transition-all duration-200 hover:-translate-y-1 hover:border-[#0D6EFD]/40 dark:hover:border-[#38BDF8]/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.04)] select-none"
         >
           <div className="space-y-3.5">
             {/* Visual Preview (16:9) */}
@@ -76,10 +76,10 @@ export function CareerVisualCards() {
 
             {/* Meta & Title */}
             <div className="space-y-1">
-              <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0073E6] dark:text-[#38BDF8]">
+              <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0D6EFD] dark:text-[#38BDF8]">
                 {card.category}
               </span>
-              <h4 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+              <h4 className="font-sans font-bold text-[16px] sm:text-[17px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
                 {card.title}
               </h4>
             </div>
@@ -94,7 +94,7 @@ export function CareerVisualCards() {
           <div className="pt-3 mt-3 border-t border-[#E7E7E3] dark:border-[#232D3F]">
             <Link
               href={card.href}
-              className="inline-flex items-center gap-1 text-[12.5px] font-sans font-medium text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors"
+              className="inline-flex items-center gap-1 text-[12.5px] font-sans font-medium text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors"
             >
               <span>{card.actionLabel}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

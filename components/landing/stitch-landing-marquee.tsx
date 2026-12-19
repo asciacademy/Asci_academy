@@ -40,9 +40,9 @@ export function StitchLandingMarquee() {
           {TRUSTED_LOGOS.concat(TRUSTED_LOGOS).map((logo, idx) => (
             <div
               key={`${logo.name}-${idx}`}
-              className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-[#131B2E] shadow-2xs border border-slate-200/80 dark:border-white/10 hover:border-[#0073E6]/50 dark:hover:border-blue-400/50 transition-colors shrink-0"
+              className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-[#131B2E] shadow-2xs border border-slate-200/80 dark:border-white/10 hover:border-[#0D6EFD]/50 dark:hover:border-blue-400/50 transition-colors shrink-0"
             >
-              <div className="w-2 h-2 rounded-full bg-[#0073E6]"></div>
+              <div className="w-2 h-2 rounded-full bg-[#0D6EFD]"></div>
               <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 tracking-tight font-sans">
                 {logo.name}
               </span>

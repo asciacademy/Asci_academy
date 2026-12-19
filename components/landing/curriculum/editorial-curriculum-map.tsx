@@ -249,7 +249,7 @@ export function EditorialCurriculumMap() {
     <section
       id="curriculum"
       aria-label="ASCI Engineering Curriculum Architecture"
-      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] transition-colors"
+      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] transition-colors"
     >
       <Container size="standard">
         <div className="space-y-12 sm:space-y-16">
@@ -293,7 +293,7 @@ export function EditorialCurriculumMap() {
                       }}
                       className={`w-full text-left p-5 sm:p-6 rounded-2xl border transition-all duration-200 cursor-pointer ${
                         isSelected
-                          ? "bg-white dark:bg-[#111722] border-[#0073E6] shadow-[0_4px_20px_rgba(0,115,230,0.12)] dark:shadow-[0_4px_24px_rgba(0,115,230,0.2)] ring-1 ring-[#0073E6]/30"
+                          ? "bg-white dark:bg-[#111722] border-[#0D6EFD] shadow-[0_4px_20px_rgba(0,115,230,0.12)] dark:shadow-[0_4px_24px_rgba(0,115,230,0.2)] ring-1 ring-[#0D6EFD]/30"
                           : "bg-white/70 dark:bg-[#0E131D]/80 border-[#E7E7E3] dark:border-[#1E2638] hover:border-[#CBD5E1] dark:hover:border-[#2E3B55] hover:bg-white dark:hover:bg-[#111722]"
                       }`}
                     >
@@ -302,7 +302,7 @@ export function EditorialCurriculumMap() {
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border ${
                               isSelected
-                                ? "bg-[#0073E6]/10 text-[#0073E6] border-[#0073E6]/30"
+                                ? "bg-[#0D6EFD]/10 text-[#0D6EFD] border-[#0D6EFD]/30"
                                 : "bg-black/5 dark:bg-white/5 text-[#64748B] dark:text-[#94A3B8] border-transparent"
                             }`}
                           >
@@ -310,7 +310,7 @@ export function EditorialCurriculumMap() {
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-bold text-[#0073E6]">
+                              <span className="font-mono text-xs font-bold text-[#0D6EFD]">
                                 {layer.number}
                               </span>
                               <h3 className="font-sans font-bold text-base sm:text-lg text-[#151515] dark:text-[#EDEDED] tracking-tight">
@@ -343,9 +343,9 @@ export function EditorialCurriculumMap() {
                               }}
                               className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                                 isDiscSelected
-                                  ? "bg-[#0073E6] text-white font-semibold shadow-xs"
+                                  ? "bg-[#0D6EFD] text-white font-semibold shadow-xs"
                                   : isSelected
-                                  ? "bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] hover:bg-[#0073E6]/20"
+                                  ? "bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] hover:bg-[#0D6EFD]/20"
                                   : "bg-black/5 dark:bg-white/5 text-[#555555] dark:text-[#94A3B8] hover:text-[#151515] dark:hover:text-[#EDEDED]"
                               }`}
                             >
@@ -389,12 +389,12 @@ export function EditorialCurriculumMap() {
                 {/* Header of Inspector */}
                 <div className="flex items-center justify-between pb-4 border-b border-[#E7E7E3] dark:border-[#1E2638]">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#0073E6]" />
+                    <span className="w-2 h-2 rounded-full bg-[#0D6EFD]" />
                     <span className="font-mono text-xs uppercase tracking-wider text-[#666666] dark:text-[#94A3B8]">
                       Tier {activeLayer.number} • {activeLayer.name}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-[#0073E6] font-semibold">
+                  <span className="font-mono text-[11px] text-[#0D6EFD] font-semibold">
                     {activeLayer.level}
                   </span>
                 </div>
@@ -405,7 +405,7 @@ export function EditorialCurriculumMap() {
                     <h4 className="font-sans font-bold text-xl sm:text-2xl text-[#151515] dark:text-[#EDEDED]">
                       {activeDiscipline.name}
                     </h4>
-                    <p className="font-mono text-xs text-[#0073E6] dark:text-[#38BDF8] mt-1 font-semibold">
+                    <p className="font-mono text-xs text-[#0D6EFD] dark:text-[#38BDF8] mt-1 font-semibold">
                       {activeDiscipline.highlight}
                     </p>
                     <p className="text-xs sm:text-sm text-[#555555] dark:text-[#94A3B8] mt-2.5 leading-relaxed">
@@ -424,7 +424,7 @@ export function EditorialCurriculumMap() {
                           key={cName}
                           className="flex items-center gap-2 text-xs font-medium text-[#222222] dark:text-[#D1D5DB] bg-[#F7F7F5] dark:bg-[#0B0E14] p-2.5 rounded-lg border border-[#E7E7E3] dark:border-[#1E2638]"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6] shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD] shrink-0" />
                           <span className="truncate">{cName}</span>
                         </div>
                       ))}
@@ -432,10 +432,10 @@ export function EditorialCurriculumMap() {
                   </div>
 
                   {/* Project Milestone Example */}
-                  <div className="p-4 rounded-xl bg-[#0073E6]/5 dark:bg-[#0073E6]/10 border border-[#0073E6]/20 space-y-1.5">
+                  <div className="p-4 rounded-xl bg-[#0D6EFD]/5 dark:bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
-                      <span className="font-mono text-[11px] font-bold text-[#0073E6] uppercase tracking-wide">
+                      <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
+                      <span className="font-mono text-[11px] font-bold text-[#0D6EFD] uppercase tracking-wide">
                         Capstone Proof-of-Work
                       </span>
                     </div>
@@ -451,7 +451,7 @@ export function EditorialCurriculumMap() {
                   <div className="pt-2">
                     <Link
                       href="/courses"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0073E6] hover:bg-[#0060C0] text-white text-xs font-semibold font-ui transition-colors cursor-pointer shadow-xs"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0D6EFD] hover:bg-[#0060C0] text-white text-xs font-semibold font-ui transition-colors cursor-pointer shadow-xs"
                     >
                       <span>View Full {activeDiscipline.name} Syllabus</span>
                       <ArrowRight className="w-3.5 h-3.5" />

@@ -236,7 +236,7 @@ export function LandingSkillDevelopmentSection() {
             =================================================================== */}
         <div className="max-w-3xl space-y-2">
           <div className="inline-flex items-center gap-2">
-            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0073E6] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
+            <span className="font-mono text-[11px] font-bold tracking-[0.08em] uppercase text-[#1F1F1F] dark:text-[#0D6EFD] bg-[#F2F8FE] dark:bg-[#161D2B] border border-[#E2E2E2] dark:border-[#232D3F] px-2.5 py-0.5 rounded-md">
               COMPETENCY &amp; GROWTH TELEMETRY
             </span>
           </div>
@@ -267,13 +267,13 @@ export function LandingSkillDevelopmentSection() {
               {/* Header Bar */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-2.5 border-b border-[#E2E2E2] dark:border-[#232D3F]">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#0073E6] animate-pulse" />
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1F1F1F] dark:text-[#0073E6]">
+                  <span className="w-2 h-2 rounded-full bg-[#0D6EFD] animate-pulse" />
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1F1F1F] dark:text-[#0D6EFD]">
                     Interactive Competency Graph
                   </span>
                 </div>
                 <div className="text-[10.5px] font-mono text-[#727272] dark:text-[#727272] flex items-center gap-1">
-                  <Activity className="w-3 h-3 text-[#0073E6] dark:text-[#0073E6]" />
+                  <Activity className="w-3 h-3 text-[#0D6EFD] dark:text-[#0D6EFD]" />
                   <span>Select node to inspect telemetry</span>
                 </div>
               </div>
@@ -293,20 +293,20 @@ export function LandingSkillDevelopmentSection() {
                       onMouseLeave={() => setHoveredSkill(null)}
                       className={`p-2.5 rounded-xl text-left transition-all border cursor-pointer relative ${
                         isSelected
-                          ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0073E6] text-[#1F1F1F] dark:text-[#FFFFFF] shadow-xs font-semibold ring-1 ring-[#0073E6]/40"
+                          ? "bg-[#F2F8FE] dark:bg-[#161D2B] border-[#0D6EFD] text-[#1F1F1F] dark:text-[#FFFFFF] shadow-xs font-semibold ring-1 ring-[#0D6EFD]/40"
                           : isHovered
-                          ? "bg-[#FAF7F0] dark:bg-[#161D2B]/60 border-[#0073E6]/50 text-[#1F1F1F] dark:text-[#FFFFFF]"
+                          ? "bg-[#FAF7F0] dark:bg-[#161D2B]/60 border-[#0D6EFD]/50 text-[#1F1F1F] dark:text-[#FFFFFF]"
                           : "bg-[#FFFFFF] dark:bg-[#0B0E14]/50 border-[#E2E2E2] dark:border-[#232D3F] text-[#727272] dark:text-[#727272] hover:text-[#1F1F1F] dark:hover:text-[#FFFFFF]"
                       }`}
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono mb-1">
-                        <span className={`font-bold ${isSelected ? "text-[#1F1F1F] dark:text-[#0073E6]" : "text-[#727272] dark:text-[#727272]"}`}>
+                        <span className={`font-bold ${isSelected ? "text-[#1F1F1F] dark:text-[#0D6EFD]" : "text-[#727272] dark:text-[#727272]"}`}>
                           {node.step}
                         </span>
                         <span
                           className={`font-semibold px-1 py-0.2 rounded text-[9.5px] ${
                             isSelected
-                              ? "bg-[#0B0E14] text-[#0073E6] dark:bg-[#0073E6] dark:text-white"
+                              ? "bg-[#0B0E14] text-[#0D6EFD] dark:bg-[#0D6EFD] dark:text-white"
                               : "bg-[#E2E2E2] dark:bg-[#161D2B] text-[#383838] dark:text-[#D1D5DB]"
                           }`}
                         >
@@ -318,8 +318,8 @@ export function LandingSkillDevelopmentSection() {
                         <div
                           className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 transition-colors ${
                             isSelected
-                              ? "bg-[#0B0E14] text-[#0073E6] dark:bg-[#0073E6] dark:text-white"
-                              : "bg-[#F2F8FE] dark:bg-[#161D2B] text-[#1F1F1F] dark:text-[#0073E6]"
+                              ? "bg-[#0B0E14] text-[#0D6EFD] dark:bg-[#0D6EFD] dark:text-white"
+                              : "bg-[#F2F8FE] dark:bg-[#161D2B] text-[#1F1F1F] dark:text-[#0D6EFD]"
                           }`}
                         >
                           <Icon className="w-3 h-3" />
@@ -331,7 +331,7 @@ export function LandingSkillDevelopmentSection() {
 
                       <div
                         className={`text-[9.5px] font-mono mt-1 truncate ${
-                          isSelected ? "text-[#1F1F1F] dark:text-[#0073E6]" : "text-[#727272] dark:text-[#727272]"
+                          isSelected ? "text-[#1F1F1F] dark:text-[#0D6EFD]" : "text-[#727272] dark:text-[#727272]"
                         }`}
                       >
                         {node.category}
@@ -355,7 +355,7 @@ export function LandingSkillDevelopmentSection() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[#E2E2E2] dark:border-[#232D3F]">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-[10px] text-[#1F1F1F] dark:text-[#0073E6] font-bold px-1.5 py-0.2 rounded bg-[#F2F8FE] dark:bg-[#161D2B]">
+                        <span className="font-mono text-[10px] text-[#1F1F1F] dark:text-[#0D6EFD] font-bold px-1.5 py-0.2 rounded bg-[#F2F8FE] dark:bg-[#161D2B]">
                           NODE {activeSkill.step}
                         </span>
                         <h4 className="font-bold text-[17px] text-[#1F1F1F] dark:text-[#FFFFFF]">
@@ -367,8 +367,8 @@ export function LandingSkillDevelopmentSection() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#111722] border border-[#E2E2E2] dark:border-[#232D3F] font-mono text-[10.5px] text-[#1F1F1F] dark:text-[#0073E6] self-start sm:self-center">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#111722] border border-[#E2E2E2] dark:border-[#232D3F] font-mono text-[10.5px] text-[#1F1F1F] dark:text-[#0D6EFD] self-start sm:self-center">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#0D6EFD]" />
                       <span>{activeSkill.verificationHash}</span>
                     </div>
                   </div>
@@ -384,7 +384,7 @@ export function LandingSkillDevelopmentSection() {
                     {/* Courses */}
                     <div className="space-y-1">
                       <div className="flex items-center gap-1 text-[10px] font-mono font-bold uppercase text-[#727272] dark:text-[#727272]">
-                        <Code2 className="w-3 h-3 text-[#1F1F1F] dark:text-[#0073E6]" />
+                        <Code2 className="w-3 h-3 text-[#1F1F1F] dark:text-[#0D6EFD]" />
                         <span>Curriculum Foundation</span>
                       </div>
                       <div className="space-y-1">
@@ -393,7 +393,7 @@ export function LandingSkillDevelopmentSection() {
                             key={course.code}
                             className="p-2 rounded-lg bg-white dark:bg-[#111722] border border-[#E2E2E2] dark:border-[#232D3F] text-[11.5px] flex items-center justify-between"
                           >
-                            <span className="font-mono font-bold text-[#1F1F1F] dark:text-[#0073E6]">{course.code}</span>
+                            <span className="font-mono font-bold text-[#1F1F1F] dark:text-[#0D6EFD]">{course.code}</span>
                             <span className="text-[#727272] dark:text-[#727272] truncate max-w-[150px]">{course.name}</span>
                           </div>
                         ))}
@@ -403,7 +403,7 @@ export function LandingSkillDevelopmentSection() {
                     {/* Projects */}
                     <div className="space-y-1">
                       <div className="flex items-center gap-1 text-[10px] font-mono font-bold uppercase text-[#727272] dark:text-[#727272]">
-                        <Zap className="w-3 h-3 text-[#0073E6]" />
+                        <Zap className="w-3 h-3 text-[#0D6EFD]" />
                         <span>Demonstrated Proof</span>
                       </div>
                       <div className="space-y-1">
@@ -412,7 +412,7 @@ export function LandingSkillDevelopmentSection() {
                             key={idx}
                             className="p-2 rounded-lg bg-white dark:bg-[#111722] border border-[#E2E2E2] dark:border-[#232D3F] text-[11.5px] text-[#1F1F1F] dark:text-[#FFFFFF] flex items-center gap-1.5"
                           >
-                            <CheckCircle2 className="w-3 h-3 text-[#0073E6] shrink-0" />
+                            <CheckCircle2 className="w-3 h-3 text-[#0D6EFD] shrink-0" />
                             <span className="truncate font-medium">{proj}</span>
                           </div>
                         ))}
@@ -427,8 +427,8 @@ export function LandingSkillDevelopmentSection() {
                       Practice: <strong className="text-[#1F1F1F] dark:text-[#FFFFFF]">{activeSkill.practiceCount}</strong>
                     </span>
                     <span className="text-[#727272] dark:text-[#727272] flex items-center gap-1">
-                      <BarChart2 className="w-3 h-3 text-[#0073E6]" />
-                      Benchmark: <strong className="text-[#0073E6]">{activeSkill.benchmarks}</strong>
+                      <BarChart2 className="w-3 h-3 text-[#0D6EFD]" />
+                      Benchmark: <strong className="text-[#0D6EFD]">{activeSkill.benchmarks}</strong>
                     </span>
                   </div>
 
@@ -440,7 +440,7 @@ export function LandingSkillDevelopmentSection() {
                     {activeSkill.relatedPaths.map((path) => (
                       <span
                         key={path}
-                        className="px-2 py-0.2 rounded-md bg-[#F2F8FE] dark:bg-[#161D2B] text-[#1F1F1F] dark:text-[#0073E6] border border-[#E2E2E2] dark:border-[#232D3F] font-mono text-[10.5px] font-medium"
+                        className="px-2 py-0.2 rounded-md bg-[#F2F8FE] dark:bg-[#161D2B] text-[#1F1F1F] dark:text-[#0D6EFD] border border-[#E2E2E2] dark:border-[#232D3F] font-mono text-[10.5px] font-medium"
                       >
                         {path}
                       </span>
@@ -463,11 +463,11 @@ export function LandingSkillDevelopmentSection() {
               {/* Header */}
               <div className="space-y-2 pb-2.5 border-b border-[#E2E2E2] dark:border-[#232D3F]">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#1F1F1F] dark:text-[#0073E6]">
+                  <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#1F1F1F] dark:text-[#0D6EFD]">
                     Competency Telemetry
                   </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#0073E6] font-semibold bg-[#0073E6]/10 px-1.5 py-0.2 rounded">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6]" />
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#0D6EFD] font-semibold bg-[#0D6EFD]/10 px-1.5 py-0.2 rounded">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD]" />
                     Live Evaluation
                   </span>
                 </div>
@@ -488,7 +488,7 @@ export function LandingSkillDevelopmentSection() {
                       onClick={() => setMeterCategory(btn.id as any)}
                       className={`px-2 py-0.5 rounded-md text-[10.5px] font-mono transition-colors cursor-pointer ${
                         meterCategory === btn.id
-                          ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0073E6] dark:text-white font-bold"
+                          ? "bg-[#0B0E14] text-[#FFFFFF] dark:bg-[#0D6EFD] dark:text-white font-bold"
                           : "bg-[#F2F8FE] dark:bg-[#161D2B] text-[#727272] dark:text-[#727272] hover:text-[#1F1F1F] dark:hover:text-[#FFFFFF]"
                       }`}
                     >
@@ -503,16 +503,16 @@ export function LandingSkillDevelopmentSection() {
                 {filteredMeters.map((item) => (
                   <div
                     key={item.title}
-                    className="space-y-1 p-2.5 rounded-xl bg-[#FFFFFF] dark:bg-[#0B0E14]/60 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0073E6]/40 transition-colors"
+                    className="space-y-1 p-2.5 rounded-xl bg-[#FFFFFF] dark:bg-[#0B0E14]/60 border border-[#E2E2E2] dark:border-[#232D3F] hover:border-[#0D6EFD]/40 transition-colors"
                   >
                     <div className="flex items-center justify-between text-[12px]">
                       <span className="font-bold text-[#1F1F1F] dark:text-[#FFFFFF] font-mono">{item.title}</span>
-                      <span className="font-mono font-bold text-[12.5px] text-[#1F1F1F] dark:text-[#0073E6]">{item.pct}%</span>
+                      <span className="font-mono font-bold text-[12.5px] text-[#1F1F1F] dark:text-[#0D6EFD]">{item.pct}%</span>
                     </div>
 
                     {/* Monospace ASCII Block Meter */}
                     <div className="font-mono text-[11.5px] tracking-[0.1em] select-none">
-                      <span className="text-[#1F1F1F] dark:text-[#0073E6]">{item.blocks}</span>
+                      <span className="text-[#1F1F1F] dark:text-[#0D6EFD]">{item.blocks}</span>
                       <span className="text-[#D1D5DB] dark:text-[#232D3F]">{item.empty}</span>
                     </div>
 
@@ -528,12 +528,12 @@ export function LandingSkillDevelopmentSection() {
               <div className="p-3 rounded-xl bg-[#0B0E14] text-[#FFFFFF] font-mono text-[11px] space-y-1.5 border border-[#232D3F] shadow-xs">
                 <div className="flex items-center justify-between text-[#727272] text-[10px] border-b border-[#232D3F] pb-1">
                   <span>ENGINE: ASCI-CI-HARNESS</span>
-                  <span className="text-[#0073E6] font-bold">AUTOMATED</span>
+                  <span className="text-[#0D6EFD] font-bold">AUTOMATED</span>
                 </div>
                 <p className="text-[#D1D5DB] leading-snug text-[10.5px]">
                   Evaluated through compiler analysis, test branch coverage, sanitizers, and benchmark percentiles.
                 </p>
-                <div className="pt-0.5 flex items-center justify-between text-[10px] text-[#0073E6]">
+                <div className="pt-0.5 flex items-center justify-between text-[10px] text-[#0D6EFD]">
                   <span>Crypto Stamp: ed25519-sig-ok</span>
                   <Link href="/dsa" className="underline hover:text-white flex items-center gap-0.5">
                     <span>Run Suite</span>

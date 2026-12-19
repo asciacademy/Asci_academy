@@ -27,7 +27,7 @@ export function PopularLearningPaths({ paths = LEARNING_PATHS }: PopularLearning
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-blue-50 text-[#0073E6] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/80 dark:border-white/10 mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-blue-50 text-[#0D6EFD] dark:bg-white/5 dark:text-[#38BDF8] border border-blue-200/80 dark:border-white/10 mb-3">
               <span>Curated Roadmaps</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]">
@@ -40,7 +40,7 @@ export function PopularLearningPaths({ paths = LEARNING_PATHS }: PopularLearning
 
           <Link
             href="/courses"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0073E6] hover:text-[#1C49C2] dark:text-[#38BDF8] dark:hover:text-blue-300 transition-colors shrink-0 group"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0D6EFD] hover:text-[#1C49C2] dark:text-[#38BDF8] dark:hover:text-blue-300 transition-colors shrink-0 group"
           >
             <span>View All 47 Roadmaps</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -59,7 +59,7 @@ export function PopularLearningPaths({ paths = LEARNING_PATHS }: PopularLearning
                 className={cn(
                   "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer select-none",
                   isActive
-                    ? "bg-[#0073E6] text-white shadow-xs"
+                    ? "bg-[#0D6EFD] text-white shadow-xs"
                     : "bg-white dark:bg-[#0F131B] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20"
                 )}
               >
@@ -91,7 +91,7 @@ export function PopularLearningPaths({ paths = LEARNING_PATHS }: PopularLearning
               <div className="flex items-center gap-3 shrink-0">
                 <Link
                   href={`/courses?track=${currentPath.slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0073E6] hover:bg-[#1C49C2] text-white transition-colors shadow-2xs group"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0D6EFD] hover:bg-[#1C49C2] text-white transition-colors shadow-2xs group"
                 >
                   <span>Explore Roadmap</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -113,7 +113,7 @@ export function PopularLearningPaths({ paths = LEARNING_PATHS }: PopularLearning
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-mono font-bold text-[#0073E6] dark:text-[#38BDF8]">
+                        <span className="text-xs font-mono font-bold text-[#0D6EFD] dark:text-[#38BDF8]">
                           {String(milestone.step).padStart(2, "0")}
                         </span>
                         <span className="text-[11px] font-mono text-slate-400">

@@ -13,7 +13,7 @@ export function EcosystemDashboardView() {
         {/* Header Question Banner */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#1C49C2]/10 dark:bg-[#F05A00]/10 text-[#1C49C2] dark:text-[#F05A00] mb-2 border border-[#1C49C2]/20 dark:border-[#F05A00]/20">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#1C49C2]/10 dark:bg-[#0D6EFD]/10 text-[#1C49C2] dark:text-[#0D6EFD] mb-2 border border-[#1C49C2]/20 dark:border-[#0D6EFD]/20">
               <Sparkles className="w-3.5 h-3.5" />
               <span>THE 5-QUESTION CAREER TELEMETRY DASHBOARD</span>
             </div>
@@ -27,7 +27,7 @@ export function EcosystemDashboardView() {
 
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#F05A00] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#0D6EFD] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all"
           >
             <span>Open Full Dashboard</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -60,7 +60,7 @@ export function EcosystemDashboardView() {
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-2xl font-black text-[#1C49C2] dark:text-[#F05A00]">
+                  <span className="text-2xl font-black text-[#1C49C2] dark:text-[#0D6EFD]">
                     72%
                   </span>
                   <span className="block text-[10px] font-bold text-gray-400 uppercase">
@@ -71,7 +71,7 @@ export function EcosystemDashboardView() {
 
               {/* Progress Bar */}
               <div className="mt-3 w-full bg-gray-100 dark:bg-gray-800 h-2.5 rounded-full overflow-hidden">
-                <div className="h-full bg-[#1C49C2] dark:bg-[#F05A00] rounded-full w-[72%]" />
+                <div className="h-full bg-[#1C49C2] dark:bg-[#0D6EFD] rounded-full w-[72%]" />
               </div>
 
               {/* Module Specs */}
@@ -95,7 +95,7 @@ export function EcosystemDashboardView() {
               <span className="text-xs text-gray-500">Resume exactly where you left off</span>
               <Link
                 href="/courses/ai-engineer/learn"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#F05A00] dark:hover:bg-[#D44F00] text-white transition-all shadow-sm"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#0D6EFD] dark:hover:bg-[#D44F00] text-white transition-all shadow-sm"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Continue Module 08</span>
@@ -112,7 +112,7 @@ export function EcosystemDashboardView() {
                 <span className="text-[11px] font-mono font-bold text-gray-400 uppercase tracking-wider">
                   02 — WHAT SHOULD I DO NEXT?
                 </span>
-                <span className="flex items-center gap-1 text-[11px] font-bold text-[#F05A00]">
+                <span className="flex items-center gap-1 text-[11px] font-bold text-[#0D6EFD]">
                   <Zap className="w-3.5 h-3.5" />
                   HIGH IMPACT
                 </span>
@@ -121,14 +121,14 @@ export function EcosystemDashboardView() {
               <div className="mt-4 space-y-2.5">
                 <Link
                   href="/courses/ai-engineer"
-                  className="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 hover:bg-[#1C49C2]/10 dark:hover:bg-[#F05A00]/10 border border-gray-200/70 dark:border-gray-700 transition-all group"
+                  className="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 hover:bg-[#1C49C2]/10 dark:hover:bg-[#0D6EFD]/10 border border-gray-200/70 dark:border-gray-700 transition-all group"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-[#1C49C2] dark:text-blue-300 flex items-center justify-center font-mono font-bold text-xs">
                       1
                     </span>
                     <div>
-                      <span className="block text-xs font-extrabold text-gray-900 dark:text-white group-hover:text-[#1C49C2] dark:group-hover:text-[#F05A00]">
+                      <span className="block text-xs font-extrabold text-gray-900 dark:text-white group-hover:text-[#1C49C2] dark:group-hover:text-[#0D6EFD]">
                         [ Finish ML Module 08 ]
                       </span>
                       <span className="text-[11px] text-gray-500">Unlocks RAG System Capstone</span>
@@ -255,7 +255,7 @@ export function EcosystemDashboardView() {
             </div>
 
             <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800 text-right">
-              <Link href="/opportunities" className="text-xs font-bold text-[#1C49C2] dark:text-[#F05A00] hover:underline">
+              <Link href="/opportunities" className="text-xs font-bold text-[#1C49C2] dark:text-[#0D6EFD] hover:underline">
                 View All 42 Matched →
               </Link>
             </div>
@@ -292,7 +292,7 @@ export function EcosystemDashboardView() {
             </div>
 
             <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800 text-right">
-              <Link href="/practice" className="text-xs font-bold text-[#1C49C2] dark:text-[#F05A00] hover:underline">
+              <Link href="/practice" className="text-xs font-bold text-[#1C49C2] dark:text-[#0D6EFD] hover:underline">
                 Open Targeted Practice Lab →
               </Link>
             </div>

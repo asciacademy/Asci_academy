@@ -8,10 +8,10 @@ export function SimpleFinalCta() {
   return (
     <section className="relative overflow-hidden py-14 sm:py-20 rounded-[18px] border border-border/80 dark:border-white/10 bg-gradient-to-b from-card via-card to-secondary/40 dark:from-[#0F141F] dark:via-[#111724] dark:to-[#0B0E14] shadow-xl text-center p-6 sm:p-12">
       {/* Background Soft Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#0073E6]/10 dark:bg-[#0073E6]/15 blur-[100px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#0D6EFD]/10 dark:bg-[#0D6EFD]/15 blur-[100px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-2xl mx-auto space-y-5">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#0073E6]/30 bg-[#0073E6]/10 text-[#0073E6] text-xs font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#0D6EFD]/30 bg-[#0D6EFD]/10 text-[#0D6EFD] text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
           <span>Start Building Today • No Credit Card Required</span>
         </div>
@@ -28,7 +28,7 @@ export function SimpleFinalCta() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <Link
             href="/dashboard"
-            className="w-full sm:w-auto px-7 py-3 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-sm transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-7 py-3 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-sm transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2"
           >
             <span>Get Started for Free</span>
             <ArrowRight className="w-4 h-4" />

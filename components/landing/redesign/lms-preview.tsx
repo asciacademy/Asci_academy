@@ -57,7 +57,7 @@ export function LmsProductPreview({ user, activeEnrollment }: LmsPreviewProps) {
             {isAuthenticated ? (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0073E6] hover:bg-[#1C49C2] text-white text-xs sm:text-sm font-semibold transition-colors shadow-2xs group"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D6EFD] hover:bg-[#1C49C2] text-white text-xs sm:text-sm font-semibold transition-colors shadow-2xs group"
               >
                 <span>Open Dashboard</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -101,7 +101,7 @@ export function LmsProductPreview({ user, activeEnrollment }: LmsPreviewProps) {
                   <div className="mt-4 flex items-center gap-4 max-w-md">
                     <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#0073E6] rounded-full"
+                        className="h-full bg-[#0D6EFD] rounded-full"
                         style={{ width: `${activeEnrollment.progressPercent}%` }}
                       />
                     </div>
@@ -117,7 +117,7 @@ export function LmsProductPreview({ user, activeEnrollment }: LmsPreviewProps) {
                       ? `/learn/${activeEnrollment.courseId}/${activeEnrollment.currentLessonId}`
                       : `/courses/${activeEnrollment.slug || activeEnrollment.courseId}`
                   }
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0073E6] hover:bg-[#1C49C2] text-white font-semibold text-sm transition-colors shadow-2xs group shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0D6EFD] hover:bg-[#1C49C2] text-white font-semibold text-sm transition-colors shadow-2xs group shrink-0"
                 >
                   <span>Continue Learning</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -133,7 +133,7 @@ export function LmsProductPreview({ user, activeEnrollment }: LmsPreviewProps) {
                 </div>
                 <Link
                   href="/courses"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0073E6] text-white text-xs sm:text-sm font-semibold hover:bg-[#1C49C2] transition-colors shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D6EFD] text-white text-xs sm:text-sm font-semibold hover:bg-[#1C49C2] transition-colors shrink-0"
                 >
                   <span>Explore Courses</span>
                   <ArrowRight className="w-4 h-4" />
@@ -160,7 +160,7 @@ export function LmsProductPreview({ user, activeEnrollment }: LmsPreviewProps) {
 
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-mono text-slate-400">Environment: Ready</span>
-              <span className="w-2 h-2 rounded-full bg-[#0073E6]" />
+              <span className="w-2 h-2 rounded-full bg-[#0D6EFD]" />
             </div>
           </div>
 
@@ -173,7 +173,7 @@ export function LmsProductPreview({ user, activeEnrollment }: LmsPreviewProps) {
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2 p-2 rounded-lg bg-white/5 text-white font-semibold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD]" />
                   <span>01. Array Invariants</span>
                 </div>
                 <div className="flex items-center gap-2 p-2 rounded-lg text-slate-400 hover:text-white transition-colors">

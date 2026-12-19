@@ -9,7 +9,7 @@ export function EcosystemTransformation() {
     <section className="py-16 px-4 sm:px-6 bg-gray-50/70 dark:bg-[#080B10] border-t border-gray-200 dark:border-gray-800" data-purpose="ecosystem-transformation">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-[11px] font-mono font-bold tracking-widest text-[#1C49C2] dark:text-[#F05A00] uppercase block mb-1">
+          <span className="text-[11px] font-mono font-bold tracking-widest text-[#1C49C2] dark:text-[#0D6EFD] uppercase block mb-1">
             THE ARCHITECTURAL SHIFT
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">
@@ -126,7 +126,7 @@ export function EcosystemTransformation() {
 
             <Link
               href="/signup"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#F05A00] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#1C49C2] hover:bg-[#143796] dark:bg-[#0D6EFD] dark:hover:bg-[#D44F00] text-white shadow-sm transition-all shrink-0"
             >
               <span>Build Your Identity</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -13,9 +13,9 @@ export interface ProjectCardProps {
 
 const DIFFICULTY_STYLE: Record<DifficultyLevel, { text: string; bg: string; border: string }> = {
   Beginner: {
-    text: "text-[#0073E6] dark:text-[#38BDF8]",
-    bg: "bg-[#0073E6]/10",
-    border: "border-[#0073E6]/25",
+    text: "text-[#0D6EFD] dark:text-[#38BDF8]",
+    bg: "bg-[#0D6EFD]/10",
+    border: "border-[#0D6EFD]/25",
   },
   Intermediate: {
     text: "text-[#D97706] dark:text-[#F59E0B]",
@@ -23,9 +23,9 @@ const DIFFICULTY_STYLE: Record<DifficultyLevel, { text: string; bg: string; bord
     border: "border-[#F59E0B]/25",
   },
   Advanced: {
-    text: "text-[#0073E6] dark:text-[#38BDF8]",
-    bg: "bg-[#0073E6]/10",
-    border: "border-[#0073E6]/25",
+    text: "text-[#0D6EFD] dark:text-[#38BDF8]",
+    bg: "bg-[#0D6EFD]/10",
+    border: "border-[#0D6EFD]/25",
   },
 }
 
@@ -41,7 +41,7 @@ const DIFFICULTY_STYLE: Record<DifficultyLevel, { text: string; bg: string; bord
  * - Technology tags move slightly
  * - CTA arrow moves
  * 
- * Palette: Obsidian (#0B0E14), Pearl (#FDFDFC), Action Sapphire Blue (#0073E6), Soft Gold (#F59E0B). Zero Green.
+ * Palette: Obsidian (#0B0E14), Pearl (#FFFFFF), Action Sapphire Blue (#0D6EFD), Soft Gold (#F59E0B). Zero Green.
  */
 export function ProjectCard({ project }: ProjectCardProps) {
   const diffStyle = DIFFICULTY_STYLE[project.difficulty]
@@ -56,7 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   }
 
   return (
-    <div className="group relative flex flex-col justify-between rounded-[18px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#0073E6]/40 dark:hover:border-[#38BDF8]/40 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] overflow-hidden select-none">
+    <div className="group relative flex flex-col justify-between rounded-[18px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#0D6EFD]/40 dark:hover:border-[#38BDF8]/40 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] overflow-hidden select-none">
       <div className="space-y-4">
         {/* 1. Large Visual Interface Preview (70% Visual Ratio) */}
         <div className="relative w-full overflow-hidden rounded-[12px] bg-[#07090E] border border-[#1E293B]">
@@ -93,7 +93,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         {/* 3. Title & 1-2 sentence description (30% Text Ratio) */}
         <div className="space-y-1.5">
-          <h4 className="font-sans font-bold text-[18px] sm:text-[19px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors">
+          <h4 className="font-sans font-bold text-[18px] sm:text-[19px] text-[#151515] dark:text-[#EDEDED] leading-snug group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors">
             {project.title}
           </h4>
           <p className="text-[13px] leading-relaxed text-[#666666] dark:text-[#94A3B8] font-sans line-clamp-2">
@@ -124,7 +124,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
           <Link
             href={`/projects/${project.blueprintSlug}`}
-            className="inline-flex items-center gap-1.5 text-[13px] font-sans font-medium text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0073E6] dark:group-hover:text-[#38BDF8] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[13px] font-sans font-medium text-[#151515] dark:text-[#EDEDED] group-hover:text-[#0D6EFD] dark:group-hover:text-[#38BDF8] transition-colors"
           >
             <span>View Project</span>
             <ArrowRight className="w-3.5 h-3.5 transform transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" />

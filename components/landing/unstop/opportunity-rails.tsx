@@ -29,7 +29,7 @@ const COMPETITIONS: OpportunityCardData[] = [
     kind: "competition",
     href: "/competitions",
     logoText: "AS",
-    logoColor: "#0073E6",
+    logoColor: "#0D6EFD",
     badge: "Live",
     badgeTone: "live",
     deadline: "Ends tonight",
@@ -110,7 +110,7 @@ const INTERNSHIPS: OpportunityCardData[] = [
     kind: "internship",
     href: "/internships",
     logoText: "FS",
-    logoColor: "#0073E6",
+    logoColor: "#0D6EFD",
     badge: "Free apply",
     badgeTone: "free",
     deadline: "21 days left",
@@ -159,7 +159,7 @@ const JOBS: OpportunityCardData[] = [
     kind: "job",
     href: "/jobs",
     logoText: "FE",
-    logoColor: "#0073E6",
+    logoColor: "#0D6EFD",
     badge: "New",
     badgeTone: "new",
     location: "Remote India",
@@ -207,7 +207,7 @@ const COURSES: OpportunityCardData[] = [
     kind: "course",
     href: "/dsa/a2z-sheet",
     logoText: "DSA",
-    logoColor: "#0073E6",
+    logoColor: "#0D6EFD",
     badge: "Popular",
     badgeTone: "live",
     meta: "470+ problems · Visualizers",
@@ -286,7 +286,7 @@ function Rail({
             <button
               type="button"
               onClick={() => scrollBy(-1)}
-              className="hidden sm:inline-flex w-8 h-8 items-center justify-center rounded-full border border-[#E2E2E2] bg-white text-[#727272] hover:text-[#0073E6] hover:border-[#0073E6]/40"
+              className="hidden sm:inline-flex w-8 h-8 items-center justify-center rounded-full border border-[#E2E2E2] bg-white text-[#727272] hover:text-[#0D6EFD] hover:border-[#0D6EFD]/40"
               aria-label={`Scroll ${title} left`}
             >
               <ChevronLeft className="w-4 h-4" />
@@ -294,14 +294,14 @@ function Rail({
             <button
               type="button"
               onClick={() => scrollBy(1)}
-              className="hidden sm:inline-flex w-8 h-8 items-center justify-center rounded-full border border-[#E2E2E2] bg-white text-[#727272] hover:text-[#0073E6] hover:border-[#0073E6]/40"
+              className="hidden sm:inline-flex w-8 h-8 items-center justify-center rounded-full border border-[#E2E2E2] bg-white text-[#727272] hover:text-[#0D6EFD] hover:border-[#0D6EFD]/40"
               aria-label={`Scroll ${title} right`}
             >
               <ChevronRight className="w-4 h-4" />
             </button>
             <Link
               href={href}
-              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0073E6] hover:text-[#005CB8]"
+              className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D6EFD] hover:text-[#0B5ED7]"
             >
               View all
               <ArrowRight className="w-3.5 h-3.5" />

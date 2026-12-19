@@ -87,7 +87,7 @@ export function PlacementOutcomes() {
       {/* Testimonials Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider mb-1">
             <Quote className="w-3.5 h-3.5" />
             <span>AUTHENTIC STUDENT OUTCOMES</span>
           </div>
@@ -108,7 +108,7 @@ export function PlacementOutcomes() {
         {TESTIMONIALS.map((item) => (
           <div
             key={item.id}
-            className="p-5 sm:p-6 rounded-[14px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0073E6]/40 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between"
+            className="p-5 sm:p-6 rounded-[14px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/40 shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between"
           >
             <div className="space-y-4">
               {/* Top Row: Company & Rating */}
@@ -140,7 +140,7 @@ export function PlacementOutcomes() {
                 <div className="font-bold text-xs text-[#1C1C1C] dark:text-white font-sans">{item.name}</div>
                 <div className="text-[10px] font-mono text-[#64748B]">{item.college}</div>
               </div>
-              <div className="text-[11px] font-mono font-semibold text-[#0073E6] dark:text-[#38BDF8] flex items-center gap-1">
+              <div className="text-[11px] font-mono font-semibold text-[#0D6EFD] dark:text-[#38BDF8] flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Verified Hire</span>
               </div>

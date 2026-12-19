@@ -125,7 +125,7 @@ export function LandingTestimonialsSection() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id as any)}
-                className={`px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0073E6] focus:ring-offset-2 active:scale-95 ${
+                className={`px-3 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0D6EFD] focus:ring-offset-2 active:scale-95 ${
                   activeCategory === cat.id
                     ? "bg-[#1C49C2] text-white shadow-2xs"
                     : "text-[#64748B] hover:text-[#0F172A] hover:bg-[#F2F3FF]"
@@ -142,12 +142,12 @@ export function LandingTestimonialsSection() {
           {filteredTestimonials.map((t) => (
             <div
               key={t.name}
-              className="rounded-2xl p-6 sm:p-7 bg-white border border-[#E2E8F0] flex flex-col justify-between shadow-2xs hover:shadow-xs hover:border-[#0073E6]/40 transition-all duration-200"
+              className="rounded-2xl p-6 sm:p-7 bg-white border border-[#E2E8F0] flex flex-col justify-between shadow-2xs hover:shadow-xs hover:border-[#0D6EFD]/40 transition-all duration-200"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <Quote className="w-7 h-7 text-[#0073E6]/30" />
-                  <span className="font-mono text-xs font-extrabold text-[#0073E6] px-2.5 py-0.5 rounded-full bg-[#0073E6]/10 border border-[#0073E6]/20">
+                  <Quote className="w-7 h-7 text-[#0D6EFD]/30" />
+                  <span className="font-mono text-xs font-extrabold text-[#0D6EFD] px-2.5 py-0.5 rounded-full bg-[#0D6EFD]/10 border border-[#0D6EFD]/20">
                     {t.package}
                   </span>
                 </div>
@@ -161,7 +161,7 @@ export function LandingTestimonialsSection() {
                   <span className="font-mono text-[10px] text-[#64748B] uppercase font-bold tracking-wider block">
                     Verified Placement Milestone
                   </span>
-                  <span className="font-bold text-[#0073E6] block">
+                  <span className="font-bold text-[#0D6EFD] block">
                     {t.achievement}
                   </span>
                 </div>
@@ -177,9 +177,9 @@ export function LandingTestimonialsSection() {
                     <h3 className="font-bold text-sm text-[#0F172A]">
                       {t.name}
                     </h3>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0D6EFD]" />
                   </div>
-                  <div className="text-xs text-[#0073E6] font-bold">
+                  <div className="text-xs text-[#0D6EFD] font-bold">
                     {t.role} @ {t.company}
                   </div>
                   <div className="text-[11px] text-[#64748B]">

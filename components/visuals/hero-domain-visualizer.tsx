@@ -62,7 +62,7 @@ export function HeroDomainVisualizer({ domainId }: HeroDomainVisualizerProps) {
       {/* Top Header with Live Status & Run Button */}
       <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/10 text-xs">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#0073E6] animate-pulse" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#0D6EFD] animate-pulse" />
           <span className="text-slate-300 font-bold uppercase tracking-wider text-[11px]">
             {domainId === "agents" && "Multi-Agent Topology Simulator"}
             {domainId === "aiml" && "Neural Tensor & RAG Pipeline"}
@@ -78,7 +78,7 @@ export function HeroDomainVisualizer({ domainId }: HeroDomainVisualizerProps) {
           className={`flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] text-[11px] font-semibold transition-all cursor-pointer ${
             isSimulating
               ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
-              : "bg-[#0073E6] hover:bg-[#005CB8] text-white shadow-xs active:scale-95"
+              : "bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white shadow-xs active:scale-95"
           }`}
         >
           {isSimulating ? (
@@ -110,7 +110,7 @@ export function HeroDomainVisualizer({ domainId }: HeroDomainVisualizerProps) {
                 }}
                 className="p-3 rounded-[10px] border transition-all"
               >
-                <div className="w-8 h-8 mx-auto mb-2 rounded-lg bg-[#0073E6]/20 border border-[#0073E6]/40 flex items-center justify-center text-[#38BDF8]">
+                <div className="w-8 h-8 mx-auto mb-2 rounded-lg bg-[#0D6EFD]/20 border border-[#0D6EFD]/40 flex items-center justify-center text-[#38BDF8]">
                   <Bot className="w-4 h-4" />
                 </div>
                 <div className="text-[11px] font-bold text-slate-200">Planner Agent</div>
@@ -153,7 +153,7 @@ export function HeroDomainVisualizer({ domainId }: HeroDomainVisualizerProps) {
             {/* Connecting Animated Energy Spline Line */}
             <div className="relative h-2 w-full bg-white/5 rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#0073E6] via-[#38BDF8] to-emerald-400 rounded-full"
+                className="h-full bg-gradient-to-r from-[#0D6EFD] via-[#38BDF8] to-emerald-400 rounded-full"
                 initial={{ width: "20%" }}
                 animate={{
                   width:

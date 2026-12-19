@@ -128,8 +128,8 @@ export function UnstopNavbar({ onSearchClick }: UnstopNavbarProps) {
                 className={cn(
                   "relative px-2.5 py-2 text-[13px] font-semibold rounded-lg transition-colors whitespace-nowrap",
                   active
-                    ? "text-[#0073E6] bg-[#F2F8FE]"
-                    : "text-[#383838] hover:text-[#0073E6] hover:bg-[#F6F6F6]"
+                    ? "text-[#0D6EFD] bg-[#F2F8FE]"
+                    : "text-[#383838] hover:text-[#0D6EFD] hover:bg-[#F6F6F6]"
                 )}
               >
                 <span className="inline-flex items-center gap-1.5">
@@ -151,8 +151,8 @@ export function UnstopNavbar({ onSearchClick }: UnstopNavbarProps) {
               className={cn(
                 "inline-flex items-center gap-1 px-2.5 py-2 text-[13px] font-semibold rounded-lg transition-colors",
                 exploreOpen
-                  ? "text-[#0073E6] bg-[#F2F8FE]"
-                  : "text-[#383838] hover:text-[#0073E6] hover:bg-[#F6F6F6]"
+                  ? "text-[#0D6EFD] bg-[#F2F8FE]"
+                  : "text-[#383838] hover:text-[#0D6EFD] hover:bg-[#F6F6F6]"
               )}
             >
               More
@@ -193,10 +193,10 @@ export function UnstopNavbar({ onSearchClick }: UnstopNavbarProps) {
         <button
           type="button"
           onClick={onSearchClick}
-          className="hidden md:flex items-center gap-2 h-10 flex-1 max-w-[280px] xl:max-w-[320px] px-3 rounded-full bg-[#F6F8FA] border border-[#E2E2E2] text-[13px] text-[#AFAFAF] hover:border-[#0073E6]/40 hover:bg-white transition-colors"
+          className="hidden md:flex items-center gap-2 h-10 flex-1 max-w-[280px] xl:max-w-[320px] px-3 rounded-full bg-[#F6F8FA] border border-[#E2E2E2] text-[13px] text-[#AFAFAF] hover:border-[#0D6EFD]/40 hover:bg-white transition-colors"
           aria-label="Search ASCI Academy"
         >
-          <Search className="w-4 h-4 text-[#0073E6]" />
+          <Search className="w-4 h-4 text-[#0D6EFD]" />
           <span className="truncate flex-1 text-left">Search opportunities...</span>
           <kbd className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-white border border-[#E2E2E2] text-[#727272]">
             ⌘K
@@ -222,14 +222,14 @@ export function UnstopNavbar({ onSearchClick }: UnstopNavbarProps) {
 
           <Link
             href={loginHref}
-            className="hidden sm:inline-flex items-center h-9 px-3.5 rounded-lg text-[13px] font-semibold text-[#383838] hover:text-[#0073E6] hover:bg-[#F6F6F6] transition-colors"
+            className="hidden sm:inline-flex items-center h-9 px-3.5 rounded-lg text-[13px] font-semibold text-[#383838] hover:text-[#0D6EFD] hover:bg-[#F6F6F6] transition-colors"
           >
             Login
           </Link>
 
           <Link
             href={signupHref}
-            className="inline-flex items-center h-9 px-4 rounded-lg text-[13px] font-semibold text-white bg-[#0073E6] hover:bg-[#005CB8] shadow-sm transition-colors active:scale-[0.98]"
+            className="inline-flex items-center h-9 px-4 rounded-lg text-[13px] font-semibold text-white bg-[#0D6EFD] hover:bg-[#0B5ED7] shadow-sm transition-colors active:scale-[0.98]"
           >
             Sign Up
           </Link>

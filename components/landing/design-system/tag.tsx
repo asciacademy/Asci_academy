@@ -45,7 +45,7 @@ export const Tag = forwardRef<HTMLButtonElement, TagProps>(
           "inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] font-ui text-[12.5px] font-medium transition-all duration-150 select-none",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-sapphire focus-visible:ring-offset-2 dark:focus-visible:ring-offset-obsidian",
           selected
-            ? "bg-[#0073E6]/10 text-action-sapphire border border-action-sapphire font-semibold"
+            ? "bg-[#0D6EFD]/10 text-action-sapphire border border-action-sapphire font-semibold"
             : "bg-[#F8FAFC] dark:bg-[#111722] text-[#475569] dark:text-[#94A3B8] border border-pearl-border dark:border-obsidian-border hover:border-action-sapphire/40 hover:text-obsidian dark:hover:text-pearl active:scale-[0.98]",
           disabled && "opacity-50 pointer-events-none cursor-not-allowed hover:border-pearl-border active:scale-100",
           className

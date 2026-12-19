@@ -272,8 +272,8 @@ export function PracticeSimulationSection() {
         {/* ================================================================ */}
         <div className="max-w-[780px] 2xl:max-w-[860px] mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#0073E6]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#0073E6]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0D6EFD]" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold text-[#0D6EFD]">
               INTERACTIVE SIMULATION
             </span>
           </div>
@@ -297,7 +297,7 @@ export function PracticeSimulationSection() {
           <div className="px-4 sm:px-6 py-3.5 bg-[#F8FAFC] dark:bg-[#0B0E14] border-b border-[#E2E8F0] dark:border-[#232D3F] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             {/* Flagship Example Badge */}
             <div className="flex items-center gap-2.5">
-              <span className="font-mono text-[10px] sm:text-[11px] font-semibold text-[#0073E6] bg-[#0073E6]/10 px-2.5 py-0.5 rounded-[4px] border border-[#0073E6]/20">
+              <span className="font-mono text-[10px] sm:text-[11px] font-semibold text-[#0D6EFD] bg-[#0D6EFD]/10 px-2.5 py-0.5 rounded-[4px] border border-[#0D6EFD]/20">
                 FLAGSHIP EXAMPLE
               </span>
               <span className="font-ui text-[13px] sm:text-[14px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC]">
@@ -314,10 +314,10 @@ export function PracticeSimulationSection() {
                 disabled={isPlaying}
                 className={cn(
                   "inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-[6px] font-semibold transition-all select-none cursor-pointer",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                   isPlaying
-                    ? "bg-[#0073E6] text-white shadow-sm opacity-50 cursor-not-allowed"
-                    : "bg-[#0073E6] text-white hover:bg-[#1C49C2] active:translate-y-[1px]"
+                    ? "bg-[#0D6EFD] text-white shadow-sm opacity-50 cursor-not-allowed"
+                    : "bg-[#0D6EFD] text-white hover:bg-[#1C49C2] active:translate-y-[1px]"
                 )}
                 aria-label="Play simulation"
               >
@@ -332,10 +332,10 @@ export function PracticeSimulationSection() {
                 disabled={!isPlaying}
                 className={cn(
                   "inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-[6px] font-medium transition-all select-none cursor-pointer",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                   !isPlaying
                     ? "bg-[#F1F5F9] dark:bg-[#111722] text-[#94A3B8] dark:text-[#64748B] border border-[#E2E8F0] dark:border-[#232D3F] cursor-not-allowed opacity-50"
-                    : "bg-[#F1F5F9] dark:bg-[#141B26] text-[#0B0E14] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#232D3F] hover:border-[#0073E6]"
+                    : "bg-[#F1F5F9] dark:bg-[#141B26] text-[#0B0E14] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#232D3F] hover:border-[#0D6EFD]"
                 )}
                 aria-label="Pause simulation"
               >
@@ -351,8 +351,8 @@ export function PracticeSimulationSection() {
                 className={cn(
                   "inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-[6px] transition-colors select-none cursor-pointer font-medium",
                   "bg-[#F1F5F9] dark:bg-[#111722] text-[#0B0E14] dark:text-[#F8FAFC] border border-[#E2E8F0] dark:border-[#232D3F]",
-                  "hover:border-[#0073E6]/60 disabled:opacity-40 disabled:cursor-not-allowed",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+                  "hover:border-[#0D6EFD]/60 disabled:opacity-40 disabled:cursor-not-allowed",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                 )}
                 aria-label="Advance to next step"
               >
@@ -369,7 +369,7 @@ export function PracticeSimulationSection() {
                   "inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-[6px] transition-colors select-none cursor-pointer text-[#64748B] dark:text-[#94A3B8]",
                   "hover:text-[#0B0E14] dark:hover:text-[#F8FAFC] hover:bg-[#F1F5F9] dark:hover:bg-[#1A2333]",
                   "disabled:opacity-40 disabled:cursor-not-allowed",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                 )}
                 aria-label="Reset simulation to step 1"
               >
@@ -379,7 +379,7 @@ export function PracticeSimulationSection() {
 
               {/* Step indicator counter */}
               <div className="pl-3 border-l border-[#E2E8F0] dark:border-[#232D3F] text-[#475569] dark:text-[#94A3B8] font-mono text-[11px] h-[44px] flex items-center [font-feature-settings:'tnum'_1]">
-                Step <span className="font-bold text-[#0073E6] ml-1">{currentStep.stepNumber}</span>/{BFS_STEPS.length}
+                Step <span className="font-bold text-[#0D6EFD] ml-1">{currentStep.stepNumber}</span>/{BFS_STEPS.length}
               </div>
             </div>
           </div>
@@ -411,8 +411,8 @@ export function PracticeSimulationSection() {
                           className={cn(
                             "px-2 py-0.5 rounded-[4px] font-bold [font-feature-settings:'tnum'_1] transition-all",
                             i === 0
-                              ? "bg-[#0073E6] text-white"
-                              : "bg-white dark:bg-[#111722] text-[#0073E6] border border-[#E2E8F0] dark:border-[#232D3F]"
+                              ? "bg-[#0D6EFD] text-white"
+                              : "bg-white dark:bg-[#111722] text-[#0D6EFD] border border-[#E2E8F0] dark:border-[#232D3F]"
                           )}
                           title={i === 0 ? "Front of Queue (Next to Dequeue)" : "Back of Queue"}
                         >
@@ -472,7 +472,7 @@ export function PracticeSimulationSection() {
                       markerHeight="7"
                       orient="auto-start-reverse"
                     >
-                      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0073E6" />
+                      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0D6EFD" />
                     </marker>
 
                     {/* Path Edge Arrow */}
@@ -485,7 +485,7 @@ export function PracticeSimulationSection() {
                       markerHeight="7"
                       orient="auto-start-reverse"
                     >
-                      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0073E6" />
+                      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0D6EFD" />
                     </marker>
                   </defs>
 
@@ -505,9 +505,9 @@ export function PracticeSimulationSection() {
                           y2={toNode.y}
                           stroke={
                             isActive
-                              ? "#0073E6"
+                              ? "#0D6EFD"
                               : isPath
-                              ? "#0073E6"
+                              ? "#0D6EFD"
                               : "#CBD5E1"
                           }
                           strokeWidth={isActive ? 2.5 : isPath ? 2 : 1.5}
@@ -571,14 +571,14 @@ export function PracticeSimulationSection() {
                         {/* Focus outline for keyboard users */}
                         <circle
                           r="26"
-                          className="fill-transparent stroke-transparent group-focus-visible:stroke-[#0073E6] stroke-2 stroke-dasharray-[4_2] transition-colors"
+                          className="fill-transparent stroke-transparent group-focus-visible:stroke-[#0D6EFD] stroke-2 stroke-dasharray-[4_2] transition-colors"
                         />
 
                         {/* Outer Activation Ring for currently active node */}
                         {isActive && (
                           <circle
                             r="24"
-                            className="fill-[#0073E6]/15 stroke-[#0073E6] stroke-[1.5]"
+                            className="fill-[#0D6EFD]/15 stroke-[#0D6EFD] stroke-[1.5]"
                           />
                         )}
 
@@ -588,13 +588,13 @@ export function PracticeSimulationSection() {
                           className={cn(
                             "transition-all duration-300",
                             isActive
-                              ? "fill-[#0073E6] stroke-[#0073E6] stroke-2"
+                              ? "fill-[#0D6EFD] stroke-[#0D6EFD] stroke-2"
                               : isInQueue
-                              ? "fill-[#F2F8FE] dark:fill-[#0B0E14] stroke-[#0073E6] stroke-2"
+                              ? "fill-[#F2F8FE] dark:fill-[#0B0E14] stroke-[#0D6EFD] stroke-2"
                               : isVisited
-                              ? "fill-white dark:fill-[#111722] stroke-[#0073E6] stroke-2"
+                              ? "fill-white dark:fill-[#111722] stroke-[#0D6EFD] stroke-2"
                               : "fill-[#F1F5F9] dark:fill-[#0B0E14] stroke-[#CBD5E1] dark:stroke-[#232D3F] stroke-1",
-                            "group-hover:stroke-[#0073E6] group-hover:stroke-2"
+                            "group-hover:stroke-[#0D6EFD] group-hover:stroke-2"
                           )}
                         />
 
@@ -607,7 +607,7 @@ export function PracticeSimulationSection() {
                             isActive
                               ? "fill-white"
                               : isInQueue || isVisited
-                              ? "fill-[#0073E6] dark:fill-[#F8FAFC]"
+                              ? "fill-[#0D6EFD] dark:fill-[#F8FAFC]"
                               : "fill-[#64748B] dark:fill-[#94A3B8]"
                           )}
                         >
@@ -633,11 +633,11 @@ export function PracticeSimulationSection() {
                 {/* Visual Legend */}
                 <div className="flex items-center gap-3.5" aria-hidden="true">
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#0073E6]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#0D6EFD]" />
                     <span>Active node</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full border border-[#0073E6] bg-white dark:bg-[#111722]" />
+                    <span className="w-2.5 h-2.5 rounded-full border border-[#0D6EFD] bg-white dark:bg-[#111722]" />
                     <span>Visited nodes</span>
                   </span>
                   <span className="flex items-center gap-1.5">
@@ -658,9 +658,9 @@ export function PracticeSimulationSection() {
                       }}
                       className={cn(
                         "w-5 h-5 rounded-[4px] text-[10px] font-mono font-semibold transition-all select-none cursor-pointer flex items-center justify-center",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]",
                         currentStepIndex === idx
-                          ? "bg-[#0073E6] text-white"
+                          ? "bg-[#0D6EFD] text-white"
                           : "text-[#64748B] hover:text-[#0B0E14] dark:hover:text-[#F8FAFC] hover:bg-[#F1F5F9] dark:hover:bg-[#1A2333]"
                       )}
                       aria-label={`Jump to step ${idx + 1}`}
@@ -681,8 +681,8 @@ export function PracticeSimulationSection() {
                 {/* Metadata Row */}
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E2E8F0] dark:border-[#232D3F]">
                   <div className="flex items-center gap-2">
-                    <Info size={14} className="text-[#0073E6]" />
-                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-[#0073E6]">
+                    <Info size={14} className="text-[#0D6EFD]" />
+                    <span className="font-mono text-[11px] uppercase tracking-[0.06em] font-semibold text-[#0D6EFD]">
                       ALGORITHM EXPLANATION
                     </span>
                   </div>
@@ -706,7 +706,7 @@ export function PracticeSimulationSection() {
                     <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] font-medium">
                       Current step:
                     </span>
-                    <span className="font-mono text-[14px] font-bold text-[#0073E6] bg-[#0073E6]/10 px-2.5 py-0.5 rounded-[4px] border border-[#0073E6]/20">
+                    <span className="font-mono text-[14px] font-bold text-[#0D6EFD] bg-[#0D6EFD]/10 px-2.5 py-0.5 rounded-[4px] border border-[#0D6EFD]/20">
                       {currentStep.stepNumber}
                     </span>
                   </div>
@@ -730,7 +730,7 @@ export function PracticeSimulationSection() {
                     <span className="font-mono text-[10px] uppercase text-[#64748B] dark:text-[#94A3B8] block mb-0.5">
                       Active Node
                     </span>
-                    <span className="font-mono text-[13px] font-bold text-[#0073E6]">
+                    <span className="font-mono text-[13px] font-bold text-[#0D6EFD]">
                       Node {currentStep.activeNode}
                     </span>
                   </div>
@@ -750,7 +750,7 @@ export function PracticeSimulationSection() {
                 <span>O(V + E) Time · O(V) Space</span>
                 <Link
                   href="/dsa"
-                  className="inline-flex items-center gap-1 font-ui text-[12px] font-semibold text-[#0073E6] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] transition-colors rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+                  className="inline-flex items-center gap-1 font-ui text-[12px] font-semibold text-[#0D6EFD] hover:text-[#1C49C2] dark:hover:text-[#38BDF8] transition-colors rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
                 >
                   <span>Explore in DSA Arena</span>
                   <ArrowRight size={13} aria-hidden="true" />
@@ -767,7 +767,7 @@ export function PracticeSimulationSection() {
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-[#232D3F] font-mono text-[11px]">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1.5 text-[#94A3B8]">
-                  <Terminal size={13} className="text-[#0073E6]" />
+                  <Terminal size={13} className="text-[#0D6EFD]" />
                   <span className="font-semibold text-white">Algorithm Implementation</span>
                 </div>
 
@@ -779,7 +779,7 @@ export function PracticeSimulationSection() {
                     className={cn(
                       "px-2 py-0.5 rounded-[3px] text-[10px] transition-colors",
                       codeLang === "cpp"
-                        ? "bg-[#0073E6] text-white font-bold"
+                        ? "bg-[#0D6EFD] text-white font-bold"
                         : "text-[#94A3B8] hover:text-white"
                     )}
                   >
@@ -791,7 +791,7 @@ export function PracticeSimulationSection() {
                     className={cn(
                       "px-2 py-0.5 rounded-[3px] text-[10px] transition-colors",
                       codeLang === "python"
-                        ? "bg-[#0073E6] text-white font-bold"
+                        ? "bg-[#0D6EFD] text-white font-bold"
                         : "text-[#94A3B8] hover:text-white"
                     )}
                   >
@@ -802,11 +802,11 @@ export function PracticeSimulationSection() {
 
               {/* Active Line Indicator */}
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#0073E6]" />
+                <span className="w-2 h-2 rounded-full bg-[#0D6EFD]" />
                 <span className="text-[#94A3B8]">
                   Active Line <span className="text-white font-bold">{currentStep.codeLine}</span>:
                 </span>
-                <span className="text-[#0073E6] font-semibold truncate max-w-[280px]">
+                <span className="text-[#0D6EFD] font-semibold truncate max-w-[280px]">
                   {currentStep.codeOperation}
                 </span>
               </div>
@@ -817,7 +817,7 @@ export function PracticeSimulationSection() {
               tabIndex={0}
               role="region"
               aria-label={`Concise relevant BFS code in ${codeLang === "cpp" ? "C++" : "Python"}`}
-              className="p-3 sm:p-4 rounded-[6px] bg-[#111722] font-mono text-[12px] leading-[1.7] overflow-x-auto border border-[#232D3F] [font-feature-settings:'tnum'_1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+              className="p-3 sm:p-4 rounded-[6px] bg-[#111722] font-mono text-[12px] leading-[1.7] overflow-x-auto border border-[#232D3F] [font-feature-settings:'tnum'_1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             >
               <code>
                 {activeCodeLines.map((item) => {
@@ -828,14 +828,14 @@ export function PracticeSimulationSection() {
                       className={cn(
                         "px-2 -mx-2 rounded-[2px] transition-colors flex items-center",
                         isCurrentLine
-                          ? "bg-[#0073E6]/20 text-white font-bold border-l-2 border-[#0073E6]"
+                          ? "bg-[#0D6EFD]/20 text-white font-bold border-l-2 border-[#0D6EFD]"
                           : "text-[#94A3B8] hover:text-[#E2E8F0]"
                       )}
                     >
                       <span
                         className={cn(
                           "inline-block w-6 text-right mr-3 text-[11px] select-none",
-                          isCurrentLine ? "text-[#0073E6] font-bold" : "text-[#475569]"
+                          isCurrentLine ? "text-[#0D6EFD] font-bold" : "text-[#475569]"
                         )}
                         aria-hidden="true"
                       >
@@ -861,17 +861,17 @@ export function PracticeSimulationSection() {
           {/* Category 1: DSA */}
           <Link
             href="/dsa"
-            className="group p-5 sm:p-6 rounded-[10px] border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0073E6]/50 transition-all flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+            className="group p-5 sm:p-6 rounded-[10px] border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/50 transition-all flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             aria-label="Explore DSA interactive simulations"
           >
             <div>
-              <div className="p-2 rounded-[6px] bg-[#0073E6]/10 text-[#0073E6] w-fit mb-3.5 border border-[#0073E6]/20" aria-hidden="true">
+              <div className="p-2 rounded-[6px] bg-[#0D6EFD]/10 text-[#0D6EFD] w-fit mb-3.5 border border-[#0D6EFD]/20" aria-hidden="true">
                 <Code2 size={18} />
               </div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0073E6] mb-1">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0D6EFD] mb-1">
                 DSA
               </div>
-              <h3 className="font-ui text-[16px] sm:text-[17px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC] group-hover:text-[#0073E6] transition-colors">
+              <h3 className="font-ui text-[16px] sm:text-[17px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC] group-hover:text-[#0D6EFD] transition-colors">
                 Data Structures &amp; Algorithms
               </h3>
               <p className="mt-2 font-ui text-[13px] leading-[1.6] text-[#475569] dark:text-[#94A3B8]">
@@ -879,26 +879,26 @@ export function PracticeSimulationSection() {
                 and dynamic programming memoization grids.
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between font-mono text-[11px] text-[#0073E6] font-semibold">
+            <div className="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between font-mono text-[11px] text-[#0D6EFD] font-semibold">
               <span>Inspect visual invariants</span>
-              <ArrowRight size={13} className="text-[#64748B] group-hover:text-[#0073E6] group-hover:translate-x-1 transition-all" aria-hidden="true" />
+              <ArrowRight size={13} className="text-[#64748B] group-hover:text-[#0D6EFD] group-hover:translate-x-1 transition-all" aria-hidden="true" />
             </div>
           </Link>
 
           {/* Category 2: SYSTEM DESIGN */}
           <Link
             href="/system-design"
-            className="group p-5 sm:p-6 rounded-[10px] border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0073E6]/50 transition-all flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+            className="group p-5 sm:p-6 rounded-[10px] border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/50 transition-all flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             aria-label="Explore System Design interactive simulations"
           >
             <div>
-              <div className="p-2 rounded-[6px] bg-[#0073E6]/10 text-[#0073E6] w-fit mb-3.5 border border-[#0073E6]/20" aria-hidden="true">
+              <div className="p-2 rounded-[6px] bg-[#0D6EFD]/10 text-[#0D6EFD] w-fit mb-3.5 border border-[#0D6EFD]/20" aria-hidden="true">
                 <Cpu size={18} />
               </div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0073E6] mb-1">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0D6EFD] mb-1">
                 SYSTEM DESIGN
               </div>
-              <h3 className="font-ui text-[16px] sm:text-[17px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC] group-hover:text-[#0073E6] transition-colors">
+              <h3 className="font-ui text-[16px] sm:text-[17px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC] group-hover:text-[#0D6EFD] transition-colors">
                 System Design &amp; Architecture
               </h3>
               <p className="mt-2 font-ui text-[13px] leading-[1.6] text-[#475569] dark:text-[#94A3B8]">
@@ -906,26 +906,26 @@ export function PracticeSimulationSection() {
                 consensus elections, and non-blocking event loops.
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between font-mono text-[11px] text-[#0073E6] font-semibold">
+            <div className="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between font-mono text-[11px] text-[#0D6EFD] font-semibold">
               <span>Inspect crash recovery</span>
-              <ArrowRight size={13} className="text-[#64748B] group-hover:text-[#0073E6] group-hover:translate-x-1 transition-all" aria-hidden="true" />
+              <ArrowRight size={13} className="text-[#64748B] group-hover:text-[#0D6EFD] group-hover:translate-x-1 transition-all" aria-hidden="true" />
             </div>
           </Link>
 
           {/* Category 3: AI SYSTEMS */}
           <Link
             href="/ai-ml"
-            className="group p-5 sm:p-6 rounded-[10px] border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0073E6]/50 transition-all flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073E6]"
+            className="group p-5 sm:p-6 rounded-[10px] border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/50 transition-all flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D6EFD]"
             aria-label="Explore AI Systems interactive simulations"
           >
             <div>
-              <div className="p-2 rounded-[6px] bg-[#0073E6]/10 text-[#0073E6] w-fit mb-3.5 border border-[#0073E6]/20" aria-hidden="true">
+              <div className="p-2 rounded-[6px] bg-[#0D6EFD]/10 text-[#0D6EFD] w-fit mb-3.5 border border-[#0D6EFD]/20" aria-hidden="true">
                 <Layers size={18} />
               </div>
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0073E6] mb-1">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0D6EFD] mb-1">
                 AI SYSTEMS
               </div>
-              <h3 className="font-ui text-[16px] sm:text-[17px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC] group-hover:text-[#0073E6] transition-colors">
+              <h3 className="font-ui text-[16px] sm:text-[17px] font-semibold text-[#0B0E14] dark:text-[#F8FAFC] group-hover:text-[#0D6EFD] transition-colors">
                 AI &amp; Retrieval Systems
               </h3>
               <p className="mt-2 font-ui text-[13px] leading-[1.6] text-[#475569] dark:text-[#94A3B8]">
@@ -933,9 +933,9 @@ export function PracticeSimulationSection() {
                 and multi-agent execution DAGs.
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between font-mono text-[11px] text-[#0073E6] font-semibold">
+            <div className="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#232D3F] flex items-center justify-between font-mono text-[11px] text-[#0D6EFD] font-semibold">
               <span>Inspect attention heads</span>
-              <ArrowRight size={13} className="text-[#64748B] group-hover:text-[#0073E6] group-hover:translate-x-1 transition-all" aria-hidden="true" />
+              <ArrowRight size={13} className="text-[#64748B] group-hover:text-[#0D6EFD] group-hover:translate-x-1 transition-all" aria-hidden="true" />
             </div>
           </Link>
         </div>

@@ -238,7 +238,7 @@ export function InteractiveSimulations() {
               <div className="hidden sm:flex items-center gap-1.5 shrink-0 pr-2 border-r border-slate-200 dark:border-white/10">
                 <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-white/20" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 dark:bg-amber-400/50" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#0073E6]/80 dark:bg-blue-400/60" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#0D6EFD]/80 dark:bg-blue-400/60" />
               </div>
 
               {/* Navigation Tabs */}
@@ -249,7 +249,7 @@ export function InteractiveSimulations() {
                   className={cn(
                     "flex items-center gap-2 px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer select-none",
                     activeTab === "dsa"
-                      ? "bg-[#0073E6] text-white shadow-xs"
+                      ? "bg-[#0D6EFD] text-white shadow-xs"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5"
                   )}
                 >
@@ -263,7 +263,7 @@ export function InteractiveSimulations() {
                   className={cn(
                     "flex items-center gap-2 px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer select-none",
                     activeTab === "ai"
-                      ? "bg-[#0073E6] text-white shadow-xs"
+                      ? "bg-[#0D6EFD] text-white shadow-xs"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5"
                   )}
                 >
@@ -277,7 +277,7 @@ export function InteractiveSimulations() {
                   className={cn(
                     "flex items-center gap-2 px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer select-none",
                     activeTab === "system"
-                      ? "bg-[#0073E6] text-white shadow-xs"
+                      ? "bg-[#0D6EFD] text-white shadow-xs"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5"
                   )}
                 >
@@ -291,7 +291,7 @@ export function InteractiveSimulations() {
                   className={cn(
                     "flex items-center gap-2 px-3.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer select-none",
                     activeTab === "database"
-                      ? "bg-[#0073E6] text-white shadow-xs"
+                      ? "bg-[#0D6EFD] text-white shadow-xs"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5"
                   )}
                 >
@@ -303,7 +303,7 @@ export function InteractiveSimulations() {
 
             {/* Right: Simulator Badge per Section 25 */}
             <div className="flex items-center gap-2 text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400 self-end md:self-auto">
-              <span className="w-2 h-2 rounded-full bg-[#0073E6]" />
+              <span className="w-2 h-2 rounded-full bg-[#0D6EFD]" />
               <span>Interactive Simulation</span>
             </div>
           </div>
@@ -322,7 +322,7 @@ export function InteractiveSimulations() {
                       <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
                         Array Sorting Animation (Bubble Sort)
                       </h3>
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-50 dark:bg-blue-950/60 text-[#0073E6] dark:text-blue-400 border border-blue-200 dark:border-blue-900/50">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-50 dark:bg-blue-950/60 text-[#0D6EFD] dark:text-blue-400 border border-blue-200 dark:border-blue-900/50">
                         Memory Pointer Inspector
                       </span>
                     </div>
@@ -348,7 +348,7 @@ export function InteractiveSimulations() {
                     <button
                       type="button"
                       onClick={() => setIsPlaying(!isPlaying)}
-                      className="inline-flex items-center justify-center gap-1.5 h-8 px-4 rounded-lg bg-[#0073E6] hover:bg-[#1C49C2] text-white text-xs font-semibold shadow-sm hover:shadow transition-all cursor-pointer active:scale-95"
+                      className="inline-flex items-center justify-center gap-1.5 h-8 px-4 rounded-lg bg-[#0D6EFD] hover:bg-[#1C49C2] text-white text-xs font-semibold shadow-sm hover:shadow transition-all cursor-pointer active:scale-95"
                     >
                       {isPlaying ? (
                         <>
@@ -407,9 +407,9 @@ export function InteractiveSimulations() {
                       className={cn(
                         "h-6 px-2.5 rounded-md text-[10px] font-mono transition-all cursor-pointer shrink-0 font-semibold",
                         idx === stepIndex
-                          ? "bg-[#0073E6] text-white shadow-2xs"
+                          ? "bg-[#0D6EFD] text-white shadow-2xs"
                           : idx < stepIndex
-                          ? "bg-blue-100/70 text-[#0073E6] dark:bg-blue-950/40 dark:text-blue-300"
+                          ? "bg-blue-100/70 text-[#0D6EFD] dark:bg-blue-950/40 dark:text-blue-300"
                           : "bg-slate-100 dark:bg-white/5 text-slate-400 hover:bg-slate-200 dark:hover:bg-white/10"
                       )}
                     >
@@ -423,7 +423,7 @@ export function InteractiveSimulations() {
                   {/* Left Column: Animated Array & Pointers */}
                   <div className="lg:col-span-7 flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-slate-50/70 dark:bg-[#0B0E14]/70 border border-slate-200/80 dark:border-white/5 relative overflow-hidden min-h-[300px]">
                     {/* Ambient Glow */}
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#0073E6]/10 rounded-full blur-3xl pointer-events-none" />
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#0D6EFD]/10 rounded-full blur-3xl pointer-events-none" />
 
                     {/* Array Elements with Heights & Animated Pointers */}
                     <div className="flex items-end justify-center gap-3 sm:gap-4 py-8 z-10">
@@ -449,7 +449,7 @@ export function InteractiveSimulations() {
                                   <motion.span
                                     initial={{ y: -4, opacity: 0 }}
                                     animate={{ y: 0, opacity: 1 }}
-                                    className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#0073E6] text-white shadow-2xs"
+                                    className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#0D6EFD] text-white shadow-2xs"
                                   >
                                     ptr [i]
                                   </motion.span>
@@ -476,11 +476,11 @@ export function InteractiveSimulations() {
                                     ? "rgba(0, 115, 230, 0.12)"
                                     : "",
                                   borderColor: isSorted
-                                    ? "#0073E6"
+                                    ? "#0D6EFD"
                                     : isSwapping
                                     ? "#F59E0B"
                                     : isPointer
-                                    ? "#0073E6"
+                                    ? "#0D6EFD"
                                     : "",
                                   scale: isSwapping ? 1.08 : isPointer ? 1.04 : 1,
                                 }}
@@ -489,10 +489,10 @@ export function InteractiveSimulations() {
                                   !isSorted && !isPointer && !isSwapping
                                     ? "bg-white dark:bg-[#131B2E] border-slate-200 dark:border-white/10 text-slate-900 dark:text-white"
                                     : isSorted
-                                    ? "text-[#0073E6] dark:text-[#38BDF8]"
+                                    ? "text-[#0D6EFD] dark:text-[#38BDF8]"
                                     : isSwapping
                                     ? "text-amber-600 dark:text-amber-400"
-                                    : "text-[#0073E6] dark:text-blue-300"
+                                    : "text-[#0D6EFD] dark:text-blue-300"
                                 )}
                                 style={{
                                   height: `${Math.max(60, num * 5 + 40)}px`,
@@ -503,11 +503,11 @@ export function InteractiveSimulations() {
                                   className={cn(
                                     "w-3/4 h-1 rounded-full mt-2 transition-colors",
                                     isSorted
-                                      ? "bg-[#0073E6]"
+                                      ? "bg-[#0D6EFD]"
                                       : isSwapping
                                       ? "bg-amber-400"
                                       : isPointer
-                                      ? "bg-[#0073E6]"
+                                      ? "bg-[#0D6EFD]"
                                       : "bg-slate-200 dark:bg-white/10"
                                   )}
                                 />
@@ -530,7 +530,7 @@ export function InteractiveSimulations() {
                       animate={{ opacity: 1, y: 0 }}
                       className="mt-4 p-3.5 rounded-xl bg-white dark:bg-[#131B2E] border border-blue-200/80 dark:border-blue-900/40 text-xs font-mono shadow-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5 z-10"
                     >
-                      <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-[#0073E6] dark:text-blue-300 text-[10px] font-bold shrink-0 mt-0.5">
+                      <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-[#0D6EFD] dark:text-blue-300 text-[10px] font-bold shrink-0 mt-0.5">
                         Step {stepIndex + 1}/{dsaSteps.length}
                       </span>
                       <p className="leading-relaxed">
@@ -561,7 +561,7 @@ export function InteractiveSimulations() {
                               className={cn(
                                 "flex items-center gap-3 px-2 py-1 rounded transition-colors",
                                 isCurrent
-                                  ? "bg-[#0073E6]/25 border-l-2 border-[#0073E6] text-white font-bold"
+                                  ? "bg-[#0D6EFD]/25 border-l-2 border-[#0D6EFD] text-white font-bold"
                                   : "text-slate-400 hover:text-slate-300"
                               )}
                             >
@@ -593,7 +593,7 @@ export function InteractiveSimulations() {
                         <span className="text-white font-bold text-xs">O(1) In-Place</span>
                       </div>
 
-                      <div className="p-2.5 rounded-lg bg-[#0073E6]/10 border border-[#0073E6]/30">
+                      <div className="p-2.5 rounded-lg bg-[#0D6EFD]/10 border border-[#0D6EFD]/30">
                         <span className="text-[9px] uppercase tracking-wider text-blue-300 font-bold block mb-0.5">
                           Comparisons Made
                         </span>
@@ -636,7 +636,7 @@ export function InteractiveSimulations() {
                         className={cn(
                           "px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer font-medium",
                           activePromptIdx === idx
-                            ? "bg-[#0073E6] text-white shadow-xs"
+                            ? "bg-[#0D6EFD] text-white shadow-xs"
                             : "bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-white/10"
                         )}
                       >
@@ -655,7 +655,7 @@ export function InteractiveSimulations() {
                         <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
                           01 • User Query
                         </span>
-                        <Sparkles className="w-3.5 h-3.5 text-[#0073E6]" />
+                        <Sparkles className="w-3.5 h-3.5 text-[#0D6EFD]" />
                       </div>
                       <p className="text-sm font-semibold text-slate-900 dark:text-white leading-snug">
                         &quot;{aiPrompts[activePromptIdx].query}&quot;
@@ -673,13 +673,13 @@ export function InteractiveSimulations() {
                         <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
                           02 • Math Embeddings
                         </span>
-                        <Cpu className="w-3.5 h-3.5 text-[#0073E6]" />
+                        <Cpu className="w-3.5 h-3.5 text-[#0D6EFD]" />
                       </div>
                       <p className="text-xs font-mono text-slate-600 dark:text-slate-400 leading-relaxed break-all">
                         {aiPrompts[activePromptIdx].embeddings}
                       </p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/5 text-[11px] font-mono text-[#0073E6] dark:text-blue-400 font-bold">
+                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/5 text-[11px] font-mono text-[#0D6EFD] dark:text-blue-400 font-bold">
                       {aiPrompts[activePromptIdx].cosineSimilarity}
                     </div>
                   </div>
@@ -688,10 +688,10 @@ export function InteractiveSimulations() {
                   <div className="p-5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/50 flex flex-col justify-between shadow-2xs">
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#0073E6] dark:text-blue-300 font-bold">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#0D6EFD] dark:text-blue-300 font-bold">
                           03 • Vector Search Top-3
                         </span>
-                        <Database className="w-3.5 h-3.5 text-[#0073E6]" />
+                        <Database className="w-3.5 h-3.5 text-[#0D6EFD]" />
                       </div>
                       <div className="space-y-2 mt-2">
                         {aiPrompts[activePromptIdx].topKDocs.map((doc, i) => (
@@ -701,7 +701,7 @@ export function InteractiveSimulations() {
                           >
                             <div className="flex items-center justify-between font-bold text-slate-900 dark:text-white">
                               <span className="truncate">{doc.title}</span>
-                              <span className="text-[10px] font-mono text-[#0073E6] dark:text-blue-300 ml-1">
+                              <span className="text-[10px] font-mono text-[#0D6EFD] dark:text-blue-300 ml-1">
                                 {doc.score}
                               </span>
                             </div>
@@ -712,7 +712,7 @@ export function InteractiveSimulations() {
                         ))}
                       </div>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-blue-200/80 dark:border-blue-800/40 text-[11px] font-mono text-[#0073E6] dark:text-blue-300 font-bold">
+                    <div className="mt-4 pt-3 border-t border-blue-200/80 dark:border-blue-800/40 text-[11px] font-mono text-[#0D6EFD] dark:text-blue-300 font-bold">
                       HNSW Graph: 1.4ms
                     </div>
                   </div>
@@ -755,7 +755,7 @@ export function InteractiveSimulations() {
 
                   {/* Interactive Slider */}
                   <div className="flex items-center gap-3 bg-slate-100 dark:bg-white/5 px-4 py-2 rounded-xl border border-slate-200/80 dark:border-white/10">
-                    <Sliders className="w-4 h-4 text-[#0073E6] dark:text-blue-400" />
+                    <Sliders className="w-4 h-4 text-[#0D6EFD] dark:text-blue-400" />
                     <span className="text-xs font-mono font-bold text-slate-900 dark:text-white">
                       {rps.toLocaleString()} RPS
                     </span>
@@ -766,7 +766,7 @@ export function InteractiveSimulations() {
                       step="5000"
                       value={rps}
                       onChange={(e) => setRps(Number(e.target.value))}
-                      className="w-28 sm:w-36 accent-[#0073E6] cursor-pointer"
+                      className="w-28 sm:w-36 accent-[#0D6EFD] cursor-pointer"
                     />
                   </div>
                 </div>
@@ -774,7 +774,7 @@ export function InteractiveSimulations() {
                 {/* Architectural Node Flow Diagram */}
                 <div className="p-6 rounded-2xl bg-slate-50/70 dark:bg-[#0B0E14]/60 border border-slate-200/80 dark:border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
                   <div className="flex items-center gap-2 p-3 rounded-xl bg-white dark:bg-[#131B2E] border border-slate-200/80 dark:border-white/10 shadow-2xs">
-                    <Activity className="w-4 h-4 text-[#0073E6]" />
+                    <Activity className="w-4 h-4 text-[#0D6EFD]" />
                     <div className="text-left">
                       <div className="text-[10px] font-mono text-slate-400 uppercase">Traffic Ingress</div>
                       <div className="text-xs font-bold text-slate-900 dark:text-white">{rps.toLocaleString()} req/s</div>
@@ -794,10 +794,10 @@ export function InteractiveSimulations() {
                   <ChevronRight className="w-4 h-4 text-slate-400 hidden md:block" />
 
                   <div className="flex items-center gap-2 p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 shadow-2xs">
-                    <Server className="w-4 h-4 text-[#0073E6]" />
+                    <Server className="w-4 h-4 text-[#0D6EFD]" />
                     <div className="text-left">
-                      <div className="text-[10px] font-mono text-[#0073E6] dark:text-blue-300 uppercase">Worker Nodes</div>
-                      <div className="text-xs font-bold text-[#0073E6] dark:text-blue-300">{activeNodes} Microservices</div>
+                      <div className="text-[10px] font-mono text-[#0D6EFD] dark:text-blue-300 uppercase">Worker Nodes</div>
+                      <div className="text-xs font-bold text-[#0D6EFD] dark:text-blue-300">{activeNodes} Microservices</div>
                     </div>
                   </div>
 
@@ -816,7 +816,7 @@ export function InteractiveSimulations() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-5 rounded-2xl bg-white dark:bg-[#111726] border border-slate-200/80 dark:border-white/10 shadow-2xs">
                     <div className="text-xs font-mono text-slate-500 uppercase">Data from Memory (Cache)</div>
-                    <div className="text-3xl font-extrabold font-mono text-[#0073E6] dark:text-blue-400 mt-2">
+                    <div className="text-3xl font-extrabold font-mono text-[#0D6EFD] dark:text-blue-400 mt-2">
                       {cacheHitRate}%
                     </div>
                     <p className="text-xs text-slate-500 mt-1">Faster than reading from persistent disks</p>
@@ -835,7 +835,7 @@ export function InteractiveSimulations() {
                     <div
                       className={cn(
                         "text-3xl font-extrabold font-mono mt-2",
-                        cpuLoad > 80 ? "text-amber-500" : "text-[#0073E6] dark:text-blue-400"
+                        cpuLoad > 80 ? "text-amber-500" : "text-[#0D6EFD] dark:text-blue-400"
                       )}
                     >
                       {activeNodes} Nodes ({cpuLoad}%)
@@ -888,21 +888,21 @@ export function InteractiveSimulations() {
 
                   {/* B-Tree Index Scan */}
                   <div className="flex flex-col p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111726] border border-blue-200/90 dark:border-blue-900/60 shadow-sm relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-40 h-40 bg-[#0073E6]/10 rounded-full blur-3xl pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-40 h-40 bg-[#0D6EFD]/10 rounded-full blur-3xl pointer-events-none" />
 
                     <div className="flex items-center justify-between mb-4 relative">
-                      <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#0073E6] dark:text-blue-400">
+                      <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#0D6EFD] dark:text-blue-400">
                         Indexed Search (B-Tree Map)
                       </span>
-                      <span className="text-xs font-mono text-[#0073E6] dark:text-blue-300 font-bold bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 px-2.5 py-1 rounded-md">
+                      <span className="text-xs font-mono text-[#0D6EFD] dark:text-blue-300 font-bold bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/60 px-2.5 py-1 rounded-md">
                         0.8ms (Index Scan)
                       </span>
                     </div>
 
                     <div className="flex-1 font-mono text-xs text-slate-800 dark:text-slate-200 space-y-2 bg-blue-50/50 dark:bg-[#090D14] p-4 rounded-xl border border-blue-200/70 dark:border-blue-900/40 relative">
-                      <div><span className="text-[#0073E6]">→</span> Root Node Index Key [0x7F]</div>
-                      <div><span className="text-[#0073E6]">→</span> Branch Node Key Match in 2 hops</div>
-                      <div className="text-[#0073E6] dark:text-blue-400 font-bold pt-2 border-t border-blue-200/60 dark:border-white/5 flex items-center justify-between">
+                      <div><span className="text-[#0D6EFD]">→</span> Root Node Index Key [0x7F]</div>
+                      <div><span className="text-[#0D6EFD]">→</span> Branch Node Key Match in 2 hops</div>
+                      <div className="text-[#0D6EFD] dark:text-blue-400 font-bold pt-2 border-t border-blue-200/60 dark:border-white/5 flex items-center justify-between">
                         <span>&nbsp;&nbsp;Direct Row Pointer Hit</span>
                         <span className="text-[10px] bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-300/80 px-2 py-0.5 rounded font-bold">
                           185x Faster

@@ -66,7 +66,7 @@ export function SkillCertifications() {
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider mb-1">
             <Award className="w-3.5 h-3.5" />
             <span>OBJECTIVE SKILL ASSESSMENTS</span>
           </div>
@@ -96,14 +96,14 @@ export function SkillCertifications() {
                 onClick={() => setSelectedCert(cert)}
                 className={`p-4 sm:p-5 rounded-[12px] border transition-all cursor-pointer shadow-card hover:shadow-card-hover ${
                   isSelected
-                    ? "border-[#0073E6] bg-[#F2F8FE]/60 dark:bg-[#0073E6]/10"
-                    : "border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0073E6]/40"
+                    ? "border-[#0D6EFD] bg-[#F2F8FE]/60 dark:bg-[#0D6EFD]/10"
+                    : "border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/40"
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-semibold text-[#0073E6]">
+                      <span className="text-xs font-mono font-semibold text-[#0D6EFD]">
                         {cert.domain}
                       </span>
                       <span className="text-[#94A3B8]">•</span>
@@ -152,7 +152,7 @@ export function SkillCertifications() {
             {/* Top Seal */}
             <div className="flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#1E293B] pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-[8px] bg-[#F2F8FE] dark:bg-[#0073E6]/15 border border-[#DEEDFC] dark:border-[#0073E6]/30 text-[#0073E6] flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-[8px] bg-[#F2F8FE] dark:bg-[#0D6EFD]/15 border border-[#DEEDFC] dark:border-[#0D6EFD]/30 text-[#0D6EFD] flex items-center justify-center font-bold">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
@@ -189,7 +189,7 @@ export function SkillCertifications() {
               </div>
               <div className="flex items-center justify-between text-[#64748B] dark:text-[#94A3B8]">
                 <span>VERIFICATION HASH</span>
-                <span className="text-[#0073E6] font-bold truncate max-w-[170px]">
+                <span className="text-[#0D6EFD] font-bold truncate max-w-[170px]">
                   0x7f9a...3c2e81b
                 </span>
               </div>
@@ -203,7 +203,7 @@ export function SkillCertifications() {
             <div className="pt-2">
               <Link
                 href="/career"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-xs sm:text-sm transition-all shadow-card active:scale-[0.98] cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-xs sm:text-sm transition-all shadow-card active:scale-[0.98] cursor-pointer"
               >
                 <span>Take {selectedCert.title} Assessment</span>
                 <ArrowRight className="w-4 h-4" />

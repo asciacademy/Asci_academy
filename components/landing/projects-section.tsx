@@ -45,8 +45,8 @@ function StreamingBrokerPreview({ mode }: { mode: "code" | "architecture" }) {
           <span className="w-2 h-2 rounded-full bg-[#E2E8F0]/30" />
           <span className="ml-1 text-[#94A3B8]">broker://cluster/partition-02</span>
         </div>
-        <span className="text-[#0073E6] font-semibold flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0073E6] animate-pulse" />
+        <span className="text-[#0D6EFD] font-semibold flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0D6EFD] animate-pulse" />
           42,000 evt/s
         </span>
       </div>
@@ -55,13 +55,13 @@ function StreamingBrokerPreview({ mode }: { mode: "code" | "architecture" }) {
         <div className="my-2 p-2.5 bg-[#111722] rounded-[6px] border border-[#232D3F] space-y-1 text-[#CBD5E1] text-[10px]">
           <div className="text-[#64748B] text-[9px] uppercase font-bold"># ZERO-COPY DISK COMMIT</div>
           <div>01  func (p *Partition) Append(records []Record) error {"{"}</div>
-          <div className="pl-3 bg-[#0073E6]/10 text-white border-l-2 border-[#0073E6]">02    offset := p.log.AppendBatch(records)</div>
+          <div className="pl-3 bg-[#0D6EFD]/10 text-white border-l-2 border-[#0D6EFD]">02    offset := p.log.AppendBatch(records)</div>
           <div>03    p.commitOffset.Store(offset)</div>
           <div>04  {"}"}</div>
         </div>
       ) : (
         <div className="my-2 p-3 bg-[#111722] rounded-[6px] border border-[#232D3F] text-center">
-          <Network className="w-7 h-7 text-[#0073E6] mx-auto mb-1.5" />
+          <Network className="w-7 h-7 text-[#0D6EFD] mx-auto mb-1.5" />
           <div className="text-[10.5px] font-bold text-white mb-0.5">Partition Ring &amp; Raft Quorum</div>
           <div className="text-[9px] text-[#94A3B8]">Zero-copy DMA to disk log · Sub-12ms p99 latency</div>
         </div>
@@ -69,7 +69,7 @@ function StreamingBrokerPreview({ mode }: { mode: "code" | "architecture" }) {
 
       <div className="pt-1.5 border-t border-[#232D3F] flex items-center justify-between text-[9px] text-[#64748B]">
         <span>Protobuf V3 · TCP Pipeline</span>
-        <span className="text-[#0073E6] font-bold">ZERO MESSAGE LOSS</span>
+        <span className="text-[#0D6EFD] font-bold">ZERO MESSAGE LOSS</span>
       </div>
     </div>
   )
@@ -85,20 +85,20 @@ function FinancialEnginePreview({ mode }: { mode: "code" | "architecture" }) {
           <span className="w-2 h-2 rounded-full bg-[#E2E8F0]/30" />
           <span className="ml-1 text-[#94A3B8]">hft://matching/l3-orderbook</span>
         </div>
-        <span className="text-[#0073E6] font-semibold">18μs MATCH</span>
+        <span className="text-[#0D6EFD] font-semibold">18μs MATCH</span>
       </div>
 
       {mode === "code" ? (
         <div className="my-2 p-2.5 bg-[#111722] rounded-[6px] border border-[#232D3F] space-y-1 text-[#CBD5E1] text-[10px]">
           <div className="text-[#64748B] text-[9px] uppercase font-bold"># ZERO-ALLOC L3 MATCH ENGINE</div>
           <div>01  template&lt;size_t Cap&gt; class OrderBook {"{"}</div>
-          <div className="pl-3 bg-[#0073E6]/10 text-white border-l-2 border-[#0073E6]">02    alignas(64) std::array&lt;LimitLevel, Cap&gt; bids;</div>
+          <div className="pl-3 bg-[#0D6EFD]/10 text-white border-l-2 border-[#0D6EFD]">02    alignas(64) std::array&lt;LimitLevel, Cap&gt; bids;</div>
           <div>03    inline auto match(const Order&amp; o) noexcept;</div>
           <div>04  {"}"};</div>
         </div>
       ) : (
         <div className="my-2 p-3 bg-[#111722] rounded-[6px] border border-[#232D3F] text-center">
-          <Cpu className="w-7 h-7 text-[#0073E6] mx-auto mb-1.5" />
+          <Cpu className="w-7 h-7 text-[#0D6EFD] mx-auto mb-1.5" />
           <div className="text-[10.5px] font-bold text-white mb-0.5">Cache-Aligned Ring Buffers</div>
           <div className="text-[9px] text-[#94A3B8]">Lock-free SPSC queues · Kernel bypass network</div>
         </div>
@@ -106,7 +106,7 @@ function FinancialEnginePreview({ mode }: { mode: "code" | "architecture" }) {
 
       <div className="pt-1.5 border-t border-[#232D3F] flex items-center justify-between text-[9px] text-[#64748B]">
         <span>C++ 20 · Clang AVX-512</span>
-        <span className="text-[#0073E6] font-bold">1.2M ORDERS / SEC</span>
+        <span className="text-[#0D6EFD] font-bold">1.2M ORDERS / SEC</span>
       </div>
     </div>
   )
@@ -122,20 +122,20 @@ function RagSystemPreview({ mode }: { mode: "code" | "architecture" }) {
           <span className="w-2 h-2 rounded-full bg-[#E2E8F0]/30" />
           <span className="ml-1 text-[#94A3B8]">rag://hybrid/qdrant-dense</span>
         </div>
-        <span className="text-[#0073E6] font-semibold">99.4% RECALL</span>
+        <span className="text-[#0D6EFD] font-semibold">99.4% RECALL</span>
       </div>
 
       {mode === "code" ? (
         <div className="my-2 p-2.5 bg-[#111722] rounded-[6px] border border-[#232D3F] space-y-1 text-[#CBD5E1] text-[10px]">
           <div className="text-[#64748B] text-[9px] uppercase font-bold"># RECIPROCAL RANK FUSION (RRF)</div>
           <div>01  async def retrieve(query: str, k: int = 5):</div>
-          <div className="pl-3 bg-[#0073E6]/10 text-white border-l-2 border-[#0073E6]">02      dense = await vector_store.search(query, k=k)</div>
+          <div className="pl-3 bg-[#0D6EFD]/10 text-white border-l-2 border-[#0D6EFD]">02      dense = await vector_store.search(query, k=k)</div>
           <div>03      sparse = await bm25_index.search(query, k=k)</div>
           <div>04      return rrf_rank(dense, sparse)</div>
         </div>
       ) : (
         <div className="my-2 p-3 bg-[#111722] rounded-[6px] border border-[#232D3F] text-center">
-          <Database className="w-7 h-7 text-[#0073E6] mx-auto mb-1.5" />
+          <Database className="w-7 h-7 text-[#0D6EFD] mx-auto mb-1.5" />
           <div className="text-[10.5px] font-bold text-white mb-0.5">Hybrid Dense + BM25 Pipeline</div>
           <div className="text-[9px] text-[#94A3B8]">Cross-encoder re-ranking · 15ms p99 latency</div>
         </div>
@@ -143,7 +143,7 @@ function RagSystemPreview({ mode }: { mode: "code" | "architecture" }) {
 
       <div className="pt-1.5 border-t border-[#232D3F] flex items-center justify-between text-[9px] text-[#64748B]">
         <span>FastAPI · Qdrant · Cohere Rerank</span>
-        <span className="text-[#0073E6] font-bold">ZERO HALLUCINATION</span>
+        <span className="text-[#0D6EFD] font-bold">ZERO HALLUCINATION</span>
       </div>
     </div>
   )
@@ -215,15 +215,15 @@ function ProjectCard({ project, viewMode }: { project: ProjectItem; viewMode: "c
   return (
     <div
       ref={cardRef}
-      className="project-card group relative bg-white dark:bg-[#111722] rounded-3xl border border-[#E6E6E3] dark:border-[#232D3F] p-6 hover:border-[#F05A00]/50 hover:shadow-[0_16px_36px_rgba(240,90,0,0.09)] transition-all flex flex-col justify-between"
+      className="project-card group relative bg-white dark:bg-[#111722] rounded-3xl border border-[#E2E8F0] dark:border-[#232D3F] p-6 hover:border-[#0D6EFD]/50 hover:shadow-[0_16px_36px_rgba(240,90,0,0.09)] transition-all flex flex-col justify-between"
     >
       <div>
         {/* Category & Metric */}
-        <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E6E6E3] dark:border-[#232D3F]">
+        <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E2E8F0] dark:border-[#232D3F]">
           <span className="font-mono text-[10.5px] uppercase tracking-wider text-[#667085] dark:text-[#94A3B8]">
             {project.category}
           </span>
-          <span className="font-mono text-[11px] font-bold text-[#0073E6] bg-[#0073E6]/10 px-2.5 py-0.5 rounded-full">
+          <span className="font-mono text-[11px] font-bold text-[#0D6EFD] bg-[#0D6EFD]/10 px-2.5 py-0.5 rounded-full">
             {project.metricValue}
           </span>
         </div>
@@ -236,7 +236,7 @@ function ProjectCard({ project, viewMode }: { project: ProjectItem; viewMode: "c
         {/* Project Title with Apple Glassy Icon */}
         <div className="flex items-center gap-3 mb-2">
           <AppleGlassIcon icon={project.iconComponent} variant={project.appleVariant} size="sm" />
-          <h3 className="font-ui font-extrabold text-xl text-[#171717] dark:text-white group-hover:text-[#F05A00] transition-colors">
+          <h3 className="font-ui font-extrabold text-xl text-[#0F172A] dark:text-white group-hover:text-[#0D6EFD] transition-colors">
             {project.name}
           </h3>
         </div>
@@ -246,28 +246,28 @@ function ProjectCard({ project, viewMode }: { project: ProjectItem; viewMode: "c
         </p>
 
         {/* Engineering Challenge Statement */}
-        <div className="p-2.5 rounded-xl bg-[#FAFAF8] dark:bg-[#090B0F] border border-[#E6E6E3] dark:border-[#232D3F] text-xs font-mono text-[#555555] dark:text-[#CBD5E1] mb-4">
-          <span className="text-[#F05A00] font-bold block text-[10px] uppercase mb-0.5">ENGINEERING CHALLENGE:</span>
+        <div className="p-2.5 rounded-xl bg-[#F5F9FF] dark:bg-[#090B0F] border border-[#E2E8F0] dark:border-[#232D3F] text-xs font-mono text-[#555555] dark:text-[#CBD5E1] mb-4">
+          <span className="text-[#0D6EFD] font-bold block text-[10px] uppercase mb-0.5">ENGINEERING CHALLENGE:</span>
           <span className="line-clamp-2">{project.challenge}</span>
         </div>
       </div>
 
       {/* Card Footer: Stack & Actions */}
-      <div className="pt-4 border-t border-[#E6E6E3] dark:border-[#232D3F] space-y-3">
+      <div className="pt-4 border-t border-[#E2E8F0] dark:border-[#232D3F] space-y-3">
         <div className="font-mono text-[11px] text-[#667085] dark:text-[#94A3B8] truncate">
-          <strong className="text-[#171717] dark:text-white">Stack: </strong>{project.techLabel}
+          <strong className="text-[#0F172A] dark:text-white">Stack: </strong>{project.techLabel}
         </div>
 
         <div className="flex items-center justify-between">
           <Link
             href={project.repoHref}
-            className="inline-flex items-center gap-1.5 font-ui font-bold text-xs text-[#0073E6] group-hover:text-[#F05A00] transition-colors"
+            className="inline-flex items-center gap-1.5 font-ui font-bold text-xs text-[#0D6EFD] group-hover:text-[#0D6EFD] transition-colors"
           >
             <span>Architecture &amp; Code</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
 
-          <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#F4F4F0] dark:bg-[#1A2333] text-[#171717] dark:text-white font-bold border border-[#E6E6E3] dark:border-[#232D3F]">
+          <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#F4F4F0] dark:bg-[#1A2333] text-[#0F172A] dark:text-white font-bold border border-[#E2E8F0] dark:border-[#232D3F]">
             {project.difficulty}
           </span>
         </div>
@@ -308,7 +308,7 @@ export function ProjectsSection() {
     <section
       id="projects"
       ref={containerRef}
-      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#FAFAF8] dark:bg-[#0B0E14] border-b border-[#E6E6E3] dark:border-[#232D3F] transition-colors overflow-hidden"
+      className="relative w-full py-20 sm:py-24 lg:py-28 bg-[#F5F9FF] dark:bg-[#0B0E14] border-b border-[#E2E8F0] dark:border-[#232D3F] transition-colors overflow-hidden"
     >
       {/* Subtle Engineering Drawing Blueprint Grid */}
       <TechnicalGrid opacity="opacity-[0.25]" coordinateLabel="SYS:REPOS-01 // PRODUCTION CAPSTONES" showCoordinates />
@@ -325,14 +325,14 @@ export function ProjectsSection() {
               accent="orange"
             />
 
-            <div className="flex items-center gap-2 mb-2 font-mono text-xs text-[#F05A00] font-bold">
-              <span className="h-2 w-2 rounded-full bg-[#F05A00] animate-pulse" />
+            <div className="flex items-center gap-2 mb-2 font-mono text-xs text-[#0D6EFD] font-bold">
+              <span className="h-2 w-2 rounded-full bg-[#0D6EFD] animate-pulse" />
               <span>PORTFOLIO PROOF</span>
               <span className="text-[#98A2B3]">•</span>
               <span className="text-[#667085] dark:text-[#94A3B8]">Learn by building.</span>
             </div>
 
-            <h2 className="font-ui text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#171717] dark:text-white leading-[1.08]">
+            <h2 className="font-ui text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.08]">
               BUILD SOMETHING WORTH SHOWING.
             </h2>
 
@@ -342,14 +342,14 @@ export function ProjectsSection() {
           </div>
 
           {/* Interactive Mode Toggle Switch */}
-          <div className="inline-flex items-center p-1 rounded-full bg-white dark:bg-[#111722] border border-[#E6E6E3] dark:border-[#232D3F] shadow-xs self-start md:self-auto">
+          <div className="inline-flex items-center p-1 rounded-full bg-white dark:bg-[#111722] border border-[#E2E8F0] dark:border-[#232D3F] shadow-xs self-start md:self-auto">
             <button
               onClick={() => setViewMode("code")}
               className={cn(
                 "px-4 py-1.5 rounded-full text-xs font-mono font-bold transition-all duration-150 flex items-center gap-1.5 cursor-pointer",
                 viewMode === "code"
-                  ? "bg-[#171717] text-white dark:bg-white dark:text-[#171717] shadow-sm"
-                  : "text-[#667085] hover:text-[#171717] dark:hover:text-white"
+                  ? "bg-[#0F172A] text-white dark:bg-white dark:text-[#0F172A] shadow-sm"
+                  : "text-[#667085] hover:text-[#0F172A] dark:hover:text-white"
               )}
             >
               <Terminal className="w-3.5 h-3.5" />
@@ -360,8 +360,8 @@ export function ProjectsSection() {
               className={cn(
                 "px-4 py-1.5 rounded-full text-xs font-mono font-bold transition-all duration-150 flex items-center gap-1.5 cursor-pointer",
                 viewMode === "architecture"
-                  ? "bg-[#171717] text-white dark:bg-white dark:text-[#171717] shadow-sm"
-                  : "text-[#667085] hover:text-[#171717] dark:hover:text-white"
+                  ? "bg-[#0F172A] text-white dark:bg-white dark:text-[#0F172A] shadow-sm"
+                  : "text-[#667085] hover:text-[#0F172A] dark:hover:text-white"
               )}
             >
               <Layers className="w-3.5 h-3.5" />

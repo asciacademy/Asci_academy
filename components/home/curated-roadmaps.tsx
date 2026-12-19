@@ -86,7 +86,7 @@ export function CuratedRoadmaps() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E293B] pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0073E6] uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D6EFD] uppercase tracking-wider mb-1">
             <Compass className="w-3.5 h-3.5" />
             <span>CURATED LEARNING PATHWAYS</span>
           </div>
@@ -99,7 +99,7 @@ export function CuratedRoadmaps() {
         </div>
         <Link
           href="/courses"
-          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#0073E6] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#0D6EFD] hover:underline"
         >
           <span>View All Roadmaps</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -116,12 +116,12 @@ export function CuratedRoadmaps() {
               onClick={() => setSelectedTrack(track)}
               className={`p-4 rounded-[12px] text-left border transition-all cursor-pointer shadow-card hover:shadow-card-hover ${
                 isSelected
-                  ? "border-[#0073E6] bg-white dark:bg-[#111722]"
-                  : "border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0073E6]/40"
+                  ? "border-[#0D6EFD] bg-white dark:bg-[#111722]"
+                  : "border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] hover:border-[#0D6EFD]/40"
               }`}
             >
               <div className="flex items-center justify-between text-[11px] font-mono mb-1.5">
-                <span className="text-[#0073E6] font-semibold">{track.tag}</span>
+                <span className="text-[#0D6EFD] font-semibold">{track.tag}</span>
                 <div className="flex items-center gap-1 text-[#64748B]">
                   <Star className="w-3 h-3 fill-[#FFC700] text-[#FFC700]" />
                   <span className="text-[#1C1C1C] dark:text-white font-bold">{track.rating}</span>
@@ -145,7 +145,7 @@ export function CuratedRoadmaps() {
           {/* Left Details */}
           <div className="lg:col-span-7 space-y-5">
             <div className="space-y-1.5">
-              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#F2F8FE] text-[#0073E6] font-bold uppercase tracking-wider border border-[#DEEDFC]">
+              <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#F2F8FE] text-[#0D6EFD] font-bold uppercase tracking-wider border border-[#DEEDFC]">
                 ACTIVE ROADMAP BREAKDOWN
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-[#1C1C1C] dark:text-white font-sans">
@@ -160,7 +160,7 @@ export function CuratedRoadmaps() {
             <div className="space-y-3 font-mono text-xs">
               {selectedTrack.stages.map((stage, idx) => (
                 <div key={idx} className="flex items-start gap-3 p-3 rounded-[8px] bg-[#F6F8FA] dark:bg-[#0B131F] border border-[#E2E8F0] dark:border-[#1E293B]">
-                  <div className="w-6 h-6 rounded-full bg-[#F2F8FE] dark:bg-[#0073E6]/20 border border-[#DEEDFC] dark:border-[#0073E6]/40 text-[#0073E6] flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#F2F8FE] dark:bg-[#0D6EFD]/20 border border-[#DEEDFC] dark:border-[#0D6EFD]/40 text-[#0D6EFD] flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">
                     {idx + 1}
                   </div>
                   <div>
@@ -176,10 +176,10 @@ export function CuratedRoadmaps() {
             </div>
 
             {/* Capstone Project Proof */}
-            <div className="p-3.5 rounded-[8px] bg-[#F2F8FE] dark:bg-[#0073E6]/10 border border-[#DEEDFC] dark:border-[#0073E6]/25 flex items-center gap-3">
-              <Terminal className="w-5 h-5 text-[#0073E6] shrink-0" />
+            <div className="p-3.5 rounded-[8px] bg-[#F2F8FE] dark:bg-[#0D6EFD]/10 border border-[#DEEDFC] dark:border-[#0D6EFD]/25 flex items-center gap-3">
+              <Terminal className="w-5 h-5 text-[#0D6EFD] shrink-0" />
               <div className="text-xs">
-                <span className="font-mono font-bold text-[#0073E6]">
+                <span className="font-mono font-bold text-[#0D6EFD]">
                   Capstone Milestone:{" "}
                 </span>
                 <span className="text-[#1C1C1C] dark:text-white font-medium">
@@ -219,7 +219,7 @@ export function CuratedRoadmaps() {
             <div className="space-y-2 pt-4">
               <Link
                 href={selectedTrack.href}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[9px] bg-[#0073E6] hover:bg-[#005CB8] text-white font-semibold text-xs sm:text-sm transition-all shadow-card cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-[9px] bg-[#0D6EFD] hover:bg-[#0B5ED7] text-white font-semibold text-xs sm:text-sm transition-all shadow-card cursor-pointer"
               >
                 <span>Enroll in Roadmap Free</span>
                 <ArrowRight className="w-4 h-4" />

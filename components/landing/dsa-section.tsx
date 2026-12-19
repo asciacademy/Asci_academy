@@ -21,7 +21,7 @@ export function LandingDSASection() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0073E6]/20 text-[#0073E6] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DEEDFC] dark:bg-[#0D6EFD]/20 text-[#0D6EFD] text-xs font-mono font-bold uppercase tracking-wider">
             STAGE 02 — ALGORITHMIC ARENA
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-[1.15]">
@@ -39,20 +39,20 @@ export function LandingDSASection() {
               Pipeline:
             </span>
             <div className="px-3 py-1.5 rounded-lg bg-[#F2F3FF] dark:bg-slate-800 text-[#0F172A] dark:text-white border border-[#E2E8F0] dark:border-slate-700">
-              Input: <code className="text-[#0073E6]">[3, 2, 4], target = 6</code>
+              Input: <code className="text-[#0D6EFD]">[3, 2, 4], target = 6</code>
             </div>
           </div>
 
           <div className="text-[#64748B] flex items-center gap-1 font-bold">
             <span>→</span>
-            <span className="px-2.5 py-1 rounded-md bg-[#DEEDFC] dark:bg-[#0073E6]/20 text-[#0073E6]">
+            <span className="px-2.5 py-1 rounded-md bg-[#DEEDFC] dark:bg-[#0D6EFD]/20 text-[#0D6EFD]">
               Algorithm: Two-Pass Hash Inversion O(N)
             </span>
             <span>→</span>
           </div>
 
-          <div className="px-3 py-1.5 rounded-lg bg-[#0073E6]/15 text-[#0073E6] font-bold border border-[#0073E6]/20">
-            Output: <code className="text-[#0073E6]">[1, 2] Verified (0ms)</code>
+          <div className="px-3 py-1.5 rounded-lg bg-[#0D6EFD]/15 text-[#0D6EFD] font-bold border border-[#0D6EFD]/20">
+            Output: <code className="text-[#0D6EFD]">[1, 2] Verified (0ms)</code>
           </div>
         </div>
 
@@ -96,7 +96,7 @@ export function LandingDSASection() {
               <div className="space-y-3 font-mono text-xs">
                 <div className="flex items-center justify-between text-slate-400 pb-2 border-b border-slate-800 text-[11px]">
                   <div className="flex items-center gap-2">
-                    <Terminal className="w-3.5 h-3.5 text-[#0073E6]" />
+                    <Terminal className="w-3.5 h-3.5 text-[#0D6EFD]" />
                     <span>Solution.cpp • C++20 Clang</span>
                   </div>
                   <span>Memory: 16.4 MB</span>
@@ -139,7 +139,7 @@ public:
                     type="button"
                     onClick={handleRunExecution}
                     disabled={running}
-                    className="px-5 py-2 rounded-full bg-[#0073E6] hover:bg-[#1C49C2] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0073E6] outline-none"
+                    className="px-5 py-2 rounded-full bg-[#0D6EFD] hover:bg-[#1C49C2] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 focus-visible:ring-2 focus-visible:ring-[#0D6EFD] outline-none"
                   >
                     <Play className={`w-3.5 h-3.5 fill-current ${running ? "animate-spin" : ""}`} />
                     <span>{running ? "Compiling..." : completed ? "Re-run Solution" : "Run Solution"}</span>
@@ -158,7 +158,7 @@ public:
                 <div className="space-y-3">
                   <div className="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/60">
                     <span className="text-[10px] text-slate-400 block">Runtime Speed</span>
-                    <span className="text-xl font-black text-[#0073E6]">
+                    <span className="text-xl font-black text-[#0D6EFD]">
                       {completed ? "0 ms (Beats 100.00%)" : "--"}
                     </span>
                     <span className="text-[10px] text-slate-400">Zero heap allocations</span>
@@ -169,7 +169,7 @@ public:
                     <span className="text-xl font-black text-white">
                       {completed ? "O(1) Strict" : "--"}
                     </span>
-                    <span className="text-[10px] text-[#0073E6]">Optimal two-pointer pointers</span>
+                    <span className="text-[10px] text-[#0D6EFD]">Optimal two-pointer pointers</span>
                   </div>
 
                   {/* Small Axel Note */}
@@ -184,7 +184,7 @@ public:
                 <span className="text-slate-400">Streak: <strong>14 Days</strong></span>
                 <Link
                   href="/dsa"
-                  className="text-[#0073E6] hover:text-[#1C49C2] font-bold flex items-center gap-1 active:scale-95"
+                  className="text-[#0D6EFD] hover:text-[#1C49C2] font-bold flex items-center gap-1 active:scale-95"
                 >
                   <span>Open Full Arena</span>
                   <ArrowRight className="w-3.5 h-3.5" />

@@ -44,7 +44,7 @@ const BADGE_STYLES = {
   free: "bg-[#F3FBF6] text-[#05C165] border-[#DEF7EB]",
   urgent: "bg-[#FEF9F9] text-[#D63500] border-[#FDEBE5]",
   live: "bg-[#FFF8DE] text-[#B38600] border-[#FFC700]/40",
-  paid: "bg-[#F2F8FE] text-[#0073E6] border-[#DEEDFC]",
+  paid: "bg-[#F2F8FE] text-[#0D6EFD] border-[#DEEDFC]",
   new: "bg-[#F7F5FE] text-[#6548EE] border-[#EBE7FD]",
 }
 
@@ -88,7 +88,7 @@ export function OpportunityCard({ item }: { item: OpportunityCardData }) {
         </div>
 
         <div className="min-h-[72px]">
-          <h3 className="text-[15px] font-semibold leading-snug text-[#1C1C1C] line-clamp-2 group-hover:text-[#0073E6] transition-colors">
+          <h3 className="text-[15px] font-semibold leading-snug text-[#1C1C1C] line-clamp-2 group-hover:text-[#0D6EFD] transition-colors">
             {item.title}
           </h3>
           <p className="mt-1 text-[13px] text-[#727272] line-clamp-1">{item.organizer}</p>
@@ -131,7 +131,7 @@ export function OpportunityCard({ item }: { item: OpportunityCardData }) {
       </div>
 
       <div className="px-4 pb-4">
-        <span className="flex items-center justify-center h-9 w-full rounded-lg text-[13px] font-semibold bg-[#F2F8FE] text-[#0073E6] group-hover:bg-[#0073E6] group-hover:text-white transition-colors">
+        <span className="flex items-center justify-center h-9 w-full rounded-lg text-[13px] font-semibold bg-[#F2F8FE] text-[#0D6EFD] group-hover:bg-[#0D6EFD] group-hover:text-white transition-colors">
           {item.cta ?? "View Details"}
         </span>
       </div>

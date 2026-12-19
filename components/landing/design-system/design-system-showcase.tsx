@@ -72,7 +72,7 @@ export function DesignSystemShowcase() {
           />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {Object.entries(COLOR_TOKENS).map(([key, hex]) => {
-              const isDark = hex === "#171717" || hex === "#404040" || hex === "#FF6A00" || hex === "#E85D00" || hex === "#DC2626"
+              const isDark = hex === "#0F172A" || hex === "#404040" || hex === "#FF6A00" || hex === "#E85D00" || hex === "#DC2626"
               return (
                 <div
                   key={key}

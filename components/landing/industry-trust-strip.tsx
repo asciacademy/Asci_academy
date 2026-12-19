@@ -59,7 +59,7 @@ export function IndustryTrustStrip() {
   return (
     <div
       aria-label="Platform value proposition and telemetry"
-      className="w-full bg-[#FDFDFC] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] py-8 sm:py-10"
+      className="w-full bg-[#FFFFFF] dark:bg-[#0B0E14] border-b border-[#E7E7E3] dark:border-[#232D3F] py-8 sm:py-10"
     >
       <Container size="standard">
         <div className="space-y-8">
@@ -72,7 +72,7 @@ export function IndustryTrustStrip() {
                   key={pillar.title}
                   className="p-4 rounded-[12px] bg-white dark:bg-[#111722] border border-[#E7E7E3] dark:border-[#232D3F] flex items-start gap-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
                 >
-                  <div className="w-9 h-9 rounded-[8px] bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-[8px] bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="space-y-0.5">
