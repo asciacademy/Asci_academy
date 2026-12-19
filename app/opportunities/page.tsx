@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import UnifiedNavbar from "@/components/navigation/UnifiedNavbar"
+import UnstopFooter from "@/components/unstop-landing/UnstopFooter"
 import { createClient } from "@/utils/supabase/server"
 import { getPublishedOpportunities, getOpportunityFeed, getOpportunityPosts } from "@/lib/intelligence/db"
 import {
@@ -92,6 +92,16 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
     data: { user },
   } = await supabase.auth.getUser()
 
+  let isAdmin = false
+  if (user?.id) {
+    const { data: profileRow } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle<{ role?: string | null }>()
+    isAdmin = profileRow?.role === "admin" || profileRow?.role === "super_admin"
+  }
+
   const isPostsView = params.view === "posts" || params.type === "posts"
   const isFeedView = params.view === "feed" || params.type === "feed"
 
@@ -137,18 +147,16 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
   ])
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] dark:bg-background text-foreground flex flex-col justify-between">
-      <Navbar />
+    <div className="flex min-h-screen flex-col justify-between bg-[var(--ds-canvas)] text-[var(--ds-text)]">
+      <UnifiedNavbar signedIn={Boolean(user)} />
 
-      <main className="flex-1 py-8 sm:py-10 lg:py-12">
+      <main id="main-content" className="flex-1 py-8 sm:py-10 lg:py-12">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Top subtle bar for sub-views (Feed & Posts) */}
-          <div className="flex items-center justify-between pb-4 border-b border-border mb-6 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-muted-foreground font-medium font-mono text-[11px] uppercase tracking-wider">
-                Live Verified Intelligence
-              </span>
+          {/* Top bar for sub-views (Feed & Posts) */}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ds-border)] pb-4 text-xs">
+            <div className="flex items-center gap-2 text-[var(--ds-text-muted)]">
+              <span className="h-2 w-2 rounded-full bg-[var(--ds-success)]" aria-hidden="true" />
+              <span className="font-medium">Verified sources &amp; live feeds</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -181,7 +189,7 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
           {isPostsView ? (
             <OpportunityPostsFeed
               initialPosts={postsResult.posts}
-              isAdmin={user?.email?.endsWith("@asci.academy") || false}
+              isAdmin={isAdmin}
             />
           ) : isFeedView && feed ? (
             <OpportunityFeed
@@ -198,7 +206,7 @@ export default async function OpportunitiesPage({ searchParams }: OpportunitiesP
         </div>
       </main>
 
-      <Footer />
+      <UnstopFooter />
     </div>
   )
 }

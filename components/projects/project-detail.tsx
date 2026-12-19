@@ -41,7 +41,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
   const [demoUrl, setDemoUrl] = useState("")
   const [submitted, setSubmitted] = useState(false)
   const [showProofPreview, setShowProofPreview] = useState(false)
-  const [proofToken, setProofToken] = useState("")
+  const [submittedAt, setSubmittedAt] = useState<string | null>(null)
   const [copiedBulletIdx, setCopiedBulletIdx] = useState<number | null>(null)
 
   const difficultyColor =
@@ -54,10 +54,17 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!repoUrl.trim()) return
+    const savedAt = new Date().toISOString()
     setSubmitted(true)
-    setProofToken(
-      `ASCI-EVID-${project.slug.toUpperCase()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
-    )
+    setSubmittedAt(savedAt)
+    try {
+      window.localStorage.setItem(
+        `asci_project_submission_${project.slug}`,
+        JSON.stringify({ repoUrl: repoUrl.trim(), demoUrl: demoUrl.trim(), savedAt })
+      )
+    } catch {
+      // Ignore storage quota errors in restricted browsing modes.
+    }
   }
 
   const handleCopyBullet = (bullet: string, idx: number) => {
@@ -439,19 +446,32 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               </div>
 
               {submitted ? (
-                <div className="p-5 rounded-2xl bg-primary/10 border border-primary/25 space-y-3">
-                  <div className="flex items-center gap-2 text-primary dark:text-sky-400 font-semibold text-sm">
-                    <CheckCircle2 className="w-5 h-5 shrink-0" />
-                    <span>Capstone Successfully Submitted for Automated Verification!</span>
+                <div className="p-5 rounded-2xl bg-[var(--ds-surface)] border border-[var(--ds-border-strong)] space-y-3">
+                  <div className="flex items-center gap-2 text-[var(--ds-text)] font-semibold text-sm">
+                    <CheckCircle2 className="w-5 h-5 shrink-0 text-[var(--ds-success)]" />
+                    <span>Submission draft saved in this browser</span>
                   </div>
-                  <div className="text-xs font-mono text-muted-foreground leading-relaxed">
-                    Automated test runners are inspecting your repository (<code className="text-foreground">{repoUrl}</code>). Your verified cryptographic proof token has been issued:
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-card border border-border flex items-center justify-between text-xs font-mono">
-                    <span className="text-foreground font-semibold">{proofToken}</span>
-                    <span className="text-[10px] uppercase bg-primary/10 text-primary px-2 py-0.5 rounded font-bold">
-                      VERIFIED PROOF
+                  <p className="text-xs text-[var(--ds-text-muted)] leading-relaxed">
+                    Repository recorded locally: <code className="text-[var(--ds-text)] font-mono">{repoUrl}</code>
+                    {demoUrl ? <> · Demo: <code className="text-[var(--ds-text)] font-mono">{demoUrl}</code></> : null}.
+                    Automated repository verification is not yet connected, so no verification token is issued.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="rounded-[var(--ds-radius-sm)] bg-[#F59E0B] px-2 py-0.5 font-semibold text-[#0F172A]">
+                      Pending review · Local draft
                     </span>
+                    {submittedAt && (
+                      <span className="font-mono text-[11px] text-[var(--ds-text-muted)]">
+                        Saved {new Date(submittedAt).toLocaleString("en-IN")}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSubmitted(false)}
+                      className="text-xs font-medium text-[var(--ds-primary)] hover:underline cursor-pointer"
+                    >
+                      Edit links
+                    </button>
                   </div>
                 </div>
               ) : (
@@ -509,41 +529,45 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                       <ShieldCheck className="h-4 w-4" />
                       PROJECT PROOF
                     </span>
-                    <h2 id="project-proof-heading" className="font-sans font-bold text-2xl font-bold text-foreground">
-                      Verified Capstone Evidence
+                    <h2 id="project-proof-heading" className="font-display text-2xl font-bold text-[var(--ds-text)]">
+                      Submission checklist preview
                     </h2>
                   </div>
                   <div className="p-2 rounded-xl bg-secondary border border-border text-xs font-mono flex items-center gap-2">
-                    <span className="text-muted-foreground">Token:</span>
+                    <span className="text-muted-foreground">Status:</span>
                     <span className="font-semibold text-foreground">
-                      {proofToken || `ASCI-EVID-${project.slug.toUpperCase()}-VERIFIED`}
+                      {submitted ? "Draft saved locally (unverified)" : "Preview only"}
                     </span>
                   </div>
                 </div>
 
                 {/* Proof Artifacts Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* GitHub Verification */}
+                  {/* GitHub Repository */}
                   <div className="p-4 rounded-xl border border-border bg-secondary/30 space-y-2">
                     <div className="flex items-center justify-between text-xs font-mono">
                       <span className="font-bold text-foreground flex items-center gap-1.5">
                         <Github className="w-4 h-4 text-primary" />
                         GitHub Repository
                       </span>
-                      <span className="text-primary dark:text-sky-400 font-semibold">✓ Verified Clean</span>
+                      <span className="text-muted-foreground font-semibold">
+                        {repoUrl ? "Provided" : "Not provided"}
+                      </span>
                     </div>
                     <p className="text-xs text-muted-foreground truncate">
-                      {repoUrl || `https://github.com/scholar/${project.slug}`}
+                      {repoUrl || "Add your repository URL in the submission form above."}
                     </p>
-                    <a
-                      href={repoUrl || `https://github.com/scholar/${project.slug}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:underline font-semibold"
-                    >
-                      <span>View GitHub Commits</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
+                    {repoUrl && (
+                      <a
+                        href={repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:underline font-semibold"
+                      >
+                        <span>Open repository</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                   </div>
 
                   {/* Live Demo Deployment */}
@@ -553,20 +577,24 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                         <Globe className="w-4 h-4 text-primary" />
                         Live Demo Deployment
                       </span>
-                      <span className="text-primary dark:text-sky-400 font-semibold">✓ 200 OK</span>
+                      <span className="text-muted-foreground font-semibold">
+                        {demoUrl ? "Provided" : "Optional"}
+                      </span>
                     </div>
                     <p className="text-xs text-muted-foreground truncate">
-                      {demoUrl || `https://${project.slug}-demo.asci.app`}
+                      {demoUrl || "No deployment URL added yet."}
                     </p>
-                    <a
-                      href={demoUrl || `https://${project.slug}-demo.asci.app`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:underline font-semibold"
-                    >
-                      <span>Open Live Demo</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
+                    {demoUrl && (
+                      <a
+                        href={demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:underline font-semibold"
+                      >
+                        <span>Open live demo</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -654,7 +682,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                         STAR achievement bullets generated from your commit history and evaluation benchmarks.
                       </p>
                       <Link
-                        href="/resume"
+                        href="/career/resume"
                         className="text-[11px] font-mono text-primary hover:underline font-semibold block"
                       >
                         Copy Resume Bullets →

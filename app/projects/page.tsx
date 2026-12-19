@@ -1,23 +1,23 @@
 import type { Metadata } from "next"
-import { AsciNavbar } from "@/components/landing/asci-navbar"
-import { AsciFooter } from "@/components/landing/asci-footer"
+import UnifiedNavbar from "@/components/navigation/UnifiedNavbar"
+import UnstopFooter from "@/components/unstop-landing/UnstopFooter"
 import { BuildHome } from "@/components/build/build-home"
 import { GUIDED_PROJECTS } from "@/lib/projects-data"
 
 export const metadata: Metadata = {
-  title: "Build Real Projects — Capstones & Production Ecosystem | ASCI Academy",
+  title: "Projects — Guided Builds | ASCI Academy",
   description:
-    "Build real software systems, not just consume courses. Guided production codebases across AI, Backend, Full-Stack, and Cloud with cryptographic proof.",
+    "Build guided portfolio projects across AI, Backend, Full-Stack, and Cloud with clear briefs, skills, steps, and submission checklists.",
 }
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-[#FDFDFC] dark:bg-[#0B0E14] text-[#151515] dark:text-[#EDEDED] flex flex-col justify-between selection:bg-[#0073E6]/20 selection:text-[#0073E6]">
-      <AsciNavbar />
-      <main className="flex-1 w-full">
+    <div className="flex min-h-screen flex-col justify-between bg-[var(--ds-canvas)] text-[var(--ds-text)]">
+      <UnifiedNavbar />
+      <main id="main-content" className="w-full flex-1">
         <BuildHome initialProjects={GUIDED_PROJECTS} />
       </main>
-      <AsciFooter />
+      <UnstopFooter />
     </div>
   )
 }

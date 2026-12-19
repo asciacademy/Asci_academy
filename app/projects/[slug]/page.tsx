@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import UnifiedNavbar from "@/components/navigation/UnifiedNavbar"
+import UnstopFooter from "@/components/unstop-landing/UnstopFooter"
 import { ProjectDetail } from "@/components/projects/project-detail"
 import { GUIDED_PROJECTS } from "@/lib/projects-data"
 
@@ -12,15 +12,9 @@ interface ProjectPageProps {
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params
   const project = GUIDED_PROJECTS.find((p) => p.slug === slug)
-
-  if (!project) {
-    return {
-      title: "Project Not Found | ASCI Academy",
-    }
-  }
-
+  if (!project) return { title: "Project Not Found | ASCI Academy" }
   return {
-    title: `${project.title} — Capstone Project | ASCI Academy`,
+    title: `${project.title} — Guided Project | ASCI Academy`,
     description: project.tagline,
   }
 }
@@ -28,18 +22,15 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
   const project = GUIDED_PROJECTS.find((p) => p.slug === slug)
-
-  if (!project) {
-    notFound()
-  }
+  if (!project) notFound()
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <Navbar />
-      <main className="flex-1">
+    <div className="flex min-h-screen flex-col bg-[var(--ds-canvas)] text-[var(--ds-text)]">
+      <UnifiedNavbar />
+      <main id="main-content" className="flex-1">
         <ProjectDetail project={project} />
       </main>
-      <Footer />
+      <UnstopFooter />
     </div>
   )
 }
