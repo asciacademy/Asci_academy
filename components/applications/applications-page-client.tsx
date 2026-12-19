@@ -223,15 +223,24 @@ export function ApplicationsContent({ embedded = false, initialTab }: { embedded
 
   // Load from local storage upon client mount
   useEffect(() => {
-    setApplications(getStoredApplications())
+    let active = true
+    queueMicrotask(() => {
+      if (active) setApplications(getStoredApplications())
+    })
+    return () => { active = false }
   }, [])
 
   useEffect(() => {
-    if (initialTab) {
-      setActiveTab(initialTab)
-    } else if (queryTab && ["all", "active", "assessment", "interview", "selected", "rejected", "saved"].includes(queryTab)) {
-      setActiveTab(queryTab)
-    }
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      if (initialTab) {
+        setActiveTab(initialTab)
+      } else if (queryTab && ["all", "active", "assessment", "interview", "selected", "rejected", "saved"].includes(queryTab)) {
+        setActiveTab(queryTab)
+      }
+    })
+    return () => { active = false }
   }, [initialTab, queryTab])
 
   const handleTabChange = (tab: ApplicationStage) => {

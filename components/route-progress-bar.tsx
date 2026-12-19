@@ -46,7 +46,9 @@ export function RouteProgressBar() {
 
   // Complete progress on pathname or searchParams change
   useEffect(() => {
-    finishProgress()
+    let active = true
+    queueMicrotask(() => { if (active) finishProgress() })
+    return () => { active = false }
   }, [pathname, searchParams, finishProgress])
 
   // Listen for internal clicks to start progress bar immediately

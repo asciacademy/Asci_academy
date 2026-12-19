@@ -28,10 +28,11 @@ export function CardTiltWrapper({
   const rafIdRef = useRef<number | null>(null)
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const isTouch = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window
-      setIsTouchDevice(isTouch)
-    }
+    if (typeof window === "undefined") return
+    let active = true
+    const isTouch = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window
+    queueMicrotask(() => { if (active) setIsTouchDevice(isTouch) })
+    return () => { active = false }
   }, [])
 
   const handleMouseEnter = () => {

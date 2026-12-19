@@ -405,7 +405,7 @@ function CareerCourseCard({
 
           {/* Coursera Signature: "Skills you'll gain:" */}
           <div className="text-[11px] sm:text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-            <span className="font-semibold text-foreground/90">Skills you'll gain: </span>
+            <span className="font-semibold text-foreground/90">Skills you&apos;ll gain: </span>
             <span>{skillsList}</span>
           </div>
 

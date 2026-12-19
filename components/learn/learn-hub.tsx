@@ -56,9 +56,10 @@ export function LearnHub({ initialTab = "home" }: LearnHubProps) {
   )
 
   useEffect(() => {
-    if (queryTab && ["home", "courses", "my-learning", "paths", "certificates", "skills"].includes(queryTab)) {
-      setActiveTab(queryTab)
-    }
+    if (!queryTab || !["home", "courses", "my-learning", "paths", "certificates", "skills"].includes(queryTab)) return
+    let active = true
+    queueMicrotask(() => { if (active) setActiveTab(queryTab) })
+    return () => { active = false }
   }, [queryTab])
 
   const handleTabChange = (tabId: LearnTabId) => {

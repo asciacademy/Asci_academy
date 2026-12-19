@@ -34,12 +34,12 @@ export function CourseLearnShell({
 
     // Sync active open accordion module when pathname changes without doing network requests
     useEffect(() => {
-        if (courseModules && courseModules.length > 0) {
-            const foundModule = courseModules.find((m: any) => pathname.includes(m.id))
-            if (foundModule) {
-                setOpenModule(foundModule.id)
-            }
-        }
+        if (!courseModules || courseModules.length === 0) return
+        const foundModule = courseModules.find((m: any) => pathname.includes(m.id))
+        if (!foundModule) return
+        let active = true
+        queueMicrotask(() => { if (active) setOpenModule(foundModule.id) })
+        return () => { active = false }
     }, [pathname, courseModules])
 
     // Background sync from DB (runs once per slug, non-blocking)

@@ -66,9 +66,13 @@ export function AuthorizedAssistantHub() {
 
   // Load from store on client mount
   useEffect(() => {
-    setMounted(true)
-    setPreferences(getStoredAssistantPreferences())
-    setAuditLogs(getStoredAuditLogs())
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setMounted(true)
+      setPreferences(getStoredAssistantPreferences())
+      setAuditLogs(getStoredAuditLogs())
+    })
 
     const handlePrefsUpdate = () => setPreferences(getStoredAssistantPreferences())
     const handleLogsUpdate = () => setAuditLogs(getStoredAuditLogs())
@@ -77,6 +81,7 @@ export function AuthorizedAssistantHub() {
     window.addEventListener("asci_application_audit_log_updated", handleLogsUpdate)
 
     return () => {
+      active = false
       window.removeEventListener("asci_assistant_preferences_updated", handlePrefsUpdate)
       window.removeEventListener("asci_application_audit_log_updated", handleLogsUpdate)
     }

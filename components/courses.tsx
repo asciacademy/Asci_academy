@@ -392,8 +392,13 @@ export function Courses({ hideHeader = false, className = "" }: CoursesProps = {
   const itemsPerPage = viewMode === "grid" ? 6 : 4
 
   useEffect(() => {
-    setCurrentPage(1)
-    setShowAll(false)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setCurrentPage(1)
+      setShowAll(false)
+    })
+    return () => { active = false }
   }, [filter, credentialFilter, difficultyFilter, partnerFilter, searchQuery, sortBy, viewMode])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage))
@@ -1265,7 +1270,7 @@ function CourseGridCard({
 
           {/* Coursera Signature: "Skills you'll gain:" */}
           <div className="text-[11px] sm:text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-            <span className="font-semibold text-foreground/90">Skills you'll gain: </span>
+            <span className="font-semibold text-foreground/90">Skills you&apos;ll gain: </span>
             <span>{data.skills?.join(", ") || course.description}</span>
           </div>
 

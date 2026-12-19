@@ -33,14 +33,17 @@ export function WishlistDrawer({ isOpen, onClose }: WishlistDrawerProps) {
 
   // Portal mount check
   useEffect(() => {
-    setMounted(true)
+    let active = true
+    queueMicrotask(() => { if (active) setMounted(true) })
+    return () => { active = false }
   }, [])
 
   // Lock body scroll when drawer is open
   useEffect(() => {
     if (!isOpen) {
-      setConfirmClear(false)
-      return
+      let active = true
+      queueMicrotask(() => { if (active) setConfirmClear(false) })
+      return () => { active = false }
     }
     const originalOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"

@@ -62,14 +62,19 @@ export function LessonAxelDrawer({
 
   // Reset conversation when lesson changes
   useEffect(() => {
-    setMessages([
-      {
-        id: `init-${lesson.id}`,
-        role: "axel",
-        content: `Ready for **${lesson.title}** in *${moduleTitle}*. Ask any question about this lesson or review the concept breakdown below.`,
-        timestamp: Date.now(),
-      },
-    ])
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setMessages([
+        {
+          id: `init-${lesson.id}`,
+          role: "axel",
+          content: `Ready for **${lesson.title}** in *${moduleTitle}*. Ask any question about this lesson or review the concept breakdown below.`,
+          timestamp: Date.now(),
+        },
+      ])
+    })
+    return () => { active = false }
   }, [lesson.id, lesson.title, moduleTitle])
 
   // Close on Escape key

@@ -238,10 +238,14 @@ export function AxelCompanion() {
 
   // Mount, resize, and initial measurement
   useEffect(() => {
-    setMounted(true)
+    let active = true
     const winW = typeof window !== "undefined" ? window.innerWidth : 1280
     const winH = typeof window !== "undefined" ? window.innerHeight : 800
-    setWindowSize({ w: winW, h: winH })
+    queueMicrotask(() => {
+      if (!active) return
+      setMounted(true)
+      setWindowSize({ w: winW, h: winH })
+    })
 
     const handleResize = () => {
       setWindowSize({ w: window.innerWidth, h: window.innerHeight })
@@ -250,12 +254,18 @@ export function AxelCompanion() {
     }
 
     window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
+    return () => {
+      active = false
+      window.removeEventListener("resize", handleResize)
+    }
   }, [refreshStations, updateAnchorPosition])
 
   // Route change & tab switch lifecycle: update stations and anchor position cleanly
   useEffect(() => {
-    refreshStations()
+    let active = true
+    queueMicrotask(() => {
+      if (active) refreshStations()
+    })
     const t1 = setTimeout(refreshStations, 120)
     const t2 = setTimeout(refreshStations, 400)
 
@@ -268,6 +278,7 @@ export function AxelCompanion() {
     window.addEventListener("popstate", handleRefreshEvent)
 
     return () => {
+      active = false
       clearTimeout(t1)
       clearTimeout(t2)
       window.removeEventListener("axel-refresh-stations", handleRefreshEvent)
@@ -478,7 +489,7 @@ export function AxelCompanion() {
 
   // 3. User interaction-based emotions: Rapid flick scrolling triggers shocked expression
   const lastScrollYRef = useRef<number>(0)
-  const lastScrollTimeRef = useRef<number>(Date.now())
+  const lastScrollTimeRef = useRef<number>(0)
 
   useEffect(() => {
     const handleScrollVelocity = () => {

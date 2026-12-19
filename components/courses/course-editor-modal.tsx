@@ -242,13 +242,17 @@ export function CourseEditorModal({
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
   useEffect(() => {
-    if (isOpen) {
-      setActiveTab(initialTab)
-    }
+    if (!isOpen) return
+    let active = true
+    queueMicrotask(() => { if (active) setActiveTab(initialTab) })
+    return () => { active = false }
   }, [isOpen, initialTab])
 
   useEffect(() => {
-    if (course) {
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      if (course) {
       const cData = course.courseraData || {}
       const initialThumb = course.thumbnail_url || cData.thumbnail || IMAGE_PRESETS[0].url
       setForm({
@@ -336,7 +340,9 @@ export function CourseEditorModal({
     }
     setAdjustments(DEFAULT_ADJUSTMENTS)
     setErrorMsg(null)
-    setUploadSuccess(false)
+      setUploadSuccess(false)
+    })
+    return () => { active = false }
   }, [course, isOpen])
 
   if (!isOpen) return null
@@ -642,7 +648,7 @@ export function CourseEditorModal({
                 : "border-transparent text-muted-foreground hover:text-foreground"
             }`}
           >
-            <ImageIcon className="w-3.5 h-3.5 text-[#0073E6]" />
+            <ImageIcon className="w-3.5 h-3.5 text-[#0D6EFD]" />
             <span>2. Cover Image</span>
             <span className="px-1.5 py-0.2 rounded-full bg-primary/20 text-primary text-[9px] font-semibold">Easy Edit</span>
           </button>
@@ -1389,7 +1395,7 @@ export function CourseEditorModal({
 
                     <div className="absolute bottom-2.5 left-3 right-3 text-white flex items-center justify-between text-[11px] font-mono">
                       <span className="truncate">{form.partner}</span>
-                      <span className="text-[#0073E6] flex items-center gap-1 shrink-0">
+                      <span className="text-[#0D6EFD] flex items-center gap-1 shrink-0">
                         <Star className="w-3 h-3 fill-current" /> {form.rating}
                       </span>
                     </div>
@@ -1432,7 +1438,7 @@ export function CourseEditorModal({
                   </div>
                   <div className="flex items-center justify-between">
                     <span>Access Tier:</span>
-                    <span className={form.is_premium ? "text-[#0073E6] font-bold" : "text-foreground"}>
+                    <span className={form.is_premium ? "text-[#0D6EFD] font-bold" : "text-foreground"}>
                       {form.is_premium ? "Architect Pro Plan" : "Free Access"}
                     </span>
                   </div>

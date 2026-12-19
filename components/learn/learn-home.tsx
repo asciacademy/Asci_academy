@@ -61,7 +61,7 @@ export function LearnHome({ initialSection = "all" }: LearnHomeProps) {
 
   // 1. ACTIVE / CONTINUE LEARNING COURSE
   // Pick enrolled course with progress > 0 and < 100, or first enrolled course, or fallback to premier Python course
-  const continueCourse = useMemo(() => {
+  const continueCourse = (() => {
     // Check enrolled courses with progress
     for (const enr of enrollments) {
       const match = CURRICULUM_COURSES.find(
@@ -88,7 +88,7 @@ export function LearnHome({ initialSection = "all" }: LearnHomeProps) {
       course: fallback,
       stats,
     }
-  }, [enrollments, completedLessonIds])
+  })()
 
   // 2. MY COURSES (Enrolled list or active set)
   const myCoursesList = useMemo(() => {

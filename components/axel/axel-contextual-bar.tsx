@@ -58,33 +58,35 @@ export function AxelContextualBar({
   const fullContext = AxelContextEngine.resolveFullContext(pathname, contextOverride)
 
   useEffect(() => {
-    setIsSuggestionsEnabled(AxelMemoryStore.areSuggestionsEnabled())
+    let active = true
+    queueMicrotask(() => {
+      if (active) setIsSuggestionsEnabled(AxelMemoryStore.areSuggestionsEnabled())
+    })
+    return () => { active = false }
   }, [])
 
   if (isDismissed || !isSuggestionsEnabled) {
     return null
   }
 
-  const getActionIcon = () => {
+  const renderActionIcon = () => {
     switch (surface) {
       case "course":
-        return Lightbulb
+        return <Lightbulb className="w-4 h-4" />
       case "practice":
-        return Sparkles
+        return <Sparkles className="w-4 h-4" />
       case "project":
-        return Compass
+        return <Compass className="w-4 h-4" />
       case "opportunity":
-        return Shield
+        return <Shield className="w-4 h-4" />
       case "resume":
-        return FileText
+        return <FileText className="w-4 h-4" />
       case "roadmap":
-        return Target
+        return <Target className="w-4 h-4" />
       default:
-        return HelpCircle
+        return <HelpCircle className="w-4 h-4" />
     }
   }
-
-  const Icon = getActionIcon()
 
   const handleExecuteAction = () => {
     const result = AxelContextualService.executeAction(surface, fullContext)
@@ -118,7 +120,7 @@ export function AxelContextualBar({
         {/* Left: Non-Dominating Context Badge & Label */}
         <div className="flex items-center gap-3">
           <div className="relative w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 shadow-2xs">
-            <Icon className="w-4 h-4" />
+            {renderActionIcon()}
             <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-primary" />
           </div>
 

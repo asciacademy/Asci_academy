@@ -53,7 +53,7 @@ export default function ArrayShifter() {
     pushLog("INIT: Executing O(n) insertion at index 0...");
 
     const newBlock: MemoryBlock = { id: `blk-${Date.now()}`, value: "⭐" };
-    let currentArray = [...array];
+    const currentArray = [...array];
     
     // We physically shift each element from Right to Left to demonstrate CPU work
     for (let i = currentArray.length - 1; i >= 0; i--) {

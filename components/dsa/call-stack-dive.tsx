@@ -22,7 +22,7 @@ interface TraceStep {
 
 function buildTrace(nStart: number): TraceStep[] {
   const trace: TraceStep[] = [];
-  let currentStack: StackFrame[] = [];
+  const currentStack: StackFrame[] = [];
 
   function logTrace(line: number | null, msg: string) {
     trace.push({
@@ -92,13 +92,22 @@ export default function CallStackDive() {
   const terminalEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
+    let active = true;
+    queueMicrotask(() => {
+      if (active) setMounted(true);
+    });
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
-    setTrace(buildTrace(nInput));
-    setCurrentStep(0);
-    setIsPlaying(false);
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      setTrace(buildTrace(nInput));
+      setCurrentStep(0);
+      setIsPlaying(false);
+    });
+    return () => { active = false; };
   }, [nInput]);
 
   useEffect(() => {

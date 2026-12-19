@@ -31,7 +31,7 @@ export function A2ZSheetViewer() {
 
   // Load solved state from localStorage and listen to updates
   useEffect(() => {
-    setIsClient(true)
+    let active = true
     const loadSolved = () => {
       try {
         const saved = localStorage.getItem(STORAGE_KEY)
@@ -46,10 +46,15 @@ export function A2ZSheetViewer() {
       }
     }
 
-    loadSolved()
+    queueMicrotask(() => {
+      if (!active) return
+      setIsClient(true)
+      loadSolved()
+    })
     window.addEventListener("storage", loadSolved)
     window.addEventListener("focus", loadSolved)
     return () => {
+      active = false
       window.removeEventListener("storage", loadSolved)
       window.removeEventListener("focus", loadSolved)
     }

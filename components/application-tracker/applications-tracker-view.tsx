@@ -87,14 +87,21 @@ export function ApplicationsTrackerView() {
 
   // Load from store on client mount
   useEffect(() => {
-    setMounted(true)
-    setApplications(getStoredApplications())
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setMounted(true)
+      setApplications(getStoredApplications())
+    })
 
     const handleUpdate = () => {
       setApplications(getStoredApplications())
     }
     window.addEventListener("asci_applications_tracker_updated", handleUpdate)
-    return () => window.removeEventListener("asci_applications_tracker_updated", handleUpdate)
+    return () => {
+      active = false
+      window.removeEventListener("asci_applications_tracker_updated", handleUpdate)
+    }
   }, [])
 
   // Calculate Actionable Metrics

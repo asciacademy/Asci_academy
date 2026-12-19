@@ -66,8 +66,13 @@ export function ProblemVisualizer({ problem, className }: ProblemVisualizerProps
 
   // Reset step whenever problem changes
   useEffect(() => {
-    setCurrentStepIdx(0)
-    setIsPlaying(false)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setCurrentStepIdx(0)
+      setIsPlaying(false)
+    })
+    return () => { active = false }
   }, [problem.id])
 
   // Playback timer

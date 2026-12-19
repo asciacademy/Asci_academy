@@ -62,7 +62,10 @@ export function EditOpportunityModal({
   })
 
   useEffect(() => {
-    if (opportunity) {
+    if (!opportunity) return
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
       setFormData({
         title: opportunity.title || "",
         type: opportunity.type || "hackathon",
@@ -76,7 +79,8 @@ export function EditOpportunityModal({
         skills: (opportunity.skills || []).join(", "),
         description: opportunity.description || "",
       })
-    }
+    })
+    return () => { active = false }
   }, [opportunity])
 
   const handleSubmit = async (e: React.FormEvent) => {

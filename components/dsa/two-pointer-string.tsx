@@ -242,7 +242,7 @@ export default function TwoPointerString() {
                   pointers.status === "mismatch" && (idx === pointers.left || idx === pointers.right);
 
                 let charStyle = "bg-[#111113] border-zinc-700 text-zinc-400";
-                let glow = "";
+                const glow = "";
 
                 if (isMismatchChar) {
                   charStyle = "bg-red-500/20 border-red-500 text-red-400";

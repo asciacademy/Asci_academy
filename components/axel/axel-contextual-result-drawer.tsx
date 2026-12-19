@@ -31,26 +31,24 @@ export function AxelContextualResultDrawer({
 }: AxelContextualResultDrawerProps) {
   if (!isOpen || !result) return null
 
-  const getActionIcon = () => {
+  const renderActionIcon = () => {
     switch (result.surface) {
       case "course":
-        return Lightbulb
+        return <Lightbulb className="w-4 h-4" />
       case "practice":
-        return Sparkles
+        return <Sparkles className="w-4 h-4" />
       case "project":
-        return Compass
+        return <Compass className="w-4 h-4" />
       case "opportunity":
-        return Shield
+        return <Shield className="w-4 h-4" />
       case "resume":
-        return FileText
+        return <FileText className="w-4 h-4" />
       case "roadmap":
-        return Target
+        return <Target className="w-4 h-4" />
       default:
-        return HelpCircle
+        return <HelpCircle className="w-4 h-4" />
     }
   }
-
-  const Icon = getActionIcon()
 
   return (
     <div
@@ -62,7 +60,7 @@ export function AxelContextualResultDrawer({
         <div className="p-6 border-b border-border bg-secondary/30 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <span className="p-2 rounded-xl bg-primary/10 border border-primary/20 text-primary">
-              <Icon className="w-4 h-4" />
+              {renderActionIcon()}
             </span>
             <div>
               <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">

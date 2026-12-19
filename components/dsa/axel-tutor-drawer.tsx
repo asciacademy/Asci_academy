@@ -78,7 +78,10 @@ export function AxelTutorDrawer({
 
   // Reset conversation when switching problems
   useEffect(() => {
-    setMessages([
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setMessages([
       {
         id: "initial-" + problem.id,
         role: "axel",
@@ -92,6 +95,8 @@ export function AxelTutorDrawer({
         ]
       }
     ])
+    })
+    return () => { active = false }
   }, [problem.id])
 
   const sendMessage = async (text: string, mode?: "eli10" | "socratic-hint" | "diagnose-error" | "visual-walkthrough" | "complexity") => {

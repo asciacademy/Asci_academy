@@ -247,9 +247,10 @@ export function GoogleOneTap({
 
   // Check on mount if script is already present
   useEffect(() => {
-    if (typeof window !== "undefined" && window.google?.accounts?.id) {
-      setScriptLoaded(true)
-    }
+    if (typeof window === "undefined" || !window.google?.accounts?.id) return
+    let active = true
+    queueMicrotask(() => { if (active) setScriptLoaded(true) })
+    return () => { active = false }
   }, [])
 
   // Trigger initialization when GIS script is ready, auth state resolves, AND splash screen completes

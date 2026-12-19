@@ -62,7 +62,7 @@ export function OpportunityInspectorModal({
     if (!opportunityId || !open) return
 
     let isMounted = true
-    setLoading(true)
+    queueMicrotask(() => { if (isMounted) setLoading(true) })
 
     getOpportunityInspectorDetailsAction(opportunityId)
       .then((data) => {
@@ -307,7 +307,7 @@ export function OpportunityInspectorModal({
                         Preserved Source References ({details.multiSources.length})
                       </span>
                       <span className="text-[11px] text-muted-foreground font-mono">
-                        Rule: "Preserve every source reference"
+                        Rule: &ldquo;Preserve every source reference&rdquo;
                       </span>
                     </div>
 
@@ -503,9 +503,9 @@ export function OpportunityInspectorModal({
                         </p>
                         {f.evidence && (
                           <div className="text-[11px] text-muted-foreground/90 font-mono bg-secondary/50 p-2 rounded border border-hairline/60">
-                            <span className="text-primary mr-1">"</span>
+                            <span className="text-primary mr-1">&ldquo;</span>
                             {f.evidence}
-                            <span className="text-primary ml-1">"</span>
+                            <span className="text-primary ml-1">&rdquo;</span>
                           </div>
                         )}
                       </div>

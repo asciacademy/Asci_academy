@@ -108,20 +108,30 @@ export function LessonExperience({
 
   // If initial props change
   useEffect(() => {
-    if (initialModuleId) setCurrentModuleId(initialModuleId)
-    if (initialLessonId) setCurrentLessonId(initialLessonId)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      if (initialModuleId) setCurrentModuleId(initialModuleId)
+      if (initialLessonId) setCurrentLessonId(initialLessonId)
+    })
+    return () => { active = false }
   }, [initialModuleId, initialLessonId])
 
   // Load saved notes when lesson changes
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(`asci_notes_${course.slug}_${currentLessonId}`)
-      setLessonNotes(saved || "")
-    } catch {
-      setLessonNotes("")
-    }
-    setNotesSaved(false)
-    setSyncError(null)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      try {
+        const saved = localStorage.getItem(`asci_notes_${course.slug}_${currentLessonId}`)
+        setLessonNotes(saved || "")
+      } catch {
+        setLessonNotes("")
+      }
+      setNotesSaved(false)
+      setSyncError(null)
+    })
+    return () => { active = false }
   }, [course.slug, currentLessonId])
 
   const handleSaveNotes = (text: string) => {

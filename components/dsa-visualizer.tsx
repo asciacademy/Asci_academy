@@ -166,7 +166,7 @@ export function DSAVisualizer() {
     const arr = [...array]
     for (let i = 1; i < arr.length; i++) {
       if (cancelRef.current) return
-      let key = arr[i]
+      const key = arr[i]
       let j = i - 1
 
       setActiveIndices(new Set([i]))

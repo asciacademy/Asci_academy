@@ -134,7 +134,7 @@ export function StitchEcosystemPillars() {
               {/* Code Run Matrix snippet preview */}
               <div className="p-3 rounded-xl bg-surface-container-low dark:bg-muted/40 font-mono text-xs text-on-surface space-y-1 border border-outline-variant/20">
                 <div className="flex items-center justify-between text-on-surface-variant text-[11px]">
-                  <span>// Morris Inorder Traversal Preview</span>
+                  <span>{`// Morris Inorder Traversal Preview`}</span>
                   <span className="text-tertiary font-bold flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-tertiary" /> 73% Success Rate
                   </span>

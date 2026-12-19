@@ -32,17 +32,21 @@ export function RatingBucketArena() {
 
   // Load solved set from localStorage
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_SOLVED_KEY)
-      if (raw) {
-        const parsed = JSON.parse(raw)
-        if (Array.isArray(parsed)) {
-          setSolvedIds(new Set(parsed))
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      try {
+        const raw = localStorage.getItem(STORAGE_SOLVED_KEY)
+        if (raw) {
+          const parsed = JSON.parse(raw)
+          if (Array.isArray(parsed)) {
+            setSolvedIds(new Set(parsed))
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    })
 
     const handleStorage = () => {
       try {
@@ -57,7 +61,10 @@ export function RatingBucketArena() {
     }
 
     window.addEventListener("storage", handleStorage)
-    return () => window.removeEventListener("storage", handleStorage)
+    return () => {
+      active = false
+      window.removeEventListener("storage", handleStorage)
+    }
   }, [])
 
   // Augment problems with calibrated Elo rating
@@ -155,7 +162,7 @@ export function RatingBucketArena() {
                 className={cn(
                   "px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-2 border cursor-pointer",
                   isSelected
-                    ? "bg-[#F05A00] text-white border-[#F05A00]"
+                    ? "bg-[#0D6EFD] text-white border-[#0D6EFD]"
                     : "bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700"
                 )}
               >
@@ -188,7 +195,7 @@ export function RatingBucketArena() {
             placeholder="Search problems by name, data structure, or topic..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:border-[#F05A00]"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:border-[#0D6EFD]"
           />
         </div>
 
@@ -251,7 +258,7 @@ export function RatingBucketArena() {
                     <td className="py-3 px-4 font-medium text-neutral-900 dark:text-neutral-100">
                       <Link
                         href={`/dsa/problem/${problem.slug || problem.id}`}
-                        className="hover:text-[#F05A00] transition-colors"
+                        className="hover:text-[#0D6EFD] transition-colors"
                       >
                         {problem.title}
                       </Link>
@@ -285,7 +292,7 @@ export function RatingBucketArena() {
                     <td className="py-3 px-4 text-right whitespace-nowrap">
                       <Link
                         href={`/dsa/problem/${problem.slug || problem.id}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-neutral-100 hover:bg-[#F05A00] text-neutral-700 hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-neutral-100 hover:bg-[#0D6EFD] text-neutral-700 hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:hover:text-white transition-colors"
                       >
                         <span>Solve</span>
                         <ArrowRight className="w-3 h-3" />

@@ -198,10 +198,15 @@ export function ContinueLearningBanner() {
   const [isDemoUser, setIsDemoUser] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-    if (typeof document !== "undefined" && document.cookie.includes("demo_bypass")) {
-      setIsDemoUser(true)
-    }
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setMounted(true)
+      if (typeof document !== "undefined" && document.cookie.includes("demo_bypass")) {
+        setIsDemoUser(true)
+      }
+    })
+    return () => { active = false }
   }, [])
 
   const isLoggedIn = mounted && Boolean(authUser || isDemoUser || isAuthenticated)
