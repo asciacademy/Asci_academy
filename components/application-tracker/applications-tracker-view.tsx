@@ -221,6 +221,13 @@ export function ApplicationsTrackerView() {
     setSelectedApplication(created)
   }
 
+  const handleClearAllApplications = () => {
+    if (!window.confirm("Delete all tracked applications stored in this browser? This cannot be undone.")) return
+    setApplications([])
+    setSelectedApplication(null)
+    saveApplications([])
+  }
+
   // Open Timeline Inspector
   const handleOpenTimeline = (app: ApplicationRecord) => {
     setSelectedApplication(app)
@@ -268,10 +275,10 @@ export function ApplicationsTrackerView() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link
               href="/career/workspace"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border hover:bg-secondary text-foreground text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex min-h-10 items-center gap-1.5 px-3.5 py-2 rounded-[var(--ds-radius-md)] border border-border hover:bg-secondary text-foreground text-xs font-semibold transition-colors cursor-pointer"
             >
               <Briefcase className="w-3.5 h-3.5 text-primary" />
               <span>Workspace</span>
@@ -279,11 +286,22 @@ export function ApplicationsTrackerView() {
 
             <Link
               href="/career/auto-apply"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-border hover:bg-secondary text-foreground text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex min-h-10 items-center gap-1.5 px-3.5 py-2 rounded-[var(--ds-radius-md)] border border-border hover:bg-secondary text-foreground text-xs font-semibold transition-colors cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-primary" />
-              <span>Auto-Apply Rules</span>
+              <span>Approval Rules</span>
             </Link>
+
+            {applications.length > 0 && (
+              <button
+                type="button"
+                onClick={handleClearAllApplications}
+                className="inline-flex min-h-10 items-center gap-1.5 px-3 py-2 rounded-[var(--ds-radius-md)] border border-[var(--ds-danger)]/40 bg-[var(--ds-danger-soft)] text-[var(--ds-danger)] text-xs font-semibold transition-opacity hover:opacity-90 cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Delete data</span>
+              </button>
+            )}
 
             <button
               type="button"

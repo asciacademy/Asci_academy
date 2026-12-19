@@ -581,9 +581,14 @@ export function processApplicationAction(params: {
     }
   }
 
-  // 3. SENSITIVE TRIGGERS PRESENT WITHOUT EXPLICIT USER APPROVAL
-  // In assisted_apply or authorized_auto_apply, ASCI must NEVER submit without user confirmation of legal/visa/salary/demographic fields!
-  if (safety.triggers.length > 0 && !userExplicitApproval) {
+  // 3. EXPLICIT PER-SUBMISSION APPROVAL GATE
+  // Nothing is ever submitted unless the user explicitly approved THIS exact submission,
+  // regardless of mode or trigger count.
+  if (!userExplicitApproval) {
+    const triggerSummary =
+      safety.triggers.length > 0
+        ? ` (${safety.triggers.map((t) => t.title).join(", ")})`
+        : ""
     const auditLog: ApplicationAuditLogEntry = {
       id: logId,
       opportunityId: opportunity.id,
@@ -604,23 +609,21 @@ export function processApplicationAction(params: {
       applicationStatus: "pending_approval",
       triggeredReasons: safety.triggers,
       securityBarrierDetected: "none",
-      notes: `Halted for explicit user approval due to ${safety.triggers.length} sensitive item(s). ASCI never silently submits user consent.`,
+      notes:
+        safety.triggers.length > 0
+          ? `Halted for explicit user approval due to ${safety.triggers.length} sensitive item(s). ASCI never submits without per-submission approval.`
+          : "Halted for explicit user approval. Nothing is sent without you approving this exact submission.",
     }
 
     return {
       success: false,
       auditLog,
-      message: `User review required before submission (${safety.triggers.map((t) => t.title).join(", ")}).`,
+      message: `Explicit approval required for this submission${triggerSummary}.`,
       actionCompleted: "paused_for_review",
     }
   }
 
-  // 4. ASSISTED APPLY OR AUTHORIZED AUTO-APPLY (Explicitly Authorized or 0 Triggers)
-  const isAutoApplied = preferences.mode === "authorized_auto_apply" && safety.triggers.length === 0
-  const authState = isAutoApplied
-    ? "auto_applied_within_bounds"
-    : "assisted_user_confirmed"
-
+  // 4. EXPLICITLY APPROVED BY USER FOR THIS EXACT SUBMISSION
   const auditLog: ApplicationAuditLogEntry = {
     id: logId,
     opportunityId: opportunity.id,
@@ -637,22 +640,17 @@ export function processApplicationAction(params: {
       matchScore: application.resume.matchScore,
     },
     answersSubmitted: compileSubmittedAnswers(application, true),
-    authorizationState: authState,
+    authorizationState: "assisted_user_confirmed",
     applicationStatus: "submitted",
     triggeredReasons: safety.triggers,
     securityBarrierDetected: "none",
-    notes: isAutoApplied
-      ? "Auto-applied under explicit user bounds: 0 sensitive triggers present, quota valid, non-duplicate."
-      : "Application reviewed and explicitly approved by candidate prior to submission.",
-    externalConfirmationId: `CONF-${Date.now().toString().slice(-6)}`,
+    notes: "Application reviewed and explicitly approved by candidate for this exact submission.",
   }
 
   return {
     success: true,
     auditLog,
-    message: isAutoApplied
-      ? `Application successfully submitted for ${opportunity.role} at ${opportunity.company}.`
-      : `Application authorized by candidate and submitted to ${opportunity.company}.`,
+    message: `Submission approved by candidate for ${opportunity.role} at ${opportunity.company}.`,
     actionCompleted: "submitted",
   }
 }
