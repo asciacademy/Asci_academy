@@ -48,8 +48,8 @@ type MobileExtraLink = {
 const MOBILE_MORE_LINKS: MobileExtraLink[] = [
   { label: 'Learning Paths', href: '/paths', icon: Layers },
   { label: 'Projects', href: '/projects', icon: FolderGit2 },
-  { label: '474 DSA Sheet', href: '/dsa', icon: Target },
-  { label: 'Certificates', href: '/certificates', icon: Award },
+  { label: '474 DSA Sheet', href: '/practice/dsa', icon: Target },
+  { label: 'Verify Certificate', href: '/verify', icon: Award },
 ];
 
 function useAuthSafe() {
@@ -256,14 +256,14 @@ export default function UnifiedNavbar({
       <a
         href={skipTarget}
         onClick={handleSkipToContent}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:rounded-lg focus:bg-[#0D6EFD] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[70] focus:rounded-[var(--ds-radius-md)] focus:bg-[var(--ds-primary)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[var(--ds-primary-fg)] focus:outline-none"
       >
         Skip to content
       </a>
 
       <header
-        className={`sticky top-0 z-40 w-full border-b bg-white/95 backdrop-blur-md transition-colors duration-150 ${
-          scrolled ? 'border-[#CBD5E1]' : 'border-[#E2E8F0]'
+        className={`sticky top-0 z-40 w-full border-b bg-[var(--ds-surface)]/95 backdrop-blur-md transition-colors duration-150 ${
+          scrolled ? 'border-[var(--ds-border-strong)]' : 'border-[var(--ds-border)]'
         }`}
       >
         <div className="mx-auto flex h-[68px] w-full max-w-[1240px] items-center justify-between gap-3 px-4 sm:px-6 lg:gap-5 lg:px-8">
@@ -272,7 +272,7 @@ export default function UnifiedNavbar({
             <Link
               href={effectiveSignedIn ? '/dashboard' : '/'}
               aria-label={effectiveSignedIn ? `${BRAND.name} dashboard` : `${BRAND.name} home`}
-              className="inline-flex min-h-[44px] shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6EFD]"
+              className="inline-flex min-h-[44px] shrink-0 items-center rounded-[var(--ds-radius-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
             >
               <Logo size="sm" />
             </Link>
@@ -285,10 +285,10 @@ export default function UnifiedNavbar({
                     key={item.href}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`relative inline-flex h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[13.5px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6EFD] ${
+                    className={`relative inline-flex h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] px-3.5 text-[13.5px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
                       active
-                        ? 'bg-[#EFF6FF] font-semibold text-[#0D6EFD]'
-                        : 'font-medium text-[#334155] hover:bg-[#F6F8FA] hover:text-[#0D6EFD]'
+                        ? 'bg-[var(--ds-primary-soft)] font-semibold text-[var(--ds-primary)]'
+                        : 'font-medium text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)] hover:text-[var(--ds-text)]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -310,10 +310,10 @@ export default function UnifiedNavbar({
                     </div>
                     <Link
                       href="/dashboard"
-                      className={`hidden h-9 items-center whitespace-nowrap rounded-full px-3.5 text-[13.5px] transition-colors duration-150 lg:inline-flex ${
+                      className={`hidden h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] px-3.5 text-[13.5px] transition-colors duration-150 lg:inline-flex ${
                         isRouteActive(['/dashboard'])
-                          ? 'bg-[#EFF6FF] font-semibold text-[#0D6EFD]'
-                          : 'font-medium text-[#475569] hover:bg-[#F6F8FA] hover:text-[#0F172A]'
+                          ? 'bg-[var(--ds-primary-soft)] font-semibold text-[var(--ds-primary)]'
+                          : 'font-medium text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)] hover:text-[var(--ds-text)]'
                       }`}
                     >
                       Dashboard
@@ -332,25 +332,25 @@ export default function UnifiedNavbar({
                 ) : (
                   <Link
                     href="/dashboard"
-                    className="hidden h-9 items-center whitespace-nowrap rounded-full bg-[#0D6EFD] px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#0B5ED7] sm:inline-flex"
+                    className="hidden h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-4 text-[13.5px] font-semibold text-[var(--ds-primary-fg)] transition-colors hover:bg-[var(--ds-primary-hover)] sm:inline-flex"
                   >
                     Dashboard
                   </Link>
                 )}
               </div>
             ) : isResolvingClientAuth ? (
-              <div className="hidden h-9 w-[144px] animate-pulse rounded-full bg-[#F1F5F9] sm:block" aria-hidden="true" />
+              <div className="hidden h-9 w-[144px] animate-pulse rounded-[var(--ds-radius-md)] bg-[var(--ds-surface-muted)] sm:block" aria-hidden="true" />
             ) : (
               <div className="hidden items-center gap-2 sm:flex">
                 <Link
                   href={loginHref}
-                  className="inline-flex h-9 items-center whitespace-nowrap rounded-full border border-[#CBD5E1] bg-white px-4 text-[13.5px] font-semibold text-[#0F172A] transition-colors duration-150 hover:border-[#0D6EFD] hover:bg-[#F5F9FF] hover:text-[#0D6EFD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6EFD]"
+                  className="inline-flex h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-[13.5px] font-semibold text-[var(--ds-text)] transition-colors duration-150 hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
                 >
                   Log in
                 </Link>
                 <Link
                   href="/auth/signup"
-                  className="inline-flex h-9 items-center whitespace-nowrap rounded-full bg-[#0D6EFD] px-4 text-[13.5px] font-semibold text-white transition-colors duration-150 hover:bg-[#0B5ED7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6EFD]"
+                  className="inline-flex h-9 items-center whitespace-nowrap rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-4 text-[13.5px] font-semibold text-[var(--ds-primary-fg)] transition-colors duration-150 hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
                 >
                   Join free
                 </Link>
@@ -364,7 +364,7 @@ export default function UnifiedNavbar({
               aria-expanded={mobileOpen}
               aria-controls="asci-mobile-drawer"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="grid h-11 w-11 cursor-pointer place-items-center rounded-lg text-[#0F172A] transition-colors hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D6EFD] lg:hidden"
+              className="grid h-11 w-11 cursor-pointer place-items-center rounded-[var(--ds-radius-md)] text-[var(--ds-text)] transition-colors hover:bg-[var(--ds-surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -393,11 +393,11 @@ export default function UnifiedNavbar({
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: EMIL_EASE_DRAWER }}
-              className="relative max-h-[calc(100dvh-65px)] overflow-y-auto border-b border-[#E2E8F0] bg-white px-4 py-5 shadow-[0_16px_40px_-16px_rgba(15,23,42,0.14)]"
+              className="relative max-h-[calc(100dvh-65px)] overflow-y-auto border-b border-[var(--ds-border)] bg-[var(--ds-surface)] px-4 py-5 shadow-[var(--ds-shadow-lg)]"
             >
               <div className="mx-auto max-w-[560px] space-y-5">
                 {/* Primary Destinations */}
-                <div className="divide-y divide-[#F1F5F9]">
+                <div className="divide-y divide-[var(--ds-border)]">
                   {PRIMARY_LINKS.map((item) => {
                     const active = isRouteActive(item.match);
                     return (
@@ -408,13 +408,13 @@ export default function UnifiedNavbar({
                         aria-current={active ? 'page' : undefined}
                         className={`flex min-h-[44px] items-center justify-between py-2.5 text-[15px] transition-colors ${
                           active
-                            ? 'font-semibold text-[#0D6EFD]'
-                            : 'font-medium text-[#0F172A] hover:text-[#0D6EFD]'
+                            ? 'font-semibold text-[var(--ds-primary)]'
+                            : 'font-medium text-[var(--ds-text)] hover:text-[var(--ds-primary)]'
                         }`}
                       >
                         <span>{item.label}</span>
                         <ChevronRight
-                          className={`h-4 w-4 ${active ? 'text-[#0D6EFD]' : 'text-[#94A3B8]'}`}
+                          className={`h-4 w-4 ${active ? 'text-[var(--ds-primary)]' : 'text-[var(--ds-text-muted)]'}`}
                           aria-hidden="true"
                         />
                       </Link>
@@ -423,8 +423,8 @@ export default function UnifiedNavbar({
                 </div>
 
                 {/* Secondary Destinations */}
-                <div className="border-t border-[#E2E8F0] pt-4">
-                  <p className="mb-2 text-[12px] font-medium text-[#64748B]">Explore</p>
+                <div className="border-t border-[var(--ds-border)] pt-4">
+                  <p className="mb-2 text-[12px] font-medium text-[var(--ds-text-muted)]">Explore</p>
                   <div className="grid grid-cols-2 gap-1">
                     {MOBILE_MORE_LINKS.map((link) => {
                       const Icon = link.icon;
@@ -434,14 +434,14 @@ export default function UnifiedNavbar({
                           key={link.href}
                           href={link.href}
                           onClick={() => setMobileOpen(false)}
-                          className={`flex min-h-[40px] items-center gap-2 rounded-lg px-2 py-1.5 text-[13.5px] transition-colors ${
+                          className={`flex min-h-[44px] items-center gap-2 rounded-[var(--ds-radius-md)] px-2 py-1.5 text-[13.5px] transition-colors ${
                             active
-                              ? 'bg-[#F5F9FF] font-semibold text-[#0D6EFD]'
-                              : 'font-medium text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                              ? 'bg-[var(--ds-primary-soft)] font-semibold text-[var(--ds-primary)]'
+                              : 'font-medium text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)] hover:text-[var(--ds-text)]'
                           }`}
                         >
                           <Icon
-                            className={`h-4 w-4 shrink-0 ${active ? 'text-[#0D6EFD]' : 'text-[#64748B]'}`}
+                            className={`h-4 w-4 shrink-0 ${active ? 'text-[var(--ds-primary)]' : 'text-[var(--ds-text-muted)]'}`}
                             aria-hidden="true"
                           />
                           <span className="truncate">{link.label}</span>
@@ -453,16 +453,16 @@ export default function UnifiedNavbar({
 
                 {/* Account */}
                 {effectiveSignedIn ? (
-                  <div className="space-y-3 border-t border-[#E2E8F0] pt-4">
+                  <div className="space-y-3 border-t border-[var(--ds-border)] pt-4">
                     {mounted && resolvedUser && (
                       <div className="flex items-center justify-between px-1">
                         <div className="flex items-center gap-2.5">
-                          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#0D6EFD]">
+                          <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--ds-primary-soft)] text-xs font-bold text-[var(--ds-primary)]">
                             {userInitials}
                           </span>
                           <div>
-                            <p className="text-[13.5px] font-semibold text-[#0F172A]">{displayName}</p>
-                            <p className="text-[11.5px] text-[#64748B]">{userRoleBadge}</p>
+                            <p className="text-[13.5px] font-semibold text-[var(--ds-text)]">{displayName}</p>
+                            <p className="text-[11.5px] text-[var(--ds-text-muted)]">{userRoleBadge}</p>
                           </div>
                         </div>
                       </div>
@@ -471,7 +471,7 @@ export default function UnifiedNavbar({
                       <Link
                         href="/dashboard"
                         onClick={() => setMobileOpen(false)}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0D6EFD] px-3 text-[13.5px] font-semibold text-white"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-3 text-[13.5px] font-semibold text-[var(--ds-primary-fg)]"
                       >
                         <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
                         <span>Dashboard</span>
@@ -479,7 +479,7 @@ export default function UnifiedNavbar({
                       <Link
                         href="/profile"
                         onClick={() => setMobileOpen(false)}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 text-[13.5px] font-semibold text-[#0F172A]"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-3 text-[13.5px] font-semibold text-[var(--ds-text)]"
                       >
                         <User className="h-4 w-4" aria-hidden="true" />
                         <span>Profile</span>
@@ -489,7 +489,7 @@ export default function UnifiedNavbar({
                       <Link
                         href="/admin"
                         onClick={() => setMobileOpen(false)}
-                        className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 text-[13.5px] font-semibold text-red-700"
+                        className="flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--ds-radius-md)] border border-[var(--ds-danger)]/30 bg-[var(--ds-danger-soft)] px-3 text-[13.5px] font-semibold text-[var(--ds-danger)]"
                       >
                         <Shield className="h-4 w-4" aria-hidden="true" />
                         <span>Admin Console</span>
@@ -497,18 +497,18 @@ export default function UnifiedNavbar({
                     )}
                   </div>
                 ) : (
-                  <div className="flex gap-2.5 border-t border-[#E2E8F0] pt-4 sm:hidden">
+                  <div className="flex gap-2.5 border-t border-[var(--ds-border)] pt-4 sm:hidden">
                     <Link
                       href={loginHref}
                       onClick={() => setMobileOpen(false)}
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[14px] font-semibold text-[#0F172A]"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] text-[14px] font-semibold text-[var(--ds-text)]"
                     >
                       Log in
                     </Link>
                     <Link
                       href="/auth/signup"
                       onClick={() => setMobileOpen(false)}
-                      className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg bg-[#0D6EFD] text-[14px] font-semibold text-white"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] text-[14px] font-semibold text-[var(--ds-primary-fg)]"
                     >
                       Join free
                     </Link>
