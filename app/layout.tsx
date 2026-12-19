@@ -1,8 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+
+const bricolageGrotesque = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage-grotesque',
+  display: 'swap',
+})
 
 const inter = Inter({
   subsets: ['latin'],
@@ -18,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 import { JsonLd } from '@/components/seo/json-ld'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://asci-academy.pages.dev'
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://asci-academy.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -106,8 +112,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FDFDFC' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B0E14' },
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B1120' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -142,10 +148,10 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-background text-foreground min-h-screen transition-colors duration-200 overflow-x-hidden w-full max-w-full pb-14 md:pb-0`}
+        className={`${bricolageGrotesque.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[#FBF9F8] text-[#0F172A] dark:bg-[#0B0F19] dark:text-[#F8FAFC] min-h-screen transition-colors duration-200 overflow-x-clip w-full max-w-full`}
       >
         <JsonLd />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <AuthProvider>
             <UserSettingsProvider>
               <AdminProvider>
