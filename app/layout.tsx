@@ -71,10 +71,10 @@ export const metadata: Metadata = {
       'Explore programming tutorials, structured courses, explained examples, coding practice, and projects with ASCI Academy.',
     images: [
       {
-        url: '/logo.png',
+        url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'ASCI Academy Platform',
+        alt: 'ASCI Academy — Learn. Build. Become.',
       },
     ],
   },
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     title: 'ASCI Academy — Master DSA, Systems & Modern Web Development',
     description:
       'Learn a language, practise the concepts, and build a project with ASCI Academy.',
-    images: ['/logo.png'],
+    images: ['/twitter-image'],
     creator: '@asciacademy',
   },
   robots: {

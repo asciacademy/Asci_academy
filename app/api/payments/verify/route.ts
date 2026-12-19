@@ -24,6 +24,7 @@ import {
   verifyRazorpayPaymentAtGateway,
 } from '@/lib/payments';
 import { createServiceRoleClient, isServiceRoleConfigured } from '@/lib/supabase/service';
+import { reportPaymentAlert } from '@/lib/monitoring';
 
 export const dynamic = 'force-dynamic';
 
@@ -195,6 +196,12 @@ async function handleRazorpayOrderVerification(reqUser: { userId: string }, body
 
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = parsed.data;
   if (!checkoutSignatureOk(razorpay_order_id, razorpay_payment_id, razorpay_signature)) {
+    await reportPaymentAlert(
+      'PAYMENT_VERIFY_BAD_SIGNATURE',
+      'Rejected checkout payment verification with invalid signature',
+      { orderId: razorpay_order_id, userId: reqUser.userId },
+      'warning'
+    );
     return NextResponse.json(
       { success: false, error: 'Payment verification failed: signature mismatch' },
       { status: 400 }
@@ -256,6 +263,11 @@ async function handleRazorpayOrderVerification(reqUser: { userId: string }, body
   });
 
   if (!gatewayCheck.ok) {
+    await reportPaymentAlert(
+      'PAYMENT_GATEWAY_CHECK_FAILED',
+      'Razorpay gateway verification rejected payment',
+      { orderId: razorpay_order_id, userId: reqUser.userId, reason: gatewayCheck.error }
+    );
     return NextResponse.json({ success: false, error: gatewayCheck.error }, { status: 400 });
   }
 
@@ -319,6 +331,12 @@ async function handleRazorpaySubscriptionVerification(reqUser: { userId: string 
 
   const { razorpay_subscription_id, razorpay_payment_id, razorpay_signature } = parsed.data;
   if (!subscriptionSignatureOk(razorpay_payment_id, razorpay_subscription_id, razorpay_signature)) {
+    await reportPaymentAlert(
+      'SUBSCRIPTION_VERIFY_BAD_SIGNATURE',
+      'Rejected subscription verification with invalid signature',
+      { subscriptionId: razorpay_subscription_id, userId: reqUser.userId },
+      'warning'
+    );
     return NextResponse.json({ success: false, error: 'Subscription signature mismatch.' }, { status: 400 });
   }
 
@@ -343,6 +361,11 @@ async function handleRazorpaySubscriptionVerification(reqUser: { userId: string 
   });
 
   if (!gatewayCheck.ok) {
+    await reportPaymentAlert(
+      'SUBSCRIPTION_GATEWAY_CHECK_FAILED',
+      'Razorpay gateway verification rejected subscription payment',
+      { subscriptionId: razorpay_subscription_id, userId: reqUser.userId, reason: gatewayCheck.error }
+    );
     return NextResponse.json({ success: false, error: gatewayCheck.error }, { status: 400 });
   }
 
@@ -419,6 +442,11 @@ export async function POST(req: Request) {
     return await handleRazorpayOrderVerification({ userId: auth.userId }, body);
   } catch (error) {
     console.error('[PAYMENTS_VERIFY_ERROR]', error);
+    await reportPaymentAlert(
+      'PAYMENTS_VERIFY_EXCEPTION',
+      'Unexpected exception in /api/payments/verify',
+      { error: error instanceof Error ? error.message : String(error) }
+    );
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

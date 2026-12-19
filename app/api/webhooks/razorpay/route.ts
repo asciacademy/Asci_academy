@@ -10,6 +10,7 @@ import {
 } from '@/lib/payments';
 import { computeSubscriptionPeriodEnd, type BillingCycle, type PaymentPlan } from '@/lib/payment-catalog';
 import { isServiceRoleConfigured } from '@/lib/supabase/service';
+import { reportPaymentAlert } from '@/lib/monitoring';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,6 +67,12 @@ export async function POST(request: Request) {
   const rawBody = await request.text();
   const signature = request.headers.get('x-razorpay-signature') ?? '';
   if (!webhookSignatureOk(rawBody, signature)) {
+    await reportPaymentAlert(
+      'WEBHOOK_BAD_SIGNATURE',
+      'Rejected Razorpay webhook with invalid HMAC signature',
+      { path: '/api/webhooks/razorpay' },
+      'warning'
+    );
     return new Response('bad signature', { status: 400 });
   }
 
@@ -104,6 +111,12 @@ export async function POST(request: Request) {
     case 'order.paid': {
       if (!payment?.id) break;
       if ((payment.currency || '').toUpperCase() !== 'INR') {
+        await reportPaymentAlert(
+          'WEBHOOK_INVALID_CURRENCY',
+          'Rejected Razorpay payment webhook with non-INR currency',
+          { event, orderId: payment.order_id ?? null, currency: payment.currency ?? null },
+          'warning'
+        );
         return new Response('invalid currency', { status: 400 });
       }
       const paidPaise = Math.round(Number(payment.amount ?? 0));
@@ -118,6 +131,11 @@ export async function POST(request: Request) {
 
         if (pass) {
           if (Math.round(Number(pass.amount_paise)) !== paidPaise) {
+            await reportPaymentAlert(
+              'WEBHOOK_PASS_AMOUNT_MISMATCH',
+              'Razorpay course pass payment amount did not match server record',
+              { event, orderId: payment.order_id, expectedPaise: Math.round(Number(pass.amount_paise)), paidPaise }
+            );
             return new Response('amount mismatch', { status: 400 });
           }
           if (pass.status !== 'paid') {
@@ -136,6 +154,11 @@ export async function POST(request: Request) {
         if (order) {
           const expectedPaise = Math.round(Number(order.amount_inr) * 100);
           if (expectedPaise !== paidPaise) {
+            await reportPaymentAlert(
+              'WEBHOOK_ORDER_AMOUNT_MISMATCH',
+              'Razorpay order payment amount did not match server record',
+              { event, orderId: payment.order_id, expectedPaise, paidPaise }
+            );
             return new Response('amount mismatch', { status: 400 });
           }
           if (order.status !== 'verified') {
