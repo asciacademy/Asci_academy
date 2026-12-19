@@ -128,17 +128,17 @@ export function HomeSandbox() {
             <div
               role="tablist"
               aria-label="Sandbox language"
-              className="inline-flex rounded-[var(--ds-radius-sm)] border border-white/15 bg-[#0F172A] p-0.5"
+              className="inline-flex rounded-full border border-[#262626] bg-[#000000] p-0.5"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={lang === "javascript"}
                 onClick={() => handleSwitchLang("javascript")}
-                className={`min-h-8 cursor-pointer rounded-[4px] px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#F59E0B] ${
+                className={`min-h-8 cursor-pointer rounded-full px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0A8EFC] ${
                   lang === "javascript"
-                    ? "bg-white text-[#0F172A]"
-                    : "text-[#CBD5E1] hover:text-white"
+                    ? "bg-[#EDEDED] text-[#000000]"
+                    : "text-[#A1A1A1] hover:text-white"
                 }`}
               >
                 JavaScript
@@ -148,10 +148,10 @@ export function HomeSandbox() {
                 role="tab"
                 aria-selected={lang === "python"}
                 onClick={() => handleSwitchLang("python")}
-                className={`min-h-8 cursor-pointer rounded-[4px] px-2.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#F59E0B] ${
+                className={`min-h-8 cursor-pointer rounded-full px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0A8EFC] ${
                   lang === "python"
-                    ? "bg-white text-[#0F172A]"
-                    : "text-[#CBD5E1] hover:text-white"
+                    ? "bg-[#EDEDED] text-[#000000]"
+                    : "text-[#A1A1A1] hover:text-white"
                 }`}
               >
                 Python
@@ -161,7 +161,7 @@ export function HomeSandbox() {
               type="button"
               onClick={handleReset}
               aria-label="Reset starter code"
-              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-[var(--ds-radius-sm)] border border-white/15 text-[#CBD5E1] transition-colors hover:border-white/30 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#F59E0B]"
+              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-full border border-[#262626] text-[#A1A1A1] transition-colors hover:border-[#404040] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0A8EFC]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -169,7 +169,7 @@ export function HomeSandbox() {
               type="button"
               onClick={() => void handleRun()}
               disabled={running}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#FFC700] px-3.5 text-xs font-bold text-[#1C4980] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC700] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#0259FB] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#004BED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A8EFC] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {running ? (
                 <>
@@ -200,7 +200,7 @@ export function HomeSandbox() {
             </div>
 
             {running && (
-              <p className="font-mono text-xs text-[#F59E0B]" role="status">
+              <p className="font-mono text-xs text-[#29BFFB]" role="status">
                 {lang === "python"
                   ? "Starting Pyodide Web Worker and checking 3 test cases…"
                   : "Checking 3 test cases in JavaScript Web Worker…"}
@@ -282,7 +282,7 @@ export function HomeSandbox() {
           autoCapitalize="off"
           autoCorrect="off"
           rows={6}
-          className="block w-full resize-y bg-[#0F172A] px-4 py-4 font-mono text-[13px] leading-6 text-[#F8FAFC] caret-[#F59E0B] outline-none placeholder:text-[#64748B] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4F7DF3]"
+          className="block w-full resize-y bg-[#000000] px-4 py-4 font-mono text-[13px] leading-6 text-[#EDEDED] caret-[#0A8EFC] outline-none placeholder:text-[#737373] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A8EFC]"
         />
       </EditorFrame>
 
@@ -290,7 +290,7 @@ export function HomeSandbox() {
         <span>No account required. Code runs locally in a browser Web Worker.</span>
         <Link
           href="/practice/dsa"
-          className="inline-flex items-center gap-1 font-medium text-[var(--ds-primary)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+          className="inline-flex items-center gap-1 font-medium text-[var(--ds-primary-text)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
         >
           Open the 474 DSA sheet
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

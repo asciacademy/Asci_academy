@@ -28,65 +28,49 @@ const ART_THEME: Record<
     pillText: string;
     shortTag: string;
     coverBg: string;
-    iconTone: string;
-    ringStroke: string;
     Icon: React.ComponentType<{ className?: string }>;
   }
 > = {
   python: {
     pillText: 'Programming fundamentals',
     shortTag: 'Python & Logic',
-    coverBg: 'bg-[#DEEDFC]',
-    iconTone: 'text-[#0073E6]',
-    ringStroke: '#BFDBFE',
+    coverBg: 'bg-gradient-to-br from-[#F0F6FF] via-[#F5F8FF] to-[#E8F1FF] dark:from-[#0A0A0A] dark:via-[#071124] dark:to-[#0A1931]',
     Icon: Terminal,
   },
   web: {
     pillText: 'Web development',
     shortTag: 'HTML, CSS & JS',
-    coverBg: 'bg-[#EBE7FD]',
-    iconTone: 'text-[#6548EE]',
-    ringStroke: '#DDD6FE',
+    coverBg: 'bg-gradient-to-br from-[#F5F5F7] via-[#F0F6FF] to-[#E8F1FF] dark:from-[#0A0A0A] dark:via-[#0A0A0A] dark:to-[#07142B]',
     Icon: Globe,
   },
   sql: {
     pillText: 'Data & AI',
     shortTag: 'SQL & Queries',
-    coverBg: 'bg-[#DEF7EB]',
-    iconTone: 'text-[#049A51]',
-    ringStroke: '#A7F3D0',
+    coverBg: 'bg-gradient-to-br from-[#F0F6FF] via-[#F5F5F7] to-[#E8F1FF] dark:from-[#0A0A0A] dark:via-[#081224] dark:to-[#0A0A0A]',
     Icon: Database,
   },
   cloud: {
     pillText: 'Cloud & DevOps',
     shortTag: 'Linux & Docker',
-    coverBg: 'bg-[#F2F8FE]',
-    iconTone: 'text-[#1C4980]',
-    ringStroke: '#DEEDFC',
+    coverBg: 'bg-gradient-to-br from-[#F5F5F7] via-[#F0F6FF] to-[#ECEFF5] dark:from-[#0A0A0A] dark:via-[#091220] dark:to-[#111111]',
     Icon: Cloud,
   },
   git: {
     pillText: 'Tools & workflow',
     shortTag: 'Git & GitHub',
-    coverBg: 'bg-[#FFF8DE]',
-    iconTone: 'text-[#B45309]',
-    ringStroke: '#FDE68A',
+    coverBg: 'bg-gradient-to-br from-[#F5F5F7] via-[#F5F5F7] to-[#F0F6FF] dark:from-[#0A0A0A] dark:via-[#111111] dark:to-[#07142B]',
     Icon: GitBranch,
   },
   career: {
     pillText: 'Career skills',
     shortTag: 'Interview Prep',
-    coverBg: 'bg-[#FCE6EE]',
-    iconTone: 'text-[#DB2777]',
-    ringStroke: '#FBCFE8',
+    coverBg: 'bg-gradient-to-br from-[#F0F6FF] via-[#FFFFFF] to-[#F5F5F7] dark:from-[#0A0A0A] dark:via-[#0A0A0A] dark:to-[#0E1729]',
     Icon: Compass,
   },
   general: {
     pillText: 'Software Craft',
     shortTag: 'Core Track',
-    coverBg: 'bg-[#F2F8FE]',
-    iconTone: 'text-[#0073E6]',
-    ringStroke: '#DEEDFC',
+    coverBg: 'bg-gradient-to-br from-[#F0F6FF] via-[#F5F5F7] to-[#E8F1FF] dark:from-[#0A0A0A] dark:via-[#071124] dark:to-[#0A1931]',
     Icon: Code2,
   },
 };
@@ -112,24 +96,24 @@ export default function CourseCoverArt({
 
   return (
     <div className={`relative flex h-full w-full flex-col justify-between overflow-hidden p-4 ${theme.coverBg}`}>
-      {/* Subtle geometric motif */}
+      {/* Subtle geometric arc motif in logo blue */}
       <svg
         aria-hidden="true"
         viewBox="0 0 240 140"
-        className="pointer-events-none absolute -right-4 -bottom-4 h-36 w-48 opacity-75"
+        className="pointer-events-none absolute -right-4 -bottom-4 h-36 w-48 opacity-40 dark:opacity-25"
         fill="none"
       >
-        <circle cx="195" cy="95" r="64" stroke={theme.ringStroke} strokeWidth="2" />
-        <circle cx="195" cy="95" r="42" stroke={theme.ringStroke} strokeWidth="2" />
+        <circle cx="195" cy="95" r="64" stroke="#0259FB" strokeWidth="1.5" strokeOpacity="0.35" />
+        <circle cx="195" cy="95" r="42" stroke="#0A8EFC" strokeWidth="1.5" strokeOpacity="0.45" />
       </svg>
 
       {/* Top Tag Row */}
       <div className="relative z-10 flex items-center justify-between gap-2">
-        <span className="truncate rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-[#1C4980]">
+        <span className="truncate rounded-full border border-[var(--ds-border)] bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#063992] dark:bg-black/80 dark:text-[#EDEDED]">
           {topicName ?? theme.pillText}
         </span>
         {(badge || levelLabel) && (
-          <span className="shrink-0 rounded-full bg-white/90 px-2.5 py-0.5 text-[10.5px] font-bold text-[#049A51]">
+          <span className="shrink-0 rounded-full border border-[var(--ds-border)] bg-white/90 px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--ds-primary-text)] dark:bg-black/80">
             {badge ?? levelLabel}
           </span>
         )}
@@ -137,10 +121,10 @@ export default function CourseCoverArt({
 
       {/* Clean Minimal Focal Icon & Track Label */}
       <div className="relative z-10 flex items-center gap-3 pt-2">
-        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white shadow-xs ${theme.iconTone}`}>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--ds-border)] bg-white text-[#0259FB] shadow-2xs dark:bg-[#141414] dark:text-[#29BFFB]">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
-        <span className="text-[12.5px] font-bold tracking-tight text-[#1C4980]/85">
+        <span className="text-[12.5px] font-semibold tracking-[-0.01em] text-[#063992] dark:text-[#EDEDED]">
           {theme.shortTag}
         </span>
       </div>

@@ -67,30 +67,30 @@ export default function CourseCard({ course, href }: { course: CourseCardData; h
       <div className="relative aspect-[16/9] overflow-hidden border-b border-[var(--ds-border)] bg-[var(--ds-surface-muted)]">
         <CourseCover course={course} />
         {course.cover_url && (
-          <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-[#1C4980]">
+          <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-[#063992] dark:bg-black/85 dark:text-[#29BFFB]">
             Free lessons
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="flex flex-1 flex-col p-5">
         {course.topic?.name && (
-          <span className="inline-block w-fit rounded-full bg-[var(--ds-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--ds-primary)]">
+          <span className="inline-block w-fit rounded-full bg-[var(--ds-primary-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ds-primary-text)]">
             {course.topic.name}
           </span>
         )}
-        <h3 className="mt-2 line-clamp-2 font-display text-[16.5px] font-bold leading-snug text-[var(--ds-heading)] transition-colors group-hover:text-[var(--ds-primary)]">
+        <h3 className="mt-2.5 line-clamp-2 font-display text-[16.5px] font-semibold leading-snug tracking-[-0.015em] text-[var(--ds-heading)] transition-colors group-hover:text-[var(--ds-primary-text)]">
           {course.title}
         </h3>
         {course.subtitle && (
           <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[var(--ds-text-muted)]">{course.subtitle}</p>
         )}
         {course.instructor_name && (
-          <p className="mt-2.5 text-[12px] font-medium text-[var(--ds-text-muted)]">{course.instructor_name}</p>
+          <p className="mb-4 mt-2.5 text-[12px] font-medium text-[var(--ds-text-muted)]">{course.instructor_name}</p>
         )}
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ds-border)]/70 pt-3.5 text-[12px] font-medium tabular-nums text-[var(--ds-text-muted)]">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--ds-border)] pt-3.5 text-[12px] font-medium tabular-nums text-[var(--ds-text-muted)]">
           <div className="flex flex-wrap items-center gap-2.5 font-mono">
             <span className="inline-flex items-center gap-1">
-              <BarChart3 className="h-3.5 w-3.5 text-[var(--ds-primary)]" aria-hidden="true" />
+              <BarChart3 className="h-3.5 w-3.5 text-[var(--ds-primary-text)]" aria-hidden="true" />
               {LEVEL_LABEL[course.level]}
             </span>
             {course.lessonCount != null && course.lessonCount > 0 && (
@@ -106,7 +106,7 @@ export default function CourseCard({ course, href }: { course: CourseCardData; h
               </span>
             )}
           </div>
-          <span className="inline-flex items-center gap-1 font-semibold text-[var(--ds-primary)]">
+          <span className="inline-flex items-center gap-1 font-semibold text-[var(--ds-primary-text)]">
             {course.progress != null && course.progress > 0 ? 'Resume' : 'View'}
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
           </span>

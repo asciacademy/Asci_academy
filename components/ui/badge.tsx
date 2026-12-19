@@ -10,15 +10,15 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          'border-primary/20 bg-primary/10 text-primary font-medium [a&]:hover:bg-primary/20',
+          'border-[var(--ds-border)] bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-medium [a&]:hover:bg-[var(--ds-brand-navy-soft)]',
         accent:
-          'border-primary/20 bg-primary/10 text-primary font-medium [a&]:hover:bg-primary/20',
+          'border-[var(--ds-border)] bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-medium [a&]:hover:bg-[var(--ds-brand-navy-soft)]',
         solid:
-          'border-transparent bg-primary text-primary-foreground font-medium [a&]:hover:bg-primary-hover',
+          'border-transparent bg-[var(--ds-primary)] text-white font-medium [a&]:hover:bg-[var(--ds-primary-hover)]',
         secondary:
-          'border-border/80 bg-secondary text-secondary-foreground font-medium [a&]:hover:bg-secondary/90',
+          'border-[var(--ds-border)] bg-[var(--ds-surface-muted)] text-[var(--ds-text)] font-medium [a&]:hover:bg-[var(--ds-border)]',
         gold:
-          'border-[#F1C035]/60 bg-[#FFF4CC] text-[#1C4980] font-semibold',
+          'border-[var(--ds-primary)]/25 bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-semibold',
         destructive:
           'border-[var(--error)]/20 bg-[var(--error)]/10 text-[var(--error)] font-medium',
         outline:

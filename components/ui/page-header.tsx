@@ -29,11 +29,11 @@ export function PageHeader({
       {breadcrumb && <div className="mb-3 text-xs font-medium text-[var(--ds-text-muted)]">{breadcrumb}</div>}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
-          <h1 className="us-section-accent font-display text-3xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-[38px] sm:leading-[1.12]">
+          <h1 className="font-display text-3xl font-bold tracking-[-0.03em] text-[var(--ds-heading)] sm:text-[40px] sm:leading-[1.08]">
             {title}
           </h1>
           {description && (
-            <p className="max-w-2xl pl-3.5 text-[15px] leading-relaxed text-[var(--ds-text-muted)] sm:text-base">
+            <p className="max-w-2xl text-[15px] leading-relaxed text-[var(--ds-text-muted)] sm:text-[16px]">
               {description}
             </p>
           )}

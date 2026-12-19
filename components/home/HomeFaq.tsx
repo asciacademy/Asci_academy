@@ -34,12 +34,12 @@ export function HomeFaq() {
       {FAQ_ITEMS.map((item) => (
         <details
           key={item.q}
-          className="group rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-canvas)] px-5 py-1 transition-colors open:border-[#93C5FD] open:bg-[var(--ds-surface)]"
+          className="group rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] px-5 py-1 transition-colors open:border-[var(--ds-primary)]"
         >
-          <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left text-[15px] font-semibold text-[var(--ds-heading)] transition-colors hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 py-3 text-left text-[15px] font-semibold text-[var(--ds-heading)] transition-colors hover:text-[var(--ds-primary-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] [&::-webkit-details-marker]:hidden">
             <span>{item.q}</span>
             <ChevronDown
-              className="h-4 w-4 shrink-0 text-[var(--ds-primary)] transition-transform duration-150 group-open:rotate-180"
+              className="h-4 w-4 shrink-0 text-[var(--ds-primary-text)] transition-transform duration-150 group-open:rotate-180"
               aria-hidden="true"
             />
           </summary>
@@ -50,7 +50,7 @@ export function HomeFaq() {
                 {" "}
                 <Link
                   href="/legal/refunds"
-                  className="font-medium text-[var(--ds-primary)] underline underline-offset-2 hover:opacity-85"
+                  className="font-medium text-[var(--ds-primary-text)] underline underline-offset-2 hover:opacity-85"
                 >
                   Read Refund Policy
                 </Link>
