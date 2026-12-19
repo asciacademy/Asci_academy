@@ -331,11 +331,11 @@ export async function executeTrackPipeline(params: Record<string, any>) {
             aria-label="Ask Axel about this lesson"
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
               axelOpen
-                ? "bg-[#F05A00] text-white border-[#F05A00]"
+                ? "bg-[#0D6EFD] text-white border-[#0D6EFD]"
                 : "border-border bg-secondary/40 hover:bg-secondary text-foreground"
             }`}
           >
-            <Sparkles className={`w-3.5 h-3.5 ${axelOpen ? "text-white" : "text-[#F05A00]"}`} />
+            <Sparkles className={`w-3.5 h-3.5 ${axelOpen ? "text-white" : "text-[#0D6EFD]"}`} />
             <span className="hidden sm:inline">Ask Axel</span>
           </button>
 
@@ -440,7 +440,7 @@ export async function executeTrackPipeline(params: Record<string, any>) {
                           onClick={() => handleSelectLesson(mod.id, les.id)}
                           className={`w-full text-left p-2 rounded-xl text-xs flex items-center justify-between gap-2.5 transition-all cursor-pointer ${
                             isActive
-                              ? "bg-[#F05A00] text-white font-semibold shadow-xs"
+                              ? "bg-[#0D6EFD] text-white font-semibold shadow-xs"
                               : isCompleted
                               ? "hover:bg-secondary/60 text-foreground"
                               : "hover:bg-secondary/40 text-muted-foreground"
@@ -744,7 +744,7 @@ export async function executeTrackPipeline(params: Record<string, any>) {
         isOpen={isCertificateOpen}
         onClose={() => setIsCertificateOpen(false)}
         courseTitle={course.title}
-        studentName={profile?.name || (user?.user_metadata as any)?.full_name || "Alex Carter"}
+        studentName={profile?.name || (user?.user_metadata as { full_name?: string } | undefined)?.full_name || "Learner"}
         skills={course.tools || ["Python", "Algorithms", "System Architecture"]}
         certificateId={`ASCI-CERT-2026-${course.id.toUpperCase()}`}
       />
