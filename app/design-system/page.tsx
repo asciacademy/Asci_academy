@@ -1,911 +1,458 @@
 "use client"
 
-import React, { useState } from "react"
-import Link from "next/link"
+import * as React from "react"
+import { BookOpen, Loader2, Moon, Play, Sun } from "lucide-react"
+import { toast } from "sonner"
+import { useTheme } from "next-themes"
+import { Button } from "@/components/ui/button"
+import { UILink } from "@/components/ui/link"
+import { Input } from "@/components/ui/input"
 import {
-  COLOR_TOKENS,
-  TYPOGRAPHY_TOKENS,
-  SPACING_SCALE,
-  RADIUS_TOKENS,
-  GRID_TOKENS,
-  Display,
-  HeroHeading,
-  H1,
-  H2,
-  H3,
-  Body,
-  Small,
-  Caption,
-  Technical,
-  Code,
-  Button,
-  IconButton,
-  Link as SystemLink,
-  SectionHeading,
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-  LogoCard,
-  Badge,
-  Tag,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-  Dropdown,
-  DropdownTrigger,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
+import {
   DropdownMenu,
-  DropdownItem,
-  DropdownSeparator,
-  Input,
-  Search,
-  ProductFrame,
-  Avatar,
-  AvatarGroup,
-  ProgressBar,
-  Divider,
-  TechnologyLogo,
-  TechnologyKey,
-} from "@/components/landing/design-system"
-import { AsciLogo } from "@/components/asci-logo"
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import {
-  ArrowRight,
-  Terminal,
-  Code2,
-  CheckCircle2,
-  Copy,
-  Check,
-  Sparkles,
-  Sliders,
-  Layers,
-  Settings,
-  ShieldCheck,
-  Search as SearchIcon,
-  Play,
-  RotateCcw,
-} from "lucide-react"
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Progress } from "@/components/ui/progress"
+import { Skeleton } from "@/components/ui/skeleton"
+import { EmptyState } from "@/components/ui/empty-state"
+import { ErrorState } from "@/components/ui/error-state"
+import { CodeBlock } from "@/components/ui/code-block"
+import { EditorFrame } from "@/components/ui/editor-frame"
+import { PageHeader } from "@/components/ui/page-header"
+import { FilterBar } from "@/components/ui/filter-bar"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
+import { Toaster } from "@/components/ui/sonner"
 
-export default function DesignSystemGalleryPage() {
-  const [activeTab, setActiveTab] = useState<string>("components")
-  const [copiedToken, setCopiedToken] = useState<string | null>(null)
+const COLOR_SWATCHES = [
+  { name: "Primary Blue", token: "--ds-primary", hex: "#1C49C2", fg: "#FFFFFF", usage: "Primary CTAs, active indicators, links" },
+  { name: "Charcoal Text", token: "--ds-text", hex: "#0F172A", fg: "#FFFFFF", usage: "Headings, body text, editor frame" },
+  { name: "Surface White", token: "--ds-surface", hex: "#FFFFFF", fg: "#0F172A", usage: "Cards, dialogs, panels" },
+  { name: "Page Canvas", token: "--ds-canvas", hex: "#FBF9F8", fg: "#0F172A", usage: "Warm neutral page background" },
+  { name: "Highlight Orange", token: "--ds-highlight", hex: "#F59E0B", fg: "#0F172A", usage: "Fill with charcoal text only — never text on white" },
+  { name: "Rare Accent Purple", token: "--ds-accent-purple", hex: "#6D28D9", fg: "#FFFFFF", usage: "Rare accent badges only" },
+]
 
-  // Interactive controls state
-  const [selectedTag, setSelectedTag] = useState<string>("rust")
-  const [dropdownVal, setDropdownVal] = useState<string>("c")
-  const [progressVal, setProgressVal] = useState<number>(68)
-  const [searchValue, setSearchValue] = useState<string>("")
-  const [inputValue, setInputValue] = useState<string>("")
+export default function DesignSystemPage() {
+  const { theme, setTheme } = useTheme()
+  const [filter, setFilter] = React.useState("all")
+  const [search, setSearch] = React.useState("")
+  const [editorStatus, setEditorStatus] = React.useState<"idle" | "running" | "passed">("idle")
+  const [sampleError, setSampleError] = React.useState(false)
 
-  const copyToClipboard = (tokenName: string, value: string) => {
-    navigator.clipboard.writeText(value)
-    setCopiedToken(tokenName)
-    setTimeout(() => setCopiedToken(null), 1500)
+  const handleDemoRun = () => {
+    setEditorStatus("running")
+    window.setTimeout(() => setEditorStatus("passed"), 450)
   }
 
-  const technologies: TechnologyKey[] = [
-    "c",
-    "cpp",
-    "python",
-    "java",
-    "javascript",
-    "typescript",
-    "rust",
-    "go",
-    "react",
-    "nextjs",
-    "nodejs",
-    "fastapi",
-    "postgresql",
-    "redis",
-    "docker",
-    "kubernetes",
-    "git",
-    "github",
-    "linux",
-    "pytorch",
-    "aws",
-  ]
-
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#0F172A] dark:text-[#F8FAFC] font-ui antialiased transition-colors selection:bg-[#0073E6]/20 selection:text-[#0073E6]">
-      {/* Top Gallery Header */}
-      <header className="sticky top-0 z-50 bg-[#F8FAFC]/90 dark:bg-[#0B0E14]/90 backdrop-blur-md border-b border-[#E2E8F0] dark:border-[#232D3F]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <AsciLogo size={24} showBadge={false} />
-            <div>
-              <span className="font-ui font-bold text-[14px] text-obsidian dark:text-pearl tracking-tight block">
-                ASCI Academy Design System
-              </span>
-              <span className="font-mono text-[10px] text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wider block">
-                Phase 02 Component Foundations
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Badge variant="sapphire" dot>
-              ZERO GREEN ENFORCED
-            </Badge>
-            <Link
-              href="/"
-              className="text-[12.5px] font-ui font-medium text-[#475569] dark:text-[#94A3B8] hover:text-action-sapphire transition-colors"
+    <div className="min-h-screen bg-[var(--ds-canvas)] text-[var(--ds-text)]">
+      <Toaster />
+      <main className="mx-auto max-w-[1240px] space-y-12 px-4 py-10 sm:px-6 lg:px-8">
+        <PageHeader
+          title="ASCI Academy Design System"
+          description="Canonical Phase 5 tokens and accessible UI primitives. Built around quiet reading surfaces with the working code editor as the focal element."
+          breadcrumb={<UILink href="/" variant="muted" size="sm">← Back to Home</UILink>}
+          actions={
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             >
-              Back to Home
-            </Link>
-          </div>
-        </div>
-      </header>
+              {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
+              <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+            </Button>
+          }
+        />
 
-      {/* Main Container */}
-      <main className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
-        {/* Intro Section */}
-        <div className="border-b border-[#E2E8F0] dark:border-[#232D3F] pb-8">
-          <Technical accent="sapphire">INTERNAL ARCHITECTURE SPECIFICATION</Technical>
-          <H1 className="mt-2">Visual Foundations &amp; Component Gallery</H1>
-          <Body secondary className="mt-3 max-w-[720px]">
-            Every landing page and course experience inherits from these unified design tokens. Built
-            strictly on Obsidian Midnight, Crisp Pearl, Action Sapphire, and Imperial Gold.
-          </Body>
-        </div>
-
-        {/* Global Tabs Navigation */}
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList variant="segmented">
-            <TabsTrigger value="components" leftIcon={<Layers size={14} />}>
-              Component Foundations
-            </TabsTrigger>
-            <TabsTrigger value="tokens" leftIcon={<Sliders size={14} />}>
-              Color &amp; Typography Tokens
-            </TabsTrigger>
-            <TabsTrigger value="logos" leftIcon={<Code2 size={14} />}>
-              Technology Logo System
-            </TabsTrigger>
-            <TabsTrigger value="layout" leftIcon={<Settings size={14} />}>
-              Grid, Spacing &amp; Radius
-            </TabsTrigger>
-          </TabsList>
-
-          {/* ================================================================= */}
-          {/* TAB 1: COMPONENT FOUNDATIONS                                      */}
-          {/* ================================================================= */}
-          <TabsContent value="components" className="space-y-16 pt-6">
-            {/* 1. BUTTONS & ICON BUTTONS */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="ACTIONS & CONTROLS"
-                title="Button &amp; IconButton"
-                description="Tactile action controls with 1px downward translation on active, accessible focus rings, and deterministic states."
-              />
-
-              <Card radius="lg" className="p-6 space-y-6">
-                <div>
-                  <Technical className="block mb-3">Button Variants &amp; Sizes</Technical>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Button variant="primary" size="lg" rightIcon={<ArrowRight size={15} />}>
-                      Primary Large
-                    </Button>
-                    <Button variant="primary" size="md">
-                      Primary Medium
-                    </Button>
-                    <Button variant="primary" size="sm">
-                      Primary Small
-                    </Button>
-                    <Button variant="secondary" size="md">
-                      Secondary Pearl
-                    </Button>
-                    <Button variant="text" size="md">
-                      Text Link Button
-                    </Button>
-                  </div>
-                </div>
-
-                <Divider />
-
-                <div>
-                  <Technical className="block mb-3">All Button States (Primary &amp; Secondary)</Technical>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                    <div className="space-y-1.5 text-center">
-                      <Caption>Default</Caption>
-                      <Button variant="primary" size="sm" className="w-full">
-                        Action
-                      </Button>
-                    </div>
-                    <div className="space-y-1.5 text-center">
-                      <Caption>Hover (Simulated)</Caption>
-                      <Button variant="primary" size="sm" className="w-full bg-brand-sapphire">
-                        Hovered
-                      </Button>
-                    </div>
-                    <div className="space-y-1.5 text-center">
-                      <Caption>Active</Caption>
-                      <Button variant="primary" size="sm" className="w-full scale-[0.98]">
-                        Active
-                      </Button>
-                    </div>
-                    <div className="space-y-1.5 text-center">
-                      <Caption>Focus Ring</Caption>
-                      <Button variant="primary" size="sm" className="w-full ring-2 ring-action-sapphire ring-offset-2">
-                        Focused
-                      </Button>
-                    </div>
-                    <div className="space-y-1.5 text-center">
-                      <Caption>Loading</Caption>
-                      <Button variant="primary" size="sm" loading className="w-full">
-                        Submitting
-                      </Button>
-                    </div>
-                    <div className="space-y-1.5 text-center">
-                      <Caption>Disabled</Caption>
-                      <Button variant="primary" size="sm" disabled className="w-full">
-                        Disabled
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-
-                <Divider />
-
-                <div>
-                  <Technical className="block mb-3">IconButton (Square Optical Frames)</Technical>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <IconButton aria-label="Terminal run" variant="primary" size="md">
-                      <Play size={15} />
-                    </IconButton>
-                    <IconButton aria-label="Settings" variant="secondary" size="md">
-                      <Settings size={15} />
-                    </IconButton>
-                    <IconButton aria-label="Reset simulation" variant="outline" size="md">
-                      <RotateCcw size={15} />
-                    </IconButton>
-                    <IconButton aria-label="Loading action" variant="secondary" size="md" loading>
-                      <Settings size={15} />
-                    </IconButton>
-                    <IconButton aria-label="Disabled action" variant="secondary" size="md" disabled>
-                      <Settings size={15} />
-                    </IconButton>
-                  </div>
-                </div>
-              </Card>
-            </section>
-
-            {/* 2. LINKS */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="NAVIGATION PRIMITIVES"
-                title="System Link"
-                description="Accessible link components with internal client navigation and external security protocols."
-              />
-
-              <Card radius="lg" className="p-6">
-                <div className="flex flex-wrap items-center gap-6">
-                  <SystemLink href="#default" variant="default">
-                    Default Sapphire Link
-                  </SystemLink>
-                  <SystemLink href="#standalone" variant="standalone">
-                    Standalone Action
-                  </SystemLink>
-                  <SystemLink href="#editorial" variant="editorial">
-                    Editorial Underline
-                  </SystemLink>
-                  <SystemLink href="#subtle" variant="subtle">
-                    Subtle Slate Link
-                  </SystemLink>
-                  <SystemLink href="https://github.com" variant="standalone" isExternal>
-                    External Repository
-                  </SystemLink>
-                  <SystemLink href="#disabled" variant="default" disabled>
-                    Disabled Link
-                  </SystemLink>
-                </div>
-              </Card>
-            </section>
-
-            {/* 3. SECTION HEADING SPECIMEN */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="EDITORIAL LAYOUT"
-                title="Section Heading Primitive"
-                description="Demonstrating consistent chapter orientation with technical eyebrows and max-width reading boundaries."
-              />
-
-              <Card radius="lg" className="p-6 space-y-8">
-                <div>
-                  <Technical className="block mb-2">Left-Aligned (Standard Content)</Technical>
-                  <div className="p-4 rounded-[10px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F]">
-                    <SectionHeading
-                      eyebrow="CORE COMPUTER SCIENCE"
-                      title="Data Structures, Algorithms & Invariant Verification"
-                      description="Deterministic data structure implementations tested against strict time-space invariants and memory boundaries."
-                      className="mb-0"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <Technical className="block mb-2">Center-Aligned (Conversion / Utility)</Technical>
-                  <div className="p-4 rounded-[10px] bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#232D3F]">
-                    <SectionHeading
-                      eyebrow="VERIFIABLE CAPABILITY"
-                      title="Turn learning into evidence."
-                      description="Skills become useful when they become visible evidence. Hiring teams evaluate demonstrable technical competence, production codebases, and verified constraints."
-                      align="center"
-                      className="mb-0"
-                    />
-                  </div>
-                </div>
-              </Card>
-            </section>
-
-            {/* 4. CARDS & LOGO CARDS */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="SURFACES & CONTAINERS"
-                title="Card &amp; LogoCard"
-                description="Structural 1px hairline border containers with subtle elevation shadows."
-              />
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {/* Standard Static Card */}
-                <Card variant="static" radius="lg">
-                  <CardHeader>
-                    <Technical accent="sapphire">STATIC SPECIFICATION</Technical>
-                    <CardTitle>Memory Layout &amp; Paging</CardTitle>
-                    <CardDescription>
-                      Study 8-byte word alignment and virtual memory paging models before writing C code.
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <Code block>
-                      {`struct Page {
-  uint64_t vaddr;
-  uint32_t flags;
-};`}
-                    </Code>
-                  </CardContent>
-                  <CardFooter>
-                    <Caption>Module 03 • CS-201</Caption>
-                    <SystemLink href="/courses" variant="standalone">
-                      View RFC
-                    </SystemLink>
-                  </CardFooter>
-                </Card>
-
-                {/* Interactive Card */}
-                <Card variant="interactive" radius="lg">
-                  <CardHeader>
-                    <Technical accent="gold">CAPSTONE SYSTEM</Technical>
-                    <CardTitle>High-Throughput API Gateway</CardTitle>
-                    <CardDescription>
-                      Token-bucket distributed proxy in Go capable of 25,000 req/s with Redis Lua synchronization.
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2 font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-                      <div>Latency p99: &lt;1.8ms</div>
-                      <div>Zero Memory Leaks: Verified</div>
-                    </div>
-                  </CardContent>
-                  <CardFooter>
-                    <Badge variant="sapphire">Production</Badge>
-                    <SystemLink href="/projects" variant="standalone">
-                      Inspect Repo
-                    </SystemLink>
-                  </CardFooter>
-                </Card>
-
-                {/* LogoCard */}
-                <LogoCard
-                  name="rust"
-                  title="Rust Systems Programming"
-                  category="Zero-Cost Abstractions"
-                  moduleCount={18}
-                  level="Advanced"
-                  href="/courses"
-                />
-              </div>
-            </section>
-
-            {/* 5. BADGES & TAGS */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="TAXONOMY & METADATA"
-                title="Badge &amp; Tag"
-                description="Restrained radius (6px / 8px) status indicators and interactive filters. Strictly no giant pills."
-              />
-
-              <Card radius="lg" className="p-6 space-y-6">
-                <div>
-                  <Technical className="block mb-3">Status Badges</Technical>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Badge variant="neutral">Draft Spec</Badge>
-                    <Badge variant="sapphire" dot>
-                      Compiler Ready
-                    </Badge>
-                    <Badge variant="sapphire" dot dotPulse>
-                      Executing Test
-                    </Badge>
-                    <Badge variant="gold" dot>
-                      Cryptographically Verified
-                    </Badge>
-                    <Badge variant="outline">RFC-409</Badge>
-                  </div>
-                </div>
-
-                <Divider />
-
-                <div>
-                  <Technical className="block mb-3">Interactive Tags (Selected: {selectedTag})</Technical>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    {["c", "cpp", "rust", "go", "python", "distributed"].map((lang) => (
-                      <Tag
-                        key={lang}
-                        selected={selectedTag === lang}
-                        onClick={() => setSelectedTag(lang)}
-                      >
-                        {lang.toUpperCase()}
-                      </Tag>
-                    ))}
-                    <Tag removable onRemove={() => alert("Tag removed")}>
-                      Removable Tag
-                    </Tag>
-                    <Tag disabled>Disabled Tag</Tag>
-                  </div>
-                </div>
-              </Card>
-            </section>
-
-            {/* 6. INPUTS & SEARCH */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="DATA INPUT"
-                title="Input &amp; Search"
-                description="Restrained 10px radius input fields with clear actions, loading spinners, and focus rings."
-              />
-
-              <Card radius="lg" className="p-6 space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <Input
-                    label="Student Verification ID"
-                    placeholder="e.g. ASCI-2026-SHA256"
-                    value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
-                    helperText="Inspect public cryptographic registry records."
-                  />
-
-                  <Input
-                    label="Disabled Field"
-                    placeholder="Readonly information"
-                    disabled
-                    value="Readonly System Parameter"
-                  />
-
-                  <Input
-                    label="Loading / Validating Field"
-                    placeholder="Verifying test suite..."
-                    loading
-                    defaultValue="arena_alloc_test.c"
-                  />
-
-                  <Input
-                    label="Error Validation Field"
-                    placeholder="Enter valid memory offset"
-                    defaultValue="0xFFFFFF"
-                    error="Invalid memory address: Invariant alignment violation (must be 8-byte aligned)."
-                  />
-                </div>
-
-                <Divider />
-
-                <div>
-                  <Technical className="block mb-3">Dedicated Search Input</Technical>
-                  <div className="max-w-md">
-                    <Search
-                      value={searchValue}
-                      onChange={(e) => setSearchValue(e.target.value)}
-                      onClear={() => setSearchValue("")}
-                    />
-                  </div>
-                </div>
-              </Card>
-            </section>
-
-            {/* 7. DROPDOWN */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="POPOVERS & MENUS"
-                title="Dropdown Primitive"
-                description="Accessible popover menu with click-outside closure, keyboard navigation, and checkmarks."
-              />
-
-              <Card radius="lg" className="p-6">
-                <div className="flex items-center gap-4">
-                  <Dropdown>
-                    <DropdownTrigger>Select Compiler Toolchain: {dropdownVal.toUpperCase()}</DropdownTrigger>
-                    <DropdownMenu>
-                      <DropdownItem
-                        selected={dropdownVal === "c"}
-                        onClick={() => setDropdownVal("c")}
-                        shortcut="GCC 14"
-                      >
-                        Systems C Toolchain
-                      </DropdownItem>
-                      <DropdownItem
-                        selected={dropdownVal === "cpp"}
-                        onClick={() => setDropdownVal("cpp")}
-                        shortcut="Clang 18"
-                      >
-                        C++23 Modern
-                      </DropdownItem>
-                      <DropdownItem
-                        selected={dropdownVal === "rust"}
-                        onClick={() => setDropdownVal("rust")}
-                        shortcut="Rustc 1.80"
-                      >
-                        Rust Systems
-                      </DropdownItem>
-                      <DropdownSeparator />
-                      <DropdownItem
-                        selected={dropdownVal === "go"}
-                        onClick={() => setDropdownVal("go")}
-                        shortcut="Go 1.23"
-                      >
-                        Go Microservices
-                      </DropdownItem>
-                    </DropdownMenu>
-                  </Dropdown>
-                </div>
-              </Card>
-            </section>
-
-            {/* 8. PRODUCT FRAME */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="ENGINEERING WINDOW"
-                title="ProductFrame"
-                description="Realistic browser and compiler terminal frame windows with window control pips and status telemetry."
-              />
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <ProductFrame
-                  variant="browser"
-                  path="asci.academy/courses/systems-c/module-03"
-                  statusBadge="COMPILER: READY"
-                >
-                  <div className="p-6 font-mono text-[13px] bg-white dark:bg-obsidian-surface text-obsidian dark:text-pearl space-y-3">
-                    <div className="text-action-sapphire font-semibold">// Live Arena Allocator Assertion</div>
-                    <div>assert(arena_alloc(&amp;arena, 64) != NULL);</div>
-                    <div className="text-[#64748B] dark:text-[#94A3B8]">
-                      ASSERTION PASSED: 8-byte aligned pointer offset 0x7FFF0040
-                    </div>
-                  </div>
-                </ProductFrame>
-
-                <ProductFrame
-                  variant="terminal"
-                  path="terminal://asci-sandbox:posix"
-                  statusBadge="TESTS: 4/4 PASSING"
-                >
-                  <div className="p-6 font-mono text-[12px] bg-obsidian text-pearl space-y-2">
-                    <div className="text-[#64748B]">$ make test_arena</div>
-                    <div>gcc -Wall -Wextra -O2 arena.c test_arena.c -o test_runner</div>
-                    <div className="text-action-sapphire">✓ test_word_alignment: 0.2ms</div>
-                    <div className="text-action-sapphire">✓ test_zero_fragmentation: 0.1ms</div>
-                    <div className="text-action-sapphire">✓ test_overflow_protection: 0.1ms</div>
-                    <div className="text-pearl font-bold pt-1">ALL ASSERTIONS PASSED (0 memory leaks)</div>
-                  </div>
-                </ProductFrame>
-              </div>
-            </section>
-
-            {/* 9. AVATARS & AVATAR GROUP */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="COMMUNITY IDENTIFIERS"
-                title="Avatar &amp; AvatarGroup"
-                description="Authentic engineer monograms with restrained palette (Sapphire, Navy, Obsidian, Slate). Zero green, zero random colors."
-              />
-
-              <Card radius="lg" className="p-6 space-y-6">
-                <div>
-                  <Technical className="block mb-3">Single Avatars (Sizes &amp; Tones)</Technical>
-                  <div className="flex items-center gap-4">
-                    <Avatar initials="AV" size="lg" color="sapphire" />
-                    <Avatar initials="RN" size="md" color="navy" />
-                    <Avatar initials="SC" size="sm" color="obsidian" />
-                    <Avatar initials="MK" size="xs" color="slate" />
-                  </div>
-                </div>
-
-                <Divider />
-
-                <div>
-                  <Technical className="block mb-3">Avatar Group (Peer Reviewers)</Technical>
-                  <AvatarGroup max={4} totalCount={12}>
-                    <Avatar initials="AV" size="md" color="sapphire" />
-                    <Avatar initials="RN" size="md" color="navy" />
-                    <Avatar initials="SC" size="md" color="obsidian" />
-                    <Avatar initials="MK" size="md" color="slate" />
-                  </AvatarGroup>
-                </div>
-              </Card>
-            </section>
-
-            {/* 10. PROGRESS BAR & DIVIDER */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="FEEDBACK & PROGRESSION"
-                title="ProgressBar &amp; Divider"
-                description="Deterministic progress telemetry and structural hairline dividers."
-              />
-
-              <Card radius="lg" className="p-6 space-y-6">
-                <div className="space-y-4 max-w-lg">
-                  <ProgressBar
-                    label="Module Progress: Dynamic Programming"
-                    value={progressVal}
-                    size="md"
-                  />
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => setProgressVal((p) => Math.max(0, p - 10))}
-                    >
-                      -10%
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      onClick={() => setProgressVal((p) => Math.min(100, p + 10))}
-                    >
-                      +10%
-                    </Button>
-                  </div>
-                </div>
-
-                <Divider label="CRYPTOGRAPHIC REGISTRY" />
-
-                <div className="space-y-4 max-w-lg">
-                  <ProgressBar label="Indeterminate Compilation" indeterminate size="sm" />
-                </div>
-              </Card>
-            </section>
-          </TabsContent>
-
-          {/* ================================================================= */}
-          {/* TAB 2: TOKENS (COLOR & TYPOGRAPHY)                                */}
-          {/* ================================================================= */}
-          <TabsContent value="tokens" className="space-y-16 pt-6">
-            {/* Color Palette */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="COLOR ARCHITECTURE"
-                title="ASCI Strict Color Tokens"
-                description="Obsidian, Pearl & Sapphire. Zero green tones. Imperial Gold is restricted strictly to cryptographic and academic verification seals."
-              />
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                {Object.entries(COLOR_TOKENS).map(([key, hex]) => (
-                  <div
-                    key={key}
-                    onClick={() => copyToClipboard(key, hex)}
-                    className="p-4 rounded-[12px] border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-obsidian-surface cursor-pointer hover:border-action-sapphire transition-all group"
-                  >
-                    <div
-                      className="w-full h-16 rounded-[8px] border border-black/10 dark:border-white/10 mb-3 transition-transform group-hover:scale-[1.02]"
-                      style={{ backgroundColor: hex }}
-                    />
-                    <div className="flex items-center justify-between">
-                      <span className="font-ui font-semibold text-[13px] text-obsidian dark:text-pearl capitalize">
-                        {key.replace(/([A-Z])/g, " $1")}
-                      </span>
-                      {copiedToken === key ? (
-                        <Check size={13} className="text-action-sapphire" />
-                      ) : (
-                        <Copy size={13} className="text-[#64748B] opacity-0 group-hover:opacity-100 transition-opacity" />
-                      )}
-                    </div>
-                    <span className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-                      {hex}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Typography Specimen */}
-            <section className="space-y-6">
-              <SectionHeading
-                eyebrow="TYPOGRAPHIC HIERARCHY"
-                title="Typography Scale (clamp() Fluid Scale)"
-                description="Ten strictly defined levels: Display, Hero, H1, H2, H3, Body, Small, Caption, Technical, and Code."
-              />
-
-              <Card radius="lg" className="p-6 divide-y divide-[#E2E8F0] dark:divide-[#232D3F]">
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">DISPLAY (Instrument Serif)</Technical>
-                    <Caption>clamp(48px, 5.2vw, 68px)</Caption>
-                  </div>
-                  <Display>Build your engineering foundation.</Display>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">HERO (Inter Bold)</Technical>
-                    <Caption>clamp(36px, 4.2vw, 52px)</Caption>
-                  </div>
-                  <HeroHeading>Everything happens in one learning environment.</HeroHeading>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">H1 (Inter Bold)</Technical>
-                    <Caption>clamp(30px, 3.4vw, 42px)</Caption>
-                  </div>
-                  <H1>Data Structures, Algorithms &amp; Invariants</H1>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">H2 (Inter Semibold)</Technical>
-                    <Caption>clamp(24px, 2.8vw, 34px)</Caption>
-                  </div>
-                  <H2>Production Backend Architecture &amp; Storage</H2>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">H3 (Inter Semibold)</Technical>
-                    <Caption>clamp(18px, 2.2vw, 24px)</Caption>
-                  </div>
-                  <H3>Module 03: Virtual Memory Management</H3>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">BODY (Inter Regular)</Technical>
-                    <Caption>16px / line-height 1.6</Caption>
-                  </div>
-                  <Body>
-                    A practical computer science academy to learn data structures, systems architecture, and production engineering through hands-on code and compiler verification.
-                  </Body>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">SMALL (Inter Medium)</Technical>
-                    <Caption>14px / line-height 1.5</Caption>
-                  </div>
-                  <Small>Pre-allocate contiguous memory once for $O(1)$ allocations with zero fragmentation.</Small>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">CAPTION (Inter Regular)</Technical>
-                    <Caption>12px / line-height 1.45</Caption>
-                  </div>
-                  <Caption>Based on recent dynamic programming boundary errors. Estimated time: 25 min.</Caption>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">TECHNICAL (JetBrains Mono)</Technical>
-                    <Caption>11.5px / uppercase tracking-wider</Caption>
-                  </div>
-                  <Technical accent="sapphire">SHA-256: 8F2A9C1E7B4D08F3E2A561C94D8E3B7A1F2C9E4B6D08F3A5E1C7B2D9A4E8F1C3</Technical>
-                </div>
-
-                <div className="py-4 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <Technical accent="sapphire">CODE (JetBrains Mono)</Technical>
-                    <Caption>13px / line-height 1.55</Caption>
-                  </div>
-                  <Code>int wal_append(Log *log, uint64_t lsn, const uint8_t *payload);</Code>
-                </div>
-              </Card>
-            </section>
-          </TabsContent>
-
-          {/* ================================================================= */}
-          {/* TAB 3: TECHNOLOGY LOGO SYSTEM                                     */}
-          {/* ================================================================= */}
-          <TabsContent value="logos" className="space-y-8 pt-6">
-            <SectionHeading
-              eyebrow="CURRICULUM TOOLCHAINS"
-              title="Technology Logo Registry (21 Taught Technologies)"
-              description="Official SVG geometry, neutral default tone shifting to authentic brand color on hover. Used exclusively for taught curricula, never as fake corporate endorsements."
-            />
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
-              {technologies.map((tech) => (
+        {/* Colour Tokens */}
+        <section aria-labelledby="ds-colours" className="space-y-4">
+          <h2 id="ds-colours" className="font-display text-2xl font-bold">Colour tokens</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {COLOR_SWATCHES.map((swatch) => (
+              <div
+                key={swatch.token}
+                className="overflow-hidden rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)]"
+              >
                 <div
-                  key={tech}
-                  className="p-4 rounded-[12px] border border-[#E2E8F0] dark:border-[#232D3F] bg-white dark:bg-obsidian-surface flex flex-col items-center justify-center text-center gap-2 hover:border-action-sapphire transition-all group"
+                  className="flex h-20 items-end justify-between p-3 font-mono text-xs font-semibold"
+                  style={{ backgroundColor: swatch.hex, color: swatch.fg }}
                 >
-                  <TechnologyLogo name={tech} size="md" variant="interactive" />
-                  <span className="font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8] uppercase tracking-wider">
-                    {tech}
-                  </span>
+                  <span>{swatch.hex}</span>
+                  <span>{swatch.token}</span>
                 </div>
-              ))}
-            </div>
-          </TabsContent>
+                <div className="p-3.5">
+                  <p className="font-semibold text-[var(--ds-text)]">{swatch.name}</p>
+                  <p className="mt-0.5 text-sm text-[var(--ds-text-muted)]">{swatch.usage}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-          {/* ================================================================= */}
-          {/* TAB 4: LAYOUT & GRID                                              */}
-          {/* ================================================================= */}
-          <TabsContent value="layout" className="space-y-12 pt-6">
-            <SectionHeading
-              eyebrow="SPATIAL RULES"
-              title="Grid, Spacing &amp; Radius Scale"
-              description="12-column desktop grid with 1200–1280px canonical container and strict 14-step spacing scale."
+        {/* Typography */}
+        <section aria-labelledby="ds-type" className="space-y-4">
+          <h2 id="ds-type" className="font-display text-2xl font-bold">Typography</h2>
+          <div className="space-y-4 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6">
+            <div>
+              <p className="font-display text-4xl font-bold tracking-tight">Bricolage Grotesque — Headings</p>
+              <p className="mt-1 text-sm text-[var(--ds-text-muted)]">Used for display titles, page headers, and section headings.</p>
+            </div>
+            <div className="border-t border-[var(--ds-border)] pt-4">
+              <p className="text-base leading-relaxed">
+                Inter — Body and UI copy. Readable 68–70ch line length with calm contrast and consistent 1.5–1.65 line height.
+              </p>
+            </div>
+            <div className="border-t border-[var(--ds-border)] pt-4">
+              <p className="font-mono text-sm">JetBrains Mono — function solve(nums, target) {'{ return [0, 1]; }'}</p>
+              <p className="mt-1 text-sm text-[var(--ds-text-muted)]">Reserved for code blocks, editors, and test case output only.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Spacing, Radius, Shadow, Motion, Layering */}
+        <section aria-labelledby="ds-scales" className="space-y-4">
+          <h2 id="ds-scales" className="font-display text-2xl font-bold">Scale tokens</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            <Card className="border-[var(--ds-border)] bg-[var(--ds-surface)]">
+              <CardHeader>
+                <CardTitle className="text-base">Spacing &amp; Radius</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm text-[var(--ds-text-muted)]">
+                <p>Spacing: 4, 8, 12, 16, 24, 32, 48, 64px</p>
+                <p>Radius: sm 6px · md 8px · lg 12px · xl 16px · full</p>
+              </CardContent>
+            </Card>
+            <Card className="border-[var(--ds-border)] bg-[var(--ds-surface)]">
+              <CardHeader>
+                <CardTitle className="text-base">Motion</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm text-[var(--ds-text-muted)]">
+                <p>Fast 120ms · Base 180ms · Slow 260ms</p>
+                <p>Reduced automatically under prefers-reduced-motion.</p>
+              </CardContent>
+            </Card>
+            <Card className="border-[var(--ds-border)] bg-[var(--ds-surface)]">
+              <CardHeader>
+                <CardTitle className="text-base">Layering (z-index)</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm text-[var(--ds-text-muted)]">
+                <p>base 0 · sticky 20 · dropdown 40</p>
+                <p>overlay 50 · modal 60 · toast 70</p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Signature Working Editor Frame & Code Block */}
+        <section aria-labelledby="ds-editor" className="space-y-4">
+          <h2 id="ds-editor" className="font-display text-2xl font-bold">Signature: Editor frame &amp; code block</h2>
+          <EditorFrame
+            title="word_counts.py"
+            runtimeLabel="Pyodide v0.27.2"
+            status={editorStatus}
+            actions={
+              <button
+                type="button"
+                onClick={handleDemoRun}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--ds-radius-md)] bg-[#F59E0B] px-3 py-1 text-xs font-semibold text-[#0F172A] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" aria-hidden />
+                <span>{editorStatus === "running" ? "Running…" : "Run example"}</span>
+              </button>
+            }
+            footer={
+              editorStatus === "passed" ? (
+                <p>Output: {'{"build": 2, "learn": 1}'} — demo preview only</p>
+              ) : (
+                <p className="text-[#CBD5E1]">Click Run example to preview the running and passed states.</p>
+              )
+            }
+          >
+            <pre className="overflow-x-auto p-4">
+              <code>{`def word_counts(text):
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts`}</code>
+            </pre>
+          </EditorFrame>
+
+          <CodeBlock
+            filename="example.js"
+            language="javascript"
+            code={`function clamp(value, min, max) {\n  return Math.min(max, Math.max(min, value));\n}`}
+          />
+        </section>
+
+        {/* Actions, Links, Inputs, Select, Badges, Progress */}
+        <section aria-labelledby="ds-controls" className="space-y-4">
+          <h2 id="ds-controls" className="font-display text-2xl font-bold">Controls &amp; states</h2>
+          <div className="space-y-6 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button className="bg-[var(--ds-primary)] text-white hover:bg-[var(--ds-primary-hover)]">Primary</Button>
+              <Button variant="secondary">Secondary</Button>
+              <Button variant="outline">Outline</Button>
+              <Button variant="ghost">Ghost</Button>
+              <Button variant="destructive">Destructive</Button>
+              <Button disabled>Disabled</Button>
+              <Button disabled className="bg-[var(--ds-primary)] text-white">
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                <span>Loading…</span>
+              </Button>
+              <UILink href="/courses">Standalone link →</UILink>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="space-y-1.5">
+                <label htmlFor="ds-input" className="text-sm font-medium">Input (default)</label>
+                <Input id="ds-input" placeholder="Search courses or topics" />
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="ds-input-error" className="text-sm font-medium">Input (error)</label>
+                <Input
+                  id="ds-input-error"
+                  aria-invalid="true"
+                  aria-describedby="ds-input-err-msg"
+                  defaultValue="bad-email"
+                  className="border-[var(--ds-danger)]"
+                />
+                <p id="ds-input-err-msg" className="text-xs text-[var(--ds-danger)]">Enter a valid email address.</p>
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium">Select</label>
+                <Select defaultValue="js">
+                  <SelectTrigger aria-label="Language select">
+                    <SelectValue placeholder="Choose language" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="js">JavaScript</SelectItem>
+                    <SelectItem value="py">Python</SelectItem>
+                    <SelectItem value="java">Java (Read &amp; Predict)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge className="bg-[var(--ds-primary)] text-white">Primary</Badge>
+              <Badge className="bg-[#F59E0B] text-[#0F172A]">Highlight (charcoal text)</Badge>
+              <Badge variant="outline">Outline</Badge>
+              <Badge className="bg-[var(--ds-accent-purple)] text-white">Rare Accent</Badge>
+              <div className="flex min-w-[200px] flex-1 items-center gap-3">
+                <span className="text-xs text-[var(--ds-text-muted)]">Progress</span>
+                <Progress value={62} aria-label="Course progress 62 percent" className="flex-1" />
+                <span className="font-mono text-xs">62%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Tabs, Dialog, Drawer, Menu, Toast */}
+        <section aria-labelledby="ds-overlays" className="space-y-4">
+          <h2 id="ds-overlays" className="font-display text-2xl font-bold">Navigation &amp; overlays</h2>
+          <div className="space-y-6 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6">
+            <Tabs defaultValue="overview">
+              <TabsList>
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+                <TabsTrigger value="tests">Tests</TabsTrigger>
+                <TabsTrigger value="notes">Notes</TabsTrigger>
+              </TabsList>
+              <TabsContent value="overview" className="pt-3 text-sm text-[var(--ds-text-muted)]">
+                Keyboard arrow keys navigate between tab triggers.
+              </TabsContent>
+              <TabsContent value="tests" className="pt-3 text-sm text-[var(--ds-text-muted)]">
+                Test output remains tabular and easy to scan.
+              </TabsContent>
+              <TabsContent value="notes" className="pt-3 text-sm text-[var(--ds-text-muted)]">
+                Notes stay scoped to the active lesson.
+              </TabsContent>
+            </Tabs>
+
+            <div className="flex flex-wrap gap-3">
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="outline">Open dialog</Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Confirm action</DialogTitle>
+                    <DialogDescription>Dialogs trap focus and close on Escape.</DialogDescription>
+                  </DialogHeader>
+                  <DialogFooter>
+                    <Button variant="outline">Cancel</Button>
+                    <Button className="bg-[var(--ds-primary)] text-white">Confirm</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
+
+              <Drawer>
+                <DrawerTrigger asChild>
+                  <Button variant="outline">Open drawer</Button>
+                </DrawerTrigger>
+                <DrawerContent>
+                  <DrawerHeader>
+                    <DrawerTitle>Lesson chapters</DrawerTitle>
+                    <DrawerDescription>Mobile-friendly slide-up drawer.</DrawerDescription>
+                  </DrawerHeader>
+                  <DrawerFooter>
+                    <DrawerClose asChild>
+                      <Button variant="outline">Close</Button>
+                    </DrawerClose>
+                  </DrawerFooter>
+                </DrawerContent>
+              </Drawer>
+
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline">Open menu</Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem>Reset draft</DropdownMenuItem>
+                  <DropdownMenuItem>Copy snippet</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
+              <Button
+                variant="outline"
+                onClick={() => toast.success("Progress saved to your account.")}
+              >
+                Trigger toast
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Filter Bar, Table, Pagination */}
+        <section aria-labelledby="ds-data" className="space-y-4">
+          <h2 id="ds-data" className="font-display text-2xl font-bold">Data display</h2>
+          <FilterBar
+            filters={[
+              { id: "all", label: "All" },
+              { id: "free", label: "Free" },
+              { id: "pass", label: "Course Pass" },
+            ]}
+            activeFilter={filter}
+            onFilterChange={setFilter}
+            searchValue={search}
+            onSearchChange={setSearch}
+            searchPlaceholder="Filter rows…"
+            onReset={() => {
+              setFilter("all")
+              setSearch("")
+            }}
+          />
+
+          <div className="overflow-hidden rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)]">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Title</TableHead>
+                  <TableHead>Format</TableHead>
+                  <TableHead>Access</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell className="font-medium">Python Foundations</TableCell>
+                  <TableCell>Tutorial + Examples</TableCell>
+                  <TableCell><Badge className="bg-[#F59E0B] text-[#0F172A]">Free</Badge></TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="font-medium">Data Structures Practice</TableCell>
+                  <TableCell>Interactive Exercises</TableCell>
+                  <TableCell><Badge variant="outline">Course Pass</Badge></TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </div>
+
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem><PaginationPrevious href="#ds-data" /></PaginationItem>
+              <PaginationItem><PaginationLink href="#ds-data" isActive>1</PaginationLink></PaginationItem>
+              <PaginationItem><PaginationLink href="#ds-data">2</PaginationLink></PaginationItem>
+              <PaginationItem><PaginationNext href="#ds-data" /></PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        </section>
+
+        {/* Skeleton, Empty State, Error State */}
+        <section aria-labelledby="ds-states" className="space-y-4">
+          <h2 id="ds-states" className="font-display text-2xl font-bold">Loading, empty &amp; error states</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            <Card className="border-[var(--ds-border)] bg-[var(--ds-surface)] p-5">
+              <p className="mb-3 text-sm font-semibold">Skeleton</p>
+              <div className="space-y-2.5" aria-busy="true">
+                <Skeleton className="h-5 w-2/3" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-4/5" />
+              </div>
+            </Card>
+            <EmptyState
+              icon={BookOpen}
+              title="No matching items"
+              description="Try clearing your filters or searching with another term."
+              action={{ label: "Reset filters", onClick: () => setFilter("all"), variant: "outline" }}
+              compact
             />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Spacing Scale Card */}
-              <Card radius="lg" className="p-6">
-                <Technical accent="sapphire" className="block mb-4">
-                  MATHEMATICAL SPACING SCALE
-                </Technical>
-                <div className="space-y-2 font-mono text-[12px]">
-                  {Object.entries(SPACING_SCALE).map(([step, val]) => (
-                    <div key={step} className="flex items-center justify-between py-1 border-b border-[#E2E8F0]/60 dark:border-[#232D3F]/60">
-                      <span className="text-[#64748B] dark:text-[#94A3B8]">Step {step}:</span>
-                      <div className="flex items-center gap-3">
-                        <div
-                          className="h-2 bg-action-sapphire/40 rounded-full"
-                          style={{ width: `${Math.min(120, parseInt(val))}px` }}
-                        />
-                        <span className="font-semibold text-obsidian dark:text-pearl w-12 text-right">
-                          {val}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-
-              {/* Radius Tokens Card */}
-              <Card radius="lg" className="p-6">
-                <Technical accent="sapphire" className="block mb-4">
-                  RESTRICTED RADIUS TOKENS (NO PILLS)
-                </Technical>
-                <div className="space-y-4">
-                  {Object.entries(RADIUS_TOKENS).map(([key, val]) => (
-                    <div key={key} className="flex items-center justify-between p-3 border border-[#E2E8F0] dark:border-[#232D3F] rounded-[8px]">
-                      <div>
-                        <div className="font-ui font-semibold text-[13px] text-obsidian dark:text-pearl capitalize">
-                          Radius {key} ({val})
-                        </div>
-                        <div className="font-ui text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-                          {key === "sm" && "Controls, badges, and code chips"}
-                          {key === "md" && "Buttons, inputs, and small cards"}
-                          {key === "lg" && "Standard cards, logo cards, preview windows"}
-                          {key === "xl" && "Major application frames and modal surfaces"}
-                        </div>
-                      </div>
-                      <div
-                        className="w-10 h-10 border-2 border-action-sapphire bg-action-sapphire/10 shrink-0"
-                        style={{ borderRadius: val }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            </div>
-          </TabsContent>
-        </Tabs>
+            <ErrorState
+              title="Could not load data"
+              description={sampleError ? "Retry triggered cleanly." : "Upstream request failed. Please try again."}
+              onRetry={() => setSampleError((v) => !v)}
+              compact
+            />
+          </div>
+        </section>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-[#E2E8F0] dark:border-[#232D3F] py-8 text-center font-mono text-[11px] text-[#64748B] dark:text-[#94A3B8]">
-        ASCI Academy • Internal Design System Gallery (Phase 02) • Zero Green Enforced
-      </footer>
     </div>
   )
 }
