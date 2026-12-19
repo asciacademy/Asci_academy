@@ -107,7 +107,7 @@ export default function AdminAnalyticsPage() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs uppercase font-mono tracking-widest text-[#0073E6]">
+            <span className="text-xs uppercase font-mono tracking-widest text-[#0D6EFD]">
               Executive Telemetry
             </span>
             <span className="text-[10px] bg-primary/10 text-primary border border-primary/20 px-1.5 py-0.5 rounded font-mono">
@@ -131,7 +131,7 @@ export default function AdminAnalyticsPage() {
                 onClick={() => setTimeRange(range)}
                 className={`px-3 py-1 rounded-md transition-colors ${
                   timeRange === range
-                    ? "bg-[#0073E6]/20 text-[#0073E6] font-semibold"
+                    ? "bg-[#0D6EFD]/20 text-[#0D6EFD] font-semibold"
                     : "hover:text-[#FDFBF7]"
                 }`}
               >
@@ -185,7 +185,7 @@ export default function AdminAnalyticsPage() {
         <div className="bg-[#141413] border border-white/10 rounded-xl p-3.5">
           <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider flex items-center justify-between">
             Hiring Yield
-            <Zap className="h-3.5 w-3.5 text-[#0073E6]" />
+            <Zap className="h-3.5 w-3.5 text-[#0D6EFD]" />
           </div>
           <div className="text-xl font-bold font-mono text-[#FDFBF7] mt-1.5">28.6%</div>
           <div className="text-[10px] font-mono text-zinc-400 mt-1 flex items-center gap-1">
@@ -261,13 +261,13 @@ export default function AdminAnalyticsPage() {
               {FUNNEL_DATA.map((stage) => (
                 <tr key={stage.id} className="hover:bg-white/[0.02] transition-colors">
                   <td className="py-3 px-4 font-medium text-[#FDFBF7] flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0073E6]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#0D6EFD]" />
                     {stage.stage}
                   </td>
                   <td className="py-3 px-4 text-right font-semibold">
                     {stage.volume.toLocaleString()}
                   </td>
-                  <td className="py-3 px-4 text-right text-[#0073E6]">
+                  <td className="py-3 px-4 text-right text-[#0D6EFD]">
                     {stage.conversionRate}
                   </td>
                   <td className={`py-3 px-4 text-right ${stage.wowChange.startsWith("+") ? "text-primary" : "text-rose-400"}`}>
@@ -381,7 +381,7 @@ export default function AdminAnalyticsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter services..."
-                className="w-full bg-[#1e1e1d] border border-white/10 rounded-lg pl-8 pr-3 py-1 text-xs text-[#FDFBF7] placeholder-zinc-500 focus:outline-none focus:border-[#0073E6]"
+                className="w-full bg-[#1e1e1d] border border-white/10 rounded-lg pl-8 pr-3 py-1 text-xs text-[#FDFBF7] placeholder-zinc-500 focus:outline-none focus:border-[#0D6EFD]"
               />
             </div>
 
@@ -389,7 +389,7 @@ export default function AdminAnalyticsPage() {
             <select
               value={telemetryFilter}
               onChange={(e) => setTelemetryFilter(e.target.value)}
-              className="bg-[#1e1e1d] border border-white/10 rounded-lg px-2 py-1 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#0073E6]"
+              className="bg-[#1e1e1d] border border-white/10 rounded-lg px-2 py-1 text-xs font-mono text-zinc-300 focus:outline-none focus:border-[#0D6EFD]"
             >
               <option value="all">All Layers</option>
               <option value="Execution">Execution</option>
@@ -425,7 +425,7 @@ export default function AdminAnalyticsPage() {
                       {sub.category}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-right text-[#0073E6]">
+                  <td className="py-3 px-4 text-right text-[#0D6EFD]">
                     {sub.p95Latency}
                   </td>
                   <td className="py-3 px-4 text-right text-primary">
@@ -448,7 +448,7 @@ export default function AdminAnalyticsPage() {
               {filteredTelemetry.length === 0 && (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-zinc-500">
-                    No subsystem found matching "{searchQuery}"
+                    No subsystem found matching &ldquo;{searchQuery}&rdquo;
                   </td>
                 </tr>
               )}

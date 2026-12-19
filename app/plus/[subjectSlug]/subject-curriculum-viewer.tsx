@@ -40,18 +40,23 @@ export function SubjectCurriculumViewer({ subject }: Props) {
   const [readerOpen, setReaderOpen] = useState(false)
 
   useEffect(() => {
-    setIsClient(true)
-    try {
-      const saved = localStorage.getItem(storageKey)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed)) {
-          setCompletedIds(new Set(parsed))
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setIsClient(true)
+      try {
+        const saved = localStorage.getItem(storageKey)
+        if (saved) {
+          const parsed = JSON.parse(saved)
+          if (Array.isArray(parsed)) {
+            setCompletedIds(new Set(parsed))
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    })
+    return () => { active = false }
   }, [storageKey])
 
   const toggleCompleted = (id: string) => {

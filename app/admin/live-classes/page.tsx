@@ -30,15 +30,14 @@ export default function AdminLiveClassesPage() {
   const [previewClass, setPreviewClass] = useState<LiveClass | null>(null)
 
   // Form State
-  const defaultStartTime = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString().slice(0, 16)
-  const [form, setForm] = useState<LiveClassFormData>({
+  const [form, setForm] = useState<LiveClassFormData>(() => ({
     title: "",
     description: "",
     topic: TOPIC_PRESETS[0],
     instructor_name: INSTRUCTOR_PRESETS[0].name,
     instructor_role: INSTRUCTOR_PRESETS[0].role,
     instructor_avatar: INSTRUCTOR_PRESETS[0].avatar,
-    start_time: defaultStartTime,
+    start_time: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString().slice(0, 16),
     duration_minutes: 90,
     status: "upcoming",
     zoom_meeting_url: "https://zoom.us/j/84920394821?pwd=asci-live-room",
@@ -49,7 +48,7 @@ export default function AdminLiveClassesPage() {
     max_attendees: 300,
     tags: ["Live Zoom", "System Design"],
     is_featured: true,
-  })
+  }))
 
   const notify = (type: "ok" | "err", msg: string) => {
     setToast({ type, msg })
@@ -92,7 +91,9 @@ export default function AdminLiveClassesPage() {
 
   const handleEdit = (c: LiveClass) => {
     setEditingId(c.id)
-    const formattedStartTime = c.start_time ? new Date(c.start_time).toISOString().slice(0, 16) : defaultStartTime
+    const formattedStartTime = c.start_time
+      ? new Date(c.start_time).toISOString().slice(0, 16)
+      : new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString().slice(0, 16)
     setForm({
       title: c.title,
       description: c.description,
@@ -550,7 +551,7 @@ export default function AdminLiveClassesPage() {
       {filteredClasses.length === 0 ? (
         <div className="text-center py-20 border border-dashed border-border/80 rounded-3xl bg-secondary/10">
           <Video className="h-10 w-10 text-muted-foreground/30 mx-auto mb-3" />
-          <p className="text-muted-foreground text-xs font-mono">No live class sessions match this filter. Click "Schedule New Session" to create one.</p>
+          <p className="text-muted-foreground text-xs font-mono">No live class sessions match this filter. Click &ldquo;Schedule New Session&rdquo; to create one.</p>
         </div>
       ) : (
         <div className="grid gap-4">

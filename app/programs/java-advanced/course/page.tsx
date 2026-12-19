@@ -30,7 +30,9 @@ export default function JavaAdvancedCourseDocsLayout() {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
+    let active = true
+    queueMicrotask(() => { if (active) setMounted(true) })
+    return () => { active = false }
   }, [])
 
   const toggleChapter = (chapterId: string) => {

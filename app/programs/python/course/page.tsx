@@ -62,26 +62,36 @@ export default function PythonCourseDocsLayout() {
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set())
 
   useEffect(() => {
-    setMounted(true)
-    try {
-      const saved = localStorage.getItem(storageKey)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed)) {
-          setCompletedIds(new Set(parsed))
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setMounted(true)
+      try {
+        const saved = localStorage.getItem(storageKey)
+        if (saved) {
+          const parsed = JSON.parse(saved)
+          if (Array.isArray(parsed)) {
+            setCompletedIds(new Set(parsed))
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    })
+    return () => { active = false }
   }, [])
 
   // Reset quiz when lesson changes
   useEffect(() => {
-    setSelectedQuizOption(null)
-    setIsQuizSubmitted(false)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setSelectedQuizOption(null)
+      setIsQuizSubmitted(false)
+    })
     const mainEl = document.getElementById("python-docs-main-scroll")
     if (mainEl) mainEl.scrollTo({ top: 0, behavior: "smooth" })
+    return () => { active = false }
   }, [activeLesson.id])
 
   const toggleChapter = (chapterId: string) => {

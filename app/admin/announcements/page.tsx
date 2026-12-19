@@ -24,7 +24,7 @@ const COLOR_SWATCHES = [
     { label: "Electric Violet", color: "#7c3aed" },
     { label: "Vibrant Cyan", color: "#0891b2" },
     { label: "Sunset Rose", color: "#db2777" },
-    { label: "Unstop Blue", color: "#0073E6" },
+    { label: "Unstop Blue", color: "#0D6EFD" },
     { label: "Crimson", color: "#dc2626" },
 ]
 
@@ -82,16 +82,18 @@ export default function AdminAnnouncementsPage() {
 
     // Dynamically extract poster color for live admin preview
     useEffect(() => {
+        let active = true
         if (form.accent_color && form.accent_color !== "auto") {
-            setPreviewColor(form.accent_color)
+            queueMicrotask(() => { if (active) setPreviewColor(form.accent_color) })
         } else if (form.image_url) {
             const normalized = normalizeImageUrl(form.image_url)
             extractVibrantColor(normalized, "#2563eb", (color) => {
-                setPreviewColor(color)
+                if (active) setPreviewColor(color)
             }, form.title)
         } else {
-            setPreviewColor("#2563eb")
+            queueMicrotask(() => { if (active) setPreviewColor("#2563eb") })
         }
+        return () => { active = false }
     }, [form.accent_color, form.image_url, form.title])
 
     // Client-side file upload and auto-resizing
@@ -370,7 +372,7 @@ export default function AdminAnnouncementsPage() {
                                     {editingId ? "Edit Pop-up Poster" : "Draft New Modal Pop-up"}
                                 </h2>
                                 <p className="text-[11px] text-muted-foreground mt-0.5">
-                                    Upload artwork or paste a URL. The modal automatically extracts and adapts to the poster's colors.
+                                    Upload artwork or paste a URL. The modal automatically extracts and adapts to the poster&apos;s colors.
                                 </p>
                             </div>
                             <button onClick={handleResetForm} className="text-muted-foreground hover:text-foreground cursor-pointer">
@@ -876,7 +878,7 @@ export default function AdminAnnouncementsPage() {
                 ) : announcements.length === 0 ? (
                     <div className="text-center py-16 border border-dashed border-border/80 rounded-3xl bg-secondary/10">
                         <Megaphone className="h-8 w-8 text-muted-foreground/30 mx-auto mb-2" />
-                        <p className="text-muted-foreground text-xs font-mono">No broadcasts found. Click "Create Pop-up Poster" above.</p>
+                        <p className="text-muted-foreground text-xs font-mono">No broadcasts found. Click &ldquo;Create Pop-up Poster&rdquo; above.</p>
                     </div>
                 ) : (
                     <div className="grid gap-3">
@@ -928,7 +930,7 @@ export default function AdminAnnouncementsPage() {
                                                 {a.cta_text && (
                                                     <span className="text-primary">CTA: {a.cta_text} → {a.cta_url || "/"}</span>
                                                 )}
-                                                <span>{format(new Date(a.created_at || Date.now()), "MMM d, yyyy")}</span>
+                                                <span>{a.created_at ? format(new Date(a.created_at), "MMM d, yyyy") : "—"}</span>
                                             </div>
                                         </div>
                                     </div>

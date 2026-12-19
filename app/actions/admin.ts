@@ -101,7 +101,7 @@ export async function getAdminCourses() {
     const supabase = await requireAdmin()
     
     // Fetch base courses
-    let { data, error } = await supabase
+    const baseRes = await supabase
         .from("courses")
         .select(`
             id, title, description, slug, is_published, is_premium,
@@ -109,6 +109,8 @@ export async function getAdminCourses() {
             modules:modules(count)
         `)
         .order("created_at", { ascending: false })
+    let data = baseRes.data
+    const error = baseRes.error
 
     if (error) {
         const fallback = await supabase

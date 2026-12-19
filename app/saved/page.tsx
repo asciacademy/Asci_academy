@@ -94,32 +94,37 @@ export default function SavedItemsPage() {
 
   // Hydrate saved opportunities from client-side storage
   React.useEffect(() => {
-    try {
-      const savedIds = OptimisticActionStore.getIds("save")
-      if (savedIds.length > 0) {
-        const matchingOpps = MARKETPLACE_OPPORTUNITIES.filter(o => savedIds.includes(o.id))
-        const oppEntries: SavedEntry[] = matchingOpps.map(opp => ({
-          id: opp.id,
-          title: opp.title,
-          type: opp.type === "internship" ? "internships" : "jobs",
-          category: opp.type === "internship" ? "Internship" : "Job",
-          slug: opp.slug || opp.id,
-          brand: "google",
-          href: `/opportunities/${opp.slug || opp.id}`,
-          metadata: `${opp.company?.name || "Verified Org"} · ${opp.location || "Remote"} · ${
-            opp.stipend_amount ? `₹${opp.stipend_amount.toLocaleString("en-IN")}/mo` : "Verified"
-          }`,
-        }))
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      try {
+        const savedIds = OptimisticActionStore.getIds("save")
+        if (savedIds.length > 0) {
+          const matchingOpps = MARKETPLACE_OPPORTUNITIES.filter(o => savedIds.includes(o.id))
+          const oppEntries: SavedEntry[] = matchingOpps.map(opp => ({
+            id: opp.id,
+            title: opp.title,
+            type: opp.type === "internship" ? "internships" : "jobs",
+            category: opp.type === "internship" ? "Internship" : "Job",
+            slug: opp.slug || opp.id,
+            brand: "google",
+            href: `/opportunities/${opp.slug || opp.id}`,
+            metadata: `${opp.company?.name || "Verified Org"} · ${opp.location || "Remote"} · ${
+              opp.stipend_amount ? `₹${opp.stipend_amount.toLocaleString("en-IN")}/mo` : "Verified"
+            }`,
+          }))
 
-        setSavedList(prev => {
-          const existingIds = new Set(prev.map(p => p.id))
-          const newEntries = oppEntries.filter(e => !existingIds.has(e.id))
-          return [...newEntries, ...prev]
-        })
+          setSavedList(prev => {
+            const existingIds = new Set(prev.map(p => p.id))
+            const newEntries = oppEntries.filter(e => !existingIds.has(e.id))
+            return [...newEntries, ...prev]
+          })
+        }
+      } catch {
+        // Safe fallback
       }
-    } catch {
-      // Safe fallback
-    }
+    })
+    return () => { active = false }
   }, [])
 
   const handleRemove = (id: string) => {

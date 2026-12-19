@@ -93,7 +93,11 @@ export default function AdminOpportunitiesIntelligencePage() {
   }
 
   useEffect(() => {
-    loadDashboardData()
+    let active = true
+    queueMicrotask(() => {
+      if (active) void loadDashboardData()
+    })
+    return () => { active = false }
   }, [])
 
   // Manual Full Discovery trigger

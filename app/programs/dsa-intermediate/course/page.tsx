@@ -29,7 +29,9 @@ export default function DSAIntermediateCourseDocsLayout() {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
+    let active = true
+    queueMicrotask(() => { if (active) setMounted(true) })
+    return () => { active = false }
   }, [])
 
   const toggleChapter = (chapterId: string) => {
@@ -251,7 +253,7 @@ export default function DSAIntermediateCourseDocsLayout() {
                  <div className="p-5 border border-border bg-card rounded-2xl relative overflow-hidden shadow-xs">
                     <div className="absolute top-0 left-0 w-1.5 h-full bg-primary" />
                     <p className="text-base sm:text-lg font-sans font-bold italic text-foreground/90 leading-relaxed pl-2">
-                        "{activeLesson.tldr}"
+                        &ldquo;{activeLesson.tldr}&rdquo;
                     </p>
                  </div>
 

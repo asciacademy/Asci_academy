@@ -282,8 +282,7 @@ export default function AdminCoursesPage() {
     }
 
     // ── Filtered & Sorted Course List ────────────────────────────────────────
-    const filteredCourses = useMemo(() => {
-        return courses.filter(c => {
+    const filteredCourses = courses.filter(c => {
             // Status Tab
             if (statusFilter === "published" && !c.is_published) return false
             if (statusFilter === "draft" && c.is_published) return false
@@ -343,7 +342,6 @@ export default function AdminCoursesPage() {
             // default recent
             return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
         })
-    }, [courses, statusFilter, categoryFilter, difficultyFilter, search, sortBy])
 
     // Status Tab Counts
     const counts = useMemo(() => {
@@ -722,7 +720,7 @@ export default function AdminCoursesPage() {
                                             title="Open Image Studio for this cover"
                                         >
                                             <div className="px-3 py-1.5 rounded-xl bg-black/75 hover:bg-black/95 border border-white/20 text-white flex items-center gap-1.5 text-[11px] font-mono font-semibold shadow-lg transition-transform hover:scale-105">
-                                                <ImageIcon className="w-3.5 h-3.5 text-[#0073E6]" />
+                                                <ImageIcon className="w-3.5 h-3.5 text-[#0D6EFD]" />
                                                 <span>Edit Cover</span>
                                             </div>
                                         </button>
@@ -759,7 +757,7 @@ export default function AdminCoursesPage() {
                                                 onClick={() => handleTogglePremium(course.id, course.is_premium)}
                                                 className={`text-[9px] font-mono px-2 py-0.5 rounded-full border uppercase tracking-wider font-bold transition-colors cursor-pointer shadow-xs ${
                                                     course.is_premium
-                                                        ? "border-[#0073E6]/40 text-[#0073E6] bg-amber-950/80"
+                                                        ? "border-[#0D6EFD]/40 text-[#0D6EFD] bg-amber-950/80"
                                                         : "border-white/20 text-white/80 bg-black/60"
                                                 }`}
                                             >
@@ -770,7 +768,7 @@ export default function AdminCoursesPage() {
                                         {/* Bottom Overlay Label */}
                                         <div className="absolute bottom-2.5 left-3 right-3 text-white flex items-center justify-between text-[11px] font-mono pointer-events-none">
                                             <span className="truncate opacity-90">{extra.partner}</span>
-                                            <span className="text-[#0073E6] flex items-center gap-1 shrink-0">
+                                            <span className="text-[#0D6EFD] flex items-center gap-1 shrink-0">
                                                 <Star className="w-3 h-3 fill-current" /> {extra.rating || 4.9}
                                             </span>
                                         </div>
@@ -941,7 +939,7 @@ export default function AdminCoursesPage() {
                                                     >
                                                         <img src={coverImg} alt={course.title} className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform" />
                                                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center transition-opacity">
-                                                            <ImageIcon className="w-3 h-3 text-[#0073E6]" />
+                                                            <ImageIcon className="w-3 h-3 text-[#0D6EFD]" />
                                                         </div>
                                                     </div>
                                                     <div className="min-w-0">
@@ -989,7 +987,7 @@ export default function AdminCoursesPage() {
                                                     onClick={() => handleTogglePremium(course.id, course.is_premium)}
                                                     className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider font-semibold cursor-pointer border transition-colors ${
                                                         course.is_premium
-                                                            ? "bg-[#0073E6]/15 border-[#0073E6]/30 text-[#0073E6]"
+                                                            ? "bg-[#0D6EFD]/15 border-[#0D6EFD]/30 text-[#0D6EFD]"
                                                             : "bg-secondary border-hairline text-muted-foreground"
                                                     }`}
                                                 >
@@ -1001,7 +999,7 @@ export default function AdminCoursesPage() {
                                                 <div className="inline-flex items-center gap-1.5">
                                                     <button
                                                         onClick={() => handleOpenQuickEdit(course, "media")}
-                                                        className="p-1.5 rounded-lg border border-hairline bg-card hover:bg-secondary text-[#0073E6] cursor-pointer"
+                                                        className="p-1.5 rounded-lg border border-hairline bg-card hover:bg-secondary text-[#0D6EFD] cursor-pointer"
                                                         title="Edit Cover Image & Studio"
                                                     >
                                                         <ImageIcon className="h-3.5 w-3.5" />

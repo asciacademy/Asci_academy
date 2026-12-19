@@ -63,26 +63,36 @@ export default function JavaCourseDocsLayout() {
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set())
 
   useEffect(() => {
-    setMounted(true)
-    try {
-      const saved = localStorage.getItem(storageKey)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed)) {
-          setCompletedIds(new Set(parsed))
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setMounted(true)
+      try {
+        const saved = localStorage.getItem(storageKey)
+        if (saved) {
+          const parsed = JSON.parse(saved)
+          if (Array.isArray(parsed)) {
+            setCompletedIds(new Set(parsed))
+          }
         }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    })
+    return () => { active = false }
   }, [])
 
   // Reset quiz when lesson changes
   useEffect(() => {
-    setSelectedQuizOption(null)
-    setIsQuizSubmitted(false)
+    let active = true
+    queueMicrotask(() => {
+      if (!active) return
+      setSelectedQuizOption(null)
+      setIsQuizSubmitted(false)
+    })
     const mainEl = document.getElementById("java-docs-main-scroll")
     if (mainEl) mainEl.scrollTo({ top: 0, behavior: "smooth" })
+    return () => { active = false }
   }, [activeLesson.id])
 
   const toggleChapter = (chapterId: string) => {
@@ -625,8 +635,8 @@ export default function JavaCourseDocsLayout() {
                     >
                       {copiedCode ? (
                         <>
-                          <Check size={13} className="text-[#0073E6]" />
-                          <span className="text-[#0073E6]">Copied!</span>
+                          <Check size={13} className="text-[#0D6EFD]" />
+                          <span className="text-[#0D6EFD]">Copied!</span>
                         </>
                       ) : (
                         <>
@@ -810,7 +820,7 @@ export default function JavaCourseDocsLayout() {
                     onClick={() =>
                       setSimulationLesson({
                         lesson: activeLesson,
-                        color: activeLesson.color || "#0073E6",
+                        color: activeLesson.color || "#0D6EFD",
                       })
                     }
                     className="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-active text-primary-foreground px-6 py-3 text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"

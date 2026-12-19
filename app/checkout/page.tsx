@@ -250,8 +250,13 @@ function CheckoutContent() {
 
   // Trigger order creation when authenticated or selection changes
   useEffect(() => {
-    if (isAuthenticated) {
-      initOrder(selectedPlan, selectedCycle, appliedPromo?.code, activeTab)
+    if (!isAuthenticated) return
+    let active = true
+    queueMicrotask(() => {
+      if (active) void initOrder(selectedPlan, selectedCycle, appliedPromo?.code, activeTab)
+    })
+    return () => {
+      active = false
     }
   }, [isAuthenticated, selectedPlan, selectedCycle, appliedPromo?.code, activeTab, initOrder])
 
@@ -266,7 +271,9 @@ function CheckoutContent() {
       )}`
 
     let cancelled = false
-    setQrLoading(true)
+    queueMicrotask(() => {
+      if (!cancelled) setQrLoading(true)
+    })
 
     import("qrcode")
       .then((QRCode) => {
@@ -338,7 +345,7 @@ function CheckoutContent() {
       return
     }
 
-    let activeOrder = order
+    const activeOrder = order
     if (!activeOrder) {
       await initOrder(selectedPlan, selectedCycle, appliedPromo?.code, "razorpay")
     }

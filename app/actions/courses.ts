@@ -236,8 +236,8 @@ export async function getLessonContent(lessonId: string) {
 
     // Fallback to curriculum data
     for (const course of CURRICULUM_COURSES) {
-        for (const module of course.modules) {
-            const found = module.lessons.find(l => l.id === lessonId)
+        for (const mod of course.modules) {
+            const found = mod.lessons.find(l => l.id === lessonId)
             if (found) {
                 return {
                     id: found.id,
@@ -249,9 +249,9 @@ export async function getLessonContent(lessonId: string) {
                     sequence_order: found.sequence_order,
                     xp_reward: found.xp_reward,
                     modules: {
-                        id: module.id,
-                        title: module.title,
-                        sequence_order: module.sequence_order,
+                        id: mod.id,
+                        title: mod.title,
+                        sequence_order: mod.sequence_order,
                         courses: { id: course.id, title: course.title, slug: course.slug }
                     }
                 }

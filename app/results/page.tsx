@@ -135,7 +135,7 @@ export default function ResultsPage() {
                                     </div>
                                 </div>
                                 <p className="font-sans font-bold text-base text-foreground italic mb-6 leading-relaxed">
-                                    "{story.quote}"
+                                    &ldquo;{story.quote}&rdquo;
                                 </p>
                             </div>
 
