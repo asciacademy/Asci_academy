@@ -1,59 +1,128 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useId } from "react"
 import Link from "next/link"
-import { ArrowRight, BookOpen, GraduationCap, Search, X, Sparkles } from "lucide-react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { ArrowRight, BookOpen, Clock, Search, X } from "lucide-react"
 import type { LanguageTrack } from "@/lib/academy/catalog"
 import { filterTutorialLanguages, type TutorialCategory } from "@/lib/academy/tutorials-search"
-import { AcademyCardMeta, AcademyState } from "./academy-primitives"
+import { Badge } from "@/components/ui/badge"
+import { EmptyState } from "@/components/ui/empty-state"
 
-const categories: { value: TutorialCategory; label: string }[] = [
+export interface TutorialCatalogLanguage extends LanguageTrack {
+  totalMinutes?: number
+  level?: "beginner"
+  access?: "free"
+}
+
+const CATEGORIES: { value: TutorialCategory; label: string }[] = [
   { value: "all", label: "All tracks" },
   { value: "language", label: "Programming" },
-  { value: "web", label: "Web development" },
+  { value: "web", label: "Web" },
   { value: "tool", label: "Data & tools" },
 ]
 
-export function TutorialCatalog({ languages }: { languages: LanguageTrack[] }) {
+const LENGTHS: { value: "all" | "short" | "medium" | "long"; label: string }[] = [
+  { value: "all", label: "Any length" },
+  { value: "short", label: "≤ 20 min" },
+  { value: "medium", label: "21–40 min" },
+  { value: "long", label: "40+ min" },
+]
+
+const LEVELS: { value: "all" | "beginner"; label: string }[] = [
+  { value: "all", label: "Any level" },
+  { value: "beginner", label: "Beginner" },
+]
+
+const ACCESS: { value: "all" | "free"; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "free", label: "Free" },
+]
+
+export function TutorialCatalog({ languages }: { languages: TutorialCatalogLanguage[] }) {
   const id = useId()
-  const [query, setQuery] = useState("")
-  const [category, setCategory] = useState<TutorialCategory>("all")
-  const results = filterTutorialLanguages(languages, query, category)
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+
+  const query = searchParams.get("q") ?? ""
+  const rawCategory = searchParams.get("category") ?? "all"
+  const category: TutorialCategory = CATEGORIES.some((c) => c.value === rawCategory)
+    ? (rawCategory as TutorialCategory)
+    : "all"
+  const rawLength = searchParams.get("length") ?? "all"
+  const length = LENGTHS.some((l) => l.value === rawLength)
+    ? (rawLength as "all" | "short" | "medium" | "long")
+    : "all"
+  const rawLevel = searchParams.get("level") ?? "all"
+  const level = rawLevel === "beginner" ? "beginner" : "all"
+  const rawAccess = searchParams.get("access") ?? "all"
+  const access = rawAccess === "free" ? "free" : "all"
+
+  const updateParams = (patch: Record<string, string | null>) => {
+    const next = new URLSearchParams(searchParams.toString())
+    Object.entries(patch).forEach(([key, value]) => {
+      if (!value || value === "all") next.delete(key)
+      else next.set(key, value)
+    })
+    const qs = next.toString()
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+  }
+
+  const baseMatches = filterTutorialLanguages(languages, query, category) as TutorialCatalogLanguage[]
+  const results = baseMatches.filter((lang) => {
+    const mins = lang.totalMinutes ?? 0
+    if (length === "short" && mins > 20) return false
+    if (length === "medium" && (mins < 21 || mins > 40)) return false
+    if (length === "long" && mins <= 40) return false
+    if (level !== "all" && (lang.level ?? "beginner") !== level) return false
+    if (access !== "all" && (lang.access ?? "free") !== access) return false
+    return true
+  })
+
+  const hasActiveFilters = Boolean(
+    query.trim() || category !== "all" || length !== "all" || level !== "all" || access !== "all"
+  )
+
+  const chip = (active: boolean) =>
+    `min-h-9 cursor-pointer rounded-[var(--ds-radius-md)] border px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
+      active
+        ? "border-[var(--ds-primary)] bg-[var(--ds-primary)] text-[var(--ds-primary-fg)]"
+        : "border-[var(--ds-border)] bg-[var(--ds-canvas)] text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:text-[var(--ds-text)]"
+    }`
 
   return (
     <section aria-labelledby={`${id}-heading`} className="space-y-6">
-      {/* Search & Category Filter Controls */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-[#E6E6E3] bg-white p-5 shadow-xs dark:border-[#232D3F] dark:bg-[#111722] sm:p-6">
+      <div className="space-y-4 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 id={`${id}-heading`} className="text-lg font-bold text-[#171717] dark:text-white">
-              Find your starting point
+            <h2 id={`${id}-heading`} className="text-base font-semibold text-[var(--ds-text)]">
+              Find a tutorial track
             </h2>
-            <p className="mt-0.5 text-xs text-[#667085] dark:text-[#A7B0BF]">
-              Explore syntax tutorials and their corresponding full-length engineering courses.
+            <p className="text-xs text-[var(--ds-text-muted)]">
+              Filters stay in the URL so you can bookmark or share any filtered view.
             </p>
           </div>
-          <div className="relative w-full sm:max-w-md">
+          <div className="relative w-full sm:max-w-sm">
             <label htmlFor={`${id}-search`} className="sr-only">
               Search languages and topics
             </label>
-            <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#8C95A6]" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-[var(--ds-text-muted)]" />
             <input
               id={`${id}-search`}
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search languages or topics…"
+              onChange={(event) => updateParams({ q: event.target.value || null })}
+              placeholder="Search Python, pointers, async…"
               autoComplete="off"
-              enterKeyHint="search"
-              className="min-h-11 w-full rounded-xl border border-[#E6E6E3] bg-[#FAFAF8] py-2.5 pl-10 pr-11 text-sm text-[#171717] outline-none transition-colors focus:border-[#F05A00] focus:ring-1 focus:ring-[#F05A00] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-white"
+              className="min-h-11 w-full rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-canvas)] py-2 pl-9 pr-10 text-sm text-[var(--ds-text)] outline-none placeholder:text-[var(--ds-text-muted)] focus:border-[var(--ds-primary)] focus:ring-2 focus:ring-[var(--ds-focus-ring)]/20"
             />
             {query && (
               <button
                 type="button"
                 aria-label="Clear search"
-                onClick={() => setQuery("")}
-                className="absolute right-1 top-0.5 flex h-10 w-10 touch-manipulation items-center justify-center rounded-lg text-[#667085] hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-[#F05A00] dark:text-[#A7B0BF] dark:hover:text-white"
+                onClick={() => updateParams({ q: null })}
+                className="absolute right-1 top-1 flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--ds-radius-sm)] text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]"
               >
                 <X aria-hidden="true" className="h-4 w-4" />
               </button>
@@ -61,151 +130,168 @@ export function TutorialCatalog({ languages }: { languages: LanguageTrack[] }) {
           </div>
         </div>
 
-        {/* Category Pills */}
-        <div role="group" aria-label="Tutorial category" className="flex flex-wrap gap-2 border-t border-[#E6E6E3] pt-4 dark:border-[#232D3F]">
-          {categories.map((item) => {
-            const isSelected = category === item.value
-            return (
-              <button
-                key={item.value}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setCategory(item.value)}
-                className={`min-h-10 touch-manipulation rounded-xl px-4 py-2 text-xs font-semibold transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#F05A00] ${
-                  isSelected
-                    ? "bg-[#171717] text-white shadow-xs dark:bg-[#F05A00] dark:text-white"
-                    : "border border-[#E6E6E3] bg-[#FAFAF8] text-[#667085] hover:border-[#D0D0CB] hover:bg-white hover:text-[#171717] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#A7B0BF] dark:hover:bg-[#1A2230] dark:hover:text-white"
-                }`}
-              >
-                {item.label}
-              </button>
-            )
-          })}
+        <div className="grid gap-4 border-t border-[var(--ds-border)] pt-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-1.5">
+            <p className="text-xs font-medium text-[var(--ds-text-muted)]">Category</p>
+            <div role="group" aria-label="Tutorial category" className="flex flex-wrap gap-1.5">
+              {CATEGORIES.map((item) => (
+                <button
+                  key={item.value}
+                  type="button"
+                  aria-pressed={category === item.value}
+                  onClick={() => updateParams({ category: item.value })}
+                  className={chip(category === item.value)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-xs font-medium text-[var(--ds-text-muted)]">Level</p>
+            <div role="group" aria-label="Tutorial level" className="flex flex-wrap gap-1.5">
+              {LEVELS.map((item) => (
+                <button
+                  key={item.value}
+                  type="button"
+                  aria-pressed={level === item.value}
+                  onClick={() => updateParams({ level: item.value })}
+                  className={chip(level === item.value)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-xs font-medium text-[var(--ds-text-muted)]">Length</p>
+            <div role="group" aria-label="Tutorial length" className="flex flex-wrap gap-1.5">
+              {LENGTHS.map((item) => (
+                <button
+                  key={item.value}
+                  type="button"
+                  aria-pressed={length === item.value}
+                  onClick={() => updateParams({ length: item.value })}
+                  className={chip(length === item.value)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-xs font-medium text-[var(--ds-text-muted)]">Access</p>
+            <div role="group" aria-label="Tutorial access" className="flex flex-wrap gap-1.5">
+              {ACCESS.map((item) => (
+                <button
+                  key={item.value}
+                  type="button"
+                  aria-pressed={access === item.value}
+                  onClick={() => updateParams({ access: item.value })}
+                  className={chip(access === item.value)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      <p role="status" aria-live="polite" className="text-xs font-medium text-[#667085] dark:text-[#A7B0BF]">
-        {results.length} {results.length === 1 ? "track" : "tracks"}
-        {query.trim() ? ` matching “${query.trim()}”` : " available in ASCI Academy"}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ds-text-muted)]">
+        <p role="status" aria-live="polite">
+          {results.length} {results.length === 1 ? "track" : "tracks"}
+          {query.trim() ? ` matching “${query.trim()}”` : " available"}
+        </p>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={() => router.replace(pathname, { scroll: false })}
+            className="inline-flex items-center gap-1 font-semibold text-[var(--ds-primary)] hover:underline"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            Reset filters
+          </button>
+        )}
+      </div>
 
-      {/* Grid of Tracks */}
       {results.length === 0 ? (
-        <AcademyState
-          variant="empty"
-          title="No tracks match those filters"
-          message="Try a language name like Python or Rust, or a topic like memory, pointers, or async."
-          action={
-            <button
-              type="button"
-              onClick={() => {
-                setQuery("")
-                setCategory("all")
-              }}
-              className="inline-flex min-h-11 touch-manipulation items-center justify-center rounded-xl bg-[#F05A00] px-5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#D94F00] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#F05A00] focus-visible:ring-offset-2"
-            >
-              Reset filters
-            </button>
-          }
+        <EmptyState
+          title="No tutorial tracks match those filters"
+          description="Try clearing your search keyword or selecting a broader length/category."
+          action={{
+            label: "Reset filters",
+            onClick: () => router.replace(pathname, { scroll: false }),
+          }}
         />
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {results.map((language) => {
-            const visibleTopics = language.topics.slice(0, 5)
-            const remainingCount = language.topics.length - visibleTopics.length
-
-            return (
-              <article
-                key={language.slug}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E6E6E3] bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D0D0CB] hover:shadow-[0_8px_20px_-4px_rgba(0,0,0,0.06)] dark:border-[#232D3F] dark:bg-[#111722] dark:hover:border-[#38455B]"
-              >
-                <div>
-                  {/* Top Bar with Badge & Category */}
-                  <div className="flex items-center justify-between gap-3">
-                    <span
-                      className="flex size-11 items-center justify-center rounded-xl border border-[#E6E6E3] bg-[#FAFAF8] px-2 font-mono text-sm font-extrabold shadow-xs dark:border-[#232D3F] dark:bg-[#0B0E14]"
-                      style={{ color: language.color }}
-                      aria-hidden="true"
-                    >
-                      {language.shortLabel}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-full border border-[#E6E6E3] bg-[#FAFAF8] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#667085] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#A7B0BF]">
-                        Foundational
-                      </span>
-                      {language.courseHref && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#FED7AA] bg-[#FFF2EB] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#F05A00] dark:border-[#F05A00]/30 dark:bg-[#F05A00]/10 dark:text-[#FF9B6A]">
-                          <GraduationCap className="size-3" aria-hidden="true" />
-                          Full Course
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Title & Description */}
-                  <h3 className="mt-4 text-xl font-bold tracking-tight text-[#171717] group-hover:text-[#F05A00] transition-colors dark:text-white">
+        <div className="divide-y divide-[var(--ds-border)] rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)]">
+          {results.map((language) => (
+            <article
+              key={language.slug}
+              className="flex flex-col justify-between gap-4 p-5 transition-colors hover:bg-[var(--ds-canvas)] sm:flex-row sm:items-center"
+            >
+              <div className="min-w-0 space-y-2">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span
+                    className="inline-flex min-h-8 min-w-10 items-center justify-center rounded-[var(--ds-radius-sm)] border border-[var(--ds-border)] bg-[var(--ds-canvas)] px-2 font-mono text-xs font-bold"
+                    style={{ color: language.color }}
+                    aria-hidden="true"
+                  >
+                    {language.shortLabel}
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-[var(--ds-text)]">
                     <Link
                       href={language.tutorialHref}
-                      className="inline-flex min-h-10 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F05A00]"
+                      className="hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
                     >
                       {language.name}
                     </Link>
                   </h3>
-                  <p className="mt-1.5 text-xs leading-6 text-[#667085] dark:text-[#A7B0BF]">
-                    {language.description}
-                  </p>
-
-                  {/* Expanded Topics Tags */}
-                  <ul aria-label={`${language.name} topics`} className="mt-4 flex flex-wrap gap-1.5">
-                    {visibleTopics.map((topic) => (
-                      <li
-                        key={topic}
-                        className="rounded-md border border-[#E6E6E3] bg-[#FAFAF8] px-2 py-0.5 font-mono text-[11px] text-[#171717] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-[#A7B0BF]"
-                      >
-                        {topic}
-                      </li>
-                    ))}
-                    {remainingCount > 0 && (
-                      <li className="rounded-md border border-dashed border-[#E6E6E3] bg-transparent px-2 py-0.5 font-mono text-[11px] text-[#8C95A6] dark:border-[#232D3F] dark:text-[#667085]">
-                        +{remainingCount} more
-                      </li>
-                    )}
-                  </ul>
+                  <Badge variant="success">Free</Badge>
+                  <Badge variant="outline">Beginner</Badge>
                 </div>
 
-                {/* Footer with Metadata & Dual Actions */}
-                <div className="mt-6 border-t border-[#E6E6E3] pt-4 dark:border-[#232D3F]">
-                  <AcademyCardMeta className="mb-3.5">
-                    <span className="flex items-center gap-1.5 text-xs">
-                      <BookOpen aria-hidden="true" className="size-3.5 text-[#F05A00]" />
-                      {language.lessonCount} lessons · {language.exampleCount} explained examples
+                <p className="max-w-[66ch] text-sm leading-6 text-[var(--ds-text-muted)]">
+                  {language.description}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--ds-text-muted)]">
+                  <span className="inline-flex items-center gap-1">
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                    {language.lessonCount} lessons · {language.exampleCount} examples
+                  </span>
+                  {(language.totalMinutes ?? 0) > 0 && (
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                      About {language.totalMinutes} min
                     </span>
-                  </AcademyCardMeta>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Link
-                      href={language.tutorialHref}
-                      className="inline-flex min-h-10 flex-1 items-center justify-between rounded-xl bg-[#F05A00] px-3.5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[#D94F00] active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-[#F05A00]"
-                    >
-                      <span>Learn {language.name}</span>
-                      <ArrowRight className="size-3.5" aria-hidden="true" />
-                    </Link>
-
-                    {language.courseHref && (
-                      <Link
-                        href={language.courseHref}
-                        title={`Explore full ${language.name} career course`}
-                        className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[#E6E6E3] bg-[#FAFAF8] px-3 text-xs font-semibold text-[#171717] transition-colors hover:border-[#D0D0CB] hover:text-[#F05A00] dark:border-[#232D3F] dark:bg-[#0B0E14] dark:text-white dark:hover:text-[#FF9B6A]"
-                      >
-                        <GraduationCap className="mr-1 size-3.5 text-[#F05A00]" aria-hidden="true" />
-                        Course
-                      </Link>
-                    )}
-                  </div>
+                  )}
                 </div>
-              </article>
-            )
-          })}
+              </div>
+
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <Link
+                  href={language.tutorialHref}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-4 text-xs font-semibold text-[var(--ds-primary-fg)] transition-colors hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+                >
+                  Start {language.name}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                {language.courseHref && (
+                  <Link
+                    href={language.courseHref}
+                    className="inline-flex min-h-10 items-center rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-3.5 text-xs font-semibold text-[var(--ds-text)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary)]"
+                  >
+                    Course
+                  </Link>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       )}
     </section>
