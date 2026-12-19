@@ -159,10 +159,11 @@ describe("ASCI Academy — Phase 10: Motion Design, Loading States & Accessibili
     it("defines calm high-contrast tokens complying with WCAG AAA", () => {
       const css = readFileSync(resolve("app/globals.css"), "utf8")
 
-      // Phase 5 primary brand token (#1C49C2), neutral surface, and dark text tokens
-      expect(css).toContain("#1C49C2")
+      // Unstop.com theme brand navy (#1C4980), action blue (#0073E6), canvas (#F6F8FA), ink (#0F172A), dark surface (#111722)
+      expect(css).toContain("#1C4980")
+      expect(css).toContain("#0073E6")
       expect(css).toContain("#0F172A")
-      expect(css).toContain("#FBF9F8")
+      expect(css).toContain("#F6F8FA")
       expect(css).toContain("#111722")
     })
   })
