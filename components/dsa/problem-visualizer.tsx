@@ -143,7 +143,7 @@ export function ProblemVisualizer({ problem, className }: ProblemVisualizerProps
             <option value={1}>1x</option>
             <option value={2}>2x</option>
           </select>
-          <div className="px-2.5 py-0.5 rounded-full bg-secondary text-[11px] font-mono text-foreground/80 border border-border">
+          <div className="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-secondary text-[11px] font-mono text-foreground/80 border border-border shrink-0">
             Step {currentStepIdx + 1} / {totalSteps}
           </div>
         </div>

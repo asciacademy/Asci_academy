@@ -477,8 +477,8 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
 
           <div className="h-4 w-px bg-border shrink-0 hidden sm:block" />
 
-          {/* Current Problem Title & Difficulty */}
-          <div className="flex items-center gap-2 min-w-0">
+          {/* Current Problem Title & Difficulty (shown below in Statement tab on mobile) */}
+          <div className="hidden sm:flex items-center gap-2 min-w-0">
             <h1 className="text-xs sm:text-sm font-semibold text-foreground truncate max-w-[160px] sm:max-w-xs md:max-w-md">
               {problem.index + 1}. {problem.title}
             </h1>
@@ -534,6 +534,7 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
             disabled={isRunning || isSubmitting}
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-border bg-secondary/60 hover:bg-secondary text-foreground text-xs font-medium transition-all disabled:opacity-50 cursor-pointer"
             title="Run Code on sample test cases (Ctrl + Enter)"
+            aria-label="Run code"
           >
             {isRunning ? <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" /> : <Play className="h-3.5 w-3.5 fill-current" />}
             <span className="hidden sm:inline">{isRunning ? "Running…" : "Run"}</span>
@@ -1113,30 +1114,30 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
                         const saved = localStorage.getItem(`asci_dsa_code_${problem.id}_${newLang}`)
                         setCode(saved || problem.starterCode[newLang] || problem.starterCode.javascript)
                       }}
-                      className="bg-transparent text-xs font-mono font-medium text-foreground focus:outline-hidden cursor-pointer"
+                      className="bg-[#181818] text-xs font-mono font-medium text-[#F8FAFC] focus:outline-hidden cursor-pointer"
                     >
-                      <option value="javascript" className="bg-[#1e1e1e] text-foreground">JavaScript</option>
-                      <option value="typescript" className="bg-[#1e1e1e] text-foreground">TypeScript</option>
-                      <option value="python" className="bg-[#1e1e1e] text-foreground">Python 3</option>
-                      <option value="java" className="bg-[#1e1e1e] text-foreground">Java</option>
-                      <option value="cpp" className="bg-[#1e1e1e] text-foreground">C++</option>
+                      <option value="javascript" className="bg-[#1e1e1e] text-[#F8FAFC]">JavaScript</option>
+                      <option value="typescript" className="bg-[#1e1e1e] text-[#F8FAFC]">TypeScript</option>
+                      <option value="python" className="bg-[#1e1e1e] text-[#F8FAFC]">Python 3</option>
+                      <option value="java" className="bg-[#1e1e1e] text-[#F8FAFC]">Java</option>
+                      <option value="cpp" className="bg-[#1e1e1e] text-[#F8FAFC]">C++</option>
                     </select>
                   </div>
 
                   {/* Right: Actions (Reset, Copy, Font Size) */}
-                  <div className="flex items-center gap-1.5 text-muted-foreground text-xs">
+                  <div className="flex items-center gap-1.5 text-[#CBD5E1] text-xs">
                     {/* Font size adjustment */}
                     <button
                       onClick={() => setFontSize(s => Math.max(12, s - 1))}
-                      className="p-1 rounded-full hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                      className="p-1 rounded-full hover:bg-[#2a2a2a] text-[#CBD5E1] hover:text-white transition-colors cursor-pointer"
                       title="Decrease font size"
                     >
                       A-
                     </button>
-                    <span className="font-mono text-[10px] text-muted-foreground/80">{fontSize}px</span>
+                    <span className="font-mono text-[10px] text-[#CBD5E1]">{fontSize}px</span>
                     <button
                       onClick={() => setFontSize(s => Math.min(20, s + 1))}
-                      className="p-1 rounded-full hover:bg-[#2a2a2a] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                      className="p-1 rounded-full hover:bg-[#2a2a2a] text-[#CBD5E1] hover:text-white transition-colors cursor-pointer"
                       title="Increase font size"
                     >
                       A+

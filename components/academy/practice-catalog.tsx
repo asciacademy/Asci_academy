@@ -191,8 +191,8 @@ export function PracticeCatalog({ filters }: { filters: PracticeFilters }) {
                     </p>
                     <p className="font-mono text-[11px] text-[var(--ds-text-muted)]">
                       {exercise.mode === "prediction"
-                        ? "Read-and-predict self-check · no execution"
-                        : "JavaScript · browser Web Worker tests"}
+                        ? "Self-check · no code execution"
+                        : "JavaScript · real browser tests"}
                     </p>
                   </div>
                   <Link

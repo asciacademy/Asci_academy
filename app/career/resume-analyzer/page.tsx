@@ -5,9 +5,9 @@ import { ResumeAnalyzerView } from "@/components/career/resume-analyzer-view"
 import { requireUser } from "@/lib/auth"
 
 export const metadata: Metadata = {
-  title: "Resume Analyzer — ASCI Career",
+  title: "ASCI Resume Analyzer — Career Intelligence",
   description:
-    "Upload PDF, DOCX, or TXT resumes to review parsed sections, completeness explanations, tailored export, and delete your stored data at any time.",
+    "Interactive resume extraction and analysis for PDF, DOCX, and TXT files. Review parsed sections, score explanations, tailored export, and delete your stored data at any time.",
 }
 
 export default async function ResumeAnalyzerPage() {
