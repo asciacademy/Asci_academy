@@ -115,9 +115,9 @@ describe.skipIf(!rootResponse && !required)(
       ["/terms", "/legal/terms"],
       ["/dashboard/studio", "/studio"],
       ["/dashboard/employer", "/employer"],
-    ])("temporarily redirects %s straight to %s (307)", async (path, destination) => {
+    ])("permanently redirects %s straight to %s (308)", async (path, destination) => {
       const response = await probeUrl(path)
-      expect(response.status, path).toBe(307)
+      expect(response.status, path).toBe(308)
       const location = response.headers.get("location")
       expect(location, path).toBeTruthy()
       const resolved = new URL(location!, BASE_URL)

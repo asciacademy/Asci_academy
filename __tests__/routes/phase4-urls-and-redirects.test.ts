@@ -25,18 +25,18 @@ describe("Phase 4 — Canonical URLs, Non-Chained Redirects & Auth Guard", () =>
       ).toBe(false)
     }
 
-    // Spot check Phase 4 temporary (307) redirects
+    // Spot check Phase 4 permanent (308) redirects
     const findRule = (source: string) => redirects.find((r) => r.source === source)
-    expect(findRule("/login")).toMatchObject({ destination: "/auth/login", permanent: false })
-    expect(findRule("/signup")).toMatchObject({ destination: "/auth/signup", permanent: false })
-    expect(findRule("/forgot-password")).toMatchObject({ destination: "/auth/forgot", permanent: false })
-    expect(findRule("/dsa")).toMatchObject({ destination: "/practice/dsa", permanent: false })
-    expect(findRule("/contests")).toMatchObject({ destination: "/opportunities?type=competition", permanent: false })
-    expect(findRule("/hackathons")).toMatchObject({ destination: "/opportunities?type=hackathon", permanent: false })
-    expect(findRule("/resume")).toMatchObject({ destination: "/career/resume", permanent: false })
-    expect(findRule("/applications")).toMatchObject({ destination: "/career/applications", permanent: false })
-    expect(findRule("/certificates/:code")).toMatchObject({ destination: "/verify/:code", permanent: false })
-    expect(findRule("/terms")).toMatchObject({ destination: "/legal/terms", permanent: false })
+    expect(findRule("/login")).toMatchObject({ destination: "/auth/login", permanent: true })
+    expect(findRule("/signup")).toMatchObject({ destination: "/auth/signup", permanent: true })
+    expect(findRule("/forgot-password")).toMatchObject({ destination: "/auth/forgot", permanent: true })
+    expect(findRule("/dsa")).toMatchObject({ destination: "/practice/dsa", permanent: true })
+    expect(findRule("/contests")).toMatchObject({ destination: "/opportunities?type=competition", permanent: true })
+    expect(findRule("/hackathons")).toMatchObject({ destination: "/opportunities?type=hackathon", permanent: true })
+    expect(findRule("/resume")).toMatchObject({ destination: "/career/resume", permanent: true })
+    expect(findRule("/applications")).toMatchObject({ destination: "/career/applications", permanent: true })
+    expect(findRule("/certificates/:code")).toMatchObject({ destination: "/verify/:code", permanent: true })
+    expect(findRule("/terms")).toMatchObject({ destination: "/legal/terms", permanent: true })
   })
 
   it("drives header, mobile bar, footer, command palette, and sidebars from one config", () => {
