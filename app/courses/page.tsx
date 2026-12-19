@@ -10,7 +10,7 @@ import { formatMinutes, LEVEL_LABEL } from '@/lib/courses';
 import { LEVELS } from '@/lib/types';
 
 export const metadata = {
-  title: 'Engineering Courses & Curriculum | ASCI Academy',
+  title: 'Engineering Courses & Curriculum',
   description: 'Free software courses and structured engineering curricula from ASCI Academy. Filter by level, length, topic, and access.',
   alternates: { canonical: '/courses' },
 };

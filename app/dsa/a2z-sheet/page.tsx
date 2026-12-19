@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/ui/page-header"
 import { A2ZSheetViewer } from "@/components/dsa/a2z-sheet-viewer"
 
 export const metadata: Metadata = {
-  title: "474 DSA Sheet — ASCI A2Z Track | ASCI Academy",
+  title: "474 DSA Sheet — ASCI A2Z Track",
   description:
     "Structured 18-step Data Structures and Algorithms track with 474 curated problems, search, topic/difficulty/status filters, and browser progress tracking.",
 }

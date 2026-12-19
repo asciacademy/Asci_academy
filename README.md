@@ -1,231 +1,125 @@
-# ASCI Academy — Modern Interactive Learning Platform
+# ASCI Academy
 
-> An engineering learning and career-development platform built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, and **Supabase**. The repository includes production-backed features, bundled educational content, and explicitly labeled previews; deployment readiness must be verified with the checks below.
+**Academy of Software Craft & Intelligence** — *"Learn. Build. Become."*
 
-## Current application entry points
-
-- `/` renders `components/academy/academy-landing.tsx` from `app/page.tsx`, using the shared blue/white Academy navigation and shell.
-- `app/layout.tsx` supplies authentication, settings, admin and Axel contexts, theme support, analytics and mobile navigation. Desktop navigation/footer are composed by individual pages, not the root layout.
-- `/tutorials` provides 14 language/technology tracks with 42 original introductory lessons, examples and self-checks. `/learn` redirects to the library (or preserves selected legacy tab destinations).
-- `/courses` filters the existing curriculum by language, query, experience and access. `/practice` exposes 27 curated exercises with truthful execution/self-check modes; `/dsa` retains the larger existing DSA area.
-- `/dashboard` shows verified account-backed enrollments and lesson activity, with no sample progress fallback. Browser-only lesson markers are explicitly separate.
-- `/career` uses the career-intelligence view; resume analysis and opportunity discovery have separate routes and data flows.
-- Growth/CRM routes live under `/admin/growth` and related admin pages, with shared services in `lib/growth-crm`.
-- Numerous earlier landing/design implementations remain in the repository. Trace imports from the active route before changing UI; do not assume every component folder is active.
-
-See [project hardening and remaining work](docs/PROJECT_HARDENING.md) for data boundaries, validation commands and known gaps.
-See [the learning experience implementation](docs/LEARNING_EXPERIENCE.md) for reference patterns, route coverage, supported execution modes and verification.
+ASCI Academy is a coding education and career platform built with Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Supabase, Razorpay, and Gemini (`@google/genai`).
 
 ---
 
-## 📁 Project Architecture & Directory Map
+## Key Capabilities
+
+- **Learn:** Free original programming tutorials (`/tutorials`), structured courses (`/courses`, `/courses/[slug]`), and guided paths (`/paths`) with chapter navigation, self-checks, and runnable browser examples (JavaScript & Python Web Workers).
+- **Practice:** Interactive coding practice (`/practice`) and the 474-problem A2Z DSA sheet (`/practice/dsa`) with resizable desktop panels, 4 mobile tabs (`Statement | Editor | Tests | Console`), saved drafts, and step-by-step visualizers (`/sandbox/call-stack`).
+  - **Java execution status:** Configured behind a server-side adapter (`JAVA_EXECUTION_PROVIDER=disabled` by default) and shown honestly as read-and-predict until a self-hosted Piston or hosted judge is provisioned.
+- **Build:** Hands-on engineering projects (`/projects`, `/projects/[slug]`) with steps and local draft tracking.
+- **Career & Opportunities:** Live opportunities feed (`/opportunities`) with source attribution and expiry filtering, plus private workspace tools (`/career`, `/career/resume`, `/career/goals`, `/career/applications`, `/career/auto-apply`) where auto-apply requires explicit per-submission approval.
+- **Role Workspaces:** Shared `DashboardShell` across Student (`/dashboard`), Instructor Studio (`/studio`), Employer (`/employer`), Admin (`/admin`, `/admin/payments`, `/admin/audit-log`), and Growth CRM (`/admin/growth/*`), enforced server-side with `requireUser()` and `requireRole()`.
+- **Payments:** Server-priced Razorpay orders, subscriptions, and manual UPI/UTR submissions (`pending` until admin approval) with HMAC verification, idempotent event claiming, and redacted alert logging.
+- **Axel Tutor:** Gemini-powered tutoring (`GEMINI_MODEL`, default `gemini-3.5-flash-lite`) with schema validation, internal-route navigation guard, labeled offline fallback, and a text-only mobile dock.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js `16.3.5` (App Router, Turbopack), React `19.2.4`, TypeScript `5.7`
+- **Styling & Design System:** Tailwind CSS v4, `DESIGN.md` semantic `--ds-*` tokens (light/dark), `Bricolage Grotesque`, `Inter`, and `JetBrains Mono` (live showcase at `/design-system`)
+- **Backend & Data:** Supabase (Postgres, Auth, RLS, ordered SQL migrations under `supabase/migrations/`)
+- **Payments:** Razorpay + manual UPI/UTR admin approval queue
+- **AI:** `@google/genai` (server-side only)
+- **Testing:** Vitest `5` + Playwright `1.64`
+- **Hosting:** Vercel (with `next.config.mjs` security headers, `instrumentation.ts`, and `/api/health`)
+
+---
+
+## Local Setup
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables:**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in required keys in `.env.local` (never commit `.env.local`):
+   - `NEXT_PUBLIC_SITE_URL` (`http://localhost:3000` locally)
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+   - `GEMINI_API_KEY`, `GEMINI_MODEL` (`gemini-3.5-flash-lite`)
+   - `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` (use `rzp_test_*` keys for development/staging)
+   - `CRON_SECRET` (required for `/api/cron/discovery`; fails closed when unset)
+   - Optional: `ALERT_WEBHOOK_URL` (Slack/Discord/PagerDuty-compatible JSON webhook for unhandled server errors and payment mismatch alerts)
+
+   All variables are validated through [lib/env.ts](lib/env.ts).
+
+3. **Apply database migrations (staging or local Supabase only — never unreviewed against production):**
+   Review [supabase/migrations/ORDER.md](supabase/migrations/ORDER.md) and ensure `20261218000000_phase1_security_and_payments.sql` is applied so `payment_events`, `admin_audit_logs`, and `payment_orders.verified_by_user_id` exist.
+
+4. **Start the dev server:**
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## Project Structure
 
 ```text
-asci-academy/
-├── app/                          # Next.js 16 App Router (routes, pages, server actions & APIs)
-│   ├── actions/                  # Next.js Server Actions (user profiles, auth, bookmarks)
-│   ├── admin/                    # Admin portal (courses, users, testimonials, settings)
-│   ├── api/                      # RESTful & streaming API endpoints (axel/chat, razorpay, webhooks)
-│   ├── auth/                     # Auth callbacks, confirmation, invitations
-│   ├── community/                # Developer discussion hubs and forums
-│   ├── courseraplus/             # Specializations and certified pathways
-│   ├── courses/                  # Individual course pages & interactive curriculum viewer
-│   ├── dashboard/                # User dashboard (progress, daily tasks, workspace, certs)
-│   ├── degrees/                  # Degree-equivalent learning programs
-│   ├── dsa/                      # Data Structures & Algorithms visualizer and problem arena
-│   ├── experience/               # Interactive 3D campus & learning experience
-│   ├── login/ & signup/          # Authentication flows
-│   ├── plus/                     # ASCI+ subject paths & deep dives
-│   ├── portfolio/                # Student public portfolio showcase
-│   ├── pricing/                  # Membership plans and tier comparisons
-│   ├── profile/                  # Account profile management
-│   ├── programs/                 # Core programming tracks (C, C++, Python, Java, Web, DSA)
-│   ├── globals.css               # Design system tokens, Tailwind v4 theme, CSS variables
-│   └── layout.tsx                # Root providers, theme, analytics and mobile navigation
-│
-├── components/                   # Reusable UI & Feature Components
-│   ├── admin/                    # Admin dashboards, editors, tables
-│   ├── auth/                     # Login/signup forms, OAuth buttons
-│   ├── axel/                     # Axel 3D interactive AI companion & dock
-│   ├── certificate/              # Dynamic PDF/printable certificate generators
-│   ├── courses/                  # Course grid, list cards, career role shelves, wishlist
-│   ├── dashboard/                # Dashboard panels, daily tasks, stats counter, workspace
-│   ├── dsa/                      # Visualizer canvas, code editor, memory visualizer
-│   ├── icons/                    # Custom SVG icons & 3D book graphics
-│   ├── ui/                       # Radix UI primitives, glassmorphic cards, custom buttons
-│   ├── courses.tsx               # Main Course Catalog & Learning Tracks explorer
-│   ├── featured-master-tracks.tsx # Flagship interactive tracks section
-│   ├── hero.tsx                  # Hero banner with dynamic call-to-actions
-│   ├── navbar.tsx                # Responsive navigation with search dialog & mobile drawer
-│   └── footer.tsx                # Editorial site footer
-│
-├── context/                      # React Context Providers
-│   └── auth-context.tsx          # Supabase auth session, profile, and subscription state
-│
-├── hooks/                        # Custom React Hooks
-│   ├── use-gsap.ts               # GSAP animation primitives & timeline helpers
-│   ├── use-media-query.ts        # Responsive breakpoint observer
-│   └── use-toast.ts              # Sonner & Radix toast integrations
-│
-├── lib/                          # Business Logic, Data Stores & Helpers
-│   ├── ai/                       # Axel AI streaming chat completions & context
-│   ├── auth/                     # Supabase client/server session helpers
-│   ├── career-roles-data.ts      # Industry role pathways (ML, Data Science, Security, Web)
-│   ├── coursera-metadata.ts      # Enriched partner metadata, skills, and ratings
-│   ├── curriculum-data.ts        # Comprehensive 47-course catalog specification
-│   ├── daily-tasks.ts            # Daily challenges, streaks, and XP reward logic
-│   ├── user-learning-store.ts    # Client persistence store for bookmarks & local progress
-│   └── utils.ts                  # Utility functions (cn class merging, formatters)
-│
-├── public/                       # Static Assets
-│   ├── images/                   # Course thumbnails, partner logos, editorial banners
-│   ├── icons/                    # App icons, favicons, vector badges
-│   └── partners/                 # University and tech institution partner logos
-│
-├── supabase/                     # Database Layer & Schema Migrations
-│   ├── migrations/               # DDL migrations, RLS policies, tables, and trigger functions
-│   │   ├── supabase_schema.sql   # Core schema (users, profiles, subscriptions)
-│   │   ├── supabase_schema_v2.sql# Extended LMS schema (courses, modules, lessons)
-│   │   ├── create_unstop_ecosystem_tables.sql
-│   │   ├── add_certificates_table.sql
-│   │   ├── add_gamification_and_daily_tasks.sql
-│   │   └── fix_rls_recursion.sql
-│   └── seeds/                    # Deterministic seed datasets
-│       ├── seed_2026_curriculum.sql # 47 courses, 157 modules, and complete lesson data
-│       ├── seed_3_java_courses.sql
-│       ├── seed_dsa_course.sql
-│       └── seed_python_course.sql
-│
-├── scripts/                      # Build, Migration & Database Automation
-│   ├── build-dispatcher.js       # Dynamic build switcher (Vercel standard vs Cloudflare OpenNext)
-│   ├── generate-full-seed-sql.ts # Full curriculum SQL generator
-│   ├── generate-sql-seed.ts      # Deterministic SQL generator for local/cloud seeds
-│   ├── migrate_admin_roles.ts    # Role privilege migrator
-│   └── verify-curriculum.ts      # Data validation suite for courses and lesson sequence
-│
-├── docs/                         # Project Documentation
-│   └── GOOGLE_AUTH_SETUP.md      # Google OAuth credential provisioning guide
-│
-└── .agent/                       # Local Agent Guidelines, Skills & Workflows
-    ├── AGENTS.md                 # Project styling and architectural rules
-    ├── skills/                   # Emil Kowalski design engineering skills & workflows
-    └── workflows/                # Agent development lifecycle workflows
+app/                App Router pages, layouts, metadata, OG/Twitter images, and API routes
+  api/              Canonical handlers (payments/*, webhooks/razorpay, axel/chat, health, cron/discovery)
+  auth/             Login, signup, forgot/update password, callback, confirm-email
+  courses/ paths/   Learning catalogs and lesson readers
+  tutorials/        14 free language tutorial tracks
+  practice/         Browser exercises and 474-problem DSA workspace
+  projects/         Guided build projects
+  opportunities/    Public opportunities discovery & details
+  career/           Private resume analyzer, goals, applications, approval-gated auto-apply
+  dashboard/        Student workspace (plus shared DashboardShell)
+  studio/           Instructor course & live class workspace
+  employer/         Recruiter listings, applicants, interviews
+  admin/            Admin console, UTR queue, audit log, growth CRM
+components/         Shared UI primitives (components/ui/) and route-specific modules
+features/           Bounded feature modules (enforced by ESLint import rules)
+lib/                Auth guards, env validation, monitoring, logging, payments, catalogs, runners
+context/ hooks/     Client auth, theme, settings, Axel state, and utility hooks
+supabase/           Ordered SQL migrations and seeds
+docs/               Design docs, audit reports, runbooks, and LAUNCH_CHECKLIST.md
+__tests__/          Vitest unit, security, and integration suites (159 files)
+scripts/            Verification and maintenance scripts
 ```
 
 ---
 
-## 🛠️ Technology Stack
-
-| Layer | Technologies |
-| :--- | :--- |
-| **Framework** | [Next.js 16](https://nextjs.org/) (Turbopack, App Router, React Server Components) |
-| **Runtime** | [React 19](https://react.dev/) + Node.js 22 LTS |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) with CSS Variables & Glassmorphic tokens |
-| **Motion & 3D** | [Three.js](https://threejs.org/), [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber), [GSAP](https://greensock.com/gsap/) |
-| **Database & Auth** | [Supabase](https://supabase.com/) (PostgreSQL 16, Row Level Security, Auth SSR) |
-| **Payments** | [Razorpay](https://razorpay.com/) Webhooks & Subscription APIs |
-| **Deployment** | Dual-Target: Standard Vercel Build & Cloudflare Pages (via `@opennextjs/cloudflare`) |
-
----
-
-## 🚀 Getting Started
-
-### 1. Prerequisites
-- **Node.js**: `v20.x` or `v22.x`
-- **Package Manager**: `npm`
-
-### 2. Environment Configuration
-Copy the environment template and populate your local keys:
-```bash
-cp .env.example .env.local
-```
-
-Required environment variables:
-```ini
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-RAZORPAY_KEY_ID=your-razorpay-key
-RAZORPAY_KEY_SECRET=your-razorpay-secret
-```
-
-### 3. Install Dependencies
-```bash
-npm install
-```
-
-### 4. Run Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## ⚡ Build & Deployment Scripts
+## Scripts
 
 | Command | Purpose |
-| :--- | :--- |
-| `npm run dev` | Starts local Next.js Turbopack development server |
-| `npm run build` | Dispatches build based on environment (Vercel standard / OpenNext Cloudflare) |
-| `npm run build:next` | Directly triggers standard `next build` |
-| `npm run build:cloudflare` | Triggers OpenNext build targeting Cloudflare Workers & Pages |
-| `npm run deploy:cloudflare` | Builds and deploys directly to Cloudflare Pages via Wrangler |
-| `npm run start` | Starts Next.js production server locally |
-| `npm run lint` | Runs ESLint over the entire project |
+|---|---|
+| `npm run dev` | Start Next.js development server (Turbopack) |
+| `npm run typecheck` | Run `tsc --noEmit` |
+| `npm run lint` | Run ESLint across repository |
+| `npm test` | Run full Vitest suite |
+| `npm run test:live` | Run live HTTP smoke tests (`routes-smoke.test.ts`) |
+| `npm run build:next` | Build production bundle (`next build`) |
+| `npm start` | Serve production build (`next start`) |
 
 ---
 
-## Validation and data modes
+## Canonical Routes & Redirects
 
-Use the repository-local tools (on Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`):
-
-```bash
-npm run typecheck
-npm run lint
-npm test
-npm run build:next
-```
-
-The Next build no longer ignores TypeScript errors. ESLint reports existing issues rather than silently disabling rules; a successful build is not a substitute for lint or tests.
-
-For HTTP smoke tests, start the app separately with `npm run dev` (or `npm start` after a build), then run:
-
-```bash
-npm run test:live
-```
-
-`TEST_BASE_URL` defaults to `http://localhost:3000`. `test:live` fails if the server cannot be reached. Ordinary test runs explicitly skip the smoke suite when no server is available. Smoke tests cover public routes, redirects and rejected anonymous/forged-demo-cookie access; they do not prove authenticated RLS, payments or AI integrations.
-
-- **Authentication:** demo cookies do not grant access. Protected pages and privileged actions require verified Supabase authentication and appropriate roles.
-- **Career preview:** `NEXT_PUBLIC_CAREER_DEMO_DATA=true` opts into labeled sample career insights at build time. Leave unset for normal deployments; the default view explains that real personalized insights are not yet connected.
-- **Curriculum:** bundled course content is real educational content and remains available. Enrollment is only confirmed after a successful database save.
-- **Opportunity/CRM data:** database failures must not masquerade as saved writes or seeded operational records. Growth reporting requires numeric `marketing_spend_inr` and positive integer `early_bird_capacity` values in the existing `growth_settings` table, populated from actual business records.
-
-## 🗄️ Database Migrations & Seeding
-
-All SQL files are organized under `supabase/`:
-
-- **Execute Migrations**: Run the DDL scripts in order through the Supabase Dashboard SQL Editor or via CLI:
-  1. `supabase/migrations/supabase_schema.sql`
-  2. `supabase/migrations/supabase_schema_v2.sql`
-  3. `supabase/migrations/create_unstop_ecosystem_tables.sql`
-  4. `supabase/migrations/add_gamification_and_daily_tasks.sql`
-  5. `supabase/migrations/fix_rls_recursion.sql`
-
-- **Populate 2026 Curriculum**: Run `supabase/seeds/seed_2026_curriculum.sql` to seed all 47 interactive courses, 157 modules, and lesson challenges.
-
-- **Regenerate Seed Scripts**:
-  ```bash
-  npx tsx scripts/generate-full-seed-sql.ts
-  ```
+All legacy URLs redirect permanently (`308`) in `next.config.mjs` without chains:
+- `/login` → `/auth/login`, `/signup` → `/auth/signup`, `/forgot-password` → `/auth/forgot`
+- `/dsa`, `/dsa/a2z-sheet` → `/practice/dsa`, `/dsa/problem/:slug` → `/practice/dsa/:slug`
+- `/jobs`, `/internships`, `/compete`, `/hackathons`, `/discover` → `/opportunities` (with type filter)
+- `/resume` → `/career/resume`, `/applications` → `/career/applications`
+- `/certificates/:code` → `/verify/:code`
+- `/dashboard/admin/*` → `/admin/*`, `/dashboard/studio/*` → `/studio/*`, `/dashboard/employer/*` → `/employer/*`
 
 ---
 
-## 🎨 Design Engineering Bar
+## Deployment & Operations (Vercel)
 
-This project strictly adheres to the **Emerald & Pearl** editorial design system and Emil Kowalski's craft engineering principles:
-- **No Layout Reflows**: All interactive elements use GPU-composited transforms (`translate3d`, `scale`) rather than `transition: all`.
-- **Zero Scroll Thrashing**: Carousel progress indicators offload continuous updates directly to `requestAnimationFrame` with zero React re-renders.
-- **Physical Feedback**: Tactile `:active:scale-[0.98]` feedback on clickable surfaces.
-- **Restraint**: High information density without visual clutter; clean 16:9 media with zero layout shift.
+- **Staging:** Push a branch / run Vercel preview deployment connected to your **staging** Supabase project and Razorpay **test-mode** keys (`rzp_test_*`).
+- **Health Check:** `GET /api/health` returns `200` with boolean config readiness and Supabase read latency (`503` if database query fails). No secrets are exposed.
+- **Security Headers:** Configured in `next.config.mjs` (`nosniff`, `DENY` framing, `Referrer-Policy`, `Permissions-Policy`, HSTS, and `Content-Security-Policy-Report-Only` ready to promote to enforcing after staging review).
+- **Monitoring & Rollback:** See [docs/RUNBOOK_BACKUP_ROLLBACK.md](docs/RUNBOOK_BACKUP_ROLLBACK.md) and [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md).
+- **Webhook Compatibility:** Keep legacy webhook paths (`/api/razorpay/webhook`, `/api/webhook/razorpay`) pointing at the same handler as `/api/webhooks/razorpay` until Razorpay Dashboard is updated.
