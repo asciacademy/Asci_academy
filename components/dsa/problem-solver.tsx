@@ -285,7 +285,7 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
     } finally {
       setIsRunning(false)
     }
-  }, [isRunning, isSubmitting, problem, editableInputs, code, language])
+  }, [isRunning, isSubmitting, isMobileScreen, problem, editableInputs, code, language])
 
   // Submit Code (Evaluates ALL test cases)
   const handleSubmitCode = useCallback(async () => {
@@ -393,7 +393,7 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
     } finally {
       setIsSubmitting(false)
     }
-  }, [isRunning, isSubmitting, code, problem, language, submissions])
+  }, [isRunning, isSubmitting, isMobileScreen, code, problem, language, submissions])
 
   // Keyboard Shortcuts: Ctrl+Enter (Run), Ctrl+Shift+Enter (Submit), Alt+Left (Prev), Alt+Right (Next)
   useEffect(() => {
@@ -423,12 +423,12 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
       {/* ========================================================================= */}
       {/* TOP NAVIGATION BAR                                                        */}
       {/* ========================================================================= */}
-      <header className="h-14 border-b border-border bg-card/90 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between gap-2 shrink-0 z-30 select-none">
+      <header className="h-14 border-b border-border bg-card/90 backdrop-blur-md px-2 sm:px-4 flex items-center justify-between gap-1.5 sm:gap-2 shrink-0 z-30 select-none">
         {/* Left Section: Back, Problem Drawer, Navigation, Title */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="flex items-center gap-1 sm:gap-3 min-w-0">
           {/* Logo / Back Link */}
           <Link
-            href="/dsa/a2z-sheet"
+            href="/practice/dsa"
             className="flex items-center gap-2 p-1.5 rounded-full hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors shrink-0"
             title="Return to ASCI A2Z Sheet"
           >
@@ -440,12 +440,12 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
             </span>
           </Link>
 
-          <div className="h-4 w-px bg-border shrink-0" />
+          <div className="h-4 w-px bg-border shrink-0 hidden sm:block" />
 
           {/* Problem List Drawer Trigger */}
           <button
             onClick={() => setDrawerOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border hover:bg-secondary text-xs font-medium text-foreground transition-all shrink-0 cursor-pointer"
+            className="flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-full border border-border hover:bg-secondary text-xs font-medium text-foreground transition-all shrink-0 cursor-pointer"
             title="Browse all 474 problems"
           >
             <ListFilter className="h-3.5 w-3.5 text-primary" />
@@ -511,12 +511,12 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
         </div>
 
         {/* Right Section: Action Buttons */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Algorithmic Diagnostic Hint Helper */}
           <button
             onClick={() => setAxelHintOpen(!axelHintOpen)}
             className={cn(
-              "flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] border text-xs font-semibold transition-all cursor-pointer",
+              "flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-[9px] border text-xs font-semibold transition-all cursor-pointer",
               axelHintOpen
                 ? "bg-[#0D6EFD] text-white border-[#0D6EFD] shadow-xs"
                 : "border-[#0D6EFD]/30 bg-[#0D6EFD]/10 text-[#0D6EFD] hover:bg-[#0D6EFD]/20"
@@ -532,7 +532,7 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
           <button
             onClick={handleRunCode}
             disabled={isRunning || isSubmitting}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-border bg-secondary/60 hover:bg-secondary text-foreground text-xs font-medium transition-all disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-border bg-secondary/60 hover:bg-secondary text-foreground text-xs font-medium transition-all disabled:opacity-50 cursor-pointer"
             title="Run Code on sample test cases (Ctrl + Enter)"
             aria-label="Run code"
           >
@@ -544,7 +544,7 @@ function ProblemSolverSession({ initialProblem }: ProblemSolverProps) {
           <button
             onClick={handleSubmitCode}
             disabled={isRunning || isSubmitting}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-semibold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-semibold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
             title="Submit solution against all test cases (Ctrl + Shift + Enter)"
           >
             {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin text-white" /> : <Check className="h-4 w-4 stroke-[2.5]" />}

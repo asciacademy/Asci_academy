@@ -19,10 +19,10 @@ export default async function CoursePage({
   searchParams,
 }: {
   params: Params;
-  searchParams: Promise<{ error?: string }>;
+  searchParams?: Promise<{ error?: string }>;
 }) {
   const { slug } = await params;
-  const { error } = await searchParams;
+  const { error } = searchParams ? await searchParams : {};
   const data = await loadCourseBySlug(slug);
 
   if (!data) {
