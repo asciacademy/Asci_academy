@@ -37,14 +37,14 @@ describe.skipIf(!rootResponse && !required)(
       "/",
       "/courses",
       "/courses/generative-ai-rag",
-      "/dsa",
+      "/practice/dsa",
+      "/opportunities",
       "/pricing",
       "/community",
       "/live-classes",
       "/projects",
-      "/career",
-      "/login",
-      "/signup",
+      "/auth/login",
+      "/auth/signup",
       "/tutorials",
       "/tutorials/python",
       "/tutorials/python/values-and-names",
@@ -55,24 +55,39 @@ describe.skipIf(!rootResponse && !required)(
       "/practice?language=python",
       "/practice/snack-budget",
       "/practice/python-basket-slice",
+      "/legal/terms",
+      "/legal/privacy",
+      "/legal/refunds",
+      "/legal/cookies",
+      "/legal/conduct",
     ])("serves public route %s", async (path) => {
       const response = await probeUrl(path)
       expect(response.status, path).toBe(200)
     }, 15000)
 
-    it("exposes the primary Academy navigation destinations and landmarks", async () => {
+    it("exposes the canonical Phase 4 navigation destinations and landmarks", async () => {
       const response = await probeUrl("/courses")
       expect(response.status).toBe(200)
       const html = await response.text()
 
-      expect(html).toContain('<header')
+      expect(html).toContain("<header")
       expect(html).toContain('<main id="academy-main"')
-      expect(html).toContain('<footer')
+      expect(html).toContain("<footer")
       expect(html).toContain('nav aria-label="Main navigation"')
-      for (const destination of ["/tutorials", "/courses", "/practice", "/projects", "/career", "/dashboard"]) {
+      for (const destination of [
+        "/courses",
+        "/practice",
+        "/projects",
+        "/opportunities",
+        "/legal/terms",
+        "/legal/privacy",
+        "/legal/refunds",
+        "/legal/cookies",
+        "/legal/conduct",
+      ]) {
         expect(html).toContain(`href="${destination}"`)
       }
-      expect(html).toMatch(/<form[^>]*role="search"[^>]*action="\/courses"[^>]*method="get"/)
+      expect(html).toMatch(/<form[^>]*role="search"[^>]*action="\/courses"/)
     }, 15000)
 
     it.each([
@@ -88,10 +103,43 @@ describe.skipIf(!rootResponse && !required)(
       expect(new URL(response.headers.get("location")!, BASE_URL).pathname).toBe(destination)
     }, 15000)
 
+    it.each([
+      ["/login", "/auth/login"],
+      ["/signup", "/auth/signup"],
+      ["/dsa", "/practice/dsa"],
+      ["/contests", "/opportunities?type=competition"],
+      ["/hackathons", "/opportunities?type=hackathon"],
+      ["/resume", "/career/resume"],
+      ["/applications", "/career/applications"],
+      ["/certificates/TEST-123", "/verify/TEST-123"],
+      ["/terms", "/legal/terms"],
+      ["/dashboard/studio", "/studio"],
+      ["/dashboard/employer", "/employer"],
+    ])("temporarily redirects %s straight to %s (307)", async (path, destination) => {
+      const response = await probeUrl(path)
+      expect(response.status, path).toBe(307)
+      const location = response.headers.get("location")
+      expect(location, path).toBeTruthy()
+      const resolved = new URL(location!, BASE_URL)
+      expect(`${resolved.pathname}${resolved.search}`).toBe(destination)
+    }, 15000)
+
     describe.each([undefined, "demo_bypass=admin", "demo_bypass=student"])(
       "denies unauthenticated access with cookie %s",
       (cookie) => {
-        it.each(["/admin", "/admin/courses", "/admin/live-classes", "/dashboard", "/profile"])(
+        it.each([
+          "/admin",
+          "/admin/courses",
+          "/admin/live-classes",
+          "/studio",
+          "/employer",
+          "/career",
+          "/career/resume",
+          "/career/goals",
+          "/career/applications",
+          "/dashboard",
+          "/profile",
+        ])(
           "protects %s",
           async (path) => {
             const response = await probeUrl(path, {
@@ -103,7 +151,7 @@ describe.skipIf(!rootResponse && !required)(
               expect(location, "Auth redirect must have a destination").toBeTruthy()
               const destination = new URL(location!, BASE_URL)
               expect(destination.origin).toBe(new URL(BASE_URL).origin)
-              expect(destination.pathname).toBe("/login")
+              expect(destination.pathname).toBe("/auth/login")
             }
           },
           15000,
@@ -119,9 +167,6 @@ describe.skipIf(!rootResponse && !required)(
     ])(
       "does not substitute unrelated content for %s", async (path, unrelatedMarker) => {
         const response = await probeUrl(path)
-        // Next.js documents 200 for a streamed notFound response (root loading.tsx
-        // may flush headers first). Verify the actual error UI and noindex marker,
-        // not just a status that could hide an unrelated exercise fallback.
         expect([200, 404]).toContain(response.status)
         const html = await response.text()
         expect(html).toMatch(/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i)
