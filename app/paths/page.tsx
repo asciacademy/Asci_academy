@@ -46,7 +46,7 @@ export default async function PathsPage() {
           title="CS Learning Paths"
           description="Follow a curated sequence of Computer Science courses in recommended order instead of piecing together random playlists."
           actions={
-            <span className="rounded-full border border-[#BFDBFE] bg-[var(--ds-primary-soft)] px-3.5 py-1.5 text-xs font-semibold tabular-nums text-[var(--ds-heading)]">
+            <span className="rounded-full border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-3.5 py-1.5 text-xs font-semibold tabular-nums text-[var(--ds-primary-text)]">
               {list.length} {list.length === 1 ? 'curated path' : 'curated paths'}
             </span>
           }
@@ -60,7 +60,7 @@ export default async function PathsPage() {
           />
         ) : (
           <section aria-labelledby="curated-paths-heading" className="space-y-5">
-            <h2 id="curated-paths-heading" className="us-section-accent font-display text-xl font-bold text-[var(--ds-heading)] sm:text-2xl">
+            <h2 id="curated-paths-heading" className="font-display text-xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-2xl">
               Curated Course Sequences
             </h2>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -73,10 +73,10 @@ export default async function PathsPage() {
 
         <section aria-labelledby="role-roadmaps-heading" className="space-y-5 border-t border-[var(--ds-border)] pt-10">
           <div className="space-y-1">
-            <h2 id="role-roadmaps-heading" className="us-section-accent font-display text-xl font-bold text-[var(--ds-heading)] sm:text-2xl">
+            <h2 id="role-roadmaps-heading" className="font-display text-xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-2xl">
               Specialization Roadmaps
             </h2>
-            <p className="pl-3.5 text-sm text-[var(--ds-text-muted)]">
+            <p className="text-sm text-[var(--ds-text-muted)]">
               Recommended skills, topics, and milestones mapped to core Computer Science domains.
             </p>
           </div>
@@ -88,7 +88,7 @@ export default async function PathsPage() {
                 className="us-card us-card-hover group flex flex-col p-5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-[var(--ds-brand-navy)] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#FFC700]">
+                  <span className="rounded-full bg-[#063992] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white dark:bg-[#006DFF]">
                     TRACK 0{idx + 1}
                   </span>
                   <Badge variant="outline">{track.estimatedWeeks}</Badge>
@@ -123,10 +123,10 @@ export default async function PathsPage() {
         {LEARNING_PATHS.length > 0 && (
           <section aria-labelledby="deep-tracks-heading" className="space-y-5 border-t border-[var(--ds-border)] pt-10">
             <div className="space-y-1">
-              <h2 id="deep-tracks-heading" className="us-section-accent font-display text-xl font-bold text-[var(--ds-heading)] sm:text-2xl">
+              <h2 id="deep-tracks-heading" className="font-display text-xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-2xl">
                 Deep-Dive Engineering Tracks
               </h2>
-              <p className="pl-3.5 text-sm text-[var(--ds-text-muted)]">
+              <p className="text-sm text-[var(--ds-text-muted)]">
                 End-to-end curricula with milestone breakdowns, project builds, and skill matrices.
               </p>
             </div>
@@ -154,7 +154,7 @@ export default async function PathsPage() {
                     {lp.skills.slice(0, 4).map((s) => (
                       <span
                         key={s}
-                        className="rounded-full border border-[#BFDBFE] bg-[var(--ds-primary-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ds-heading)]"
+                        className="rounded-full border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ds-primary-text)]"
                       >
                         {s}
                       </span>

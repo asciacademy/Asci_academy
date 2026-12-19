@@ -159,7 +159,7 @@ export default function PricingPage() {
     <div className="flex min-h-screen flex-col bg-[var(--ds-canvas)] text-[var(--ds-text)]">
       <UnifiedNavbar />
 
-      <main id="main-content" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <main id="main-content" className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <PageHeader
           title="Clear pricing, no surprise renewals"
           description="Core CS courses and tutorials are free. Buy a one-time Course Pass for a single course, or choose Pro or Mentorship for full practice access."
@@ -192,7 +192,7 @@ export default function PricingPage() {
                 }`}
               >
                 <span>Annual</span>
-                <span className="rounded-full bg-[#FFC700] px-2 py-0.5 text-[11px] font-bold text-[#1C4980]">
+                <span className="rounded-full bg-[var(--ds-primary-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ds-primary-text)]">
                   Save 25%
                 </span>
               </button>
@@ -245,7 +245,7 @@ export default function PricingPage() {
           </div>
 
           {/* Course Pass */}
-          <div className="flex flex-col justify-between rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6">
+          <div className="us-card flex flex-col justify-between p-6">
             <div className="space-y-4">
               <div>
                 <h3 className="font-display text-xl font-bold text-[var(--ds-text)]">Course Pass</h3>
@@ -283,7 +283,7 @@ export default function PricingPage() {
           </div>
 
           {/* Pro */}
-          <div className="flex flex-col justify-between rounded-[var(--ds-radius-lg)] border-2 border-[var(--ds-primary)] bg-[var(--ds-surface)] p-6">
+          <div className="flex flex-col justify-between rounded-2xl border-2 border-[var(--ds-primary)] bg-[var(--ds-surface)] p-6 shadow-[var(--ds-shadow-md)]">
             <div className="space-y-4">
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -323,7 +323,7 @@ export default function PricingPage() {
             <button
               type="button"
               onClick={() => handleSelectPlan("pro")}
-              className="mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-4 text-sm font-semibold text-[var(--ds-primary-fg)] transition-colors hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+              className="mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-4 text-sm font-semibold text-[var(--ds-primary-fg)] transition-colors hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
             >
               <span>Choose Pro</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -331,7 +331,7 @@ export default function PricingPage() {
           </div>
 
           {/* Mentorship */}
-          <div className="flex flex-col justify-between rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6">
+          <div className="us-card flex flex-col justify-between p-6">
             <div className="space-y-4">
               <div>
                 <h3 className="font-display text-xl font-bold text-[var(--ds-text)]">Mentorship</h3>
@@ -368,7 +368,7 @@ export default function PricingPage() {
             <button
               type="button"
               onClick={() => handleSelectPlan("mentorship")}
-              className="mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--ds-radius-md)] border border-[var(--ds-primary)] bg-[var(--ds-surface)] px-4 text-sm font-semibold text-[var(--ds-primary)] transition-colors hover:bg-[var(--ds-primary-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+              className="mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--ds-primary)] bg-[var(--ds-surface)] px-4 text-sm font-semibold text-[var(--ds-primary-text)] transition-colors hover:bg-[var(--ds-primary-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
             >
               <span>Choose Mentorship</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -381,9 +381,9 @@ export default function PricingPage() {
           <h2 id="compare-heading" className="font-display text-2xl font-bold text-[var(--ds-text)]">
             Side-by-side comparison
           </h2>
-          <div className="mt-4 overflow-x-auto rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)]">
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)]">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="border-b border-[var(--ds-border)] bg-[var(--ds-canvas)] text-xs font-semibold text-[var(--ds-text-muted)]">
+              <thead className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-muted)] text-xs font-semibold text-[var(--ds-text-muted)]">
                 <tr>
                   <th className="px-4 py-3">Feature</th>
                   <th className="px-4 py-3 text-center">Free</th>
@@ -418,7 +418,7 @@ export default function PricingPage() {
         {/* Renewal & Refund Terms */}
         <section
           aria-labelledby="terms-heading"
-          className="mt-12 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6 sm:p-8"
+          className="mt-12 rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6 sm:p-8"
         >
           <h2 id="terms-heading" className="font-display text-xl font-bold text-[var(--ds-text)]">
             Renewal &amp; refund terms

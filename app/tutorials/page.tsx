@@ -49,7 +49,7 @@ export default function TutorialsPage() {
           description="Pick a language, read a focused lesson, inspect or run the example, and check your understanding. Every tutorial track is free."
           actions={
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--ds-heading)]">
-              <span className="rounded-full border border-[#BFDBFE] bg-[var(--ds-primary-soft)] px-3.5 py-1.5">
+              <span className="rounded-full border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-3.5 py-1.5 text-[var(--ds-primary-text)]">
                 {catalogLanguages.length} tracks
               </span>
               <span className="rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3.5 py-1.5 text-[var(--ds-text-muted)]">

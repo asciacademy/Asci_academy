@@ -339,21 +339,21 @@ export function UnstopSprintAndCareerDuo({
 }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <div className="flex flex-col justify-between rounded-2xl border border-[#BFDBFE] bg-[var(--us-tint-blue)] p-5 dark:border-[#3B82F6]/30">
+      <div className="flex flex-col justify-between rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ds-surface)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--ds-primary)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ds-primary-text)]">
               <Code2 className="h-3 w-3" aria-hidden />
               Practice Track
             </span>
-            <h3 className="font-display mt-2.5 text-[16.5px] font-bold text-[var(--ds-heading)]">
+            <h3 className="font-display mt-2.5 text-[16.5px] font-semibold text-[var(--ds-heading)]">
               Daily Coding &amp; 474 DSA Sheet
             </h3>
             <p className="mt-1 text-[13px] leading-relaxed text-[var(--ds-text-muted)]">
               Sharpen fundamentals across {PRACTICE_PROBLEMS.length} interactive drills and the structured DSA roadmap.
             </p>
           </div>
-          <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[var(--ds-surface)] text-[var(--ds-primary)] shadow-xs sm:grid">
+          <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[var(--ds-primary-text)] sm:grid">
             <Zap className="h-5 w-5" aria-hidden />
           </span>
         </div>
@@ -367,21 +367,21 @@ export function UnstopSprintAndCareerDuo({
           </Link>
           <Link
             href="/practice/dsa"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[var(--ds-surface)] px-3.5 text-[12.5px] font-semibold text-[var(--ds-heading)] transition-colors hover:bg-[var(--ds-primary-soft)] dark:border-[#3B82F6]/30"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-3.5 text-[12.5px] font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary-text)]"
           >
             Open 474 DSA
           </Link>
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-2xl border border-[#FDE68A] bg-[var(--us-tint-amber)] p-5 dark:border-[#F59E0B]/30">
+      <div className="flex flex-col justify-between rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface-muted)] p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ds-surface)] px-2.5 py-0.5 text-[11px] font-bold text-[#B45309] dark:text-[#FCD34D]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ds-primary-text)]">
               <FileSearch className="h-3 w-3" aria-hidden />
               Career Readiness
             </span>
-            <h3 className="font-display mt-2.5 text-[16.5px] font-bold text-[var(--ds-heading)]">
+            <h3 className="font-display mt-2.5 text-[16.5px] font-semibold text-[var(--ds-heading)]">
               Resume ATS &amp; Skill Matching
             </h3>
             <p className="mt-1 text-[13px] leading-relaxed text-[var(--ds-text-muted)]">
@@ -390,14 +390,14 @@ export function UnstopSprintAndCareerDuo({
                 : `Your profile is ${profilePct}% ready. Tag 3+ skills and scan your resume for stronger role matches.`}
             </p>
           </div>
-          <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[var(--ds-surface)] text-[#B45309] shadow-xs dark:text-[#FCD34D] sm:grid">
+          <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[var(--ds-primary-text)] sm:grid">
             <Sparkles className="h-5 w-5" aria-hidden />
           </span>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Link
             href="/career/resume-analyzer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#1C4980] px-4 text-[12.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#143763] active:scale-[0.97]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--ds-heading)] px-4 text-[12.5px] font-semibold text-[var(--ds-canvas)] transition-opacity hover:opacity-90 active:scale-[0.97]"
           >
             Check Resume ATS
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -789,7 +789,7 @@ export function UnstopRightRail({
       <div className={`us-card p-5 ${hideMomentumOnMobile ? 'hidden xl:block' : ''}`}>
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#1C4980] text-[14px] font-bold text-white ring-2 ring-[var(--ds-primary-soft)]">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#063992] text-[14px] font-semibold text-white ring-2 ring-[var(--ds-primary-soft)] dark:bg-[#006DFF]">
               {initials}
             </span>
             <div className="min-w-0">
@@ -910,7 +910,7 @@ export function UnstopRightRail({
                   cy="30"
                   r={r}
                   fill="none"
-                  stroke={profilePct === 100 ? '#059669' : '#0073E6'}
+                  stroke={profilePct === 100 ? '#059669' : '#0259FB'}
                   strokeWidth="5.5"
                   strokeLinecap="round"
                   strokeDasharray={c}
@@ -970,12 +970,12 @@ export function UnstopRightRail({
           href="/dashboard/live-classes"
           className="us-navy-band group block rounded-2xl p-5 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98]"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#FFC700]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" aria-hidden />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#29BFFB]" aria-hidden />
             Upcoming Live Class
           </span>
           <p className="font-display mt-3 text-[16px] font-bold leading-snug text-white">{live.title}</p>
-          <p className="mt-1 text-[12.5px] text-[#DCEBFE]">
+          <p className="mt-1 text-[12.5px] text-white/80">
             {live.instructor ? `${live.instructor} · ` : ''}
             {new Date(live.starts_at).toLocaleString('en-IN', {
               weekday: 'short',
@@ -987,7 +987,7 @@ export function UnstopRightRail({
             })}{' '}
             IST
           </p>
-          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#FFC700] px-3.5 py-1.5 text-[12px] font-bold text-[#1C4980]">
+          <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#063992]">
             Save your seat
             <ArrowRight
               className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"

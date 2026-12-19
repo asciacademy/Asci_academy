@@ -108,8 +108,8 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
   const chip = (active: boolean) =>
     `inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
       active
-        ? 'border-[var(--ds-primary)] bg-[var(--ds-primary)] text-white shadow-[0_2px_8px_-2px_rgba(0,115,230,0.4)]'
-        : 'border-[var(--ds-border)] bg-[var(--ds-canvas)] text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-heading)]'
+        ? 'border-[var(--ds-primary)] bg-[var(--ds-primary)] text-white'
+        : 'border-[var(--ds-border)] bg-[var(--ds-surface-muted)] text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-heading)]'
     }`;
 
   const href = (patch: Partial<Record<'q' | 'topic' | 'level' | 'length' | 'access', string | undefined>>) => {
@@ -150,7 +150,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
           description="Structured Computer Science courses across programming, DSA, web, SQL, systems, and AI. Every reading is free; optional Course Passes unlock graded checks and certificates."
           actions={
             <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ds-heading)]">
-              <span className="rounded-full border border-[#BFDBFE] bg-[var(--ds-primary-soft)] px-3.5 py-1.5 tabular-nums">
+              <span className="rounded-full border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-3.5 py-1.5 tabular-nums text-[var(--ds-primary-text)]">
                 {totalMatches} {totalMatches === 1 ? 'course' : 'courses'}
               </span>
               <span className="rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3.5 py-1.5 tabular-nums text-[var(--ds-text-muted)]">
@@ -163,21 +163,21 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
         {paths.length > 0 && !filtered && (
           <div className="us-navy-band flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 sm:px-7">
             <div className="flex items-center gap-3.5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/15 text-[#FFC700]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/15 text-[#29BFFB]">
                 <Layers className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-display text-base font-bold text-white">
+                <p className="font-display text-base font-semibold text-white">
                   Prefer a step-by-step CS roadmap?
                 </p>
-                <p className="text-xs text-[#DCEBFE]">
+                <p className="text-xs text-white/80">
                   {paths.length} structured learning paths organize courses in recommended order.
                 </p>
               </div>
             </div>
             <Link
               href="/paths"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#FFC700] px-5 text-xs font-bold text-[#1C4980] transition-opacity hover:opacity-95"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-5 text-xs font-semibold text-[#063992] transition-opacity hover:opacity-95"
             >
               <span>Explore learning paths</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -306,7 +306,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             {courses.length > 0 && (
               <section aria-labelledby="catalog-courses-heading" className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <h2 id="catalog-courses-heading" className="us-section-accent font-display text-xl font-bold text-[var(--ds-heading)] sm:text-2xl">
+                  <h2 id="catalog-courses-heading" className="font-display text-xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-2xl">
                     Published courses
                   </h2>
                 </div>
@@ -335,10 +335,10 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
               <section aria-labelledby="core-tracks-heading" className="space-y-5">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <h2 id="core-tracks-heading" className="us-section-accent font-display text-xl font-bold text-[var(--ds-heading)] sm:text-2xl">
+                    <h2 id="core-tracks-heading" className="font-display text-xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-2xl">
                       Core CS &amp; engineering tracks
                     </h2>
-                    <p className="mt-1 pl-3.5 text-sm text-[var(--ds-text-muted)]">
+                    <p className="mt-1 text-sm text-[var(--ds-text-muted)]">
                       In-depth tracks across programming languages, DSA, databases, systems, AI, and web engineering.
                     </p>
                   </div>

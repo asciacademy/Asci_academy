@@ -80,8 +80,8 @@ function Hero({
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[var(--ds-primary-soft)] px-3 py-1 font-mono text-[11px] font-bold text-[var(--ds-primary)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" aria-hidden />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--ds-primary-text)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--ds-primary)]" aria-hidden />
             {note}
           </span>
           <h1 className="font-display mt-2.5 text-balance text-[25px] font-bold leading-[1.16] tracking-[-0.025em] text-[var(--ds-heading)] sm:text-[30px]">
@@ -249,14 +249,14 @@ async function StudentHome({ profile }: { profile: Profile }) {
       value: certificates.length,
       href: '/dashboard/certificates',
       icon: Award,
-      tone: 'bg-[var(--us-tint-amber)] text-[#B45309] dark:text-[#FCD34D]',
+      tone: 'bg-[var(--ds-surface-muted)] text-[var(--ds-primary-text)]',
     },
     {
       label: 'Saved items',
       value: savedIds.size,
       href: '/dashboard/saved',
       icon: Bookmark,
-      tone: 'bg-[var(--us-tint-lavender)] text-[#6D28D9] dark:text-[#A78BFA]',
+      tone: 'bg-[var(--ds-surface-muted)] text-[var(--ds-primary-text)]',
     },
   ] as const;
 
@@ -274,7 +274,7 @@ async function StudentHome({ profile }: { profile: Profile }) {
         {current ? (
           <Link
             href={`/learn/${current.course.slug}`}
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-[13.5px] font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-[13.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
           >
             <PlayCircle className="h-4 w-4" aria-hidden />
             Resume learning
@@ -282,7 +282,7 @@ async function StudentHome({ profile }: { profile: Profile }) {
         ) : (
           <Link
             href="/dashboard/courses"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-[13.5px] font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-[13.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
           >
             <Library className="h-4 w-4" aria-hidden />
             Browse CS courses
@@ -389,20 +389,20 @@ async function StudentHome({ profile }: { profile: Profile }) {
           ) : (
             <section className="us-navy-band flex flex-col items-start justify-between gap-5 rounded-2xl p-6 sm:flex-row sm:items-center">
               <div className="max-w-[50ch] space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold text-[#FFC700]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-semibold text-white">
                   Recommended First Step
                 </span>
                 <h2 className="font-display text-xl font-bold leading-snug text-white">
                   Enroll in your first Computer Science course
                 </h2>
-                <p className="text-[13px] leading-relaxed text-[#DCEBFE]">
+                <p className="text-[13px] leading-relaxed text-white/80">
                   All readings and language tutorials are free. Your progress saves automatically across lessons and browser code labs.
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">
                 <Link
                   href="/dashboard/courses"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#FFC700] px-5 text-[13px] font-bold text-[#1C4980] transition-opacity hover:opacity-95"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-[13px] font-semibold text-[#063992] transition-opacity hover:opacity-95"
                 >
                   <span>Browse courses</span>
                   <ArrowRight className="h-4 w-4" aria-hidden />
@@ -561,15 +561,15 @@ async function EmployerHome({ profile }: { profile: Profile }) {
       >
         <Link
           href="/employer/listings/new"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-[#0073E6] px-5 text-[13.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#005BB8] active:scale-[0.97]"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-[13.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97]"
         >
           <PlusCircle className="h-4 w-4" aria-hidden /> Post a listing
         </Link>
         <Link
           href="/employer/applicants"
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E2E2E2] bg-white px-4 text-[13.5px] font-semibold text-[#1C4980] transition-colors hover:border-[#0073E6]/40 hover:bg-[#F2F8FE]"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-[13.5px] font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)]"
         >
-          <Users className="h-4 w-4 text-[#0073E6]" aria-hidden /> Review applicants
+          <Users className="h-4 w-4 text-[var(--ds-primary-text)]" aria-hidden /> Review applicants
         </Link>
       </Hero>
 
@@ -605,7 +605,7 @@ async function EmployerHome({ profile }: { profile: Profile }) {
           label="Applicants"
           value={totalApplicants ?? 0}
           href="/employer/applicants"
-          icon={<Users className="h-4 w-4 text-[#0073E6]" />}
+          icon={<Users className="h-4 w-4 text-[var(--ds-primary-text)]" />}
           trend={`${newApplicants ?? 0} new`}
         />
       </div>
@@ -614,14 +614,14 @@ async function EmployerHome({ profile }: { profile: Profile }) {
         <section>
           <UnstopSectionHeading title="Latest Applicants" href="/employer/applicants" />
           {recent.length ? (
-            <ul data-stagger className="divide-y divide-[#E2E8F0] overflow-hidden rounded-2xl border border-[#E2E2E2] bg-white">
+            <ul data-stagger className="divide-y divide-[var(--ds-border)] overflow-hidden rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)]">
               {recent.map((a) => (
                 <li key={a.id}>
                   <Link
                     href={a.applicant?.id ? `/employer/candidates/${a.applicant.id}` : '/employer/applicants'}
-                    className="flex items-center gap-3 p-4 transition-colors hover:bg-[#F6F8FA]"
+                    className="flex items-center gap-3 p-4 transition-colors hover:bg-[var(--ds-surface-muted)]"
                   >
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#F2F8FE] text-[13px] font-bold text-[#0073E6]">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--ds-primary-soft)] text-[13px] font-semibold text-[var(--ds-primary-text)]">
                       {(a.applicant?.full_name || '?')
                         .split(' ')
                         .map((p) => p[0])
@@ -630,10 +630,10 @@ async function EmployerHome({ profile }: { profile: Profile }) {
                         .toUpperCase()}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[14px] font-bold text-[#1C4980]">
+                      <p className="truncate text-[14px] font-semibold text-[var(--ds-heading)]">
                         {a.applicant?.full_name || 'Applicant'}
                       </p>
-                      <p className="truncate text-[12px] text-[#64748B]">
+                      <p className="truncate text-[12px] text-[var(--ds-text-muted)]">
                         {a.opportunity?.title} · {formatDate(a.created_at)}
                       </p>
                     </div>
@@ -656,13 +656,13 @@ async function EmployerHome({ profile }: { profile: Profile }) {
                 <li key={l.id}>
                   <Link
                     href={`/employer/listings/${l.id}`}
-                    className="tl-card-interactive group flex items-center justify-between gap-3 rounded-xl border border-[#E2E2E2] bg-white p-3.5"
+                    className="us-card us-card-hover group flex items-center justify-between gap-3 p-3.5"
                   >
                     <span className="min-w-0">
-                      <span className="block truncate text-[13.5px] font-bold text-[#1C4980] group-hover:text-[#0073E6]">
+                      <span className="block truncate text-[13.5px] font-semibold text-[var(--ds-heading)] group-hover:text-[var(--ds-primary-text)]">
                         {l.title}
                       </span>
-                      <span className="block text-[12px] capitalize text-[#64748B]">
+                      <span className="block text-[12px] capitalize text-[var(--ds-text-muted)]">
                         {l.kind}
                         {l.deadline ? ` · ${daysLeft(l.deadline)}` : ''}
                       </span>
@@ -734,13 +734,13 @@ async function AdminHome({ profile }: { profile: Profile }) {
       >
         <Link
           href="/admin/opportunities"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-[#0073E6] px-5 text-[13.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#005BB8] active:scale-[0.97]"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-[13.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97]"
         >
           <ShieldCheck className="h-4 w-4" aria-hidden /> Review queue
         </Link>
         <Link
           href="/admin/analytics"
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E2E2E2] bg-white px-4 text-[13.5px] font-semibold text-[#1C4980] transition-colors hover:border-[#0073E6]/40 hover:bg-[#F2F8FE]"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-[13.5px] font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)]"
         >
           Analytics
         </Link>
@@ -765,14 +765,14 @@ async function AdminHome({ profile }: { profile: Profile }) {
           label="Members"
           value={totalUsers ?? 0}
           href="/admin/users"
-          icon={<Users className="h-4 w-4 text-[#0073E6]" />}
+          icon={<Users className="h-4 w-4 text-[var(--ds-primary-text)]" />}
           trend="All roles"
         />
         <StatTile
           label="Live listings"
           value={liveOpps ?? 0}
           href="/dashboard/opportunities"
-          icon={<Sparkles className="h-4 w-4 text-[#05C165]" />}
+          icon={<Sparkles className="h-4 w-4 text-[var(--ds-success)]" />}
           trend="Published"
         />
       </div>

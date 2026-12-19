@@ -14,7 +14,6 @@ import {
   MessageSquareCode,
   PlayCircle,
   Search,
-  Sparkles,
   Target,
   Terminal,
   Video,
@@ -24,6 +23,7 @@ import UnstopFooter from '@/components/unstop-landing/UnstopFooter';
 import { HomeSandbox } from '@/components/home/HomeSandbox';
 import { HomeFaq } from '@/components/home/HomeFaq';
 import CourseCard from '@/components/learn/CourseCard';
+import { BRAND } from '@/lib/brand';
 import { getViewerId } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { supabaseConfigured } from '@/lib/supabase/env';
@@ -69,53 +69,41 @@ type LandingPath = {
   courseCount: number;
 };
 
-const HERO_BENTO = [
+const HERO_DESTINATIONS = [
   {
     title: 'CS Courses',
     subtitle: 'Structured modules & quizzes',
     href: '/courses',
-    tint: 'bg-[var(--us-tint-blue)] border-[#C7E0FA]',
-    iconWrap: 'bg-white text-[#0073E6] border-[#BFDBFE]',
     icon: BookOpen,
   },
   {
     title: 'Tutorials',
     subtitle: `${LEARNING_LANGUAGES.length} free language tracks`,
     href: '/tutorials',
-    tint: 'bg-[var(--us-tint-lavender)] border-[#DDD6FE]',
-    iconWrap: 'bg-white text-[#6D28D9] border-[#DDD6FE]',
     icon: Code2,
   },
   {
     title: 'DSA Sheet',
     subtitle: '474 interview problems',
     href: '/practice/dsa',
-    tint: 'bg-[var(--us-tint-mint)] border-[#A7F3D0]',
-    iconWrap: 'bg-white text-[#047857] border-[#A7F3D0]',
     icon: Target,
   },
   {
     title: 'Projects',
     subtitle: `${GUIDED_PROJECTS.length} guided CS builds`,
     href: '/projects',
-    tint: 'bg-[var(--us-tint-amber)] border-[#FDE68A]',
-    iconWrap: 'bg-white text-[#B45309] border-[#FDE68A]',
     icon: FolderGit2,
   },
   {
     title: 'Learning Paths',
     subtitle: 'Ordered course roadmaps',
     href: '/paths',
-    tint: 'bg-[var(--us-tint-cyan)] border-[#A5F3FC]',
-    iconWrap: 'bg-white text-[#0E7490] border-[#A5F3FC]',
     icon: Layers,
   },
   {
     title: 'Live Classes',
     subtitle: 'Scheduled instructor sessions',
     href: '/live-classes',
-    tint: 'bg-[var(--us-tint-rose)] border-[#FECDD3]',
-    iconWrap: 'bg-white text-[#BE123C] border-[#FECDD3]',
     icon: Video,
   },
 ] as const;
@@ -127,7 +115,6 @@ const CS_SUBJECTS = [
     desc: 'Variables, control flow, functions & problem solving',
     href: '/courses?topic=programming',
     icon: Terminal,
-    color: 'text-[#0073E6] bg-[#EBF4FF]',
   },
   {
     label: 'Data Structures & Algorithms',
@@ -135,7 +122,6 @@ const CS_SUBJECTS = [
     desc: 'Arrays, trees, graphs, DP & Big-O complexity',
     href: '/practice/dsa',
     icon: Cpu,
-    color: 'text-[#047857] bg-[#E8F9F0]',
   },
   {
     label: 'Web & Full-Stack',
@@ -143,7 +129,6 @@ const CS_SUBJECTS = [
     desc: 'HTML, CSS, JavaScript, React & Next.js',
     href: '/courses?topic=web-development',
     icon: Globe,
-    color: 'text-[#6D28D9] bg-[#F1ECFF]',
   },
   {
     label: 'Databases & SQL',
@@ -151,7 +136,6 @@ const CS_SUBJECTS = [
     desc: 'Relational modeling, JOINs, indexes & queries',
     href: '/courses?topic=data-ai',
     icon: Database,
-    color: 'text-[#B45309] bg-[#FFF6DC]',
   },
   {
     label: 'Linux, Cloud & Containers',
@@ -159,7 +143,6 @@ const CS_SUBJECTS = [
     desc: 'Shell workflows, OS basics, Docker & deployment',
     href: '/courses?topic=cloud-devops',
     icon: Layers,
-    color: 'text-[#0E7490] bg-[#E6F7FA]',
   },
   {
     label: 'Git & Developer Workflow',
@@ -167,7 +150,6 @@ const CS_SUBJECTS = [
     desc: 'Version control, branching, PRs & collaboration',
     href: '/courses?topic=tools-workflow',
     icon: GitBranch,
-    color: 'text-[#BE123C] bg-[#FFF0ED]',
   },
   {
     label: 'Coding Practice Labs',
@@ -175,7 +157,6 @@ const CS_SUBJECTS = [
     desc: 'Interactive exercises & self-check quizzes',
     href: '/practice',
     icon: PlayCircle,
-    color: 'text-[#1C4980] bg-[#DCEBFE]',
   },
   {
     label: 'Technical Interviews',
@@ -183,7 +164,6 @@ const CS_SUBJECTS = [
     desc: 'Portfolios, problem walkthroughs & prep',
     href: '/courses?topic=career-skills',
     icon: MessageSquareCode,
-    color: 'text-[#005BB8] bg-[#EBF4FF]',
   },
 ] as const;
 
@@ -348,42 +328,43 @@ export default async function LandingPage() {
       <UnifiedNavbar signedIn={signedIn} />
 
       <main id="main-content">
-        {/* 1. Unstop-Inspired Split Hero + Pastel CS Bento Grid */}
+        {/* 1. Centered Apple-Style Hero + Unified Bento Dock */}
         <section className="us-hero-surface border-b border-[var(--ds-border)]">
-          <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:px-8 lg:py-16">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#BFDBFE] bg-[var(--ds-primary-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ds-heading)]">
-                <Sparkles className="h-3.5 w-3.5 text-[var(--ds-primary)]" aria-hidden="true" />
-                <span>Learn. Build. Become.</span>
-                <span className="h-1 w-1 rounded-full bg-[var(--ds-highlight)]" aria-hidden="true" />
-                <span className="text-[var(--ds-primary)]">Computer Science Platform</span>
+          <div className="mx-auto w-full max-w-[1240px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+            <div className="mx-auto flex max-w-[780px] flex-col items-center text-center">
+              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ds-text-muted)] shadow-[var(--ds-shadow-sm)]">
+                <span className="grid h-5 w-5 place-items-center overflow-hidden rounded-md bg-white ring-1 ring-black/8">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={BRAND.logo}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+                <span className="font-semibold text-[var(--ds-heading)]">Learn. Build. Become.</span>
+                <span aria-hidden="true" className="text-[var(--ds-border-strong)]">·</span>
+                <span>Computer Science Platform</span>
               </div>
 
-              <div className="space-y-3">
-                <h1 className="font-display text-[36px] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--ds-heading)] sm:text-[48px] lg:text-[54px]">
-                  Master{' '}
-                  <span className="relative inline-block text-[var(--ds-primary)]">
-                    Computer Science
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-1 h-2 rounded-full bg-[var(--ds-highlight)]/70"
-                    />
-                  </span>{' '}
-                  by Building.
-                </h1>
-                <p className="max-w-[54ch] text-base leading-7 text-[var(--ds-text-muted)] sm:text-[17px]">
-                  Structured CS courses, {LEARNING_LANGUAGES.length} free language tutorial tracks, browser code execution, and the 474 DSA sheet — all organized in one focused learning platform.
-                </p>
-              </div>
+              <h1 className="font-display text-[38px] font-bold leading-[1.06] tracking-[-0.035em] text-[var(--ds-heading)] sm:text-[54px] lg:text-[64px]">
+                Master Computer Science{' '}
+                <span className="asci-logo-gradient-text">by Building.</span>
+              </h1>
 
-              {/* Prominent Unstop Pill Search */}
+              <p className="mt-5 max-w-[56ch] text-[16px] leading-[1.6] text-[var(--ds-text-muted)] sm:text-[18px]">
+                Structured CS courses, {LEARNING_LANGUAGES.length} free language tutorial tracks, browser code execution, and the 474 DSA sheet — designed in one calm workspace.
+              </p>
+
+              {/* Centered Pill Search */}
               <form
                 action="/courses"
                 method="get"
                 role="search"
-                className="flex max-w-[520px] items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] p-1.5 shadow-[var(--ds-shadow-sm)] transition-colors focus-within:border-[var(--ds-primary)] focus-within:ring-2 focus-within:ring-[var(--ds-primary)]/15"
+                className="mt-8 flex w-full max-w-[540px] items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] p-1.5 shadow-[var(--ds-shadow-sm)] transition-colors focus-within:border-[var(--ds-primary)] focus-within:ring-2 focus-within:ring-[var(--ds-primary)]/15"
               >
-                <Search className="ml-3 h-4 w-4 shrink-0 text-[var(--ds-text-muted)]" aria-hidden="true" />
+                <Search className="ml-3.5 h-4 w-4 shrink-0 text-[var(--ds-text-muted)]" aria-hidden="true" />
                 <label htmlFor="hero-course-search" className="sr-only">
                   Search Computer Science courses
                 </label>
@@ -402,64 +383,58 @@ export default async function LandingPage() {
                 </button>
               </form>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/courses"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--ds-brand-navy)] px-6 text-sm font-semibold text-white shadow-[var(--ds-shadow-sm)] transition-colors hover:bg-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--ds-heading)] px-6 text-sm font-semibold text-[var(--ds-canvas)] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
                 >
                   <span>Explore CS courses</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/paths"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-6 text-sm font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-6 text-sm font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
                 >
                   View learning paths
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-[var(--ds-text-muted)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#059669]" aria-hidden="true" />
-                  Free core readings &amp; tutorials
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[var(--ds-primary)]" aria-hidden="true" />
-                  {totalTutorialLessons} published tutorial lessons
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[var(--ds-highlight)]" aria-hidden="true" />
-                  JS &amp; Python run locally in browser
-                </span>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[var(--ds-text-muted)]">
+                <span>Free core readings &amp; tutorials</span>
+                <span aria-hidden="true" className="text-[var(--ds-border-strong)]">•</span>
+                <span>{totalTutorialLessons} published tutorial lessons</span>
+                <span aria-hidden="true" className="text-[var(--ds-border-strong)]">•</span>
+                <span>JS &amp; Python run locally in browser</span>
               </div>
             </div>
 
-            {/* Right: Unstop-Signature 2x3 Pastel CS Bento Tiles */}
-            <div className="grid grid-cols-2 gap-3.5 sm:gap-4" aria-label="Quick CS learning destinations">
-              {HERO_BENTO.map((tile) => {
+            {/* Clean Apple 6-Tile Bento Dock */}
+            <div
+              className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+              aria-label="Quick CS learning destinations"
+            >
+              {HERO_DESTINATIONS.map((tile) => {
                 const Icon = tile.icon;
                 return (
                   <Link
                     key={tile.title}
                     href={tile.href}
-                    className={`group flex min-h-[126px] flex-col justify-between rounded-2xl border p-4 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[var(--ds-shadow-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] sm:p-5 ${tile.tint}`}
+                    className="group flex flex-col justify-between rounded-2xl border border-[var(--ds-border)] bg-[#F5F5F7] p-4 transition-all duration-150 hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] dark:border-[#1F1F1F] dark:bg-[#0A0A0A] dark:hover:border-[#333333] dark:hover:bg-[#111111]"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <span
-                        className={`grid h-10 w-10 place-items-center rounded-xl border shadow-2xs ${tile.iconWrap}`}
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
+                    <div className="flex items-center justify-between">
+                      <span className="grid h-9 w-9 place-items-center rounded-xl border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[var(--ds-primary-text)] transition-colors group-hover:bg-[var(--ds-primary)] group-hover:text-white dark:bg-[#141414]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <ArrowRight
-                        className="h-4 w-4 text-[var(--ds-heading)] opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:opacity-100"
+                        className="h-3.5 w-3.5 text-[var(--ds-text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--ds-primary-text)]"
                         aria-hidden="true"
                       />
                     </div>
                     <div className="mt-4">
-                      <p className="font-display text-[15px] font-bold leading-tight text-[var(--ds-heading)] sm:text-[16px]">
+                      <p className="font-display text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--ds-heading)]">
                         {tile.title}
                       </p>
-                      <p className="mt-0.5 text-xs text-[var(--ds-text-muted)]">
+                      <p className="mt-0.5 text-[12px] leading-snug text-[var(--ds-text-muted)]">
                         {tile.subtitle}
                       </p>
                     </div>
@@ -473,72 +448,74 @@ export default async function LandingPage() {
         {/* 2. Featured Computer Science Courses */}
         <section
           aria-labelledby="courses-heading"
-          className="mx-auto w-full max-w-[1280px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+          className="bg-[var(--ds-canvas)]"
         >
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <h2
-                id="courses-heading"
-                className="us-section-accent font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-3xl"
+          <div className="mx-auto w-full max-w-[1240px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <h2
+                  id="courses-heading"
+                  className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--ds-heading)] sm:text-[32px]"
+                >
+                  Featured Computer Science Courses
+                </h2>
+                <p className="max-w-[62ch] text-sm leading-6 text-[var(--ds-text-muted)]">
+                  {catalogIsFallback
+                    ? 'Core starter courses available right now. Every reading is free; optional Course Passes unlock graded checks and certificates.'
+                    : 'Published courses reviewed by the ASCI team. Every reading is free; optional Course Passes unlock graded checks and certificates.'}
+                </p>
+              </div>
+              <Link
+                href="/courses"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-sm font-medium text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary-text)]"
               >
-                Featured Computer Science Courses
-              </h2>
-              <p className="max-w-[62ch] pl-3.5 text-sm leading-6 text-[var(--ds-text-muted)]">
-                {catalogIsFallback
-                  ? 'Core starter courses available right now. Every reading is free; optional Course Passes unlock graded checks and certificates.'
-                  : 'Published courses reviewed by the ASCI team. Every reading is free; optional Course Passes unlock graded checks and certificates.'}
-              </p>
+                <span>View all courses</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
-            <Link
-              href="/courses"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-sm font-semibold text-[var(--ds-primary)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)]"
-            >
-              <span>View all courses</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
 
-          {courses.length === 0 ? (
-            <div className="us-card mt-8 p-10 text-center">
-              <p className="text-sm font-semibold text-[var(--ds-heading)]">No published courses listed yet</p>
-              <p className="mt-1 text-sm text-[var(--ds-text-muted)]">
-                Start with the{' '}
-                <Link href="/tutorials" className="font-semibold text-[var(--ds-primary)] underline">
-                  tutorial library
-                </Link>{' '}
-                in the meantime.
-              </p>
-            </div>
-          ) : (
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {courses.map((course) => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </div>
-          )}
+            {courses.length === 0 ? (
+              <div className="us-card mt-8 p-10 text-center">
+                <p className="text-sm font-semibold text-[var(--ds-heading)]">No published courses listed yet</p>
+                <p className="mt-1 text-sm text-[var(--ds-text-muted)]">
+                  Start with the{' '}
+                  <Link href="/tutorials" className="font-semibold text-[var(--ds-primary-text)] underline">
+                    tutorial library
+                  </Link>{' '}
+                  in the meantime.
+                </p>
+              </div>
+            ) : (
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {courses.map((course) => (
+                  <CourseCard key={course.id} course={course} />
+                ))}
+              </div>
+            )}
+          </div>
         </section>
 
         {/* 3. Explore by Core CS Subject */}
         <section
           aria-labelledby="subjects-heading"
-          className="border-y border-[var(--ds-border)] bg-[var(--ds-surface)]"
+          className="border-y border-[var(--ds-border)] bg-[#F5F5F7] dark:bg-[#050505]"
         >
-          <div className="mx-auto w-full max-w-[1280px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="mx-auto w-full max-w-[1240px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-1.5">
                 <h2
                   id="subjects-heading"
-                  className="us-section-accent font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-3xl"
+                  className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--ds-heading)] sm:text-[32px]"
                 >
                   Explore by CS Subject
                 </h2>
-                <p className="max-w-[60ch] pl-3.5 text-sm leading-6 text-[var(--ds-text-muted)]">
+                <p className="max-w-[60ch] text-sm leading-6 text-[var(--ds-text-muted)]">
                   Jump directly into foundational computer science disciplines and hands-on coding labs.
                 </p>
               </div>
               <Link
                 href="/explore"
-                className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-[var(--ds-primary)] hover:underline"
+                className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-[var(--ds-primary-text)] hover:underline"
               >
                 Explore everything
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -555,18 +532,18 @@ export default async function LandingPage() {
                     className="us-card us-card-hover group flex flex-col justify-between p-5"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <span className={`grid h-10 w-10 place-items-center rounded-xl ${subject.color}`}>
+                      <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] transition-colors group-hover:bg-[var(--ds-primary)] group-hover:text-white">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="rounded-full border border-[var(--ds-border)] bg-[var(--ds-canvas)] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[var(--ds-text-muted)]">
+                      <span className="rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface-muted)] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[var(--ds-text-muted)]">
                         {subject.tag}
                       </span>
                     </div>
-                    <div className="mt-4 space-y-1">
-                      <h3 className="text-[15.5px] font-bold leading-snug text-[var(--ds-heading)] group-hover:text-[var(--ds-primary)]">
+                    <div className="mt-5 space-y-1">
+                      <h3 className="text-[15.5px] font-semibold leading-snug tracking-[-0.015em] text-[var(--ds-heading)] group-hover:text-[var(--ds-primary-text)]">
                         {subject.label}
                       </h3>
-                      <p className="text-xs leading-5 text-[var(--ds-text-muted)]">
+                      <p className="text-[12.5px] leading-5 text-[var(--ds-text-muted)]">
                         {subject.desc}
                       </p>
                     </div>
@@ -580,23 +557,23 @@ export default async function LandingPage() {
         {/* 4. Interactive Browser Code Sandbox */}
         <section
           aria-labelledby="sandbox-heading"
-          className="bg-[var(--ds-primary-soft)]/70"
+          className="bg-[var(--ds-canvas)]"
         >
-          <div className="mx-auto grid w-full max-w-[1280px] items-center gap-8 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:px-8">
+          <div className="mx-auto grid w-full max-w-[1240px] items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 lg:px-8">
             <div className="space-y-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[var(--ds-surface)] px-3 py-1 text-xs font-semibold text-[var(--ds-primary)]">
+              <span className="inline-flex items-center rounded-full border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--ds-primary-text)]">
                 Try it live · No account required
               </span>
               <h2
                 id="sandbox-heading"
-                className="font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-3xl"
+                className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--ds-heading)] sm:text-[32px]"
               >
                 Practice CS code right in your browser
               </h2>
-              <p className="max-w-[46ch] text-sm leading-6 text-[var(--ds-text-muted)] sm:text-[15px]">
+              <p className="max-w-[46ch] text-[15px] leading-7 text-[var(--ds-text-muted)]">
                 Run JavaScript in an isolated Web Worker or Python via Pyodide directly in your tab. Every check prints real pass/fail verdicts and runtime duration.
               </p>
-              <div className="flex flex-wrap gap-2.5 pt-1">
+              <div className="flex flex-wrap gap-2.5 pt-2">
                 <Link
                   href="/practice"
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--ds-primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--ds-primary-hover)]"
@@ -606,7 +583,7 @@ export default async function LandingPage() {
                 </Link>
                 <Link
                   href="/practice/dsa"
-                  className="inline-flex min-h-10 items-center rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-5 text-sm font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary)]"
+                  className="inline-flex min-h-10 items-center rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-5 text-sm font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary-text)]"
                 >
                   474 DSA Sheet
                 </Link>
@@ -619,113 +596,118 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* 5. Learning Paths + 4-Step Journey */}
+        {/* 5. Guided Learning Paths + 4-Step Study Loop */}
         <section
           aria-labelledby="paths-heading"
-          className="mx-auto w-full max-w-[1280px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+          className="border-y border-[var(--ds-border)] bg-[#F5F5F7] dark:bg-[#050505]"
         >
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <h2
-                id="paths-heading"
-                className="us-section-accent font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-3xl"
-              >
-                Guided Learning Paths
-              </h2>
-              <p className="max-w-[60ch] pl-3.5 text-sm leading-6 text-[var(--ds-text-muted)]">
-                Follow curated course sequences instead of guessing what to learn next.
-              </p>
-            </div>
-            <Link
-              href="/paths"
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-sm font-semibold text-[var(--ds-primary)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)]"
-            >
-              <span>All paths</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {paths.map((p, idx) => (
-              <Link
-                key={p.slug}
-                href={`/paths/${p.slug}`}
-                className="us-card us-card-hover group flex flex-col overflow-hidden"
-              >
-                <div className="flex items-center justify-between bg-[var(--ds-brand-navy)] px-4 py-3 text-white">
-                  <span className="font-mono text-xs font-semibold text-[#FFC700]">
-                    PATH 0{idx + 1}
-                  </span>
-                  {p.courseCount > 0 && (
-                    <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium">
-                      {p.courseCount} {p.courseCount === 1 ? 'course' : 'courses'}
-                    </span>
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-[17px] font-bold leading-snug text-[var(--ds-heading)] group-hover:text-[var(--ds-primary)]">
-                    {p.title}
-                  </h3>
-                  {p.subtitle && (
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[var(--ds-text-muted)]">
-                      {p.subtitle}
-                    </p>
-                  )}
-                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-[var(--ds-primary)]">
-                    Open roadmap
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          {/* 4-Step Study Loop */}
-          <div className="mt-10 grid gap-4 rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[var(--ds-border)]">
-            {LEARNING_STEPS.map((item, idx) => (
-              <div key={item.title} className={idx > 0 ? 'lg:pl-6' : undefined}>
-                <span className="inline-flex h-7 items-center rounded-full bg-[var(--ds-primary-soft)] px-2.5 font-mono text-[11px] font-bold text-[var(--ds-primary)]">
-                  Step {item.step}
-                </span>
-                <h3 className="mt-2.5 font-display text-lg font-bold text-[var(--ds-heading)]">
-                  {item.title}
-                </h3>
-                <p className="mt-1 text-xs leading-5 text-[var(--ds-text-muted)]">
-                  {item.description}
-                </p>
-                <Link
-                  href={item.href}
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--ds-primary)] hover:underline"
+          <div className="mx-auto w-full max-w-[1240px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <h2
+                  id="paths-heading"
+                  className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--ds-heading)] sm:text-[32px]"
                 >
-                  {item.cta}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
+                  Guided Learning Paths
+                </h2>
+                <p className="max-w-[60ch] text-sm leading-6 text-[var(--ds-text-muted)]">
+                  Follow curated course sequences instead of guessing what to learn next.
+                </p>
               </div>
-            ))}
+              <Link
+                href="/paths"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-sm font-medium text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary-text)]"
+              >
+                <span>All paths</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {paths.map((p, idx) => (
+                <Link
+                  key={p.slug}
+                  href={`/paths/${p.slug}`}
+                  className="us-card us-card-hover group flex flex-col overflow-hidden"
+                >
+                  <div className="us-navy-band flex items-center justify-between px-4 py-3 text-white">
+                    <span className="font-mono text-xs font-semibold text-[#29BFFB]">
+                      PATH 0{idx + 1}
+                    </span>
+                    {p.courseCount > 0 && (
+                      <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium">
+                        {p.courseCount} {p.courseCount === 1 ? 'course' : 'courses'}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-[17px] font-semibold leading-snug tracking-[-0.015em] text-[var(--ds-heading)] group-hover:text-[var(--ds-primary-text)]">
+                      {p.title}
+                    </h3>
+                    {p.subtitle && (
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[var(--ds-text-muted)]">
+                        {p.subtitle}
+                      </p>
+                    )}
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-[var(--ds-primary-text)]">
+                      Open roadmap
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* 4-Step Study Loop */}
+            <div className="mt-10 grid gap-6 rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[var(--ds-border)]">
+              {LEARNING_STEPS.map((item, idx) => (
+                <div
+                  key={item.title}
+                  className={idx > 0 ? 'lg:pl-6 lg:pr-4' : 'lg:pr-4'}
+                >
+                  <span className="inline-flex h-6 items-center rounded-full bg-[var(--ds-primary-soft)] px-2.5 font-mono text-[11px] font-semibold text-[var(--ds-primary-text)]">
+                    Step {item.step}
+                  </span>
+                  <h3 className="mt-3 font-display text-lg font-semibold tracking-[-0.015em] text-[var(--ds-heading)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-[13px] leading-5 text-[var(--ds-text-muted)]">
+                    {item.description}
+                  </p>
+                  <Link
+                    href={item.href}
+                    className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--ds-primary-text)] hover:underline"
+                  >
+                    {item.cta}
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* 6. Free Language Tutorials Library */}
         <section
           aria-labelledby="tutorials-heading"
-          className="border-y border-[var(--ds-border)] bg-[var(--ds-surface)]"
+          className="bg-[var(--ds-canvas)]"
         >
-          <div className="mx-auto w-full max-w-[1280px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="mx-auto w-full max-w-[1240px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-1.5">
                 <h2
                   id="tutorials-heading"
-                  className="us-section-accent font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-3xl"
+                  className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--ds-heading)] sm:text-[32px]"
                 >
                   {LEARNING_LANGUAGES.length} Free Language Tutorial Tracks
                 </h2>
-                <p className="max-w-[60ch] pl-3.5 text-sm leading-6 text-[var(--ds-text-muted)]">
+                <p className="max-w-[60ch] text-sm leading-6 text-[var(--ds-text-muted)]">
                   Pick a programming language, study short explained examples, and verify what you learned.
                 </p>
               </div>
               <Link
                 href="/tutorials"
-                className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-[var(--ds-primary)] hover:underline"
+                className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-[var(--ds-primary-text)] hover:underline"
               >
                 Browse all tutorials
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -746,7 +728,7 @@ export default async function LandingPage() {
                   >
                     {lang.shortLabel}
                   </span>
-                  <span className="mt-2.5 text-sm font-bold text-[var(--ds-heading)] group-hover:text-[var(--ds-primary)]">
+                  <span className="mt-2.5 text-sm font-semibold text-[var(--ds-heading)] group-hover:text-[var(--ds-primary-text)]">
                     {lang.name}
                   </span>
                   <span className="mt-0.5 text-[11px] text-[var(--ds-text-muted)]">
@@ -761,119 +743,121 @@ export default async function LandingPage() {
         {/* 7. Transparent Pricing Summary */}
         <section
           aria-labelledby="pricing-summary-heading"
-          className="mx-auto w-full max-w-[1280px] px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+          className="border-y border-[var(--ds-border)] bg-[#F5F5F7] dark:bg-[#050505]"
         >
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <h2
-                id="pricing-summary-heading"
-                className="us-section-accent font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-3xl"
-              >
-                Simple, Transparent Pricing
-              </h2>
-              <p className="max-w-[60ch] pl-3.5 text-sm leading-6 text-[var(--ds-text-muted)]">
-                Start free with all tutorials and core readings. Pay only when you want graded assessments, certificates, or 1-on-1 mentorship.
-              </p>
-            </div>
-            <Link
-              href="/pricing"
-              className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-[var(--ds-primary)] hover:underline"
-            >
-              Compare all plans
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                name: 'Free',
-                price: '₹0',
-                cycle: 'No card required',
-                desc: 'All tutorial lessons, core course readings, and starter practice problems.',
-                highlight: false,
-              },
-              {
-                name: 'Course Pass',
-                price: 'Per course',
-                cycle: 'One-time · No renewal',
-                desc: 'Graded quizzes, coding exercises, downloads, and certificate for one course.',
-                highlight: false,
-              },
-              {
-                name: 'Pro Learner',
-                price: '₹1,999/mo',
-                cycle: 'Or ₹17,988/yr',
-                desc: 'Full 474 DSA sheet, interactive labs, visualizers, and course certificates.',
-                highlight: true,
-              },
-              {
-                name: 'Mentorship',
-                price: '₹5,999/mo',
-                cycle: 'Or ₹53,988/yr',
-                desc: 'Everything in Pro plus weekly 1-on-1 code reviews, mock interviews, and resume help.',
-                highlight: false,
-              },
-            ].map((plan) => (
-              <div
-                key={plan.name}
-                className={`flex flex-col rounded-2xl border p-5 ${
-                  plan.highlight
-                    ? 'border-[var(--ds-primary)] bg-[var(--ds-primary-soft)]/60 shadow-[var(--ds-shadow-sm)]'
-                    : 'border-[var(--ds-border)] bg-[var(--ds-surface)]'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-base font-bold text-[var(--ds-heading)]">
-                    {plan.name}
-                  </h3>
-                  {plan.highlight && (
-                    <span className="rounded-full bg-[var(--ds-highlight)] px-2.5 py-0.5 text-[10.5px] font-bold text-[#1C4980]">
-                      Full Access
-                    </span>
-                  )}
-                </div>
-                <p className="mt-3 font-display text-2xl font-bold text-[var(--ds-heading)]">
-                  {plan.price}
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-[var(--ds-text-muted)]">
-                  {plan.cycle}
-                </p>
-                <p className="mt-3 text-xs leading-5 text-[var(--ds-text-muted)]">
-                  {plan.desc}
+          <div className="mx-auto w-full max-w-[1240px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <h2
+                  id="pricing-summary-heading"
+                  className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--ds-heading)] sm:text-[32px]"
+                >
+                  Simple, Transparent Pricing
+                </h2>
+                <p className="max-w-[60ch] text-sm leading-6 text-[var(--ds-text-muted)]">
+                  Start free with all tutorials and core readings. Pay only when you want graded assessments, certificates, or 1-on-1 mentorship.
                 </p>
               </div>
-            ))}
+              <Link
+                href="/pricing"
+                className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-[var(--ds-primary-text)] hover:underline"
+              >
+                Compare all plans
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  name: 'Free',
+                  price: '₹0',
+                  cycle: 'No card required',
+                  desc: 'All tutorial lessons, core course readings, and starter practice problems.',
+                  highlight: false,
+                },
+                {
+                  name: 'Course Pass',
+                  price: 'Per course',
+                  cycle: 'One-time · No renewal',
+                  desc: 'Graded quizzes, coding exercises, downloads, and certificate for one course.',
+                  highlight: false,
+                },
+                {
+                  name: 'Pro Learner',
+                  price: '₹1,999/mo',
+                  cycle: 'Or ₹17,988/yr',
+                  desc: 'Full 474 DSA sheet, interactive labs, visualizers, and course certificates.',
+                  highlight: true,
+                },
+                {
+                  name: 'Mentorship',
+                  price: '₹5,999/mo',
+                  cycle: 'Or ₹53,988/yr',
+                  desc: 'Everything in Pro plus weekly 1-on-1 code reviews, mock interviews, and resume help.',
+                  highlight: false,
+                },
+              ].map((plan) => (
+                <div
+                  key={plan.name}
+                  className={`flex flex-col rounded-2xl border p-6 ${
+                    plan.highlight
+                      ? 'border-[var(--ds-primary)] bg-[var(--ds-surface)] ring-1 ring-[var(--ds-primary)]/20'
+                      : 'border-[var(--ds-border)] bg-[var(--ds-surface)]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-base font-semibold text-[var(--ds-heading)]">
+                      {plan.name}
+                    </h3>
+                    {plan.highlight && (
+                      <span className="rounded-full bg-[var(--ds-primary)] px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
+                        Full Access
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-[var(--ds-heading)]">
+                    {plan.price}
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-[var(--ds-text-muted)]">
+                    {plan.cycle}
+                  </p>
+                  <p className="mt-3 text-[13px] leading-5 text-[var(--ds-text-muted)]">
+                    {plan.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-xs text-[var(--ds-text-muted)]">
+              Subscriptions renew automatically until cancelled. Read our{' '}
+              <Link href="/legal/refunds" className="font-medium text-[var(--ds-primary-text)] underline underline-offset-2">
+                refund and cancellation policy
+              </Link>
+              .
+            </p>
           </div>
-          <p className="mt-4 text-xs text-[var(--ds-text-muted)]">
-            Subscriptions renew automatically until cancelled. Read our{' '}
-            <Link href="/legal/refunds" className="font-medium text-[var(--ds-primary)] underline underline-offset-2">
-              refund and cancellation policy
-            </Link>
-            .
-          </p>
         </section>
 
         {/* 8. FAQ */}
         <section
           id="faq"
           aria-labelledby="faq-heading"
-          className="border-t border-[var(--ds-border)] bg-[var(--ds-surface)]"
+          className="bg-[var(--ds-canvas)]"
         >
-          <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12 lg:px-8">
+          <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12 lg:px-8">
             <div className="space-y-3">
               <h2
                 id="faq-heading"
-                className="us-section-accent font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-3xl"
+                className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--ds-heading)] sm:text-[32px]"
               >
                 Common Questions
               </h2>
-              <p className="max-w-[38ch] pl-3.5 text-sm leading-6 text-[var(--ds-text-muted)]">
+              <p className="max-w-[38ch] text-sm leading-6 text-[var(--ds-text-muted)]">
                 Clear answers about free CS lessons, Course Passes, browser code execution, and certificate verification.
               </p>
               <Link
                 href="/contact"
-                className="ml-3.5 inline-flex min-h-10 items-center text-sm font-semibold text-[var(--ds-primary)] hover:underline"
+                className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--ds-primary-text)] hover:underline"
               >
                 Contact support
               </Link>
@@ -882,24 +866,24 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* 9. Unstop Deep-Navy Final CTA Banner */}
-        <section className="mx-auto w-full max-w-[1280px] px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
-          <div className="us-navy-band flex flex-col items-start justify-between gap-6 rounded-3xl p-8 sm:p-10 lg:flex-row lg:items-center">
-            <div className="max-w-[54ch] space-y-2">
-              <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-[#FFC700]">
+        {/* 9. Logo Blue / Pure Black Final CTA Band */}
+        <section className="mx-auto w-full max-w-[1240px] px-4 pb-16 pt-2 sm:px-6 sm:pb-20 lg:px-8">
+          <div className="us-navy-band flex flex-col items-start justify-between gap-6 rounded-3xl p-8 sm:p-12 lg:flex-row lg:items-center">
+            <div className="max-w-[54ch] space-y-2.5">
+              <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
                 Ready to start?
               </span>
-              <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-white sm:text-3xl">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-white sm:text-[32px] sm:leading-[1.12]">
                 Build real Computer Science fundamentals, one lesson at a time.
               </h2>
-              <p className="text-sm leading-6 text-[#DCEBFE]">
+              <p className="text-sm leading-6 text-white/80">
                 Create a free student account to save progress across courses, coding labs, and certificates.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/auth/signup"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#FFC700] px-6 text-sm font-bold text-[#1C4980] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC700]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#063992] transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Join free</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

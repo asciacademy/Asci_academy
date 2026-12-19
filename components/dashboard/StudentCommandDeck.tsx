@@ -53,42 +53,42 @@ const QUICK_LAUNCH_TOOLS = [
     sub: 'Interview problems',
     href: '/dsa',
     icon: Code2,
-    tone: 'border-[#DBEAFE] bg-[#EFF6FF] text-[#0D6EFD]',
+    tone: 'border-[var(--ds-border)] bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)]',
   },
   {
     label: 'Guided Projects',
     sub: 'Portfolio builds',
     href: '/dashboard/projects',
     icon: FolderGit2,
-    tone: 'border-[#A7F3D0] bg-[#ECFDF5] text-[#059669]',
+    tone: 'border-[var(--ds-border)] bg-[var(--ds-surface-muted)] text-[var(--ds-primary-text)]',
   },
   {
     label: 'Resume & ATS',
     sub: 'Keyword analyzer',
     href: '/career/resume-analyzer',
     icon: FileSearch,
-    tone: 'border-[#DBEAFE] bg-[#F5F9FF] text-[#1C4980]',
+    tone: 'border-[var(--ds-border)] bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)]',
   },
   {
     label: '1:1 Mentors',
     sub: 'Mock interviews',
     href: '/dashboard/mentors',
     icon: UserCheck,
-    tone: 'border-[#FDE047] bg-[#FEF9C3] text-[#854D0E]',
+    tone: 'border-[var(--ds-border)] bg-[var(--ds-surface-muted)] text-[var(--ds-primary-text)]',
   },
   {
     label: 'Ask Axel',
     sub: 'Concept walkthroughs',
     href: '/dashboard/axel',
     icon: Sparkles,
-    tone: 'border-[#DBEAFE] bg-[#EFF6FF] text-[#0D6EFD]',
+    tone: 'border-[var(--ds-border)] bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)]',
   },
   {
     label: 'Community',
     sub: 'Peer discussions',
     href: '/dashboard/community',
     icon: Users,
-    tone: 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]',
+    tone: 'border-[var(--ds-border)] bg-[var(--ds-surface-muted)] text-[var(--ds-heading)]',
   },
 ] as const;
 
@@ -150,7 +150,7 @@ export function StudentInteractivePracticeDeck() {
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ds-border)] bg-[var(--ds-canvas)] px-5 py-3.5">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#1C4980] text-[#FFC700]">
+          <span className="grid h-8 w-8 place-items-center rounded-xl bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)]">
             <Terminal className="h-4 w-4" aria-hidden />
           </span>
           <div>
@@ -262,13 +262,13 @@ export function StudentInteractivePracticeDeck() {
         </div>
 
         {/* Right 7 cols: Live Code Editor & Test Runner */}
-        <div className="flex min-w-0 flex-col justify-between bg-[#0F172A] p-4 text-white sm:p-5 lg:col-span-7">
+        <div className="flex min-w-0 flex-col justify-between border-l border-[#1F1F1F] bg-[#000000] p-4 text-[#EDEDED] sm:p-5 lg:col-span-7">
           <div>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#1F1F1F] pb-3">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#FFC700]" aria-hidden />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#60A5FA]" aria-hidden />
-                <span className="font-mono text-[11.5px] text-white/75">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#0259FB]" aria-hidden />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#29BFFB]" aria-hidden />
+                <span className="font-mono text-[11.5px] text-[#A1A1A1]">
                   {problem.fn}.{problem.language === 'python' ? 'py' : 'js'}
                 </span>
               </div>
@@ -296,7 +296,7 @@ export function StudentInteractivePracticeDeck() {
                     type="button"
                     onClick={handleRun}
                     disabled={running}
-                    className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full bg-[#FFC700] px-4 text-[12.5px] font-bold text-[#1C4980] transition-[opacity,transform] duration-150 hover:opacity-95 active:scale-[0.97] disabled:opacity-60"
+                    className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full bg-[#0259FB] px-4 text-[12.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#004BED] active:scale-[0.97] disabled:opacity-60"
                   >
                     <Play className="h-3 w-3 fill-current" aria-hidden />
                     <span>{running ? 'Running…' : 'Run tests'}</span>
@@ -318,7 +318,7 @@ export function StudentInteractivePracticeDeck() {
                     [problem.id]: e.target.value,
                   }))
                 }
-                className="w-full resize-y bg-transparent font-mono text-[15px] leading-[1.6] text-[#E2E8F0] outline-none selection:bg-[#0D6EFD]/40 sm:text-[13px]"
+                className="w-full resize-y bg-transparent font-mono text-[15px] leading-[1.6] text-[#EDEDED] outline-none selection:bg-[#0259FB]/40 sm:text-[13px]"
               />
           </div>
 
@@ -331,7 +331,7 @@ export function StudentInteractivePracticeDeck() {
               <div className="emil-pop-in flex flex-wrap items-center justify-between gap-2">
                 <span
                   className={`inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold tabular-nums ${
-                    allPassed ? 'text-[#34D399]' : 'text-[#FDE047]'
+                    allPassed ? 'text-[#34D399]' : 'text-[#29BFFB]'
                   }`}
                 >
                   <CheckCircle2 className="h-4 w-4" aria-hidden />
@@ -405,38 +405,38 @@ export function StudentDailyFocusCard({
   return (
     <div className="grid gap-4 lg:grid-cols-12">
       {/* Left 5 cols: Interactive Daily Study Target & Streak */}
-      <div className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 lg:col-span-5">
+      <div className="us-card flex flex-col justify-between p-5 lg:col-span-5">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0D6EFD]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-2.5 py-0.5 text-[11.5px] font-semibold text-[var(--ds-primary-text)]">
               <Flame className="h-3.5 w-3.5" aria-hidden />
               Study Momentum
             </span>
-            <span className="font-mono text-[12px] font-semibold tabular-nums text-[#475569]">
+            <span className="font-mono text-[12px] font-semibold tabular-nums text-[var(--ds-text-muted)]">
               {xpCount.toLocaleString('en-IN')} XP
             </span>
           </div>
 
           <div className="mt-4 flex items-baseline gap-6">
             <div>
-              <p className="text-[28px] font-bold leading-none tabular-nums tracking-[-0.025em] text-[#0F172A]">
+              <p className="text-[28px] font-bold leading-none tabular-nums tracking-[-0.025em] text-[var(--ds-heading)]">
                 {streakCount}
               </p>
-              <p className="mt-1 text-[12px] font-medium text-[#64748B]">Day streak</p>
+              <p className="mt-1 text-[12px] font-medium text-[var(--ds-text-muted)]">Day streak</p>
             </div>
-            <div className="h-8 w-px bg-[#E2E8F0]" aria-hidden />
+            <div className="h-8 w-px bg-[var(--ds-border)]" aria-hidden />
             <div>
-              <p className="text-[28px] font-bold leading-none tabular-nums tracking-[-0.025em] text-[#0D6EFD]">
+              <p className="text-[28px] font-bold leading-none tabular-nums tracking-[-0.025em] text-[var(--ds-primary-text)]">
                 {lessonsDone}
               </p>
-              <p className="mt-1 text-[12px] font-medium text-[#64748B]">Lessons completed</p>
+              <p className="mt-1 text-[12px] font-medium text-[var(--ds-text-muted)]">Lessons completed</p>
             </div>
           </div>
 
           <div className="mt-5">
             <div className="flex items-center justify-between text-[12px]">
-              <span className="font-semibold text-[#0F172A]">Daily practice target</span>
-              <span className="font-mono text-[#0D6EFD] tabular-nums">
+              <span className="font-semibold text-[var(--ds-heading)]">Daily practice target</span>
+              <span className="font-mono text-[var(--ds-primary-text)] tabular-nums">
                 {hydrated ? `${dailyGoal} min/day` : '30 min/day'}
               </span>
             </div>
@@ -449,10 +449,10 @@ export function StudentDailyFocusCard({
                     type="button"
                     onClick={() => updateGoal(mins)}
                     aria-pressed={active}
-                    className={`cursor-pointer rounded-[8px] border py-1.5 font-mono text-[12px] font-semibold tabular-nums transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.96] ${
+                    className={`cursor-pointer rounded-full border py-1.5 font-mono text-[12px] font-semibold tabular-nums transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.96] ${
                       active
-                        ? 'border-[#0D6EFD] bg-[#0D6EFD] text-white'
-                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#93C5FD] hover:text-[#0F172A]'
+                        ? 'border-[var(--ds-primary)] bg-[var(--ds-primary)] text-white'
+                        : 'border-[var(--ds-border)] bg-[var(--ds-surface-muted)] text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:text-[var(--ds-heading)]'
                     }`}
                   >
                     {mins}m
@@ -463,9 +463,9 @@ export function StudentDailyFocusCard({
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-[#F1F5F9] pt-3.5 text-[12.5px]">
-          <span className="text-[#64748B]">Keep your streak active today</span>
-          <Link href="/dashboard/practice" className="inline-flex items-center gap-1 font-semibold text-[#0D6EFD] hover:underline">
+        <div className="mt-5 flex items-center justify-between border-t border-[var(--ds-border)] pt-3.5 text-[12.5px]">
+          <span className="text-[var(--ds-text-muted)]">Keep your streak active today</span>
+          <Link href="/dashboard/practice" className="inline-flex items-center gap-1 font-semibold text-[var(--ds-primary-text)] hover:underline">
             <span>Practice</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
@@ -473,20 +473,20 @@ export function StudentDailyFocusCard({
       </div>
 
       {/* Right 7 cols: Quick Launch Ecosystem Grid + Profile Readiness */}
-      <div className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 lg:col-span-7">
+      <div className="us-card flex flex-col justify-between p-5 lg:col-span-7">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-[15.5px] font-bold text-[#0F172A]">Workspace Launchpad</h2>
-              <p className="text-[12.5px] text-[#64748B]">
+              <h2 className="text-[15.5px] font-semibold text-[var(--ds-heading)]">Workspace Launchpad</h2>
+              <p className="text-[12.5px] text-[var(--ds-text-muted)]">
                 Jump directly into coding labs, resume tools, mentors, and guided builds
               </p>
             </div>
             <Link
               href="/dashboard/profile"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-[#0F172A] transition-colors hover:border-[#0D6EFD] hover:text-[#0D6EFD]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface-muted)] px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary-text)]"
             >
-              <Award className="h-3.5 w-3.5 text-[#0D6EFD]" aria-hidden />
+              <Award className="h-3.5 w-3.5 text-[var(--ds-primary-text)]" aria-hidden />
               Profile {profilePct}% ready
             </Link>
           </div>
@@ -498,16 +498,16 @@ export function StudentDailyFocusCard({
                 <Link
                   key={tool.href}
                   href={tool.href}
-                  className="tl-card-interactive group flex items-center gap-2.5 rounded-xl border border-[#E2E8F0] bg-white p-3"
+                  className="us-card us-card-hover group flex items-center gap-2.5 p-3"
                 >
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-[9px] border ${tool.tone}`}>
+                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${tool.tone}`}>
                     <Icon className="h-4 w-4" aria-hidden />
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-[13px] font-semibold text-[#0F172A] group-hover:text-[#0D6EFD]">
+                    <span className="block truncate text-[13px] font-semibold text-[var(--ds-heading)] group-hover:text-[var(--ds-primary-text)]">
                       {tool.label}
                     </span>
-                    <span className="block truncate text-[11px] text-[#64748B]">{tool.sub}</span>
+                    <span className="block truncate text-[11px] text-[var(--ds-text-muted)]">{tool.sub}</span>
                   </span>
                 </Link>
               );
@@ -516,19 +516,19 @@ export function StudentDailyFocusCard({
         </div>
 
         {profilePct < 100 && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DBEAFE] bg-[#F5F9FF] px-3.5 py-2.5 text-[12.5px]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-3.5 py-2.5 text-[12.5px]">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               {checklist
                 .filter((c) => !c.done)
                 .slice(0, 2)
                 .map((c) => (
-                  <span key={c.label} className="inline-flex items-center gap-1.5 font-medium text-[#334155]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0D6EFD]" aria-hidden />
+                  <span key={c.label} className="inline-flex items-center gap-1.5 font-medium text-[var(--ds-text)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--ds-primary)]" aria-hidden />
                     {c.label}
                   </span>
                 ))}
             </div>
-            <Link href="/dashboard/profile" className="inline-flex items-center gap-1 font-semibold text-[#0D6EFD] hover:underline">
+            <Link href="/dashboard/profile" className="inline-flex items-center gap-1 font-semibold text-[var(--ds-primary-text)] hover:underline">
               <span>Complete profile</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
