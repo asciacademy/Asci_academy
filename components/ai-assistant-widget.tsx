@@ -1,6 +1,24 @@
 "use client"
 
-import React, { useState, useRef, useEffect } from "react"
+import React, { useState, useRef, useEffect, useSyncExternalStore } from "react"
+
+const TEXT_ONLY_KEY = "asci_axel_text_only_v1"
+const TEXT_ONLY_EVENT = "asci:axel-text-only-changed"
+function subscribeTextOnly(cb: () => void) {
+  window.addEventListener("storage", cb)
+  window.addEventListener(TEXT_ONLY_EVENT, cb)
+  return () => {
+    window.removeEventListener("storage", cb)
+    window.removeEventListener(TEXT_ONLY_EVENT, cb)
+  }
+}
+function readTextOnly(): boolean {
+  try {
+    return window.localStorage.getItem(TEXT_ONLY_KEY) === "1"
+  } catch {
+    return false
+  }
+}
 import { useRouter, usePathname } from "next/navigation"
 import { useAxel } from "@/context/axel-context"
 import { motion, AnimatePresence } from "framer-motion"
@@ -44,6 +62,17 @@ export function AIAssistantWidget() {
   } = useAxel()
 
   const isOpen = mode === "focus"
+  const textOnly = useSyncExternalStore(subscribeTextOnly, readTextOnly, () => false)
+  const toggleTextOnly = () => {
+    const next = !textOnly
+    try {
+      window.localStorage.setItem(TEXT_ONLY_KEY, next ? "1" : "0")
+      window.dispatchEvent(new Event(TEXT_ONLY_EVENT))
+    } catch {
+      // ignore
+    }
+    if (next && speechEnabled) toggleSpeech()
+  }
   const [inputVal, setInputVal] = useState("")
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -55,6 +84,8 @@ export function AIAssistantWidget() {
     pathname === "/dashboard" ||
     pathname?.startsWith("/dashboard") ||
     pathname?.startsWith("/dsa/problems") ||
+    pathname?.startsWith("/dsa/problem/") ||
+    pathname?.startsWith("/practice/dsa/") ||
     pathname?.startsWith("/admin")
 
   // Auto-scroll to bottom of conversation
@@ -149,7 +180,7 @@ export function AIAssistantWidget() {
         onClick={handleToggle}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
-        className={`fixed bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] md:bottom-6 right-4 md:right-6 z-40 group items-center justify-center h-12 w-12 sm:h-14 sm:w-14 rounded-full border border-border/80 dark:border-white/15 bg-card/95 dark:bg-black/95 backdrop-blur-2xl hover:border-primary/60 dark:hover:border-primary/60 transition-all duration-300 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
+        className={`fixed bottom-[calc(env(safe-area-inset-bottom)+5.25rem)] md:bottom-6 right-4 md:right-6 z-40 group items-center justify-center h-12 w-12 sm:h-14 sm:w-14 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] hover:border-[var(--ds-primary)] transition-colors cursor-pointer select-none shadow-[var(--ds-shadow-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-focus-ring)] ${
           isOpen ? "hidden md:flex" : "flex"
         }`}
         aria-label={isOpen ? "Close Copilot" : "ASCI Developer Copilot"}
@@ -267,18 +298,35 @@ export function AIAssistantWidget() {
                 </div>
 
                 <div className="flex items-center gap-1">
-                  {/* Voice toggle */}
+                  {/* Text-only mode toggle */}
                   <button
-                    onClick={toggleSpeech}
-                    className="p-1.5 rounded-lg border border-hairline dark:border-[#262626] text-muted-foreground hover:text-foreground hover:bg-secondary dark:hover:bg-[#181818] transition-colors cursor-pointer"
-                    title={speechEnabled ? "Mute voice" : "Enable voice"}
+                    type="button"
+                    onClick={toggleTextOnly}
+                    aria-pressed={textOnly}
+                    className={`px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
+                      textOnly
+                        ? "border-[var(--ds-primary)] bg-[var(--ds-primary-soft)] text-[var(--ds-primary)]"
+                        : "border-hairline dark:border-[#262626] text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    }`}
+                    title={textOnly ? "Switch back to voice + text" : "Switch to text-only mode"}
                   >
-                    {speechEnabled ? (
-                      <Volume2 className="h-3.5 w-3.5 text-primary" />
-                    ) : (
-                      <VolumeX className="h-3.5 w-3.5 text-muted-foreground" />
-                    )}
+                    {textOnly ? "Text only" : "Text + voice"}
                   </button>
+
+                  {/* Voice toggle (hidden in text-only mode) */}
+                  {!textOnly && (
+                    <button
+                      onClick={toggleSpeech}
+                      className="p-1.5 rounded-lg border border-hairline dark:border-[#262626] text-muted-foreground hover:text-foreground hover:bg-secondary dark:hover:bg-[#181818] transition-colors cursor-pointer"
+                      title={speechEnabled ? "Mute voice" : "Enable voice"}
+                    >
+                      {speechEnabled ? (
+                        <Volume2 className="h-3.5 w-3.5 text-primary" />
+                      ) : (
+                        <VolumeX className="h-3.5 w-3.5 text-muted-foreground" />
+                      )}
+                    </button>
+                  )}
 
                   {/* Clear chat */}
                   <button
@@ -396,22 +444,24 @@ export function AIAssistantWidget() {
 
               {/* Input Bar */}
               <div className="p-3 border-t border-hairline dark:border-[#222222] bg-card/90 dark:bg-[#0c0c0c]/90 flex items-center gap-2">
-                {/* Voice Button */}
-                <button
-                  onClick={handleMicClick}
-                  className={`p-2 rounded-xl border transition-all cursor-pointer ${
-                    isListening
-                      ? "bg-destructive text-destructive-foreground border-destructive animate-pulse shadow-xs"
-                      : "border-hairline dark:border-[#262626] hover:bg-secondary dark:hover:bg-[#181818] text-muted-foreground hover:text-primary"
-                  }`}
-                  title={isListening ? "Stop listening" : "Speak to AI Assistant"}
-                >
-                  {isListening ? (
-                    <MicOff className="h-4 w-4" />
-                  ) : (
-                    <Mic className="h-4 w-4" />
-                  )}
-                </button>
+                {/* Voice Button (hidden in text-only mode) */}
+                {!textOnly && (
+                  <button
+                    onClick={handleMicClick}
+                    className={`p-2 rounded-xl border transition-all cursor-pointer ${
+                      isListening
+                        ? "bg-destructive text-destructive-foreground border-destructive animate-pulse shadow-xs"
+                        : "border-hairline dark:border-[#262626] hover:bg-secondary dark:hover:bg-[#181818] text-muted-foreground hover:text-primary"
+                    }`}
+                    title={isListening ? "Stop listening" : "Speak to AI Assistant"}
+                  >
+                    {isListening ? (
+                      <MicOff className="h-4 w-4" />
+                    ) : (
+                      <Mic className="h-4 w-4" />
+                    )}
+                  </button>
+                )}
 
                 {/* Text Input */}
                 <input
