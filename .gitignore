@@ -11,9 +11,9 @@ node_modules/
 .next/
 .open-next/
 .wrangler/
-out/
-build/
-dist/
+/out/
+/build/
+/dist/
 *.tsbuildinfo
 next-env.d.ts.bak
 
