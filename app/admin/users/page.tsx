@@ -5,7 +5,7 @@ import { getAllUsers, updateUserRole, updateUserXP, deleteUser, banUser } from "
 import { format } from "date-fns"
 import {
     Users, Shield, Trash2, Loader2, Search,
-    RefreshCw, UserX, UserCheck, Edit2, Check, X
+    RefreshCw, UserX, UserCheck, Edit2, Check, X, Download
 } from "lucide-react"
 
 type Role = "user" | "admin" | "super_admin"
@@ -36,6 +36,7 @@ export default function AdminUsersPage() {
     useEffect(() => { load() }, [])
 
     const handleRoleChange = async (userId: string, role: Role) => {
+        if (!window.confirm(`Change this user's role to "${role}"?`)) return
         setActionId(userId)
         const res = await updateUserRole(userId, role)
         if (res.success) {
@@ -58,6 +59,8 @@ export default function AdminUsersPage() {
     }
 
     const handleBan = async (userId: string, isBanned: boolean) => {
+        const actionLabel = isBanned ? "unban" : "suspend"
+        if (!window.confirm(`Are you sure you want to ${actionLabel} this user?`)) return
         setActionId(userId)
         const res = await banUser(userId, !isBanned)
         if (res.success) {
@@ -65,6 +68,25 @@ export default function AdminUsersPage() {
             notify("ok", isBanned ? "User unbanned" : "User suspended")
         } else notify("err", res.error || "Failed")
         setActionId(null)
+    }
+
+    const handleExportCsv = () => {
+        const esc = (v: unknown) => {
+            const s = v == null ? "" : String(v)
+            const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s
+            return `"${safe.replace(/"/g, '""')}"`
+        }
+        const header = ["ID", "Name", "Email", "Role", "XP", "Banned", "Created At"].join(",")
+        const lines = filtered.map(u =>
+            [u.id, u.name || "", u.email || "", u.role || "", u.xp ?? 0, u.is_banned ? "yes" : "no", u.created_at || ""].map(esc).join(",")
+        )
+        const blob = new Blob([[header, ...lines].join("\n")], { type: "text/csv;charset=utf-8;" })
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement("a")
+        a.href = url
+        a.download = "admin-users.csv"
+        a.click()
+        URL.revokeObjectURL(url)
     }
 
     const handleDelete = async (userId: string) => {
@@ -116,13 +138,23 @@ export default function AdminUsersPage() {
                         Assign academic clearance roles, calibrate XP computation rewards, and enforce account governance.
                     </p>
                 </div>
-                <button
-                    onClick={load}
-                    disabled={isPending}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border bg-card hover:bg-secondary text-xs font-mono uppercase tracking-wider font-semibold transition-all shrink-0 cursor-pointer"
-                >
-                    <RefreshCw className={`h-3.5 w-3.5 ${isPending ? "animate-spin" : ""}`} /> Refresh
-                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                    <button
+                        type="button"
+                        onClick={handleExportCsv}
+                        disabled={filtered.length === 0}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border bg-card hover:bg-secondary text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
+                    >
+                        <Download className="h-3.5 w-3.5" /> Export CSV
+                    </button>
+                    <button
+                        onClick={load}
+                        disabled={isPending}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border bg-card hover:bg-secondary text-xs font-mono uppercase tracking-wider font-semibold transition-all shrink-0 cursor-pointer"
+                    >
+                        <RefreshCw className={`h-3.5 w-3.5 ${isPending ? "animate-spin" : ""}`} /> Refresh
+                    </button>
+                </div>
             </div>
 
             {/* Search and Role Filter */}

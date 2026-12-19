@@ -18,7 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       auth.supabase
         .from("payment_orders")
         .select("id", { count: "exact", head: true })
-        .eq("status", "pending")
+        .in("status", ["pending", "awaiting_verification"])
         .not("utr_number", "is", null),
       auth.supabase
         .from("notifications")
