@@ -139,30 +139,27 @@ export const COMMAND_PALETTE_LINKS: SimpleNavLink[] = [
   { label: "Dashboard", href: "/dashboard" },
 ]
 
-/** Role-based sidebar navigation shared by dashboard and role shells. */
+/** One shared role-based sidebar menu across Student, Studio, Employer, Admin & Growth CRM. */
 export const ROLE_SIDEBAR_NAV: Record<Role, NavGroup[]> = {
   student: [
     {
-      title: "Learn & Build",
+      title: "Learning",
       items: [
-        { href: "/dashboard", label: "Home", icon: Home },
-        { href: "/dashboard/learning", label: "My learning", icon: BookOpen },
-        { href: "/dashboard/courses", label: "Browse courses", icon: Library },
-        { href: "/dashboard/paths", label: "Learning paths", icon: Route },
+        { href: "/dashboard", label: "Overview", icon: Home },
+        { href: "/dashboard/learning", label: "Continue learning", icon: BookOpen },
         { href: "/dashboard/practice", label: "Practice", icon: Code2 },
-        { href: "/dashboard/projects", label: "Build projects", icon: FolderKanban },
-        { href: "/dashboard/axel", label: "Axel companion", icon: Sparkles },
+        { href: "/dashboard/opportunities", label: "Deadlines & opportunities", icon: Compass },
         { href: "/dashboard/certificates", label: "Certificates", icon: Award },
-        { href: "/dashboard/live-classes", label: "Live classes", icon: Video },
-        { href: "/dashboard/mentors", label: "1:1 Mentors", icon: UserCheck },
       ],
     },
     {
-      title: "Compete & Careers",
+      title: "Explore & Build",
       items: [
-        { href: "/dashboard/opportunities", label: "Opportunities", icon: Compass },
-        { href: "/dashboard/compete", label: "Competitions", icon: Trophy },
-        { href: "/dashboard/career", label: "Jobs & Internships", icon: Briefcase },
+        { href: "/dashboard/courses", label: "Browse courses", icon: Library },
+        { href: "/dashboard/paths", label: "Learning paths", icon: Route },
+        { href: "/dashboard/projects", label: "Projects", icon: FolderKanban },
+        { href: "/dashboard/live-classes", label: "Live classes", icon: Video },
+        { href: "/dashboard/mentors", label: "1:1 Mentors", icon: UserCheck },
         { href: "/career/applications", label: "Applications", icon: Clock },
         { href: "/dashboard/saved", label: "Saved", icon: Bookmark },
       ],
@@ -170,109 +167,108 @@ export const ROLE_SIDEBAR_NAV: Record<Role, NavGroup[]> = {
     {
       title: "Account",
       items: [
-        { href: "/dashboard/community", label: "Community", icon: Users },
+        { href: "/dashboard/purchases", label: "Billing & purchases", icon: Receipt },
         { href: "/dashboard/notifications", label: "Notifications", icon: Bell },
-        { href: "/dashboard/profile", label: "Profile", icon: User },
-        { href: "/dashboard/purchases", label: "Purchases", icon: Receipt },
+        { href: "/dashboard/profile", label: "Profile & settings", icon: Settings },
         { href: "/dashboard/teach", label: "Teach on ASCI", icon: Presentation },
       ],
     },
   ],
   instructor: [
     {
-      title: "Studio",
+      title: "Instructor studio",
       items: [
-        { href: "/dashboard/studio", label: "My courses", icon: PenTool },
-        { href: "/dashboard/studio/courses/new", label: "New course", icon: PlusCircle },
-        { href: "/dashboard/studio/live", label: "My live classes", icon: Video },
+        { href: "/studio", label: "My courses", icon: PenTool },
+        { href: "/studio/courses/new", label: "New draft course", icon: PlusCircle },
+        { href: "/studio/live", label: "Live classes", icon: Video },
       ],
     },
     {
-      title: "Learn",
+      title: "Learner view",
       items: [
         { href: "/dashboard/learning", label: "My learning", icon: BookOpen },
         { href: "/dashboard/courses", label: "Browse courses", icon: Library },
         { href: "/dashboard/certificates", label: "Certificates", icon: Award },
-        { href: "/dashboard/live-classes", label: "Live classes", icon: Video },
       ],
     },
     {
       title: "Account",
       items: [
         { href: "/dashboard/notifications", label: "Notifications", icon: Bell },
-        { href: "/dashboard/community", label: "Community", icon: Users },
-        { href: "/dashboard/profile", label: "Profile", icon: User },
+        { href: "/dashboard/profile", label: "Profile & settings", icon: Settings },
       ],
     },
   ],
   employer: [
     {
-      items: [
-        { href: "/dashboard", label: "Overview", icon: Home },
-        { href: "/dashboard/employer/applicants", label: "Applicants", icon: Users },
-        { href: "/dashboard/employer/interviews", label: "Interviews", icon: Calendar },
-        { href: "/dashboard/employer/analytics", label: "Analytics", icon: BarChart3 },
-      ],
-    },
-    {
       title: "Recruitment",
       items: [
-        { href: "/dashboard/employer/listings", label: "All Listings", icon: Briefcase },
-        { href: "/dashboard/employer/listings/new", label: "Post New Listing", icon: PlusCircle },
+        { href: "/employer", label: "Overview", icon: Home },
+        { href: "/employer/listings", label: "Listings", icon: Briefcase },
+        { href: "/employer/listings/new", label: "Post listing", icon: PlusCircle },
+        { href: "/employer/applicants", label: "Applicants", icon: Users },
+        { href: "/employer/interviews", label: "Interviews", icon: Calendar },
+        { href: "/employer/analytics", label: "Analytics", icon: BarChart3 },
       ],
     },
     {
       title: "Organization",
       items: [
-        { href: "/dashboard/employer/organization", label: "Company Profile", icon: Building2 },
-        { href: "/dashboard/profile", label: "Recruiter Profile", icon: User },
+        { href: "/employer/organization", label: "Organization profile", icon: Building2 },
+        { href: "/employer/settings", label: "Settings", icon: Settings },
+        { href: "/dashboard/notifications", label: "Notifications", icon: Bell },
       ],
     },
   ],
   admin: [
     {
+      title: "Operations",
       items: [
-        { href: "/dashboard", label: "Overview", icon: Home },
-        { href: "/dashboard/admin/analytics", label: "Analytics", icon: BarChart3 },
+        { href: "/admin", label: "Overview", icon: Home },
+        { href: "/admin/users", label: "Users", icon: Users },
+        { href: "/admin/payments", label: "Payments & UTR queue", icon: IndianRupee },
+        { href: "/admin/audit-log", label: "Audit log", icon: Shield },
       ],
     },
     {
-      title: "Moderation Queue",
+      title: "Moderation & content",
       items: [
-        { href: "/dashboard/admin/courses", label: "Review Courses", icon: BookOpen },
-        { href: "/dashboard/admin/instructors", label: "Instructor Applications", icon: Presentation },
-        { href: "/dashboard/admin/listings", label: "Review Listings", icon: CheckSquare },
-        { href: "/dashboard/admin/organizations", label: "Verify Orgs", icon: ShieldCheck },
-        { href: "/dashboard/admin/applications", label: "Application Oversight", icon: FileText },
+        { href: "/dashboard/admin/courses", label: "Review courses", icon: BookOpen },
+        { href: "/dashboard/admin/instructors", label: "Instructor apps", icon: Presentation },
+        { href: "/dashboard/admin/listings", label: "Review listings", icon: CheckSquare },
+        { href: "/admin/opportunities", label: "Opportunities", icon: Compass },
+        { href: "/dashboard/admin/organizations", label: "Verify orgs", icon: ShieldCheck },
+        { href: "/admin/courses", label: "Manage courses", icon: PenTool },
+        { href: "/admin/certificates", label: "Certificates", icon: Award },
       ],
     },
     {
-      title: "Management & System",
+      title: "Growth CRM",
       items: [
-        { href: "/admin/growth", label: "Growth CRM", icon: Sparkles },
-        { href: "/dashboard/admin/users", label: "User Directory", icon: Users },
-        { href: "/dashboard/admin/roles", label: "Roles & Access", icon: Shield },
-        { href: "/dashboard/studio", label: "Course Studio", icon: PenTool },
-        { href: "/dashboard/admin/paths", label: "Learning Paths", icon: Route },
-        { href: "/dashboard/admin/pricing", label: "Course Pricing", icon: IndianRupee },
-        { href: "/dashboard/admin/classes", label: "Live Classes", icon: Video },
-        { href: "/dashboard/admin/mentors", label: "Mentors & Slots", icon: UserCheck },
-        { href: "/dashboard/admin/settings", label: "Platform Settings", icon: Settings },
+        { href: "/admin/growth", label: "Overview", icon: Sparkles },
+        { href: "/admin/growth/colleges", label: "Colleges", icon: Building2 },
+        { href: "/admin/growth/leads", label: "Leads", icon: UserCheck },
+        { href: "/admin/growth/ambassadors", label: "Ambassadors", icon: Users },
+        { href: "/admin/growth/campaigns", label: "Campaigns", icon: Trophy },
+        { href: "/admin/growth/masterclasses", label: "Masterclasses", icon: Video },
+        { href: "/admin/growth/rewards", label: "Rewards", icon: Receipt },
+        { href: "/admin/growth/tasks", label: "Tasks", icon: FileText },
+        { href: "/admin/growth/analytics", label: "Analytics", icon: BarChart3 },
       ],
     },
     {
-      title: "Student View",
+      title: "System",
       items: [
-        { href: "/dashboard/courses", label: "Course catalog", icon: Library },
-        { href: "/dashboard/opportunities", label: "Opportunities", icon: Compass },
+        { href: "/admin/settings", label: "Settings", icon: Settings },
+        { href: "/studio", label: "Course studio", icon: PenTool },
       ],
     },
   ],
 }
 
 export const ROLE_BADGE: Record<Role, { label: string; tone: string }> = {
-  student: { label: "Student", tone: "bg-[#E9F4FF] text-[#0D6EFD] border-[#BFDCF9]" },
-  employer: { label: "Recruiter", tone: "bg-[#FFF8DE] text-[#854D0E] border-[#FFE589]" },
-  admin: { label: "Administrator", tone: "bg-[#DEF7EB] text-[#03743D] border-[#049A51]/25" },
-  instructor: { label: "Instructor", tone: "bg-[#EBE7FD] text-[#3C2996] border-[#D8D1FB]" },
+  student: { label: "Student", tone: "bg-[var(--ds-primary-soft)] text-[var(--ds-primary)] border-[var(--ds-border)]" },
+  employer: { label: "Employer", tone: "bg-[#F59E0B]/15 text-[#0F172A] border-[#F59E0B]/40" },
+  admin: { label: "Admin", tone: "bg-[var(--ds-success-soft)] text-[var(--ds-success)] border-[var(--ds-success)]/30" },
+  instructor: { label: "Instructor", tone: "bg-[#6D28D9]/10 text-[#6D28D9] border-[#6D28D9]/25" },
 }
