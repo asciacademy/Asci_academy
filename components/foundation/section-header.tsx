@@ -84,7 +84,7 @@ export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(
               "inline-flex items-center gap-1.5 text-[13.5px] font-sans font-medium transition-all group",
               dark
                 ? "text-[#EDEDED] hover:text-white"
-                : "text-[#151515] hover:text-[#0073E6] dark:text-[#EDEDED] dark:hover:text-[#F59E0B]"
+                : "text-[#151515] hover:text-[#0D6EFD] dark:text-[#EDEDED] dark:hover:text-[#F59E0B]"
             )}
           >
             <span>{action.label}</span>
@@ -98,7 +98,7 @@ export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(
               "inline-flex items-center gap-1.5 text-[13.5px] font-sans font-medium transition-all group cursor-pointer",
               dark
                 ? "text-[#EDEDED] hover:text-white"
-                : "text-[#151515] hover:text-[#0073E6] dark:text-[#EDEDED] dark:hover:text-[#F59E0B]"
+                : "text-[#151515] hover:text-[#0D6EFD] dark:text-[#EDEDED] dark:hover:text-[#F59E0B]"
             )}
           >
             <span>{action.label}</span>

@@ -21,7 +21,7 @@ const chipVariants = cva(
         gold:
           "border-amber-300/40 bg-[var(--secondary-gold,#FFDD66)] text-[#383838] font-semibold hover:bg-amber-300/80",
         success:
-          "border-[var(--tertiary-action,#0073E6)]/20 bg-[var(--tertiary-action,#0073E6)]/10 text-[var(--tertiary-action,#0073E6)] hover:bg-[var(--tertiary-action,#0073E6)]/20",
+          "border-[var(--tertiary-action,#0D6EFD)]/20 bg-[var(--tertiary-action,#0D6EFD)]/10 text-[var(--tertiary-action,#0D6EFD)] hover:bg-[var(--tertiary-action,#0D6EFD)]/20",
         warning:
           "border-[var(--warning,#F6B10A)]/25 bg-[var(--warning,#F6B10A)]/10 text-amber-700 dark:text-amber-400 hover:bg-[var(--warning,#F6B10A)]/20",
         destructive:
@@ -33,7 +33,7 @@ const chipVariants = cva(
         lg: "h-8 px-3.5 text-sm",
       },
       active: {
-        true: "bg-primary text-primary-foreground border-primary shadow-xs hover:bg-[var(--primary-hover,#005CB8)]",
+        true: "bg-primary text-primary-foreground border-primary shadow-xs hover:bg-[var(--primary-hover,#0B5ED7)]",
         false: "",
       },
       disabled: {

@@ -1065,7 +1065,7 @@ export function BrandIcon({ name, size = 24, className = "", ...props }: BrandIc
         { bg: "#312E81", text: "#E0E7FF", border: "#4F46E5" }, // Indigo
         { bg: "#581C87", text: "#F3E8FF", border: "#7C3AED" }, // Purple
         { bg: "#134E4A", text: "#CCFBF1", border: "#0D9488" }, // Teal
-        { bg: "#111722", text: "#F2F8FE", border: "#0073E6" }, // Sapphire
+        { bg: "#111722", text: "#F2F8FE", border: "#0D6EFD" }, // Sapphire
         { bg: "#7C2D12", text: "#FFEDD5", border: "#EA580C" }, // Amber
         { bg: "#831843", text: "#FCE7F3", border: "#DB2777" }, // Rose
       ]

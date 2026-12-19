@@ -26,14 +26,14 @@ export function PageHeader({
         className
       )}
     >
-      {breadcrumb && <div className="mb-3 text-sm text-[var(--ds-text-muted)]">{breadcrumb}</div>}
+      {breadcrumb && <div className="mb-3 text-xs font-medium text-[var(--ds-text-muted)]">{breadcrumb}</div>}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-[var(--ds-text)] sm:text-4xl">
+          <h1 className="us-section-accent font-display text-3xl font-bold tracking-[-0.025em] text-[var(--ds-heading)] sm:text-[38px] sm:leading-[1.12]">
             {title}
           </h1>
           {description && (
-            <p className="max-w-2xl text-base leading-relaxed text-[var(--ds-text-muted)]">
+            <p className="max-w-2xl pl-3.5 text-[15px] leading-relaxed text-[var(--ds-text-muted)] sm:text-base">
               {description}
             </p>
           )}

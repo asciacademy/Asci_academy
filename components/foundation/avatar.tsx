@@ -52,14 +52,14 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
     }
 
     const colorStyles: Record<AvatarColor, string> = {
-      dark: "bg-[#151515] text-[#FDFDFC] border-[#262626]",
+      dark: "bg-[#151515] text-[#FFFFFF] border-[#262626]",
       amber: "bg-[#F59E0B]/15 text-[#D97706] dark:text-[#F59E0B] border-[#F59E0B]/30",
-      sapphire: "bg-[#0073E6]/15 text-[#0073E6] border-[#0073E6]/30",
+      sapphire: "bg-[#0D6EFD]/15 text-[#0D6EFD] border-[#0D6EFD]/30",
       neutral: "bg-[#F7F7F5] dark:bg-[#181818] text-[#151515] dark:text-[#EDEDED] border-[#E7E7E3] dark:border-[#262626]",
     }
 
     const statusDotStyles: Record<AvatarStatus, string> = {
-      online: "bg-[#0073E6] ring-2 ring-white dark:ring-[#111111]",
+      online: "bg-[#0D6EFD] ring-2 ring-white dark:ring-[#111111]",
       live: "bg-[#F59E0B] ring-2 ring-white dark:ring-[#111111] animate-pulse motion-reduce:animate-none",
       offline: "bg-[#8A8A8A] ring-2 ring-white dark:ring-[#111111]",
     }

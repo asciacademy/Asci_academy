@@ -23,7 +23,7 @@ export interface ProgressIndicatorProps extends React.HTMLAttributes<HTMLDivElem
  * - Semantic accessibility: role="progressbar", aria-valuenow, aria-valuemin, aria-valuemax
  * - Monospace JetBrains Mono tabular percentage readout
  * - Sizes: sm (4px), md (6px), lg (8px)
- * - Variants: accent (#F59E0B), sapphire (#0073E6), success (#16A34A)
+ * - Variants: accent (#F59E0B), sapphire (#0D6EFD), success (#16A34A)
  */
 export const ProgressIndicator = forwardRef<HTMLDivElement, ProgressIndicatorProps>(
   (
@@ -51,8 +51,8 @@ export const ProgressIndicator = forwardRef<HTMLDivElement, ProgressIndicatorPro
 
     const fillVariantStyles: Record<ProgressVariant, string> = {
       accent: "bg-[#F59E0B]",
-      sapphire: "bg-[#0073E6]",
-      success: "bg-[#0073E6]",
+      sapphire: "bg-[#0D6EFD]",
+      success: "bg-[#0D6EFD]",
     }
 
     return (

@@ -55,7 +55,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles: Record<ButtonVariant, string> = {
       primary: cn(
-        "bg-[#151515] hover:bg-[#262626] active:bg-[#000000] text-[#FDFDFC]",
+        "bg-[#151515] hover:bg-[#262626] active:bg-[#000000] text-[#FFFFFF]",
         "border border-[#151515] shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
       ),
       secondary: cn(

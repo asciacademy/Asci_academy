@@ -4,11 +4,11 @@
  * ============================================================================
  * 
  * Philosophy: Modern Technology Company + Premium Academy + Excellent Product Design
- * - Neutral warm white / ivory background (#FDFDFC, #F7F7F5)
+ * - Neutral warm white / ivory background (#FFFFFF, #F7F7F5)
  * - Near-black primary text (#151515) with high contrast
  * - Neutral gray secondary text (#666666)
  * - Subtle structural borders (#E7E7E3, hover #D8D8D3)
- * - Restrained ASCI accent color (#F59E0B amber / #0073E6 action sapphire)
+ * - Restrained ASCI accent color (#F59E0B amber / #0D6EFD action sapphire)
  * - Crisp white card surfaces (#FFFFFF)
  * - Restrained radius (8-10px buttons, 12-16px cards, pill for tags/badges only)
  */
@@ -16,7 +16,7 @@
 export const ASCI_FOUNDATION_TOKENS = {
   colors: {
     // Light-first canvases
-    canvasMain: "#FDFDFC",
+    canvasMain: "#FFFFFF",
     canvasSecondary: "#F7F7F5",
     cardSurface: "#FFFFFF",
 
@@ -35,7 +35,7 @@ export const ASCI_FOUNDATION_TOKENS = {
     accentAmberSubtle: "rgba(245, 158, 11, 0.08)",
     accentAmberBorder: "rgba(245, 158, 11, 0.25)",
 
-    accentSapphire: "#0073E6",
+    accentSapphire: "#0D6EFD",
     accentSapphireHover: "#005BB8",
     accentSapphireSubtle: "rgba(0, 115, 230, 0.08)",
     accentSapphireBorder: "rgba(0, 115, 230, 0.25)",
@@ -52,7 +52,7 @@ export const ASCI_FOUNDATION_TOKENS = {
     statusSuccess: "#16A34A",
     statusWarning: "#F59E0B",
     statusError: "#DC2626",
-    statusLive: "#0073E6",
+    statusLive: "#0D6EFD",
   },
 
   typography: {

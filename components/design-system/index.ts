@@ -4,11 +4,11 @@
  * Source of Truth: design.md & Unstop-inspired Design System Specification
  * 
  * Personality & Architecture:
- * - Primary Action Blue: #0073E6 (the ONLY color allowed for primary CTAs, links, active states, focus rings)
+ * - Primary Action Blue: #0D6EFD (the ONLY color allowed for primary CTAs, links, active states, focus rings)
  * - Pure White Surfaces: #FFFFFF
  * - Base Canvas: Desktop #DEEDFC | Mobile (<1023px) #FFFFFF
  * - Text & Ink: High contrast #383838 | Muted #757575
- * - Accents: Secondary Gold #FFDD66, Tertiary Green #0073E6, Warning #F6B10A, Error #D63500
+ * - Accents: Secondary Gold #FFDD66, Tertiary Green #0D6EFD, Warning #F6B10A, Error #D63500
  * - Typography: Inter exclusively across all surfaces (JetBrains Mono strictly in code editors/DSA)
  * - 8px-based spacing: 4px, 12px, 24px, 40px, 64px
  * - Shape Language: Full Pill (9999px) for Buttons, Inputs, Search, Chips, Badges; 16px for Cards

@@ -59,7 +59,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-busy={loading ? 'true' : undefined}
             aria-describedby={hasError && inputId ? `${inputId}-error` : undefined}
             className={cn(
-              'h-11 w-full min-w-0 rounded-full border bg-card px-4 py-2 text-sm text-foreground transition-[border-color,box-shadow] outline-none',
+              'h-11 w-full min-w-0 rounded-[10px] border bg-card px-3.5 py-2 text-sm text-foreground transition-[border-color,box-shadow] duration-150 outline-none',
               'placeholder:text-muted-foreground',
               'active:border-primary/80',
               leftIcon && 'pl-10',

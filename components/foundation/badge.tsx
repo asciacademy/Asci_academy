@@ -54,8 +54,8 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
         dot: "bg-[#F59E0B]",
       },
       success: {
-        container: "bg-[#0073E6]/10 text-[#0073E6] dark:text-[#38BDF8] border border-[#0073E6]/25 font-semibold",
-        dot: "bg-[#0073E6]",
+        container: "bg-[#0D6EFD]/10 text-[#0D6EFD] dark:text-[#38BDF8] border border-[#0D6EFD]/25 font-semibold",
+        dot: "bg-[#0D6EFD]",
       },
       warning: {
         container: "bg-[#F59E0B]/10 text-[#B45309] dark:text-[#FBBF24] border border-[#F59E0B]/25 font-semibold",
@@ -71,7 +71,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
       },
       dark: {
         container: "bg-[#181818] text-[#EDEDED] border border-[#262626]",
-        dot: "bg-[#0073E6]",
+        dot: "bg-[#0D6EFD]",
       },
     }
 

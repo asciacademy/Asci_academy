@@ -14,11 +14,11 @@ export interface EditorFrameProps {
 }
 
 const STATUS_META: Record<NonNullable<EditorFrameProps["status"]>, { label: string; cls: string }> = {
-  idle: { label: "Ready", cls: "bg-white/10 text-[#E2E8F0]" },
-  running: { label: "Running…", cls: "bg-[#F59E0B] text-[#0F172A]" },
-  passed: { label: "Passed", cls: "bg-[#ECFDF5] text-[#065F46]" },
-  failed: { label: "Failed", cls: "bg-[#FEF2F2] text-[#991B1B]" },
-  error: { label: "Error", cls: "bg-[#FEF2F2] text-[#991B1B]" },
+  idle: { label: "Ready", cls: "bg-white/15 text-[#DCEBFE]" },
+  running: { label: "Running…", cls: "bg-[#FFC700] text-[#1C4980]" },
+  passed: { label: "Passed", cls: "bg-[#ECFDF5] text-[#047857]" },
+  failed: { label: "Failed", cls: "bg-[#FEF2F2] text-[#B91C1C]" },
+  error: { label: "Error", cls: "bg-[#FEF2F2] text-[#B91C1C]" },
 }
 
 /**

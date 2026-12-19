@@ -52,7 +52,7 @@ export function StudioLightingDefs({ prefix }: { prefix: string }) {
       {/* ASCI Brand Gold Accent Material */}
       <linearGradient id={`${prefix}-gold-accent`} x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#ecdca7" />
-        <stop offset="50%" stopColor="#0073E6" />
+        <stop offset="50%" stopColor="#0D6EFD" />
         <stop offset="100%" stopColor="#a3853f" />
       </linearGradient>
 

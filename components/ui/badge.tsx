@@ -18,7 +18,7 @@ const badgeVariants = cva(
         secondary:
           'border-border/80 bg-secondary text-secondary-foreground font-medium [a&]:hover:bg-secondary/90',
         gold:
-          'border-amber-300/40 bg-[var(--secondary-gold)] text-[#383838] font-semibold',
+          'border-[#F1C035]/60 bg-[#FFF4CC] text-[#1C4980] font-semibold',
         destructive:
           'border-[var(--error)]/20 bg-[var(--error)]/10 text-[var(--error)] font-medium',
         outline:

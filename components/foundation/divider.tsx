@@ -41,7 +41,7 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(
           <div className="absolute inset-0 flex items-center" aria-hidden="true">
             <div className="w-full border-t border-[#E7E7E3] dark:border-[#262626]" />
           </div>
-          <div className="relative px-3 bg-[#FDFDFC] dark:bg-[#0B0E14] text-[10.5px] font-mono uppercase tracking-[0.08em] text-[#8A8A8A] font-semibold select-none">
+          <div className="relative px-3 bg-[#FFFFFF] dark:bg-[#0B0E14] text-[10.5px] font-mono uppercase tracking-[0.08em] text-[#8A8A8A] font-semibold select-none">
             {label}
           </div>
         </div>

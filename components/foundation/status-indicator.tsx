@@ -45,13 +45,13 @@ export const StatusIndicator = forwardRef<HTMLSpanElement, StatusIndicatorProps>
 
     const statusConfig: Record<StatusType, { color: string; pingColor: string; defaultLabel: string }> = {
       live: {
-        color: "bg-[#0073E6]",
-        pingColor: "bg-[#0073E6]/60",
+        color: "bg-[#0D6EFD]",
+        pingColor: "bg-[#0D6EFD]/60",
         defaultLabel: "Live Studio",
       },
       active: {
-        color: "bg-[#0073E6]",
-        pingColor: "bg-[#0073E6]/60",
+        color: "bg-[#0D6EFD]",
+        pingColor: "bg-[#0D6EFD]/60",
         defaultLabel: "Active",
       },
       idle: {

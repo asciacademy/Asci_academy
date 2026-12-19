@@ -81,7 +81,7 @@ export function YouTubeIcon(props: IconProps) {
 
 /* Small live indicator with a pulsing halo, flattened from the shared `status-dot` helper. */
 const tones = {
-  success: { dot: "bg-[#0073E6]", halo: "bg-[#0073E6]/60" },
+  success: { dot: "bg-[#0D6EFD]", halo: "bg-[#0D6EFD]/60" },
   warning: { dot: "bg-amber-500", halo: "bg-amber-500/60" },
   danger: { dot: "bg-red-500", halo: "bg-red-500/60" },
   neutral: { dot: "bg-foreground", halo: "bg-foreground/30" },
@@ -277,7 +277,7 @@ export default function Footer01({
               </Button>
             </form>
             {subscribed && (
-              <p className="text-xs text-[#0073E6] dark:text-blue-400 font-medium -mt-3">
+              <p className="text-xs text-[#0D6EFD] dark:text-blue-400 font-medium -mt-3">
                 Thanks for subscribing to ASCI updates!
               </p>
             )}
