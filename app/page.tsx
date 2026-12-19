@@ -106,8 +106,8 @@ async function getLandingData(): Promise<{
     subtitle: c.subtitle ?? null,
     level: c.level,
     topicName: c.topic?.name ?? null,
-    lessonCount: c.lessonCount,
-    minutes: c.minutes,
+    lessonCount: c.lessonCount ?? 0,
+    minutes: c.minutes ?? 0,
   }));
   const fallbackPaths: LandingPath[] = fallback.paths.slice(0, 4).map((p) => ({
     slug: p.slug,
