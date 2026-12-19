@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation';
 import {
   AlertCircle,
   ArrowRight,
+  Award,
+  Bookmark,
   BookOpen,
   Briefcase,
   Building2,
@@ -18,18 +20,21 @@ import {
 } from 'lucide-react';
 import { ButtonLink, EmptyState, Notice, StatTile, StatusBadge, formatDate, daysLeft } from '@/components/ui';
 import OpportunityCard from '@/components/OpportunityCard';
-import CourseCard, { CourseCover, LearnProgress } from '@/components/learn/CourseCard';
+import { CourseCover, LearnProgress } from '@/components/learn/CourseCard';
 import {
   LiveFeedsDeck,
   StudentInteractivePracticeDeck,
 } from '@/components/dashboard/StudentCommandDeck';
 import {
   UnstopCategoryStrip,
+  UnstopCoursesShelf,
   UnstopMobileMomentumStrip,
   UnstopPracticeAccordion,
   UnstopRightRail,
   UnstopSectionHeading,
   UnstopSprintAndCareerDuo,
+  type DashboardCertLite,
+  type DiscoverCourseItem,
 } from '@/components/dashboard/UnstopDashboardWidgets';
 import { requireProfile } from '@/lib/auth';
 import { getFeedListings } from '@/lib/feeds';
@@ -71,18 +76,18 @@ function Hero({
   return (
     <section
       data-reveal
-      className="relative overflow-hidden rounded-2xl border border-[#E2E2E2] bg-white p-5 sm:p-7"
+      className="relative overflow-hidden rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] p-5 shadow-[var(--ds-shadow-sm)] sm:p-7"
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F8FE] px-3 py-1 font-mono text-[11px] font-bold text-[#0073E6]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#05C165]" aria-hidden />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BFDBFE] bg-[var(--ds-primary-soft)] px-3 py-1 font-mono text-[11px] font-bold text-[var(--ds-primary)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" aria-hidden />
             {note}
           </span>
-          <h1 className="tl-display mt-2.5 text-balance text-[25px] font-bold leading-[1.16] tracking-[-0.025em] text-[#1C4980] sm:text-[30px]">
+          <h1 className="font-display mt-2.5 text-balance text-[25px] font-bold leading-[1.16] tracking-[-0.025em] text-[var(--ds-heading)] sm:text-[30px]">
             {greetingFor()}, {first}
           </h1>
-          <p className="mt-1.5 max-w-[60ch] text-pretty text-[14px] leading-relaxed text-[#475569]">
+          <p className="mt-1.5 max-w-[60ch] text-pretty text-[14px] leading-relaxed text-[var(--ds-text-muted)]">
             {subtitle}
           </p>
         </div>
@@ -117,6 +122,8 @@ async function StudentHome({ profile }: { profile: Profile }) {
     { data: fresh },
     { data: nextClass },
     { data: newest },
+    { data: certsData },
+    { count: pathCount },
     liveFeeds,
   ] = await Promise.all([
     supabase
@@ -150,7 +157,17 @@ async function StudentHome({ profile }: { profile: Profile }) {
       .select(COURSE_CARD_FIELDS)
       .eq('status', 'published')
       .order('published_at', { ascending: false })
+      .limit(8),
+    supabase
+      .from('certificates')
+      .select('id, code, title, kind, issued_at, revoked_at')
+      .eq('user_id', profile.id)
+      .order('issued_at', { ascending: false })
       .limit(6),
+    supabase
+      .from('path_enrollments')
+      .select('path_id', { count: 'exact', head: true })
+      .eq('user_id', profile.id),
     getFeedListings('all', '', 18).catch(() => []),
   ]);
 
@@ -159,6 +176,7 @@ async function StudentHome({ profile }: { profile: Profile }) {
   const active = learning.filter((r) => !r.completed_at);
   const current = active[0];
   const done = new Set((progress ?? []).map((p) => p.lesson_id));
+  const certificates = ((certsData ?? []) as DashboardCertLite[]).filter((c) => !c.revoked_at);
 
   const newestCourses = (newest ?? []) as unknown as LearningRow['course'][];
   const courseIds = [...new Set([...learning.map((r) => r.course_id), ...newestCourses.map((c) => c.id)])];
@@ -174,7 +192,14 @@ async function StudentHome({ profile }: { profile: Profile }) {
     const ls = (lessons ?? []).filter((l) => l.course_id === cid);
     return { lessonCount: ls.length, minutes: ls.reduce((n, l) => n + (l.est_minutes ?? 0), 0) };
   };
-  const discover = newestCourses.filter((c) => !enrolledIds.has(c.id)).slice(0, 4);
+  const discover: DiscoverCourseItem[] = newestCourses
+    .filter((c) => !enrolledIds.has(c.id))
+    .slice(0, 8)
+    .map((c) => ({
+      ...c,
+      topic: c.topic ? { name: c.topic.name } : null,
+      ...meta(c.id),
+    }));
 
   const applications = (apps ?? []) as unknown as Application[];
   const savedIds = new Set((saved ?? []).map((s) => s.opportunity_id as string));
@@ -187,14 +212,15 @@ async function StudentHome({ profile }: { profile: Profile }) {
     .slice(0, 4);
 
   const checklist = [
-    { label: 'Add your college', done: Boolean(profile.college) },
-    { label: 'Write a headline', done: Boolean(profile.headline) },
-    { label: 'Tag 3+ skills', done: (profile.skills?.length ?? 0) >= 3 },
+    { label: 'Add your college', done: Boolean(profile.college), href: '/dashboard/profile' },
+    { label: 'Write a headline', done: Boolean(profile.headline), href: '/dashboard/profile' },
+    { label: 'Tag 3+ skills', done: (profile.skills?.length ?? 0) >= 3, href: '/dashboard/profile' },
     {
       label: 'Link GitHub, portfolio or résumé',
       done: Boolean(profile.github_url || profile.portfolio_url || profile.resume_url),
+      href: '/dashboard/profile',
     },
-    { label: 'Write a short bio', done: Boolean(profile.bio) },
+    { label: 'Write a short bio', done: Boolean(profile.bio), href: '/dashboard/profile' },
   ];
   const profilePct = Math.round((checklist.filter((c) => c.done).length / checklist.length) * 100);
   const live = nextClass as LiveClass | null;
@@ -203,21 +229,52 @@ async function StudentHome({ profile }: { profile: Profile }) {
   const streakCount = profileExtras.streak_count ?? 0;
   const xpCount = profileExtras.xp ?? done.size * 50;
 
+  const kpiCards = [
+    {
+      label: 'Courses in progress',
+      value: active.length,
+      href: '/dashboard/learning',
+      icon: BookOpen,
+      tone: 'bg-[var(--ds-primary-soft)] text-[var(--ds-primary)]',
+    },
+    {
+      label: 'Lessons completed',
+      value: done.size,
+      href: '/dashboard/learning',
+      icon: CheckCircle2,
+      tone: 'bg-[var(--ds-success-soft)] text-[var(--ds-success)]',
+    },
+    {
+      label: 'Certificates',
+      value: certificates.length,
+      href: '/dashboard/certificates',
+      icon: Award,
+      tone: 'bg-[var(--us-tint-amber)] text-[#B45309] dark:text-[#FCD34D]',
+    },
+    {
+      label: 'Saved items',
+      value: savedIds.size,
+      href: '/dashboard/saved',
+      icon: Bookmark,
+      tone: 'bg-[var(--us-tint-lavender)] text-[#6D28D9] dark:text-[#A78BFA]',
+    },
+  ] as const;
+
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
       <Hero
         name={profile.full_name || 'Student'}
-        note={learning.length ? 'Student Workspace · Active' : 'Welcome to ASCI Academy'}
+        note={learning.length ? `CS Learner · ${streakCount}d streak` : 'Welcome to ASCI Academy'}
         subtitle={
           current
-            ? `Pick up ${current.course.title} where you left off, run live coding drills, or track open roles.`
-            : 'Every reading and video lesson is free. Pick a learning track, run code checks in-browser, and explore opportunities.'
+            ? `Pick up ${current.course.title} where you left off, run live coding drills, or explore your next CS track.`
+            : 'Every reading and tutorial lesson is free. Pick a CS course, run browser code checks, and track your certificates here.'
         }
       >
         {current ? (
           <Link
             href={`/learn/${current.course.slug}`}
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0073E6] px-5 text-[13.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#005BB8] active:scale-[0.97] sm:h-10 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-[13.5px] font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
           >
             <PlayCircle className="h-4 w-4" aria-hidden />
             Resume learning
@@ -225,26 +282,54 @@ async function StudentHome({ profile }: { profile: Profile }) {
         ) : (
           <Link
             href="/dashboard/courses"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0073E6] px-5 text-[13.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#005BB8] active:scale-[0.97] sm:h-10 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-5 text-[13.5px] font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.45)] transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
           >
             <Library className="h-4 w-4" aria-hidden />
-            Browse courses
+            Browse CS courses
           </Link>
         )}
         <Link
           href="/dashboard/learning"
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#E2E2E2] bg-white px-4 text-[13.5px] font-semibold text-[#1C4980] transition-[background-color,border-color,transform] duration-150 hover:border-[#0073E6]/40 hover:bg-[#F2F8FE] active:scale-[0.97] sm:h-10 sm:w-auto"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-[13.5px] font-semibold text-[var(--ds-heading)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--ds-primary)]/40 hover:bg-[var(--ds-primary-soft)] active:scale-[0.97] sm:h-10 sm:w-auto"
         >
-          <BookOpen className="h-4 w-4 text-[#0073E6]" aria-hidden />
+          <BookOpen className="h-4 w-4 text-[var(--ds-primary)]" aria-hidden />
           My learning
         </Link>
       </Hero>
 
-      {/* Unstop Category Quick-Tiles Strip */}
+      {/* 4-Tile Real Learner KPI Strip */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {kpiCards.map((kpi) => {
+          const Icon = kpi.icon;
+          return (
+            <Link
+              key={kpi.label}
+              href={kpi.href}
+              className="us-card us-card-hover flex items-center gap-3.5 p-4"
+            >
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${kpi.tone}`}>
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <p className="font-display text-[22px] font-bold leading-none tabular-nums text-[var(--ds-heading)]">
+                  {kpi.value}
+                </p>
+                <p className="mt-1 truncate text-[12px] font-medium text-[var(--ds-text-muted)]">
+                  {kpi.label}
+                </p>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+
+      {/* Unstop CS-First Category Quick-Tiles Strip */}
       <UnstopCategoryStrip
         courseCount={newestCourses.length}
+        pathCount={pathCount ?? 0}
         liveFeedCount={liveFeeds.length}
         activeCourses={active.length}
+        certCount={certificates.length}
       />
 
       {/* Mobile-First Momentum & Target Strip */}
@@ -259,8 +344,8 @@ async function StudentHome({ profile }: { profile: Profile }) {
       {/* 2-Column Unstop Split Workspace: 8 Col Main + 4 Col Sticky Utility Rail */}
       <div className="grid gap-6 xl:grid-cols-12">
         <div className="min-w-0 space-y-7 xl:col-span-8">
-          {/* Active Course Resume Spotlight */}
-          {current && (
+          {/* Active Course Resume Spotlight OR CS Starter Banner */}
+          {current ? (
             <section>
               <UnstopSectionHeading
                 title="Continue Learning"
@@ -270,27 +355,27 @@ async function StudentHome({ profile }: { profile: Profile }) {
               />
               <Link
                 href={`/learn/${current.course.slug}`}
-                className="tl-card-interactive group flex flex-col overflow-hidden rounded-2xl border border-[#E2E2E2] bg-white sm:flex-row"
+                className="us-card us-card-hover group flex flex-col overflow-hidden sm:flex-row"
               >
-                <div className="aspect-[16/9] border-b border-[#E2E8F0] bg-[#F6F8FA] sm:aspect-auto sm:w-[260px] sm:shrink-0 sm:border-b-0 sm:border-r">
+                <div className="aspect-[16/9] border-b border-[var(--ds-border)] bg-[var(--ds-canvas)] sm:aspect-auto sm:w-[260px] sm:shrink-0 sm:border-b-0 sm:border-r">
                   <CourseCover course={current.course} />
                 </div>
                 <div className="flex flex-1 flex-col justify-center p-5">
                   {current.course.topic?.name && (
-                    <span className="inline-block w-fit rounded-full bg-[#F2F8FE] px-2.5 py-0.5 text-[11px] font-bold text-[#0073E6]">
+                    <span className="inline-block w-fit rounded-full bg-[var(--ds-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--ds-primary)]">
                       {current.course.topic.name}
                     </span>
                   )}
-                  <p className="mt-2 text-[18px] font-bold leading-snug text-[#1C4980] group-hover:text-[#0073E6]">
+                  <p className="font-display mt-2 text-[18px] font-bold leading-snug text-[var(--ds-heading)] group-hover:text-[var(--ds-primary)]">
                     {current.course.title}
                   </p>
                   {current.course.instructor_name && (
-                    <p className="mt-0.5 text-[13px] font-medium text-[#64748B]">
+                    <p className="mt-0.5 text-[13px] font-medium text-[var(--ds-text-muted)]">
                       {current.course.instructor_name}
                     </p>
                   )}
                   <LearnProgress value={pct(current.course_id)} className="mt-4 max-w-[400px]" />
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-[#0073E6]">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-[var(--ds-primary)]">
                     <PlayCircle className="h-4 w-4" aria-hidden />
                     <span>Resume lesson</span>
                     <ArrowRight
@@ -301,7 +386,43 @@ async function StudentHome({ profile }: { profile: Profile }) {
                 </div>
               </Link>
             </section>
+          ) : (
+            <section className="us-navy-band flex flex-col items-start justify-between gap-5 rounded-2xl p-6 sm:flex-row sm:items-center">
+              <div className="max-w-[50ch] space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold text-[#FFC700]">
+                  Recommended First Step
+                </span>
+                <h2 className="font-display text-xl font-bold leading-snug text-white">
+                  Enroll in your first Computer Science course
+                </h2>
+                <p className="text-[13px] leading-relaxed text-[#DCEBFE]">
+                  All readings and language tutorials are free. Your progress saves automatically across lessons and browser code labs.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <Link
+                  href="/dashboard/courses"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#FFC700] px-5 text-[13px] font-bold text-[#1C4980] transition-opacity hover:opacity-95"
+                >
+                  <span>Browse courses</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+                <Link
+                  href="/tutorials"
+                  className="inline-flex h-10 items-center rounded-full border border-white/25 bg-white/10 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-white/20"
+                >
+                  Free tutorials
+                </Link>
+              </div>
+            </section>
           )}
+
+          {/* Interactive Pill-Tabbed CS Courses Shelf */}
+          <UnstopCoursesShelf
+            title={learning.length ? 'Recommended CS Courses' : 'Start With a CS Course'}
+            subtitle="Filter by difficulty and jump straight into structured lessons"
+            courses={discover}
+          />
 
           {/* Unstop Promo Duo: Practice Sprint & Resume ATS */}
           <UnstopSprintAndCareerDuo
@@ -314,23 +435,6 @@ async function StudentHome({ profile }: { profile: Profile }) {
 
           {/* Interactive Live Browser Sandbox */}
           <StudentInteractivePracticeDeck />
-
-          {/* Recommended Courses */}
-          {discover.length > 0 && (
-            <section>
-              <UnstopSectionHeading
-                title={learning.length ? 'Recommended Courses' : 'Start With a Course'}
-                subtitle="Free structured tracks with hands-on projects"
-                href="/dashboard/courses"
-                linkLabel="All courses"
-              />
-              <div data-stagger className="grid gap-4 sm:grid-cols-2">
-                {discover.map((c) => (
-                  <CourseCard key={c.id} course={{ ...c, ...meta(c.id) }} />
-                ))}
-              </div>
-            </section>
-          )}
 
           {/* Matched Partner Opportunities */}
           <section>
@@ -372,6 +476,7 @@ async function StudentHome({ profile }: { profile: Profile }) {
             checklist={checklist}
             live={live}
             applications={applications}
+            certificates={certificates}
             hideMomentumOnMobile
           />
         </div>
@@ -733,14 +838,14 @@ function AdminList({
   return (
     <section>
       <UnstopSectionHeading title={title} href={href} linkLabel="Open" />
-      <div data-reveal className="overflow-hidden rounded-2xl border border-[#E2E2E2] bg-white">
+      <div data-reveal className="us-card overflow-hidden">
         {items.length ? (
-          <ul className="divide-y divide-[#E2E8F0]">
+          <ul className="divide-y divide-[var(--ds-border)]">
             {items.map((i) => (
               <li key={i.id}>
-                <Link href={href} className="block px-4 py-3 transition-colors hover:bg-[#F6F8FA]">
-                  <p className="truncate text-[13.5px] font-bold text-[#1C4980]">{i.primary}</p>
-                  <p className="flex justify-between gap-2 text-[12px] capitalize text-[#64748B]">
+                <Link href={href} className="block px-4 py-3 transition-colors hover:bg-[var(--ds-canvas)]">
+                  <p className="truncate text-[13.5px] font-bold text-[var(--ds-heading)]">{i.primary}</p>
+                  <p className="flex justify-between gap-2 text-[12px] capitalize text-[var(--ds-text-muted)]">
                     <span className="truncate">{i.secondary}</span>
                     <span className="shrink-0 tabular-nums">{i.meta}</span>
                   </p>
@@ -749,8 +854,8 @@ function AdminList({
             ))}
           </ul>
         ) : (
-          <p className="flex items-center justify-center gap-2 px-4 py-10 text-[13px] font-medium text-[#64748B]">
-            <CheckCircle2 className="h-4 w-4 text-[#05C165]" /> {empty}
+          <p className="flex items-center justify-center gap-2 px-4 py-10 text-[13px] font-medium text-[var(--ds-text-muted)]">
+            <CheckCircle2 className="h-4 w-4 text-[#059669]" /> {empty}
           </p>
         )}
       </div>

@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { DiscoverHub } from "@/components/discover/discover-hub"
+import type { DiscoverTabId } from "@/components/discover/types"
 import { DiscoverSkeletonGrid } from "@/components/discover/discover-skeleton"
 
 export const metadata: Metadata = {
@@ -19,12 +20,12 @@ interface DiscoverPageProps {
 
 export default async function DiscoverPage({ searchParams }: DiscoverPageProps) {
   const params = await searchParams
-  const initialTab = params.tab as any
+  const initialTab = params.tab as DiscoverTabId | undefined
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-white text-[#0F172A]">
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <Suspense
           fallback={
             <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">

@@ -70,7 +70,7 @@ export function AmbassadorPortalClient({
   const whatsappPitchText = `🚀 Hey friends! ASCI Academy is organizing a FREE Live Python Full-Stack & System Design Masterclass this Saturday.\n\n✨ Register free and get exclusive ₹499 Founding Batch early-bird access using my campus link:\n${amb.referral_url}\nCoupon Code: ${amb.referral_code}`;
 
   return (
-    <div className="min-h-screen bg-[#FDFDFC] text-[#151515] pb-20 font-sans">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#151515] pb-20 font-sans">
       {/* Top Mobile Bar */}
       <header className="border-b border-[#E7E7E3] bg-white sticky top-0 z-40 px-4 py-3">
         <div className="max-w-2xl mx-auto flex items-center justify-between">

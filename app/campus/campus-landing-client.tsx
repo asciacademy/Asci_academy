@@ -54,7 +54,7 @@ export function CampusLandingClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFDFC] text-[#151515] font-sans">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#151515] font-sans">
       {/* Top Navigation */}
       <header className="border-b border-[#E7E7E3] bg-white sticky top-0 z-40">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -286,7 +286,7 @@ export function CampusLandingClient({
                       placeholder="e.g. Rahul Varma"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FDFDFC] text-[#151515] outline-none focus:border-amber-500"
+                      className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FFFFFF] text-[#151515] outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
@@ -297,7 +297,7 @@ export function CampusLandingClient({
                       placeholder="e.g. +91 98480 12345"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FDFDFC] text-[#151515] outline-none focus:border-amber-500"
+                      className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FFFFFF] text-[#151515] outline-none focus:border-amber-500"
                     />
                   </div>
                 </div>
@@ -310,7 +310,7 @@ export function CampusLandingClient({
                     placeholder="e.g. rahul@klu.in"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FDFDFC] text-[#151515] outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FFFFFF] text-[#151515] outline-none focus:border-amber-500"
                   />
                 </div>
 
@@ -323,7 +323,7 @@ export function CampusLandingClient({
                       placeholder="e.g. K L University / GPREC"
                       value={collegeName}
                       onChange={(e) => setCollegeName(e.target.value)}
-                      className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FDFDFC] text-[#151515] outline-none focus:border-amber-500"
+                      className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FFFFFF] text-[#151515] outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
@@ -331,7 +331,7 @@ export function CampusLandingClient({
                     <select
                       value={year}
                       onChange={(e) => setYear(Number(e.target.value))}
-                      className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FDFDFC] text-[#151515] outline-none focus:border-amber-500"
+                      className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FFFFFF] text-[#151515] outline-none focus:border-amber-500"
                     >
                       <option value={1}>1st Year</option>
                       <option value={2}>2nd Year</option>
@@ -349,7 +349,7 @@ export function CampusLandingClient({
                     placeholder="e.g. Computer Science / AI & DS"
                     value={branch}
                     onChange={(e) => setBranch(e.target.value)}
-                    className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FDFDFC] text-[#151515] outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FFFFFF] text-[#151515] outline-none focus:border-amber-500"
                   />
                 </div>
 
@@ -363,7 +363,7 @@ export function CampusLandingClient({
                     placeholder="Tell us about your campus tech community presence, student clubs, or past organizing experience..."
                     value={whyJoin}
                     onChange={(e) => setWhyJoin(e.target.value)}
-                    className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FDFDFC] text-[#151515] outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FFFFFF] text-[#151515] outline-none focus:border-amber-500"
                   />
                 </div>
 
@@ -374,7 +374,7 @@ export function CampusLandingClient({
                     placeholder="https://linkedin.com/in/username"
                     value={linkedinUrl}
                     onChange={(e) => setLinkedinUrl(e.target.value)}
-                    className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FDFDFC] text-[#151515] outline-none focus:border-amber-500"
+                    className="w-full p-2.5 rounded-lg border border-[#E7E7E3] bg-[#FFFFFF] text-[#151515] outline-none focus:border-amber-500"
                   />
                 </div>
 

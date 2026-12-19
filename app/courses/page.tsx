@@ -1,17 +1,18 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, ChevronRight, Clock, Layers, Search, X } from 'lucide-react';
 import PublicShell from '@/components/learn/PublicShell';
+import CourseCard from '@/components/learn/CourseCard';
 import { PageHeader } from '@/components/ui/page-header';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { getCachedCoursesCatalog, getCachedPathsCatalog } from '@/lib/catalog';
 import { CURRICULUM_COURSES } from '@/lib/curriculum-data';
-import { formatMinutes, LEVEL_LABEL } from '@/lib/courses';
 import { LEVELS } from '@/lib/types';
 
 export const metadata = {
-  title: 'Engineering Courses & Curriculum',
-  description: 'Free software courses and structured engineering curricula from ASCI Academy. Filter by level, length, topic, and access.',
+  title: 'Computer Science Courses',
+  description:
+    'Browse structured Computer Science courses covering programming, DSA, web engineering, SQL, systems, AI, and DevOps. Filter by topic, level, length, and access.',
   alternates: { canonical: '/courses' },
 };
 
@@ -105,10 +106,10 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
   const filtered = Boolean(q || rawTopic || validLevel || validLength || validAccess);
 
   const chip = (active: boolean) =>
-    `inline-flex min-h-9 items-center gap-1.5 rounded-[var(--ds-radius-md)] border px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
+    `inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
       active
-        ? 'border-[var(--ds-primary)] bg-[var(--ds-primary)] text-[var(--ds-primary-fg)]'
-        : 'border-[var(--ds-border)] bg-[var(--ds-canvas)] text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:text-[var(--ds-text)]'
+        ? 'border-[var(--ds-primary)] bg-[var(--ds-primary)] text-white shadow-[0_2px_8px_-2px_rgba(0,115,230,0.4)]'
+        : 'border-[var(--ds-border)] bg-[var(--ds-canvas)] text-[var(--ds-text-muted)] hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-heading)]'
     }`;
 
   const href = (patch: Partial<Record<'q' | 'topic' | 'level' | 'length' | 'access', string | undefined>>) => {
@@ -140,19 +141,19 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
                 Home
               </Link>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-              <span aria-current="page" className="font-medium text-[var(--ds-text)]">
+              <span aria-current="page" className="font-semibold text-[var(--ds-heading)]">
                 Courses
               </span>
             </nav>
           }
           title="Courses"
-          description="Every reading and video lesson is free to read. Optional Course Passes unlock graded checks, PDFs, and verifiable certificates."
+          description="Structured Computer Science courses across programming, DSA, web, SQL, systems, and AI. Every reading is free; optional Course Passes unlock graded checks and certificates."
           actions={
-            <div className="flex items-center gap-2 text-xs font-medium text-[var(--ds-text-muted)]">
-              <span className="rounded-[var(--ds-radius-md)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 tabular-nums">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ds-heading)]">
+              <span className="rounded-full border border-[#BFDBFE] bg-[var(--ds-primary-soft)] px-3.5 py-1.5 tabular-nums">
                 {totalMatches} {totalMatches === 1 ? 'course' : 'courses'}
               </span>
-              <span className="rounded-[var(--ds-radius-md)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 tabular-nums">
+              <span className="rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3.5 py-1.5 tabular-nums text-[var(--ds-text-muted)]">
                 {topics.length} topics
               </span>
             </div>
@@ -160,42 +161,42 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
         />
 
         {paths.length > 0 && !filtered && (
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4 sm:px-6">
-            <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[var(--ds-radius-md)] bg-[var(--ds-primary-soft)] text-[var(--ds-primary)]">
+          <div className="us-navy-band flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 sm:px-7">
+            <div className="flex items-center gap-3.5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/15 text-[#FFC700]">
                 <Layers className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-[var(--ds-text)]">
-                  Looking for an ordered roadmap?
+                <p className="font-display text-base font-bold text-white">
+                  Prefer a step-by-step CS roadmap?
                 </p>
-                <p className="text-xs text-[var(--ds-text-muted)]">
-                  {paths.length} learning paths sequence multiple courses together.
+                <p className="text-xs text-[#DCEBFE]">
+                  {paths.length} structured learning paths organize courses in recommended order.
                 </p>
               </div>
             </div>
             <Link
               href="/paths"
-              className="inline-flex min-h-10 items-center gap-1 rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-xs font-semibold text-[var(--ds-text)] hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary)]"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#FFC700] px-5 text-xs font-bold text-[#1C4980] transition-opacity hover:opacity-95"
             >
-              Explore paths
+              <span>Explore learning paths</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         )}
 
-        {/* URL-Synced Search & Filter Controls */}
+        {/* Unstop-Style Search & Pill Filter Panel */}
         <section
           aria-label="Search and filter courses"
-          className="space-y-4 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4 sm:p-5"
+          className="space-y-4 rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] p-4 shadow-[var(--ds-shadow-sm)] sm:p-5"
         >
           <form
             action="/courses"
             method="get"
             role="search"
-            className="flex flex-col gap-2 sm:flex-row sm:items-center"
+            className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
           >
-            <div className="flex flex-1 items-center gap-2 rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-canvas)] px-3 focus-within:border-[var(--ds-primary)] focus-within:ring-2 focus-within:ring-[var(--ds-focus-ring)]/20">
+            <div className="flex flex-1 items-center gap-2 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-canvas)] px-4 focus-within:border-[var(--ds-primary)] focus-within:bg-[var(--ds-surface)] focus-within:ring-2 focus-within:ring-[var(--ds-primary)]/15">
               <Search className="h-4 w-4 shrink-0 text-[var(--ds-text-muted)]" aria-hidden="true" />
               <label htmlFor="course-search" className="sr-only">
                 Search courses
@@ -205,7 +206,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
                 name="q"
                 type="search"
                 defaultValue={q}
-                placeholder="Search by title, skill, or language…"
+                placeholder="Search by course title, CS topic, or language…"
                 className="min-h-11 min-w-0 flex-1 bg-transparent text-sm text-[var(--ds-text)] outline-none placeholder:text-[var(--ds-text-muted)]"
               />
             </div>
@@ -215,7 +216,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             {validAccess && <input type="hidden" name="access" value={validAccess} />}
             <button
               type="submit"
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-5 text-sm font-semibold text-[var(--ds-primary-fg)] transition-colors hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full bg-[var(--ds-primary)] px-6 text-sm font-semibold text-white transition-colors hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
             >
               Search
             </button>
@@ -223,7 +224,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
 
           <div className="grid gap-4 border-t border-[var(--ds-border)] pt-4 md:grid-cols-3">
             <nav aria-label="Filter by level" className="space-y-2">
-              <p className="text-xs font-medium text-[var(--ds-text-muted)]">Level</p>
+              <p className="text-xs font-semibold text-[var(--ds-heading)]">Level</p>
               <div className="flex flex-wrap gap-1.5">
                 <Link href={href({ level: undefined })} className={chip(!validLevel)}>
                   Any
@@ -237,7 +238,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             </nav>
 
             <nav aria-label="Filter by length" className="space-y-2">
-              <p className="text-xs font-medium text-[var(--ds-text-muted)]">Length</p>
+              <p className="text-xs font-semibold text-[var(--ds-heading)]">Length</p>
               <div className="flex flex-wrap gap-1.5">
                 <Link href={href({ length: undefined })} className={chip(!validLength)}>
                   Any
@@ -251,7 +252,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             </nav>
 
             <nav aria-label="Filter by access" className="space-y-2">
-              <p className="text-xs font-medium text-[var(--ds-text-muted)]">Access</p>
+              <p className="text-xs font-semibold text-[var(--ds-heading)]">Access</p>
               <div className="flex flex-wrap gap-1.5">
                 <Link href={href({ access: undefined })} className={chip(!validAccess)}>
                   All
@@ -285,7 +286,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             {filtered && (
               <Link
                 href="/courses"
-                className="inline-flex min-h-9 items-center gap-1 rounded-[var(--ds-radius-md)] px-2.5 text-xs font-semibold text-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)]"
+                className="inline-flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-semibold text-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)]"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset filters
@@ -301,108 +302,91 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             action={{ label: 'Show all courses', href: '/courses' }}
           />
         ) : (
-          <div className="space-y-10">
+          <div className="space-y-12">
             {courses.length > 0 && (
-              <section aria-labelledby="catalog-courses-heading">
-                <h2 id="catalog-courses-heading" className="sr-only">
-                  Published courses
-                </h2>
-                <div className="divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)] bg-[var(--ds-surface)] rounded-[var(--ds-radius-lg)] border-x">
-                  {courses.map((c) => {
-                    const isPass = c.price_paise != null && c.price_paise > 0;
-                    return (
-                      <Link
-                        key={c.id}
-                        href={`/courses/${c.slug}`}
-                        className="group flex flex-col justify-between gap-3 p-5 transition-colors hover:bg-[var(--ds-canvas)] sm:flex-row sm:items-center"
-                      >
-                        <div className="min-w-0 space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-[16px] font-semibold text-[var(--ds-text)] group-hover:text-[var(--ds-primary)]">
-                              {c.title}
-                            </h3>
-                            <Badge variant="outline">{LEVEL_LABEL[c.level] ?? c.level}</Badge>
-                            {isPass ? (
-                              <Badge variant="default">Course Pass</Badge>
-                            ) : (
-                              <Badge variant="success">Free</Badge>
-                            )}
-                          </div>
-                          {c.subtitle && (
-                            <p className="max-w-[66ch] text-sm leading-6 text-[var(--ds-text-muted)]">
-                              {c.subtitle}
-                            </p>
-                          )}
-                        </div>
-                        <div className="flex shrink-0 items-center gap-4 text-xs text-[var(--ds-text-muted)]">
-                          {c.lessonCount > 0 && (
-                            <span className="inline-flex items-center gap-1">
-                              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                              {c.lessonCount} lessons
-                            </span>
-                          )}
-                          {(c.minutes ?? 0) > 0 && (
-                            <span className="inline-flex items-center gap-1">
-                              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                              {formatMinutes(c.minutes)}
-                            </span>
-                          )}
-                          <ArrowRight className="h-4 w-4 text-[var(--ds-primary)] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                        </div>
-                      </Link>
-                    );
-                  })}
+              <section aria-labelledby="catalog-courses-heading" className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <h2 id="catalog-courses-heading" className="us-section-accent font-display text-xl font-bold text-[var(--ds-heading)] sm:text-2xl">
+                    Published courses
+                  </h2>
+                </div>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {courses.map((c) => (
+                    <CourseCard
+                      key={c.id}
+                      course={{
+                        slug: c.slug,
+                        title: c.title,
+                        subtitle: c.subtitle,
+                        cover_url: c.cover_url,
+                        level: c.level,
+                        instructor_name: c.instructor_name,
+                        topic: c.topic,
+                        lessonCount: c.lessonCount,
+                        minutes: c.minutes,
+                      }}
+                    />
+                  ))}
                 </div>
               </section>
             )}
 
             {curriculumExtras.length > 0 && (
-              <section aria-labelledby="core-tracks-heading" className="space-y-4">
+              <section aria-labelledby="core-tracks-heading" className="space-y-5">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <h2 id="core-tracks-heading" className="font-display text-2xl font-bold text-[var(--ds-text)]">
-                      Core engineering tracks
+                    <h2 id="core-tracks-heading" className="us-section-accent font-display text-xl font-bold text-[var(--ds-heading)] sm:text-2xl">
+                      Core CS &amp; engineering tracks
                     </h2>
-                    <p className="mt-1 text-sm text-[var(--ds-text-muted)]">
-                      In-depth tracks covering programming languages, systems, AI, and web engineering.
+                    <p className="mt-1 pl-3.5 text-sm text-[var(--ds-text-muted)]">
+                      In-depth tracks across programming languages, DSA, databases, systems, AI, and web engineering.
                     </p>
                   </div>
-                  <Link href="/tutorials" className="text-sm font-medium text-[var(--ds-primary)] hover:underline">
+                  <Link
+                    href="/tutorials"
+                    className="inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-xs font-semibold text-[var(--ds-primary)] hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)]"
+                  >
                     Browse tutorials
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
 
-                <div className="divide-y divide-[var(--ds-border)] rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)]">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {curriculumExtras.map((c) => (
                     <Link
                       key={c.id}
                       href={`/courses/${c.slug}`}
-                      className="group flex flex-col justify-between gap-3 p-5 transition-colors hover:bg-[var(--ds-canvas)] sm:flex-row sm:items-center"
+                      className="us-card us-card-hover group flex flex-col p-5"
                     >
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-[16px] font-semibold text-[var(--ds-text)] group-hover:text-[var(--ds-primary)]">
-                            {c.title}
-                          </h3>
-                          <Badge variant="outline">{c.category}</Badge>
-                          <Badge variant="outline">{c.level}</Badge>
-                          {c.is_premium ? (
-                            <Badge variant="default">Course Pass</Badge>
-                          ) : (
-                            <Badge variant="success">Free</Badge>
-                          )}
-                        </div>
-                        <p className="line-clamp-2 max-w-[66ch] text-sm leading-6 text-[var(--ds-text-muted)]">
-                          {c.description}
-                        </p>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <Badge variant="default">{c.category}</Badge>
+                        {c.is_premium ? (
+                          <Badge variant="gold">Course Pass</Badge>
+                        ) : (
+                          <Badge variant="success">Free</Badge>
+                        )}
                       </div>
-                      <div className="flex shrink-0 items-center gap-4 text-xs text-[var(--ds-text-muted)]">
-                        <span>{c.lessons} lessons · {c.projects} projects</span>
-                        <span className="inline-flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                          {c.duration_hours}h
-                        </span>
-                        <ArrowRight className="h-4 w-4 text-[var(--ds-primary)] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <h3 className="mt-3 line-clamp-2 font-display text-[16px] font-bold leading-snug text-[var(--ds-heading)] group-hover:text-[var(--ds-primary)]">
+                        {c.title}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-[var(--ds-text-muted)]">
+                        {c.description}
+                      </p>
+                      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--ds-border)]/70 pt-3.5 text-xs font-medium text-[var(--ds-text-muted)]">
+                        <div className="flex flex-wrap items-center gap-3 font-mono">
+                          <span className="inline-flex items-center gap-1">
+                            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                            {c.lessons} lessons
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                            {c.duration_hours}h
+                          </span>
+                        </div>
+                        <ArrowRight
+                          className="h-4 w-4 text-[var(--ds-primary)] transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
                       </div>
                     </Link>
                   ))}

@@ -80,11 +80,11 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
   })
 
   return (
-    <div className="min-h-screen bg-white lg:bg-[#DEEDFC] dark:bg-background text-foreground flex flex-col justify-between">
+    <div className="flex min-h-screen flex-col justify-between bg-white text-[#0F172A]">
       <Navbar />
 
-      <main className="flex-1 py-8 sm:py-10 lg:py-12">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <main id="main-content" className="flex-1 py-8 sm:py-10">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
           <JobsView
             initialJobs={catalogResult.opportunities}
             initialTotalCount={catalogResult.totalCount}

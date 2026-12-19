@@ -1,0 +1,18 @@
+/* ==========================================================================
+   ASCI Academy — White Unstop × Playful Doodle Extensions
+   Core tokens and .tl-* / .us-* utilities live in globals.css so every route
+   shares the unified Pure White (#FFFFFF) × Unstop Cobalt (#0D6EFD) system.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-page *,
+  .tl-page *::before,
+  .tl-page *::after,
+  .us-landing *,
+  .us-landing *::before,
+  .us-landing *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

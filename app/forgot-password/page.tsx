@@ -38,7 +38,7 @@ export default function ForgotPasswordPage() {
         <div className="flex flex-col items-center mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-2 mb-3">
             <span className="font-sans font-bold text-3xl tracking-tight text-foreground">ASCI</span>
-            <span className="bg-[#EBF5FF] dark:bg-[#0073E6]/20 border border-[#DEEDFC] dark:border-[#0073E6]/30 text-[#0073E6] dark:text-[#60A5FA] text-[10px] font-mono tracking-wider font-semibold uppercase px-2 py-0.5 rounded-full">
+            <span className="bg-[#EBF5FF] dark:bg-[#0D6EFD]/20 border border-[#DEEDFC] dark:border-[#0D6EFD]/30 text-[#0D6EFD] dark:text-[#60A5FA] text-[10px] font-mono tracking-wider font-semibold uppercase px-2 py-0.5 rounded-full">
               Academy
             </span>
           </Link>

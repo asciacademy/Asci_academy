@@ -67,16 +67,20 @@ export async function GET(request: Request) {
         }
 
         let userRole: string | null = null
+        let isOnboarded = true
 
         // Safe profile synchronization (fault-tolerant, never blocks redirect)
         try {
             const { data: profile } = await supabase
                 .from('profiles')
-                .select('role, name, avatar_url')
+                .select('role, name, full_name, avatar_url, onboarded')
                 .eq('id', authData.user.id)
                 .maybeSingle()
 
             userRole = profile?.role || null
+            if (profile && typeof profile.onboarded === 'boolean') {
+                isOnboarded = profile.onboarded
+            }
 
             const meta = authData.user.user_metadata || {}
             const metaFullName = meta.full_name || meta.name || meta.given_name || (meta.first_name ? `${meta.first_name} ${meta.last_name || ''}`.trim() : null)
@@ -88,21 +92,28 @@ export async function GET(request: Request) {
 
             if (!profile) {
                 // Profile does not exist yet (OAuth signup) — create it
+                isOnboarded = false
                 await supabase.from('profiles').insert({
                     id: authData.user.id,
                     email: authData.user.email,
                     name: fallbackName,
+                    full_name: fallbackName,
                     avatar_url: metaAvatar,
-                    role: 'user',
+                    role: 'student',
+                    onboarded: false,
                 })
             } else {
                 // Profile exists — sync name and avatar if needed
-                const currentName = profile?.name?.trim()
+                const currentName = (profile?.full_name || profile?.name)?.trim()
                 const isNameEmptyOrHandle = !currentName || currentName.includes('@') || currentName.toLowerCase() === emailPrefix
 
                 const updates: Record<string, any> = {}
                 if (isNameEmptyOrHandle && fallbackName) {
                     updates.name = fallbackName
+                    updates.full_name = fallbackName
+                }
+                if (!profile?.full_name && profile?.name) {
+                    updates.full_name = profile.name
                 }
                 if (!profile?.avatar_url && metaAvatar) {
                     updates.avatar_url = metaAvatar
@@ -119,9 +130,11 @@ export async function GET(request: Request) {
             console.warn('OAuth profile sync non-fatal error:', profileErr)
         }
 
-        const redirectUrl = (userRole === 'admin' || userRole === 'super_admin')
-            ? '/admin'
-            : safeNext
+        const redirectUrl = !isOnboarded && safeNext === '/dashboard'
+            ? '/onboarding'
+            : (userRole === 'admin' || userRole === 'super_admin')
+                ? '/admin'
+                : safeNext
 
         return createRedirectResponse(`${siteOrigin}${redirectUrl}`)
     }

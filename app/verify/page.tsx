@@ -77,12 +77,12 @@ export default function VerifyPortalIndexPage() {
                     if (validationError) setValidationError(null)
                   }}
                   aria-invalid={Boolean(validationError)}
-                  className="min-h-11 w-full rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-canvas)] pl-9 pr-4 font-mono text-sm text-[var(--ds-text)] placeholder:font-sans placeholder:text-[var(--ds-text-muted)] focus:border-[var(--ds-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ds-focus-ring)]/20"
+                  className="min-h-11 w-full rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-canvas)] pl-9 pr-4 font-mono text-sm text-[var(--ds-text)] placeholder:font-sans placeholder:text-[var(--ds-text-muted)] focus:border-[var(--ds-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--ds-focus-ring)]/20"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--ds-radius-md)] bg-[var(--ds-primary)] px-6 text-sm font-semibold text-[var(--ds-primary-fg)] transition-colors hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--ds-primary)] px-6 text-sm font-semibold text-white transition-colors hover:bg-[var(--ds-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
               >
                 <span>Verify</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

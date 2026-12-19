@@ -5,9 +5,9 @@ import { BuildHome } from "@/components/build/build-home"
 import { GUIDED_PROJECTS } from "@/lib/projects-data"
 
 export const metadata: Metadata = {
-  title: "Projects — Guided Builds | ASCI Academy",
+  title: "Guided Projects",
   description:
-    "Build guided portfolio projects across AI, Backend, Full-Stack, and Cloud with clear briefs, skills, steps, and submission checklists.",
+    "Build guided Computer Science portfolio projects across AI, Backend, Full-Stack, and Cloud with clear briefs, skills, steps, and submission checklists.",
 }
 
 export default function ProjectsPage() {

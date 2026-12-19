@@ -42,12 +42,12 @@ export async function generateCertificateAction(
       // Fetch profile name if not passed
       const { data: profile } = await supabase
         .from("profiles")
-        .select("name, email")
+        .select("full_name, email")
         .eq("id", user.id)
         .maybeSingle()
 
-      if (profile?.name) {
-        userName = payload.recipientName || profile.name
+      if (profile?.full_name) {
+        userName = payload.recipientName || profile.full_name
       }
       if (profile?.email) {
         userEmail = profile.email

@@ -22,7 +22,7 @@ export async function getUserProfile() {
 
     const { data: profile, error } = await supabase
         .from('profiles')
-        .select('id, name, email, xp, streak, streak_count, last_active_date, avatar_url, bio, role, rank')
+        .select('*')
         .eq('id', user.id)
         .maybeSingle()
 
@@ -31,8 +31,8 @@ export async function getUserProfile() {
         return null
     }
 
-    const currentXp = profile.xp ?? 0
-    let rank = profile.rank || "Recruit"
+    const currentXp = (profile as any).xp ?? 0
+    let rank = (profile as any).rank || "Recruit"
     if (currentXp >= 10000) rank = "Prime Master"
     else if (currentXp >= 5000) rank = "Architect"
     else if (currentXp >= 2000) rank = "Specialist"
@@ -41,8 +41,9 @@ export async function getUserProfile() {
 
     return {
         ...profile,
+        name: (profile as any).full_name || (profile as any).name || profile.email,
         xp: currentXp,
-        streak_count: profile.streak_count ?? profile.streak ?? 0,
+        streak_count: (profile as any).streak_count ?? (profile as any).streak ?? 0,
         rank
     }
 }
@@ -421,7 +422,7 @@ export async function getDashboardBundle(_passedUser?: unknown) {
     const [profileRes, enrollments, progressList, coursesRes] = await Promise.all([
         supabase
             .from('profiles')
-            .select('id, name, email, xp, streak, streak_count, last_active_date, avatar_url, bio, role, rank')
+            .select('*')
             .eq('id', user.id)
             .maybeSingle(),
         fetchDashboardRows<DashboardEnrollmentRow>(async (afterId) => {
@@ -477,7 +478,7 @@ export async function getDashboardBundle(_passedUser?: unknown) {
     if (profileRes.error) throw new Error("Dashboard profile unavailable", { cause: profileRes.error })
     if (coursesRes.error) throw new Error("Dashboard catalog unavailable", { cause: coursesRes.error })
 
-    const profile = profileRes.data
+    const profile = profileRes.data as any
     const currentXp = typeof profile?.xp === 'number' && Number.isFinite(profile.xp) ? profile.xp : null
     const recordedStreak = profile?.streak_count ?? profile?.streak
     const streakCount = typeof recordedStreak === 'number' && Number.isFinite(recordedStreak) ? recordedStreak : null
@@ -485,12 +486,12 @@ export async function getDashboardBundle(_passedUser?: unknown) {
     const resolvedProfile = {
         ...(profile ?? {}),
         id: user.id,
-        name: profile?.name || user.user_metadata?.full_name || null,
+        name: profile?.full_name || profile?.name || user.user_metadata?.full_name || null,
         email: user.email,
         xp: currentXp,
         streak_count: streakCount,
         rank,
-        role: profile?.role ?? 'user',
+        role: profile?.role ?? 'student',
     }
 
     const { enrollments: processedEnrollments, weeklyActivity, completions } = buildDashboardLearningData({

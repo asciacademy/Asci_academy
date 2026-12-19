@@ -17,9 +17,9 @@ export interface AuthShellProps {
 }
 
 const DEFAULT_POINTS = [
-  'Internships, jobs, competitions, and hackathons in one place',
-  'Apply once with your profile and track every application',
-  'Structured courses and browser Web Worker sandboxes',
+  'Structured Computer Science courses and ordered learning paths',
+  '14 free language tutorial tracks with explained examples',
+  'Browser Web Worker code sandboxes and verifiable certificates',
 ];
 
 const POINT_ICONS = [Search, ListChecks, Bell, Check];
@@ -27,57 +27,57 @@ const POINT_ICONS = [Search, ListChecks, Bell, Check];
 export default function AuthShell({
   title,
   subtitle,
-  panelBadge = 'Software Craft & Intelligence',
-  panelTitle = 'Where your code speaks louder than your resume.',
-  panelDescription = 'A career and learning platform for engineers: master core skills, prove them in code, and apply to verified roles.',
+  panelBadge = 'Computer Science Learning Platform',
+  panelTitle = 'Learn Computer Science by writing real code.',
+  panelDescription = 'Master programming fundamentals, DSA, databases, systems, and web engineering through structured courses and browser labs.',
   panelPoints = DEFAULT_POINTS,
   panelIllustration,
   children,
 }: AuthShellProps) {
   return (
     <div className="min-h-screen bg-[var(--ds-canvas)] text-[var(--ds-text)] lg:grid lg:grid-cols-[0.95fr_1.05fr]">
-      {/* Left Panel */}
+      {/* Left Panel — Unstop Deep Navy Brand Surface */}
       <aside
-        className="relative hidden border-r border-[var(--ds-border)] bg-[var(--ds-surface)] p-10 text-[var(--ds-text)] lg:flex lg:flex-col lg:justify-between xl:p-12"
+        className="us-navy-band relative hidden p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-12"
         aria-hidden
       >
         <Link href="/" tabIndex={-1} className="relative z-10 inline-flex w-fit">
-          <Logo size="md" />
+          <Logo size="md" inverted />
         </Link>
 
         <div className="relative z-10 my-auto max-w-[440px] space-y-6 py-8">
-          <span className="inline-flex items-center gap-1.5 rounded-[var(--ds-radius-md)] border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-3 py-1 text-xs font-medium text-[var(--ds-primary)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-[#FFC700]">
             <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
             {panelBadge}
           </span>
-          <h2 className="font-display text-balance text-[30px] font-bold leading-[1.14] tracking-[-0.025em] text-[var(--ds-text)] xl:text-[34px]">
+          <h2 className="font-display text-balance text-[30px] font-bold leading-[1.14] tracking-[-0.025em] text-white xl:text-[34px]">
             {panelTitle}
           </h2>
-          <p className="text-pretty text-[15px] leading-relaxed text-[var(--ds-text-muted)]">{panelDescription}</p>
+          <p className="text-pretty text-[15px] leading-relaxed text-[#DCEBFE]">{panelDescription}</p>
 
           {panelIllustration ? (
-            <div className="rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-canvas)] p-4">
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
               {panelIllustration}
             </div>
           ) : (
-            <div className="flex items-center gap-4 rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-canvas)] p-4">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[var(--ds-radius-md)] bg-[#0F172A] text-[#F59E0B]">
+            <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#FFC700] text-[#1C4980]">
                 <Terminal className="h-5 w-5" aria-hidden />
               </div>
-              <div className="text-[13px] leading-snug text-[var(--ds-text-muted)]">
-                <p className="font-semibold text-[var(--ds-text)]">Learn. Build. Become.</p>
+              <div className="text-[13px] leading-snug text-[#DCEBFE]">
+                <p className="font-bold text-white">Learn. Build. Become.</p>
                 <p className="mt-0.5">Browser sandboxes, real test assertions, and verifiable certificates.</p>
               </div>
             </div>
           )}
 
           {panelPoints.length > 0 && (
-            <ul className="space-y-3 border-t border-[var(--ds-border)] pt-5">
+            <ul className="space-y-3 border-t border-white/15 pt-5">
               {panelPoints.map((pt, i) => {
                 const Icon = POINT_ICONS[i % POINT_ICONS.length];
                 return (
-                  <li key={pt} className="flex items-center gap-3 text-sm font-medium text-[var(--ds-text)]">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[var(--ds-radius-md)] border border-[var(--ds-border)] bg-[var(--ds-canvas)] text-[var(--ds-primary)]">
+                  <li key={pt} className="flex items-center gap-3 text-sm font-medium text-white">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/20 bg-white/10 text-[#FFC700]">
                       <Icon className="h-4 w-4" />
                     </span>
                     {pt}

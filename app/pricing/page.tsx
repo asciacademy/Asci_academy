@@ -159,24 +159,24 @@ export default function PricingPage() {
     <div className="flex min-h-screen flex-col bg-[var(--ds-canvas)] text-[var(--ds-text)]">
       <UnifiedNavbar />
 
-      <main id="main-content" className="mx-auto w-full max-w-[1240px] flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <main id="main-content" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <PageHeader
           title="Clear pricing, no surprise renewals"
-          description="Core lessons and tutorials are free. Buy a one-time Course Pass for a single course, or choose Pro or Mentorship for full practice access."
+          description="Core CS courses and tutorials are free. Buy a one-time Course Pass for a single course, or choose Pro or Mentorship for full practice access."
           actions={
             <div
               role="group"
               aria-label="Billing cycle"
-              className="inline-flex items-center rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] p-1"
+              className="inline-flex items-center rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] p-1 shadow-[var(--ds-shadow-sm)]"
             >
               <button
                 type="button"
                 aria-pressed={billingCycle === "monthly"}
                 onClick={() => setBillingCycle("monthly")}
-                className={`min-h-9 cursor-pointer rounded-[6px] px-3.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
+                className={`min-h-9 cursor-pointer rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
                   billingCycle === "monthly"
-                    ? "bg-[var(--ds-primary)] text-[var(--ds-primary-fg)]"
-                    : "text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]"
+                    ? "bg-[var(--ds-primary)] text-white"
+                    : "text-[var(--ds-text-muted)] hover:text-[var(--ds-heading)]"
                 }`}
               >
                 Monthly
@@ -185,14 +185,14 @@ export default function PricingPage() {
                 type="button"
                 aria-pressed={billingCycle === "annual"}
                 onClick={() => setBillingCycle("annual")}
-                className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[6px] px-3.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
+                className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)] ${
                   billingCycle === "annual"
-                    ? "bg-[var(--ds-primary)] text-[var(--ds-primary-fg)]"
-                    : "text-[var(--ds-text-muted)] hover:text-[var(--ds-text)]"
+                    ? "bg-[var(--ds-primary)] text-white"
+                    : "text-[var(--ds-text-muted)] hover:text-[var(--ds-heading)]"
                 }`}
               >
                 <span>Annual</span>
-                <span className="rounded-[4px] bg-[#F59E0B] px-1.5 py-0.5 text-[11px] font-semibold text-[#0F172A]">
+                <span className="rounded-full bg-[#FFC700] px-2 py-0.5 text-[11px] font-bold text-[#1C4980]">
                   Save 25%
                 </span>
               </button>
@@ -210,10 +210,10 @@ export default function PricingPage() {
           </h2>
 
           {/* Free */}
-          <div className="flex flex-col justify-between rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6">
+          <div className="us-card flex flex-col justify-between p-6">
             <div className="space-y-4">
               <div>
-                <h3 className="font-display text-xl font-bold text-[var(--ds-text)]">Free</h3>
+                <h3 className="font-display text-xl font-bold text-[var(--ds-heading)]">Free</h3>
                 <p className="mt-1 text-sm text-[var(--ds-text-muted)]">
                   Start learning fundamentals with no payment details required.
                 </p>
@@ -238,7 +238,7 @@ export default function PricingPage() {
             </div>
             <Link
               href="/auth/signup"
-              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-sm font-semibold text-[var(--ds-text)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-sm font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
             >
               Start free
             </Link>
@@ -276,7 +276,7 @@ export default function PricingPage() {
             </div>
             <Link
               href="/courses"
-              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--ds-radius-md)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-sm font-semibold text-[var(--ds-text)] transition-colors hover:border-[var(--ds-primary)] hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-4 text-sm font-semibold text-[var(--ds-heading)] transition-colors hover:border-[var(--ds-primary)] hover:bg-[var(--ds-primary-soft)] hover:text-[var(--ds-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]"
             >
               Browse courses
             </Link>

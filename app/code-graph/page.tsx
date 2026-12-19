@@ -17,7 +17,7 @@ export default function CodebaseVisualizerPage() {
   const [activeTab, setActiveTab] = useState<ViewTab>("graph")
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#FAFAF8] text-[#171717] font-sans">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#F5F9FF] text-[#0F172A] font-sans">
       {/* Top Header */}
       <header className="h-14 bg-[#111111] text-white px-5 flex items-center justify-between border-b border-[#222222] shrink-0 z-20">
         <div className="flex items-center gap-3">
@@ -29,7 +29,7 @@ export default function CodebaseVisualizerPage() {
             <span>Back to Academy</span>
           </Link>
 
-          <span className="bg-[#F05A00] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+          <span className="bg-[#0D6EFD] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
             ASCI Engine
           </span>
           <h1 className="text-sm font-semibold tracking-tight text-white hidden sm:inline-block">
@@ -45,19 +45,19 @@ export default function CodebaseVisualizerPage() {
           <span className="text-[#444]">•</span>
           <span>Communities: <strong className="text-white">226</strong></span>
           <span className="text-[#444]">•</span>
-          <span className="text-[#F05A00]">99% Extracted</span>
+          <span className="text-[#0D6EFD]">99% Extracted</span>
         </div>
       </header>
 
       {/* Navigation Sub-bar */}
-      <nav className="h-12 bg-white border-b border-[#E6E6E3] px-4 flex items-center justify-between shrink-0 z-10">
+      <nav className="h-12 bg-white border-b border-[#E2E8F0] px-4 flex items-center justify-between shrink-0 z-10">
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setActiveTab("graph")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
               activeTab === "graph"
-                ? "bg-[#F05A00]/10 text-[#F05A00] font-semibold border border-[#F05A00]/30"
-                : "text-[#667085] hover:text-[#171717] hover:bg-[#F4F4F2] border border-transparent"
+                ? "bg-[#0D6EFD]/10 text-[#0D6EFD] font-semibold border border-[#0D6EFD]/30"
+                : "text-[#667085] hover:text-[#0F172A] hover:bg-[#F4F4F2] border border-transparent"
             }`}
           >
             <Network className="w-3.5 h-3.5" />
@@ -68,8 +68,8 @@ export default function CodebaseVisualizerPage() {
             onClick={() => setActiveTab("tree")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
               activeTab === "tree"
-                ? "bg-[#F05A00]/10 text-[#F05A00] font-semibold border border-[#F05A00]/30"
-                : "text-[#667085] hover:text-[#171717] hover:bg-[#F4F4F2] border border-transparent"
+                ? "bg-[#0D6EFD]/10 text-[#0D6EFD] font-semibold border border-[#0D6EFD]/30"
+                : "text-[#667085] hover:text-[#0F172A] hover:bg-[#F4F4F2] border border-transparent"
             }`}
           >
             <GitFork className="w-3.5 h-3.5" />
@@ -80,8 +80,8 @@ export default function CodebaseVisualizerPage() {
             onClick={() => setActiveTab("callflow")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
               activeTab === "callflow"
-                ? "bg-[#F05A00]/10 text-[#F05A00] font-semibold border border-[#F05A00]/30"
-                : "text-[#667085] hover:text-[#171717] hover:bg-[#F4F4F2] border border-transparent"
+                ? "bg-[#0D6EFD]/10 text-[#0D6EFD] font-semibold border border-[#0D6EFD]/30"
+                : "text-[#667085] hover:text-[#0F172A] hover:bg-[#F4F4F2] border border-transparent"
             }`}
           >
             <Workflow className="w-3.5 h-3.5" />
@@ -92,8 +92,8 @@ export default function CodebaseVisualizerPage() {
             onClick={() => setActiveTab("report")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
               activeTab === "report"
-                ? "bg-[#F05A00]/10 text-[#F05A00] font-semibold border border-[#F05A00]/30"
-                : "text-[#667085] hover:text-[#171717] hover:bg-[#F4F4F2] border border-transparent"
+                ? "bg-[#0D6EFD]/10 text-[#0D6EFD] font-semibold border border-[#0D6EFD]/30"
+                : "text-[#667085] hover:text-[#0F172A] hover:bg-[#F4F4F2] border border-transparent"
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@ export default function CodebaseVisualizerPage() {
             href={VIEW_URLS[activeTab]}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs text-[#667085] hover:text-[#171717] px-2.5 py-1 rounded border border-[#E6E6E3] hover:border-[#CCCCCC] bg-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-[#667085] hover:text-[#0F172A] px-2.5 py-1 rounded border border-[#E2E8F0] hover:border-[#CCCCCC] bg-white transition-colors"
           >
             <span>Open in Full Tab</span>
             <ExternalLink className="w-3 h-3" />
@@ -124,13 +124,13 @@ export default function CodebaseVisualizerPage() {
             className="w-full h-full border-none block"
           />
         ) : (
-          <div className="absolute inset-0 bg-[#FAFAF8] overflow-y-auto p-6 md:p-12">
-            <div className="max-w-4xl mx-auto bg-white border border-[#E6E6E3] rounded-xl p-6 md:p-10 shadow-sm">
-              <div className="border-b border-[#E6E6E3] pb-6 mb-8">
-                <span className="text-xs font-mono font-medium text-[#F05A00] uppercase tracking-wider">
+          <div className="absolute inset-0 bg-[#F5F9FF] overflow-y-auto p-6 md:p-12">
+            <div className="max-w-4xl mx-auto bg-white border border-[#E2E8F0] rounded-xl p-6 md:p-10 shadow-sm">
+              <div className="border-b border-[#E2E8F0] pb-6 mb-8">
+                <span className="text-xs font-mono font-medium text-[#0D6EFD] uppercase tracking-wider">
                   Automated Extraction
                 </span>
-                <h2 className="text-2xl font-bold text-[#171717] mt-1 tracking-tight">
+                <h2 className="text-2xl font-bold text-[#0F172A] mt-1 tracking-tight">
                   ASCI Academy Architecture Intelligence
                 </h2>
                 <p className="text-sm text-[#667085] mt-2 leading-relaxed">
@@ -140,27 +140,27 @@ export default function CodebaseVisualizerPage() {
 
               {/* Stats Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-                <div className="p-4 rounded-lg bg-[#FAFAF8] border border-[#E6E6E3]">
-                  <div className="text-2xl font-bold font-mono text-[#F05A00]">7,268</div>
+                <div className="p-4 rounded-lg bg-[#F5F9FF] border border-[#E2E8F0]">
+                  <div className="text-2xl font-bold font-mono text-[#0D6EFD]">7,268</div>
                   <div className="text-xs text-[#667085] mt-1 font-medium">Syntactic Nodes</div>
                 </div>
-                <div className="p-4 rounded-lg bg-[#FAFAF8] border border-[#E6E6E3]">
-                  <div className="text-2xl font-bold font-mono text-[#F05A00]">22,701</div>
+                <div className="p-4 rounded-lg bg-[#F5F9FF] border border-[#E2E8F0]">
+                  <div className="text-2xl font-bold font-mono text-[#0D6EFD]">22,701</div>
                   <div className="text-xs text-[#667085] mt-1 font-medium">Dependency Edges</div>
                 </div>
-                <div className="p-4 rounded-lg bg-[#FAFAF8] border border-[#E6E6E3]">
-                  <div className="text-2xl font-bold font-mono text-[#F05A00]">226</div>
+                <div className="p-4 rounded-lg bg-[#F5F9FF] border border-[#E2E8F0]">
+                  <div className="text-2xl font-bold font-mono text-[#0D6EFD]">226</div>
                   <div className="text-xs text-[#667085] mt-1 font-medium">Communities</div>
                 </div>
-                <div className="p-4 rounded-lg bg-[#FAFAF8] border border-[#E6E6E3]">
-                  <div className="text-2xl font-bold font-mono text-[#F05A00]">1,634</div>
+                <div className="p-4 rounded-lg bg-[#F5F9FF] border border-[#E2E8F0]">
+                  <div className="text-2xl font-bold font-mono text-[#0D6EFD]">1,634</div>
                   <div className="text-xs text-[#667085] mt-1 font-medium">Analyzed Files</div>
                 </div>
               </div>
 
               {/* Key Hubs */}
               <div className="mb-8">
-                <h3 className="text-sm font-semibold text-[#171717] mb-3">Core Navigational Hubs</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A] mb-3">Core Navigational Hubs</h3>
                 <div className="flex flex-wrap gap-2">
                   {[
                     "cn (utility)",
@@ -176,7 +176,7 @@ export default function CodebaseVisualizerPage() {
                   ].map((hub) => (
                     <span
                       key={hub}
-                      className="px-2.5 py-1 rounded bg-[#F4F4F2] border border-[#E6E6E3] font-mono text-xs text-[#333333]"
+                      className="px-2.5 py-1 rounded bg-[#F4F4F2] border border-[#E2E8F0] font-mono text-xs text-[#333333]"
                     >
                       {hub}
                     </span>
@@ -186,14 +186,14 @@ export default function CodebaseVisualizerPage() {
 
               {/* Shortcuts to other views */}
               <div>
-                <h3 className="text-sm font-semibold text-[#171717] mb-3">Launch Visual Explorers</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A] mb-3">Launch Visual Explorers</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <button
                     onClick={() => setActiveTab("graph")}
-                    className="p-4 rounded-lg bg-[#FAFAF8] border border-[#E6E6E3] hover:border-[#F05A00] hover:bg-white text-left transition-all group"
+                    className="p-4 rounded-lg bg-[#F5F9FF] border border-[#E2E8F0] hover:border-[#0D6EFD] hover:bg-white text-left transition-all group"
                   >
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#171717] group-hover:text-[#F05A00]">
-                      <Network className="w-4 h-4 text-[#F05A00]" />
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A] group-hover:text-[#0D6EFD]">
+                      <Network className="w-4 h-4 text-[#0D6EFD]" />
                       <span>Network Graph</span>
                     </div>
                     <p className="text-xs text-[#667085] mt-1.5 leading-relaxed">
@@ -203,10 +203,10 @@ export default function CodebaseVisualizerPage() {
 
                   <button
                     onClick={() => setActiveTab("tree")}
-                    className="p-4 rounded-lg bg-[#FAFAF8] border border-[#E6E6E3] hover:border-[#F05A00] hover:bg-white text-left transition-all group"
+                    className="p-4 rounded-lg bg-[#F5F9FF] border border-[#E2E8F0] hover:border-[#0D6EFD] hover:bg-white text-left transition-all group"
                   >
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#171717] group-hover:text-[#F05A00]">
-                      <GitFork className="w-4 h-4 text-[#F05A00]" />
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A] group-hover:text-[#0D6EFD]">
+                      <GitFork className="w-4 h-4 text-[#0D6EFD]" />
                       <span>Hierarchy Tree</span>
                     </div>
                     <p className="text-xs text-[#667085] mt-1.5 leading-relaxed">
@@ -216,10 +216,10 @@ export default function CodebaseVisualizerPage() {
 
                   <button
                     onClick={() => setActiveTab("callflow")}
-                    className="p-4 rounded-lg bg-[#FAFAF8] border border-[#E6E6E3] hover:border-[#F05A00] hover:bg-white text-left transition-all group"
+                    className="p-4 rounded-lg bg-[#F5F9FF] border border-[#E2E8F0] hover:border-[#0D6EFD] hover:bg-white text-left transition-all group"
                   >
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#171717] group-hover:text-[#F05A00]">
-                      <Workflow className="w-4 h-4 text-[#F05A00]" />
+                    <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A] group-hover:text-[#0D6EFD]">
+                      <Workflow className="w-4 h-4 text-[#0D6EFD]" />
                       <span>Call Flows</span>
                     </div>
                     <p className="text-xs text-[#667085] mt-1.5 leading-relaxed">

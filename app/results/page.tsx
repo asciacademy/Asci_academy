@@ -1,186 +1,114 @@
-import { Navbar } from "@/components/navbar"
-import { Testimonials } from "@/components/testimonials"
-import { Footer } from "@/components/footer"
-import Link from "next/link"
-import { Award, TrendingUp, Users, Building, ArrowRight, Star } from "lucide-react"
-import { AxelStage } from "@/components/axel/axel-stage"
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, BadgeCheck, BookOpen, ChevronRight, Code2, FolderGit2 } from 'lucide-react';
+import PublicShell from '@/components/learn/PublicShell';
+import { PageHeader } from '@/components/ui/page-header';
+import { LEARNING_LANGUAGES } from '@/lib/academy/catalog';
+import { GUIDED_PROJECTS } from '@/lib/projects-data';
+
+export const metadata: Metadata = {
+  title: 'Learning Outcomes & Standards',
+  description:
+    'How ASCI Academy measures learning progress through working code checks, guided CS projects, and verifiable certificates.',
+};
+
+const STANDARDS = [
+  {
+    icon: BookOpen,
+    title: 'Structured CS curricula',
+    detail: `Published courses and ${LEARNING_LANGUAGES.length} free language tutorial tracks organized from fundamentals to applied engineering.`,
+    href: '/courses',
+    cta: 'Browse courses',
+  },
+  {
+    icon: Code2,
+    title: 'Honest browser execution',
+    detail: 'JavaScript runs in isolated Web Workers and Python runs via Pyodide. Every check reports real pass/fail output instead of simulated grades.',
+    href: '/practice',
+    cta: 'Try practice labs',
+  },
+  {
+    icon: FolderGit2,
+    title: 'Portfolio project evidence',
+    detail: `${GUIDED_PROJECTS.length} guided Computer Science projects include clear implementation briefs and checklists so learners finish with real code artifacts.`,
+    href: '/projects',
+    cta: 'Explore projects',
+  },
+  {
+    icon: BadgeCheck,
+    title: 'Verifiable certificates',
+    detail: 'Completion certificates carry a unique lookup code anyone can check directly against the ASCI Academy registry.',
+    href: '/verify',
+    cta: 'Verify a certificate',
+  },
+] as const;
 
 export default function ResultsPage() {
-    const metrics = [
-        { label: "Interview Success Rate", value: "94%", detail: "Students reporting positive interview outcomes" },
-        { label: "Average Salary Increase", value: "+48%", detail: "After completing career tracks" },
-        { label: "Students Enrolled", value: "1,400+", detail: "Learners across 34 countries" },
-        { label: "Student Rating", value: "4.9/5", detail: "Verified reviews and ratings" },
-    ]
+  return (
+    <PublicShell>
+      <div className="space-y-10">
+        <PageHeader
+          breadcrumb={
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5">
+              <Link href="/" className="hover:text-[var(--ds-primary)]">
+                Home
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span aria-current="page" className="font-semibold text-[var(--ds-heading)]">
+                Learning Outcomes
+              </span>
+            </nav>
+          }
+          title="Evidence Over Claims"
+          description="We do not publish synthetic placement percentages or unverified reviews. Here is how ASCI Academy measures real Computer Science progress."
+        />
 
-    const alumniStories = [
-        {
-            name: "Sarah Chen",
-            role: "Backend Engineer at Datadog",
-            previous: "Frontend Developer (2 yrs exp)",
-            quote: "ASCI taught me how to actually understand distributed systems instead of just memorizing answers. In interviews, I was able to explain real system architecture with complete confidence.",
-            cohort: "Batch 2024",
-        },
-        {
-            name: "Marcus Vance",
-            role: "Backend Engineer at Stripe",
-            previous: "Junior Java Developer",
-            quote: "The step-by-step visual lessons on memory and data structures completely changed how I write code. It gave me the confidence to pass senior technical interviews.",
-            cohort: "Batch 2024",
-        },
-        {
-            name: "Aarav Patel",
-            role: "Software Engineer at Microsoft",
-            previous: "Self-taught Developer",
-            quote: "I didn't have a computer science degree. ASCI filled every single knowledge gap in data structures, algorithms, and web development. Best learning investment I have ever made.",
-            cohort: "Batch 2025",
-        },
-    ]
-
-    return (
-        <main className="min-h-screen bg-background text-foreground flex flex-col font-sans transition-colors duration-200">
-            <Navbar />
-            
-            {/* 1. Editorial Hero */}
-            <section id="results-hero" className="py-10 sm:py-14 lg:py-16 border-b border-border scroll-mt-24">
-                <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-                        <div className="max-w-3xl text-center lg:text-left space-y-6">
-                            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest bg-primary/10 text-primary border border-primary/20">
-                                Student Results
-                            </div>
-                            <h1 className="font-sans font-bold text-4xl sm:text-5xl lg:text-6xl font-normal text-foreground tracking-tight">
-                                Student Outcomes &amp; Career Results
-                            </h1>
-                            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-                                See how our students built practical coding skills, created working real-world projects, and landed great software developer jobs.
-                            </p>
-                        </div>
-
-                        <AxelStage
-                            id="results-hero-robot-anchor"
-                            sectionId="results-hero"
-                            label="Student Results"
-                            emotion="cute"
-                            scale={0.5}
-                        />
-                    </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          {STANDARDS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="us-card flex flex-col justify-between p-6">
+                <div>
+                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-[#BFDBFE] bg-[var(--ds-primary-soft)] text-[var(--ds-primary)]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h2 className="font-display mt-4 text-xl font-bold text-[var(--ds-heading)]">
+                    {item.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-6 text-[var(--ds-text-muted)]">
+                    {item.detail}
+                  </p>
                 </div>
-            </section>
+                <Link
+                  href={item.href}
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ds-primary)] hover:underline"
+                >
+                  <span>{item.cta}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            );
+          })}
+        </div>
 
-            {/* 2. Metric Counters Grid */}
-            <section id="results-metrics" className="py-16 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto w-full border-b border-border scroll-mt-24">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-                    <div>
-                        <span className="text-xs font-mono uppercase tracking-widest text-primary">Our Impact</span>
-                        <h2 className="font-sans font-bold text-2xl sm:text-3xl font-normal text-foreground mt-1">Measured Career Growth</h2>
-                    </div>
-                    <AxelStage
-                        id="results-metrics-robot-anchor"
-                        sectionId="results-metrics"
-                        label="Platform Stats"
-                        emotion="happy"
-                        scale={0.46}
-                        size="sm"
-                    />
-                </div>
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-                    {metrics.map((m, idx) => (
-                        <div key={idx} className="p-6 rounded-2xl bg-card border border-border flex flex-col justify-between shadow-xs">
-                            <div className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold font-normal text-foreground mb-2">
-                                {m.value}
-                            </div>
-                            <div>
-                                <div className="text-xs font-mono font-semibold uppercase tracking-wider text-foreground mb-1">
-                                    {m.label}
-                                </div>
-                                <div className="text-[11px] text-muted-foreground font-mono">
-                                    {m.detail}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* 3. Alumni Deep Dives */}
-            <section id="results-stories" className="py-20 px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto w-full scroll-mt-24">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6 border-b border-border/50 pb-6">
-                    <div className="max-w-2xl space-y-2">
-                        <span className="text-xs font-mono uppercase tracking-widest text-primary">Graduate Stories</span>
-                        <h2 className="font-sans font-bold text-3xl sm:text-4xl font-normal text-foreground">Real Stories from Graduates</h2>
-                    </div>
-                    <AxelStage
-                        id="results-stories-robot-anchor"
-                        sectionId="results-stories"
-                        label="Alumni Case Studies"
-                        emotion="heart"
-                        scale={0.46}
-                        size="sm"
-                    />
-                </div>
-
-                <div className="grid md:grid-cols-3 gap-8">
-                    {alumniStories.map((story, i) => (
-                        <div key={i} className="p-8 rounded-2xl bg-card border border-border flex flex-col justify-between shadow-sm">
-                            <div>
-                                <div className="flex items-center justify-between mb-4">
-                                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-primary/10 text-primary uppercase font-semibold">
-                                        {story.cohort}
-                                    </span>
-                                    <div className="flex text-yellow-400 gap-0.5">
-                                        {[...Array(5)].map((_, starI) => (
-                                            <Star key={starI} className="w-3.5 h-3.5 fill-current" />
-                                        ))}
-                                    </div>
-                                </div>
-                                <p className="font-sans font-bold text-base text-foreground italic mb-6 leading-relaxed">
-                                    &ldquo;{story.quote}&rdquo;
-                                </p>
-                            </div>
-
-                            <div className="border-t border-border pt-4">
-                                <div className="font-sans font-bold text-lg font-normal text-foreground">{story.name}</div>
-                                <div className="text-xs font-mono text-primary font-semibold mt-0.5">{story.role}</div>
-                                <div className="text-[11px] font-mono text-muted-foreground mt-1">Previous: {story.previous}</div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* Testimonials section */}
-            <div className="py-12 border-t border-border">
-                <Testimonials />
-            </div>
-
-            {/* Pre-footer Action */}
-            <section className="py-20 px-6 bg-secondary/50 border-t border-border text-center">
-                <div className="max-w-3xl mx-auto space-y-6">
-                    <h2 className="font-sans font-bold text-3xl sm:text-4xl font-normal text-foreground">
-                        Ready to Begin Your Technical Leap?
-                    </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
-                        Explore our foundational and advanced tracks, or test your recursion intuition inside our live sandboxes.
-                    </p>
-                    <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-                        <Link
-                            href="/courses"
-                            className="px-6 py-3.5 rounded-xl bg-primary text-primary-foreground font-mono text-xs uppercase tracking-widest font-semibold hover:bg-primary-active transition-all flex items-center gap-2 shadow-sm"
-                        >
-                            View All Curriculum <ArrowRight className="w-4 h-4" />
-                        </Link>
-                        <Link
-                            href="/pricing"
-                            className="px-6 py-3.5 rounded-xl border border-border bg-card text-foreground font-mono text-xs uppercase tracking-widest font-semibold hover:bg-secondary transition-all"
-                        >
-                            Compare Memberships
-                        </Link>
-                    </div>
-                </div>
-            </section>
-
-            <Footer />
-        </main>
-    )
+        <div className="us-navy-band flex flex-col items-start justify-between gap-5 rounded-3xl p-8 sm:flex-row sm:items-center">
+          <div className="max-w-[56ch] space-y-1.5">
+            <h2 className="font-display text-2xl font-bold text-white">
+              Ready to build your first CS artifact?
+            </h2>
+            <p className="text-sm text-[#DCEBFE]">
+              Start free with structured courses, tutorials, and interactive coding exercises.
+            </p>
+          </div>
+          <Link
+            href="/courses"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-[#FFC700] px-6 text-sm font-bold text-[#1C4980] transition-opacity hover:opacity-95"
+          >
+            <span>Explore courses</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </PublicShell>
+  );
 }

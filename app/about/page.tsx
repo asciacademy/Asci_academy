@@ -5,9 +5,9 @@ import PublicShell from '@/components/learn/PublicShell';
 import { PageHeader } from '@/components/ui/page-header';
 
 export const metadata: Metadata = {
-  title: 'About ASCI Academy — Craft, Rigor, and Engineering Education',
+  title: 'About ASCI Academy',
   description:
-    'Learn about ASCI Academy: structured courses, browser code execution, guided projects, and open opportunity discovery without noise.',
+    'Learn about ASCI Academy: Computer Science courses, 14 free language tutorials, browser code execution, and guided engineering projects.',
 };
 
 const PRINCIPLES = [

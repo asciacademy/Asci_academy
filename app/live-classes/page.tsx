@@ -1,13 +1,11 @@
-import { Metadata } from "next"
-import { AsciNavbar } from "@/components/landing/asci-navbar"
-import { AsciFooter } from "@/components/landing/asci-footer"
+import type { Metadata } from "next"
+import PublicShell from "@/components/learn/PublicShell"
 import { getLiveClasses } from "@/app/actions/live-classes"
 import { LiveClassesClient } from "./live-classes-client"
 
 export const metadata: Metadata = {
-  title: "Live Classes & Zoom Masterclasses | ASCI Academy",
-  description:
-    "Join live interactive Zoom masterclasses with principal engineers. Distributed systems, algorithms sprints, React 19 architecture, and career guidance.",
+  title: "Live Classes",
+  description: "Join scheduled live Computer Science classes, problem walkthroughs, and Q&A sessions on ASCI Academy.",
 }
 
 export const dynamic = "force-dynamic"
@@ -17,12 +15,8 @@ export default async function LiveClassesPage() {
   const classes = res.classes || []
 
   return (
-    <div className="min-h-screen bg-[#FDFDFC] dark:bg-[#0B0E14] text-[#151515] dark:text-[#EDEDED] flex flex-col justify-between selection:bg-[#0073E6]/20 selection:text-[#0073E6]">
-      <AsciNavbar />
-      <main className="flex-1">
-        <LiveClassesClient initialClasses={classes} />
-      </main>
-      <AsciFooter />
-    </div>
+    <PublicShell>
+      <LiveClassesClient initialClasses={classes} />
+    </PublicShell>
   )
 }

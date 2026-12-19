@@ -99,14 +99,14 @@ export default function ComponentKitPreviewPage() {
             <h2 className="text-lg font-bold text-primary flex items-center gap-2">
               <Sparkles className="h-5 w-5" /> 2. Button Component (Variants &amp; Sizes)
             </h2>
-            <span className="text-xs font-mono text-muted-foreground">Action Blue: #0073E6</span>
+            <span className="text-xs font-mono text-muted-foreground">Action Blue: #0D6EFD</span>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-6 shadow-xs space-y-6">
             <div>
               <h3 className="text-xs font-semibold uppercase text-muted-foreground tracking-wider mb-3">Variants</h3>
               <div className="flex flex-wrap items-center gap-3">
-                <Button variant="default">Primary CTA (#0073E6)</Button>
+                <Button variant="default">Primary CTA (#0D6EFD)</Button>
                 <Button variant="secondary">Secondary Action</Button>
                 <Button variant="outline">Outline Button</Button>
                 <Button variant="ghost">Ghost Button</Button>
@@ -238,7 +238,7 @@ export default function ComponentKitPreviewPage() {
             <h2 className="text-lg font-bold text-primary flex items-center gap-2">
               <Terminal className="h-5 w-5" /> 5. Form Inputs &amp; Controls
             </h2>
-            <span className="text-xs font-mono text-muted-foreground">Border #E2E2E2, Focus Ring #0073E6</span>
+            <span className="text-xs font-mono text-muted-foreground">Border #E2E2E2, Focus Ring #0D6EFD</span>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-6 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-6">

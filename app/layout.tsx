@@ -29,11 +29,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://asci-academy.vercel
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'ASCI Academy — Master DSA, Systems & Modern Web Development',
+    default: 'ASCI Academy — Computer Science Courses, Tutorials & Coding Practice',
     template: '%s | ASCI Academy',
   },
   description:
-    'Learn programming with original language tutorials, explained examples, structured courses, JavaScript coding practice, and language self-checks. Build projects and follow your account-saved learning progress.',
+    'Learn Computer Science through structured courses, free language tutorials, browser coding labs, the 474 DSA sheet, and guided engineering projects.',
   keywords: [
     'ASCI Academy',
     'Data Structures and Algorithms',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'ASCI Academy',
-    title: 'ASCI Academy — Master DSA, Systems & Modern Web Development',
+    title: 'ASCI Academy — Computer Science Courses, Tutorials & Coding Practice',
     description:
       'Explore programming tutorials, structured courses, explained examples, coding practice, and projects with ASCI Academy.',
     images: [
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ASCI Academy — Master DSA, Systems & Modern Web Development',
+    title: 'ASCI Academy — Computer Science Courses, Tutorials & Coding Practice',
     description:
       'Learn a language, practise the concepts, and build a project with ASCI Academy.',
     images: ['/twitter-image'],
@@ -148,7 +148,7 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${bricolageGrotesque.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[#FBF9F8] text-[#0F172A] dark:bg-[#0B0F19] dark:text-[#F8FAFC] min-h-screen transition-colors duration-200 overflow-x-clip w-full max-w-full`}
+      className={`${bricolageGrotesque.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[var(--ds-canvas)] text-[var(--ds-text)] min-h-screen transition-colors duration-200 overflow-x-clip w-full max-w-full`}
       >
         <JsonLd />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
