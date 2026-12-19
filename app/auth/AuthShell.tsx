@@ -46,14 +46,14 @@ export default function AuthShell({
         </Link>
 
         <div className="relative z-10 my-auto max-w-[440px] space-y-6 py-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-[#FFC700]">
-            <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-white">
+            <BadgeCheck className="h-3.5 w-3.5 text-[#29BFFB]" aria-hidden />
             {panelBadge}
           </span>
           <h2 className="font-display text-balance text-[30px] font-bold leading-[1.14] tracking-[-0.025em] text-white xl:text-[34px]">
             {panelTitle}
           </h2>
-          <p className="text-pretty text-[15px] leading-relaxed text-[#DCEBFE]">{panelDescription}</p>
+          <p className="text-pretty text-[15px] leading-relaxed text-white/80">{panelDescription}</p>
 
           {panelIllustration ? (
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4">
@@ -61,11 +61,11 @@ export default function AuthShell({
             </div>
           ) : (
             <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#FFC700] text-[#1C4980]">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-[#063992]">
                 <Terminal className="h-5 w-5" aria-hidden />
               </div>
-              <div className="text-[13px] leading-snug text-[#DCEBFE]">
-                <p className="font-bold text-white">Learn. Build. Become.</p>
+              <div className="text-[13px] leading-snug text-white/80">
+                <p className="font-semibold text-white">Learn. Build. Become.</p>
                 <p className="mt-0.5">Browser sandboxes, real test assertions, and verifiable certificates.</p>
               </div>
             </div>
@@ -77,7 +77,7 @@ export default function AuthShell({
                 const Icon = POINT_ICONS[i % POINT_ICONS.length];
                 return (
                   <li key={pt} className="flex items-center gap-3 text-sm font-medium text-white">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/20 bg-white/10 text-[#FFC700]">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/20 bg-white/10 text-[#29BFFB]">
                       <Icon className="h-4 w-4" />
                     </span>
                     {pt}
@@ -88,7 +88,7 @@ export default function AuthShell({
           )}
         </div>
 
-        <p className="relative z-10 text-xs text-[var(--ds-text-muted)]">
+        <p className="relative z-10 text-xs text-white/60">
           © {new Date().getFullYear()} ASCI Academy
         </p>
       </aside>
@@ -101,7 +101,7 @@ export default function AuthShell({
           </Link>
           <Link
             href="/"
-            className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-[var(--ds-radius-md)] px-3 text-sm font-medium text-[var(--ds-text-muted)] transition-colors hover:bg-[var(--ds-surface)] hover:text-[var(--ds-primary)]"
+            className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-[var(--ds-text-muted)] transition-colors hover:bg-[var(--ds-surface-muted)] hover:text-[var(--ds-primary-text)]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to home
@@ -126,7 +126,7 @@ export default function AuthShell({
             </div>
           )}
 
-          <div className="rounded-[var(--ds-radius-lg)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6 shadow-[var(--ds-shadow-sm)] sm:p-7">
+          <div className="rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] p-6 shadow-[var(--ds-shadow-sm)] sm:p-7">
             {children}
           </div>
         </div>
@@ -145,7 +145,7 @@ export function RoleSwitch({ active, next }: { active: 'student' | 'employer'; n
   return (
     <nav
       aria-label="Account type"
-      className="mb-6 grid grid-cols-2 gap-1 rounded-[var(--ds-radius-md)] border border-[var(--ds-border)] bg-[var(--ds-canvas)] p-1"
+      className="mb-6 grid grid-cols-2 gap-1 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface-muted)] p-1"
     >
       {items.map((it) => {
         const isOn = it.key === active;
@@ -154,7 +154,7 @@ export function RoleSwitch({ active, next }: { active: 'student' | 'employer'; n
             key={it.key}
             href={it.href}
             aria-current={isOn ? 'page' : undefined}
-            className={`flex min-h-10 items-center justify-center gap-2 rounded-[6px] text-sm font-medium transition-colors ${
+            className={`flex min-h-10 items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors ${
               isOn
                 ? 'bg-[var(--ds-primary)] text-[var(--ds-primary-fg)]'
                 : 'text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface)] hover:text-[var(--ds-text)]'

@@ -224,7 +224,7 @@ export default function DashboardShell({
                     title={mini ? item.label : undefined}
                     className={`group relative flex min-h-[40px] items-center gap-3 rounded-xl px-3 py-2 text-[13.5px] transition-colors duration-150 ${
                       active
-                        ? 'font-bold text-[var(--ds-primary)]'
+                        ? 'font-semibold text-[var(--ds-primary-text)]'
                         : 'font-medium text-[var(--ds-text-muted)] hover:bg-[var(--ds-surface-muted)] hover:text-[var(--ds-heading)]'
                     } ${mini ? 'justify-center' : ''}`}
                   >
@@ -232,24 +232,24 @@ export default function DashboardShell({
                       <motion.span
                         layoutId={`${idPrefix}-active`}
                         transition={reduce ? { duration: 0 } : { duration: 0.18, ease: EASE }}
-                        className="absolute inset-0 rounded-xl border border-[#BFDBFE]/80 bg-[var(--ds-primary-soft)] dark:border-[#3B82F6]/30"
+                        className="absolute inset-0 rounded-xl border border-[var(--ds-border)] bg-[var(--ds-primary-soft)]"
                       />
                     )}
                     {active && !mini && (
                       <span
                         aria-hidden="true"
-                        className="absolute left-0 top-2 bottom-2 w-[3.5px] rounded-r-full bg-[var(--ds-primary)]"
+                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[var(--ds-primary)]"
                       />
                     )}
                     <Icon
                       className={`relative h-[18px] w-[18px] shrink-0 ${
-                        active ? 'text-[var(--ds-primary)]' : 'text-[var(--ds-text-muted)] group-hover:text-[var(--ds-heading)]'
+                        active ? 'text-[var(--ds-primary-text)]' : 'text-[var(--ds-text-muted)] group-hover:text-[var(--ds-heading)]'
                       }`}
                     />
                     {!mini && <span className="relative flex-1 truncate">{item.label}</span>}
                     {count ? (
                       <span
-                        className={`relative grid h-5 min-w-5 place-items-center rounded-full bg-[#FF6B35] px-1.5 font-mono text-[10.5px] font-bold tabular-nums text-white ${
+                        className={`relative grid h-5 min-w-5 place-items-center rounded-full bg-[var(--ds-primary)] px-1.5 font-mono text-[10.5px] font-semibold tabular-nums text-white ${
                           mini ? 'absolute -right-0.5 -top-0.5' : ''
                         }`}
                       >
@@ -268,17 +268,17 @@ export default function DashboardShell({
         <div className="space-y-2.5 pt-2">
           <Link
             href="/practice/dsa"
-            className="block rounded-2xl border border-[#BFDBFE] bg-[var(--ds-primary-soft)] p-3.5 transition-colors duration-150 hover:border-[var(--ds-primary)] dark:border-[#3B82F6]/30"
+            className="block rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-primary-soft)] p-3.5 transition-colors duration-150 hover:border-[var(--ds-primary)]"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ds-surface)] text-[var(--ds-primary)] shadow-xs">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ds-surface)] text-[var(--ds-primary-text)] shadow-xs">
                 <Code2 className="h-4 w-4" />
               </span>
-              <span className="rounded-full bg-[var(--ds-highlight)] px-2 py-0.5 text-[10px] font-bold text-[#1C4980]">
+              <span className="rounded-full bg-[var(--ds-primary)] px-2 py-0.5 text-[10px] font-semibold text-white">
                 474 DSA
               </span>
             </div>
-            <p className="mt-2.5 text-[13px] font-bold text-[var(--ds-heading)]">Practice Arena</p>
+            <p className="mt-2.5 text-[13px] font-semibold text-[var(--ds-heading)]">Practice Arena</p>
             <p className="mt-0.5 text-[11.5px] leading-snug text-[var(--ds-text-muted)]">
               Run JS &amp; Python drills in Web Workers with instant verdicts.
             </p>
@@ -286,13 +286,13 @@ export default function DashboardShell({
 
           <Link
             href="/dashboard/paths"
-            className="block rounded-2xl border border-[#DDD6FE] bg-[var(--us-tint-lavender)] p-3.5 transition-colors duration-150 hover:border-[#8B5CF6] dark:border-[#8B5CF6]/30"
+            className="block rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface-muted)] p-3.5 transition-colors duration-150 hover:border-[var(--ds-border-strong)]"
           >
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ds-surface)] text-[#6D28D9] shadow-xs dark:text-[#A78BFA]">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ds-surface)] text-[var(--ds-primary-text)] shadow-xs">
                 <Compass className="h-4 w-4" />
               </span>
-              <p className="text-[13px] font-bold text-[var(--ds-heading)]">CS Learning Paths</p>
+              <p className="text-[13px] font-semibold text-[var(--ds-heading)]">CS Learning Paths</p>
             </div>
             <p className="mt-1.5 text-[11.5px] leading-snug text-[var(--ds-text-muted)]">
               Follow ordered roadmaps from fundamentals to systems.
@@ -316,8 +316,8 @@ export default function DashboardShell({
           </button>
         </form>
       ) : (
-        <div className="flex items-center gap-3 rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-canvas)] p-2.5">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#1C4980] text-[12.5px] font-bold text-white">
+        <div className="flex items-center gap-3 rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface-muted)] p-2.5">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#063992] text-[12.5px] font-semibold text-white dark:bg-[#006DFF]">
             {initials}
           </span>
           <div className="min-w-0 flex-1">
@@ -345,7 +345,7 @@ export default function DashboardShell({
     <div className="dash-bg min-h-screen bg-[var(--ds-canvas)] text-[var(--ds-text)] lg:flex">
       <a
         href="#dashboard-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#1C4980] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[var(--ds-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
@@ -388,7 +388,7 @@ export default function DashboardShell({
       </motion.aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-[var(--ds-border)] bg-[var(--ds-surface)]/95 px-3 backdrop-blur-md sm:gap-3 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-[var(--ds-border)] bg-white/80 px-3 backdrop-blur-xl dark:bg-black/80 sm:gap-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
@@ -432,7 +432,7 @@ export default function DashboardShell({
                 </Link>
                 <Link
                   href="/practice"
-                  className="hidden h-9 items-center gap-1.5 rounded-full bg-[var(--ds-primary)] px-4 text-[12.5px] font-semibold text-white shadow-[0_3px_10px_-3px_rgba(0,115,230,0.42)] transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97] sm:inline-flex"
+                  className="hidden h-9 items-center gap-1.5 rounded-full bg-[var(--ds-primary)] px-4 text-[12.5px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[var(--ds-primary-hover)] active:scale-[0.97] sm:inline-flex"
                 >
                   <Code2 className="h-3.5 w-3.5" />
                   Practice
@@ -471,7 +471,7 @@ export default function DashboardShell({
               >
                 <Bell className="h-[18px] w-[18px]" />
                 {unread > 0 && (
-                  <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-[var(--ds-surface)] bg-[#FF6B35] px-1 font-mono text-[10px] font-bold tabular-nums text-white">
+                  <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border-2 border-[var(--ds-surface)] bg-[var(--ds-primary)] px-1 font-mono text-[10px] font-semibold tabular-nums text-white">
                     {unread > 9 ? '9+' : unread}
                   </span>
                 )}
@@ -534,7 +534,7 @@ export default function DashboardShell({
                 aria-expanded={profileOpen}
                 className="flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] pl-1.5 pr-2 transition-[border-color,background-color,transform] duration-150 hover:border-[var(--ds-primary)]/45 hover:bg-[var(--ds-surface-muted)] active:scale-[0.97] md:pr-3 lg:h-10"
               >
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-[#1C4980] text-[11px] font-bold text-white">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-[#063992] text-[11px] font-semibold text-white dark:bg-[#006DFF]">
                   {initials}
                 </span>
                 <span className="hidden max-w-[120px] truncate text-[13px] font-semibold text-[var(--ds-heading)] md:block">
@@ -632,13 +632,13 @@ export default function DashboardShell({
         {announcement && <Announcement text={announcement} />}
 
         <main id="dashboard-main" className="min-w-0 flex-1 px-4 pt-5 pb-24 sm:px-6 sm:pt-6 lg:px-8 lg:py-7">
-          <div className="mx-auto max-w-[1280px]">{children}</div>
+          <div className="mx-auto max-w-[1240px]">{children}</div>
         </main>
 
         {/* Mobile Bottom Thumb Navigation */}
         <nav
           aria-label="Mobile quick navigation"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--ds-border)] bg-[var(--ds-surface)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--ds-border)] bg-white/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:bg-black/85 lg:hidden"
         >
           <div className="grid grid-cols-5">
             {mobileQuickLinks.map((item) => {
@@ -650,12 +650,12 @@ export default function DashboardShell({
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 px-1 text-[11px] transition-colors ${
-                    active ? 'font-bold text-[var(--ds-primary)]' : 'font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-heading)]'
+                    active ? 'font-semibold text-[var(--ds-primary-text)]' : 'font-medium text-[var(--ds-text-muted)] hover:text-[var(--ds-heading)]'
                   }`}
                 >
                   <Icon className="h-[18px] w-[18px]" aria-hidden />
                   <span className="max-w-full truncate">{item.label}</span>
-                  {active && <span className="h-1 w-4 rounded-full bg-[var(--ds-highlight)]" aria-hidden />}
+                  {active && <span className="h-1 w-4 rounded-full bg-[var(--ds-primary-text)]" aria-hidden />}
                 </Link>
               );
             })}
@@ -693,9 +693,9 @@ function Announcement({ text }: { text: string }) {
   return (
     <div
       role="status"
-      className="flex items-center gap-3 border-b border-[#F59E0B]/30 bg-[#FFF8DE] px-4 py-2 text-[13px] font-semibold text-[#1C4980] sm:px-6 lg:px-8"
+      className="flex items-center gap-3 border-b border-[var(--ds-border)] bg-[var(--ds-primary-soft)] px-4 py-2 text-[13px] font-medium text-[var(--ds-heading)] sm:px-6 lg:px-8"
     >
-      <Megaphone className="h-4 w-4 shrink-0 text-[#B45309]" aria-hidden />
+      <Megaphone className="h-4 w-4 shrink-0 text-[var(--ds-primary-text)]" aria-hidden />
       <span className="flex-1">{text}</span>
       <button
         type="button"
@@ -708,7 +708,7 @@ function Announcement({ text }: { text: string }) {
             // Ignore storage failures.
           }
         }}
-        className="grid h-7 w-7 cursor-pointer place-items-center rounded-full hover:bg-[#1C4980]/10"
+        className="grid h-7 w-7 cursor-pointer place-items-center rounded-full hover:bg-black/5 dark:hover:bg-white/10"
       >
         <X className="h-4 w-4" />
       </button>

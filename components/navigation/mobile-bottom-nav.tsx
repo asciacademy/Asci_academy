@@ -110,7 +110,7 @@ export function MobileBottomNav() {
       <div className="h-16 md:hidden" aria-hidden="true" />
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--ds-border)] bg-[var(--ds-surface)]/95 px-2 py-1 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] backdrop-blur-md select-none"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--ds-border)] bg-white/85 dark:bg-black/85 px-2 py-1 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] backdrop-blur-xl select-none"
       >
       <div className="flex items-center justify-around max-w-md mx-auto">
         {navItems.map((item) => {
@@ -124,7 +124,7 @@ export function MobileBottomNav() {
                aria-current={active ? "page" : undefined}
               className={`flex-1 flex flex-col items-center justify-center min-h-[48px] py-1 rounded-xl text-[10.5px] transition-colors ${
                 active
-                  ? "text-[var(--ds-primary)] font-bold"
+                  ? "text-[var(--ds-primary-text)] font-semibold"
                   : "text-[var(--ds-text-muted)] font-medium hover:text-[var(--ds-heading)]"
               }`}
             >
@@ -147,7 +147,7 @@ export function MobileBottomNav() {
               ) : (
                 <Icon
                   className={`size-5 mb-0.5 transition-all ${
-                    active ? "text-[var(--ds-primary)] stroke-[2.2]" : "text-[var(--ds-text-muted)]"
+                    active ? "text-[var(--ds-primary-text)] stroke-[2.2]" : "text-[var(--ds-text-muted)]"
                   }`}
                 />
               )}
@@ -155,7 +155,7 @@ export function MobileBottomNav() {
               <span className="truncate max-w-[64px] tracking-tight">{item.label}</span>
 
               {active && (
-                <span className="mt-0.5 size-1.5 rounded-full bg-[var(--ds-highlight)]" />
+                <span className="mt-0.5 size-1 rounded-full bg-[var(--ds-primary-text)]" />
               )}
             </Link>
           )

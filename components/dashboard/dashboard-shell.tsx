@@ -246,7 +246,7 @@ export function DashboardShell({
 
   return (
     <TooltipProvider delayDuration={150}>
-      <div className={cn("min-h-screen bg-[#F6F8FA] dark:bg-[#0B0E14] text-foreground flex antialiased", className)}>
+      <div className={cn("min-h-screen bg-[var(--ds-canvas)] text-[var(--ds-text)] flex antialiased", className)}>
         {/* Global Search Dialog */}
         <SearchCommandDialog open={searchOpen} onOpenChange={setSearchOpen} />
 
@@ -266,7 +266,7 @@ export function DashboardShell({
           data-slot="dashboard-sidebar"
           aria-label="Application Navigation"
           className={cn(
-            "fixed top-0 left-0 h-screen z-40 border-r border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111722] flex flex-col justify-between shrink-0 transition-[width,transform] duration-200 ease-in-out select-none",
+            "fixed top-0 left-0 h-screen z-40 border-r border-[var(--ds-border)] bg-[var(--ds-surface)] flex flex-col justify-between shrink-0 transition-[width,transform] duration-200 ease-in-out select-none",
             isCollapsed ? "w-[68px]" : "w-64",
             mobileDrawerOpen ? "translate-x-0 shadow-2xl z-50 max-w-[80vw]" : "-translate-x-full md:translate-x-0"
           )}
@@ -325,14 +325,14 @@ export function DashboardShell({
                     className={cn(
                       "w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer group relative",
                       isActive
-                        ? "bg-[#0D6EFD]/10 text-[#0D6EFD] dark:bg-[#0D6EFD]/15 dark:text-[#0D6EFD] font-semibold border border-[#0D6EFD]/20"
+                        ? "bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-semibold border border-[var(--ds-border)]"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-transparent",
                       isCollapsed && "justify-center px-0 py-1.5 border-transparent bg-transparent"
                     )}
                   >
                     {/* Subtle active accent indicator bar */}
                     {isActive && !isCollapsed && (
-                      <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[#0D6EFD]" />
+                      <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[var(--ds-primary)]" />
                     )}
 
                     {/* Redesigned Icon Badge Container */}
@@ -341,7 +341,7 @@ export function DashboardShell({
                         "rounded-lg flex items-center justify-center shrink-0 transition-all duration-150",
                         isCollapsed ? "size-9" : "size-7",
                         isActive
-                          ? "bg-[#0D6EFD] text-white"
+                          ? "bg-[var(--ds-primary)] text-white"
                           : "bg-secondary/60 text-muted-foreground group-hover:bg-secondary group-hover:text-foreground group-hover:scale-105"
                       )}
                     >
@@ -355,7 +355,7 @@ export function DashboardShell({
                     </div>
 
                     {!isCollapsed && (
-                      <span className={cn("truncate tracking-tight flex-1 text-left", isActive ? "text-[#0D6EFD] font-semibold" : "text-foreground/90")}>
+                      <span className={cn("truncate tracking-tight flex-1 text-left", isActive ? "text-[var(--ds-primary-text)] font-semibold" : "text-foreground/90")}>
                         {item.label}
                       </span>
                     )}
@@ -370,7 +370,7 @@ export function DashboardShell({
                     {item.hasNotification && (
                       <span
                         className={cn(
-                          "size-1.5 rounded-full bg-[#0D6EFD] shrink-0",
+                          "size-1.5 rounded-full bg-[var(--ds-primary)] shrink-0",
                           isCollapsed ? "absolute top-1.5 right-1.5" : "ml-auto"
                         )}
                         aria-label="New update"
@@ -413,14 +413,14 @@ export function DashboardShell({
                     className={cn(
                       "w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 cursor-pointer group relative",
                       isActive
-                        ? "bg-[#0D6EFD]/10 text-[#0D6EFD] dark:bg-[#0D6EFD]/15 dark:text-[#0D6EFD] font-semibold border border-[#0D6EFD]/20"
+                        ? "bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-semibold border border-[var(--ds-border)]"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-transparent",
                       isCollapsed && "justify-center px-0 py-1.5 border-transparent bg-transparent"
                     )}
                   >
                     {/* Subtle active accent bar */}
                     {isActive && !isCollapsed && (
-                      <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[#0D6EFD]" />
+                      <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[var(--ds-primary)]" />
                     )}
 
                     {/* Redesigned Icon Badge Container */}
@@ -429,7 +429,7 @@ export function DashboardShell({
                         "rounded-lg flex items-center justify-center shrink-0 transition-all duration-150",
                         isCollapsed ? "size-9" : "size-7",
                         isActive
-                          ? "bg-[#0D6EFD] text-white"
+                          ? "bg-[var(--ds-primary)] text-white"
                           : "bg-secondary/60 text-muted-foreground group-hover:bg-secondary group-hover:text-foreground group-hover:scale-105"
                       )}
                     >
@@ -443,7 +443,7 @@ export function DashboardShell({
                     </div>
 
                     {!isCollapsed && (
-                      <span className={cn("truncate tracking-tight flex-1 text-left", isActive ? "text-[#0D6EFD] font-semibold" : "text-foreground/90")}>
+                      <span className={cn("truncate tracking-tight flex-1 text-left", isActive ? "text-[var(--ds-primary-text)] font-semibold" : "text-foreground/90")}>
                         {item.label}
                       </span>
                     )}
@@ -484,20 +484,20 @@ export function DashboardShell({
                   className={cn(
                     "flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 group relative cursor-pointer",
                     isActive
-                      ? "bg-[#0D6EFD]/10 text-[#0D6EFD] dark:bg-[#0D6EFD]/15 dark:text-[#0D6EFD] font-semibold border border-[#0D6EFD]/20"
+                      ? "bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] font-semibold border border-[var(--ds-border)]"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-transparent",
                     isCollapsed && "justify-center px-0 py-1.5 border-transparent bg-transparent"
                   )}
                 >
                   {isActive && !isCollapsed && (
-                    <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[#0D6EFD]" />
+                    <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r-full bg-[var(--ds-primary)]" />
                   )}
                   <div
                     className={cn(
                       "rounded-lg flex items-center justify-center shrink-0 transition-all duration-150",
                       isCollapsed ? "size-9" : "size-7",
                       isActive
-                        ? "bg-[#0D6EFD] text-white"
+                        ? "bg-[var(--ds-primary)] text-white"
                         : "bg-secondary/60 text-muted-foreground group-hover:bg-secondary group-hover:text-foreground group-hover:scale-105"
                     )}
                   >
@@ -533,7 +533,7 @@ export function DashboardShell({
                 className="flex items-center gap-2 min-w-0 flex-1 hover:opacity-85 transition-opacity"
                 title="View Profile"
               >
-                <div className="size-7 rounded-full bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 flex items-center justify-center text-xs font-semibold text-[#0D6EFD] shrink-0 overflow-hidden">
+                <div className="size-7 rounded-full bg-[var(--ds-primary-soft)] border border-[var(--ds-border)] flex items-center justify-center text-xs font-semibold text-[var(--ds-primary-text)] shrink-0 overflow-hidden">
                   {user.avatar ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={user.avatar} alt={user.name || "Student"} className="size-full object-cover" />
@@ -580,7 +580,7 @@ export function DashboardShell({
           {/* Top Header */}
           <header
             data-slot="dashboard-topbar"
-            className="sticky top-0 z-30 h-14 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-white/95 dark:bg-[#111722]/95 backdrop-blur-md px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 shrink-0"
+            className="sticky top-0 z-30 h-16 border-b border-[var(--ds-border)] bg-white/80 dark:bg-black/80 backdrop-blur-xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 shrink-0"
           >
             {/* Left: Mobile Menu + Breadcrumb / Page Title */}
             <div className="flex items-center gap-3 min-w-0">
@@ -655,12 +655,10 @@ export function DashboardShell({
             <div className="flex items-center gap-2 shrink-0">
               {/* Quick Streak & XP Badges */}
               <div className="hidden sm:flex items-center gap-1.5 mr-1">
-                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0D6EFD]/10 text-[#0D6EFD] border border-[#0D6EFD]/20 text-xs font-mono font-bold" title="Daily Streak Active">
-                  <span>🔥</span>
-                  <span>{user?.streak ?? 0}d</span>
+                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--ds-primary-soft)] text-[var(--ds-primary-text)] border border-[var(--ds-border)] text-xs font-mono font-semibold" title="Daily Streak Active">
+                  <span>{user?.streak ?? 0}d streak</span>
                 </div>
-                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 text-xs font-mono font-bold" title="Total XP">
-                  <span>⚡</span>
+                <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--ds-surface-muted)] text-[var(--ds-text)] border border-[var(--ds-border)] text-xs font-mono font-semibold" title="Total XP">
                   <span>{user?.xp ?? 0} XP</span>
                 </div>
               </div>
@@ -684,7 +682,7 @@ export function DashboardShell({
                     className="flex items-center gap-1.5 p-1 rounded-md hover:bg-secondary cursor-pointer transition-colors focus:outline-none"
                     aria-label="Open user profile menu"
                   >
-                    <div className="size-7 rounded-full bg-[#0D6EFD]/10 border border-[#0D6EFD]/20 flex items-center justify-center text-xs font-semibold text-[#0D6EFD] overflow-hidden">
+                    <div className="size-7 rounded-full bg-[var(--ds-primary-soft)] border border-[var(--ds-border)] flex items-center justify-center text-xs font-semibold text-[var(--ds-primary-text)] overflow-hidden">
                       {user.avatar ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={user.avatar} alt={user.name || "Student"} className="size-full object-cover" />
