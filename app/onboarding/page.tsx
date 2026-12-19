@@ -1,12 +1,32 @@
-"use client"
+import { redirect } from 'next/navigation';
+import { getSession, safeNext } from '@/lib/auth';
 
-import React from "react"
-import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard"
+export const metadata = {
+  title: 'Onboarding',
+};
 
-export default function OnboardingPage() {
-  return (
-    <main className="min-h-screen bg-background text-foreground flex flex-col justify-center py-6 sm:py-12">
-      <OnboardingWizard />
-    </main>
-  )
+export default async function OnboardingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ as?: string; role?: string; next?: string }>;
+}) {
+  const params = await searchParams;
+  const next = params.next ? safeNext(params.next) : undefined;
+  const qs = next && next !== '/dashboard' ? `?next=${encodeURIComponent(next)}` : '';
+
+  const { userId, profile } = await getSession();
+  if (!userId) redirect(`/auth/login${qs}`);
+  if (profile?.onboarded) redirect(next || '/dashboard');
+
+  const requestedRole = params.as || params.role;
+
+  if (requestedRole === 'employer' || profile?.role === 'employer') {
+    redirect(`/onboarding/employer${qs}`);
+  }
+
+  if (requestedRole === 'student') {
+    redirect(`/onboarding/student${qs}`);
+  }
+
+  redirect(`/onboarding/role${qs}`);
 }
